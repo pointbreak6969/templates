@@ -46,9 +46,9 @@ export function Template1SplitSection({
       id={data.id}
       ref={sectionRef}
       aria-label={data.eyebrow}
-      className="mx-auto w-full max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-12"
+      className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-10 sm:py-20 lg:px-12 lg:py-28"
     >
-      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div className="grid grid-cols-1 items-center gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-16">
         <div
           className={cn(
             "overflow-hidden rounded-2xl bg-neutral-100 transition-[opacity,transform] duration-500 ease-[var(--ease-out)] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none lg:col-span-6",
@@ -86,7 +86,7 @@ export function Template1SplitSection({
             {data.description}
           </p>
 
-          <div className="mt-8">
+          <div className="mt-6 sm:mt-8">
             <Template1ReserveButton
               href={data.ctaHref}
               label={data.ctaLabel}

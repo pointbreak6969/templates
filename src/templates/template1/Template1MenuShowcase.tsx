@@ -461,7 +461,7 @@ export function Template1MenuShowcase({
     <section
       id="menu"
       aria-label="Dining categories"
-      className="mx-auto mt-24 w-full max-w-7xl px-6 pb-20 sm:mt-32 sm:px-10 lg:px-12"
+      className="mx-auto mt-12 w-full max-w-7xl px-4 pb-10 sm:mt-20 sm:px-10 sm:pb-16 lg:mt-32 lg:px-12 lg:pb-20"
     >
       {/* Desktop sticky scroll-driven showcase */}
       <div
@@ -532,7 +532,7 @@ export function Template1MenuShowcase({
       </div>
 
       {/* Mobile & tablet scroll-reveal stack */}
-      <div className="flex flex-col gap-10 lg:hidden">
+      <div className="flex flex-col gap-8 lg:hidden">
         {categories.map((category, index) => {
           const isActive = index === activeIndex;
           return (

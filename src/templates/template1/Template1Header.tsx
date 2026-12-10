@@ -19,6 +19,7 @@ import {
   SheetClose,
   SheetContent,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -90,7 +91,7 @@ export function Template1Header({ data }: Template1HeaderProps) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full border-b px-5 py-4 transition-[transform,background-color,border-color] duration-250 ease-[var(--ease-out)] motion-reduce:transition-none sm:px-8 sm:py-5",
+        "sticky top-0 z-40 w-full border-b px-4 py-3 transition-[transform,background-color,border-color] duration-250 ease-[var(--ease-out)] motion-reduce:transition-none sm:px-8 sm:py-5",
         showHeader ? "translate-y-0" : "-translate-y-full",
         isScrolled
           ? "border-neutral-200/80 bg-white/95 backdrop-blur-md"
@@ -107,10 +108,12 @@ export function Template1Header({ data }: Template1HeaderProps) {
               <Button
                 variant="ghost"
                 size="lg"
-                className="h-auto gap-3 rounded-full px-4 py-2 text-base font-medium tracking-[0.16em] text-neutral-900 uppercase transition-transform duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-[0.97] sm:text-lg"
+                className="h-auto gap-0 rounded-full px-2.5 py-2 text-base font-medium tracking-[0.16em] text-neutral-900 uppercase transition-transform duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-[0.97] sm:text-lg md:gap-3 md:px-4"
               >
                 <Menu className="size-6 stroke-[1.6]" />
-                <span>{data.menuButtonLabel}</span>
+                <span className="sr-only md:not-sr-only">
+                  {data.menuButtonLabel}
+                </span>
               </Button>
             </SheetTrigger>
 
@@ -132,14 +135,22 @@ export function Template1Header({ data }: Template1HeaderProps) {
 
               <nav
                 aria-label="Menu navigation"
-                className="flex flex-col gap-1.5 p-4"
+                className="flex flex-1 flex-col gap-1.5 overflow-y-auto p-4"
               >
                 {data.navItems.map((item, index) => {
                   const Icon = navIcons[item.icon];
                   const isCurrent = pathname === item.href;
+                  const hideOnMobile =
+                    item.id === "nav-reserve" && Boolean(data.reserveHref);
 
                   return (
-                    <div key={item.id} className="flex flex-col">
+                    <div
+                      key={item.id}
+                      className={cn(
+                        "flex-col",
+                        hideOnMobile ? "hidden md:flex" : "flex"
+                      )}
+                    >
                       <SheetClose asChild>
                         <Link
                           href={item.href}
@@ -197,6 +208,18 @@ export function Template1Header({ data }: Template1HeaderProps) {
                   );
                 })}
               </nav>
+
+              {data.reserveHref && (
+                <SheetFooter className="border-t border-neutral-200 p-4 md:hidden">
+                  <Template1ReserveButton
+                    href={data.reserveHref}
+                    label={data.reserveButtonLabel}
+                    icon={<Calendar className="size-5 stroke-[1.6]" />}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="h-12 w-full gap-2.5 px-8 text-base tracking-[0.14em]"
+                  />
+                </SheetFooter>
+              )}
             </SheetContent>
           </Sheet>
         </div>
@@ -211,12 +234,14 @@ export function Template1Header({ data }: Template1HeaderProps) {
 
         <div className="justify-self-end">
           {data.reserveHref && (
-            <Template1ReserveButton
-              href={data.reserveHref}
-              label={data.reserveButtonLabel}
-              icon={<Calendar className="size-5 stroke-[1.6]" />}
-              className="h-12 gap-2.5 px-8 text-base tracking-[0.14em] sm:text-lg"
-            />
+            <div className="hidden md:block">
+              <Template1ReserveButton
+                href={data.reserveHref}
+                label={data.reserveButtonLabel}
+                icon={<Calendar className="size-5 stroke-[1.6]" />}
+                className="h-12 gap-2.5 px-8 text-base tracking-[0.14em] sm:text-lg"
+              />
+            </div>
           )}
         </div>
       </nav>

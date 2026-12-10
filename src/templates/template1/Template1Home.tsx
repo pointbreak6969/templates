@@ -19,7 +19,7 @@ export function Template1Home({ data }: Template1HomeProps) {
         <section
           aria-label="Welcome"
           style={{ fontFamily: "var(--font-template1-serif)" }}
-          className="flex min-h-[58svh] w-full flex-col items-center justify-center px-4 py-10 text-center"
+          className="flex w-full flex-col items-center justify-center px-4 pt-6 pb-8 text-center sm:py-12 md:min-h-[58svh] md:py-10"
         >
           <span
             style={{ animationDelay: "0ms" }}
@@ -29,7 +29,7 @@ export function Template1Home({ data }: Template1HomeProps) {
           </span>
           <h1
             style={{ animationDelay: "180ms" }}
-            className="hero-welcome-reveal mt-2 w-full text-center text-7xl leading-[0.95] font-semibold tracking-[-0.02em] text-neutral-900 sm:text-[120px] md:text-[160px] lg:text-[196px]"
+            className="hero-welcome-reveal mt-2 w-full text-center text-[clamp(2.375rem,11.5vw,4.5rem)] leading-[0.95] font-semibold tracking-[-0.02em] text-neutral-900 sm:text-[120px] md:text-[160px] lg:text-[196px]"
           >
             {data.welcomeSubjectPrefix} {data.brandName}
           </h1>
@@ -41,12 +41,12 @@ export function Template1Home({ data }: Template1HomeProps) {
           </p>
         </section>
 
-        <div className="w-[75vw] overflow-hidden bg-neutral-100 md:w-[70vw] lg:w-[65vw]">
+        <div className="w-[92vw] overflow-hidden bg-neutral-100 sm:w-[84vw] md:w-[70vw] lg:w-[65vw]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={data.heroImage.src}
             alt={data.heroImage.alt}
-            className="block h-auto w-full object-cover"
+            className="block aspect-[4/4.2] w-full object-cover md:aspect-auto md:h-auto"
           />
         </div>
 

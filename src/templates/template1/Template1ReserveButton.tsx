@@ -49,7 +49,9 @@ export function Template1ReserveButton({
   if (href) {
     return (
       <Button asChild className={sharedClasses}>
-        <Link href={href}>{content}</Link>
+        <Link href={href} onClick={onClick}>
+          {content}
+        </Link>
       </Button>
     );
   }

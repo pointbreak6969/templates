@@ -525,12 +525,12 @@ function renderBlock(
       const cols = asString(p.columns, "3");
       const items = Array.isArray(p.items)
         ? (p.items as {
-            imageUrl?: string;
-            title?: string;
-            text?: string;
-            buttonLabel?: string;
-            buttonHref?: string;
-          }[])
+          imageUrl?: string;
+          title?: string;
+          text?: string;
+          buttonLabel?: string;
+          buttonHref?: string;
+        }[])
         : [];
       if (items.length === 0) return null;
 
@@ -1120,7 +1120,7 @@ function renderBlock(
             className={cn(
               "rounded-full px-8 text-xs font-medium tracking-[0.14em] uppercase",
               p.style !== "outline" &&
-                "bg-[#4b6a88] text-white hover:bg-[#3f5973]"
+              "bg-[#4b6a88] text-white hover:bg-[#3f5973]"
             )}
           >
             <Link href={resolveTemplate1Href(href)}>{label}</Link>
