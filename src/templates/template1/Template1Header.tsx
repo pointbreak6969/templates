@@ -106,33 +106,33 @@ export function Template1Header({ data }: Template1HeaderProps) {
             <SheetTrigger asChild>
               <Button
                 variant="ghost"
-                size="default"
-                className="gap-2.5 rounded-full px-2.5 text-xs font-medium tracking-[0.14em] text-neutral-900 uppercase transition-transform duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-[0.97]"
+                size="lg"
+                className="h-auto gap-3 rounded-full px-4 py-2 text-base font-medium tracking-[0.16em] text-neutral-900 uppercase transition-transform duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-[0.97] sm:text-lg"
               >
-                <Menu className="size-4 stroke-[1.6]" />
+                <Menu className="size-6 stroke-[1.6]" />
                 <span>{data.menuButtonLabel}</span>
               </Button>
             </SheetTrigger>
 
             <SheetContent
               side="left"
-              className="w-80 border-r border-neutral-200 bg-white p-0 text-neutral-900 duration-300 ease-[var(--ease-drawer)] data-[side=left]:data-open:slide-in-from-left data-[side=left]:data-closed:slide-out-to-left sm:max-w-xs"
+              className="w-80 border-r border-neutral-200 bg-white p-0 text-neutral-900 duration-300 ease-[var(--ease-drawer)] data-[side=left]:data-open:slide-in-from-left data-[side=left]:data-closed:slide-out-to-left sm:w-96 sm:max-w-sm"
             >
-              <SheetHeader className="border-b border-neutral-200 px-6 py-5 text-left">
+              <SheetHeader className="border-b border-neutral-200 px-6 py-6 text-left">
                 <SheetTitle
                   style={{ fontFamily: "var(--font-template1-serif)" }}
-                  className="text-2xl font-medium tracking-tight text-neutral-900"
+                  className="text-3xl font-medium tracking-tight text-neutral-900 sm:text-4xl"
                 >
                   {data.brandName}
                 </SheetTitle>
-                <SheetDescription className="text-xs text-neutral-500">
+                <SheetDescription className="text-sm text-neutral-500 sm:text-base">
                   {data.menuDescription}
                 </SheetDescription>
               </SheetHeader>
 
               <nav
                 aria-label="Menu navigation"
-                className="flex flex-col gap-1 p-4"
+                className="flex flex-col gap-1.5 p-4"
               >
                 {data.navItems.map((item, index) => {
                   const Icon = navIcons[item.icon];
@@ -146,13 +146,13 @@ export function Template1Header({ data }: Template1HeaderProps) {
                           style={{ animationDelay: `${index * 45}ms` }}
                           aria-current={isCurrent ? "page" : undefined}
                           className={cn(
-                            "group/nav drawer-nav-item flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-xs font-medium tracking-[0.12em] uppercase transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                            "group/nav drawer-nav-item flex items-center gap-4 rounded-lg px-4 py-3.5 text-lg font-medium tracking-[0.12em] uppercase transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:text-xl",
                             isCurrent
                               ? "text-neutral-900"
                               : "text-neutral-600 [@media(hover:hover)_and_(pointer:fine)]:hover:text-neutral-900"
                           )}
                         >
-                          <Icon className="size-4 stroke-[1.5] text-neutral-500 transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover/nav:text-neutral-900" />
+                          <Icon className="size-5 stroke-[1.6] text-neutral-500 transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover/nav:text-neutral-900" />
                           <span className="relative inline-block py-0.5">
                             <span>{item.label}</span>
                             <span
@@ -169,7 +169,7 @@ export function Template1Header({ data }: Template1HeaderProps) {
                       </SheetClose>
 
                       {item.children && item.children.length > 0 && (
-                        <div className="ml-7 flex flex-col gap-0.5 border-l border-neutral-200 pl-3">
+                        <div className="ml-8 flex flex-col gap-1 border-l border-neutral-200 pl-3.5">
                           {item.children.map((child) => {
                             const isChildCurrent = pathname === child.href;
                             return (
@@ -180,7 +180,7 @@ export function Template1Header({ data }: Template1HeaderProps) {
                                     isChildCurrent ? "page" : undefined
                                   }
                                   className={cn(
-                                    "rounded-md px-2 py-1.5 text-[11px] font-medium tracking-[0.1em] uppercase transition-colors",
+                                    "rounded-md px-2.5 py-2 text-base font-medium tracking-[0.08em] uppercase transition-colors",
                                     isChildCurrent
                                       ? "text-neutral-900"
                                       : "text-neutral-500 hover:text-neutral-900"
@@ -204,7 +204,7 @@ export function Template1Header({ data }: Template1HeaderProps) {
         <Link
           href={data.homeHref}
           style={{ fontFamily: "var(--font-template1-serif)" }}
-          className="justify-self-center text-center text-2xl font-medium tracking-[-0.02em] text-neutral-900 transition-opacity duration-150 ease-[var(--ease-out)] hover:opacity-75 sm:text-3xl md:text-[34px]"
+          className="justify-self-center text-center text-3xl font-medium tracking-[-0.02em] text-neutral-900 transition-opacity duration-150 ease-[var(--ease-out)] hover:opacity-75 sm:text-4xl md:text-[42px]"
         >
           {data.brandName}
         </Link>
@@ -214,8 +214,8 @@ export function Template1Header({ data }: Template1HeaderProps) {
             <Template1ReserveButton
               href={data.reserveHref}
               label={data.reserveButtonLabel}
-              icon={<Calendar className="size-4 stroke-[1.6]" />}
-              className="h-10 gap-2 px-6 text-xs tracking-[0.12em]"
+              icon={<Calendar className="size-5 stroke-[1.6]" />}
+              className="h-12 gap-2.5 px-8 text-base tracking-[0.14em] sm:text-lg"
             />
           )}
         </div>

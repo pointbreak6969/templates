@@ -292,19 +292,19 @@ export function Template1ContactPage({
         {faq && faq.items.length > 0 && (
           <section
             aria-labelledby="contact-faq-heading"
-            className="mx-auto w-full max-w-3xl"
+            className="w-full"
           >
-            <div className="mb-6 text-center">
-              <span className="text-xs font-medium tracking-[0.18em] text-neutral-500 uppercase">
-                Frequently Asked
-              </span>
+            <div className="mb-6 flex flex-col items-baseline justify-between gap-2 border-b border-neutral-200 pb-4 sm:flex-row">
               <h2
                 id="contact-faq-heading"
                 style={{ fontFamily: "var(--font-template1-serif)" }}
-                className="mt-2 text-4xl font-normal tracking-[-0.01em] text-neutral-900 sm:text-5xl"
+                className="text-3xl font-normal tracking-[-0.01em] text-neutral-900 sm:text-4xl"
               >
                 {faq.title}
               </h2>
+              <span className="text-xs font-medium tracking-[0.16em] text-neutral-500 uppercase">
+                Frequently Asked
+              </span>
             </div>
 
             <Accordion

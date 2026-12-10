@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
 import type { Template1ChromeData } from "./data";
 import { Template1ReserveButton } from "./Template1ReserveButton";
 
@@ -122,17 +121,6 @@ export function Template1Footer({ data }: Template1FooterProps) {
               </div>
             ))}
           </div>
-        </div>
-
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-neutral-200/80 pt-8 sm:flex-row sm:items-center">
-          <p className="text-xs text-neutral-500">{footer.copyright}</p>
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] text-neutral-600 uppercase transition-colors duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-neutral-900"
-          >
-            <span>Back to top</span>
-            <ArrowUp className="size-3.5" />
-          </a>
         </div>
       </div>
     </footer>

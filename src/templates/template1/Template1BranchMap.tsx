@@ -9,18 +9,12 @@ interface Template1BranchMapProps {
   branches: UmarellaBranch[];
 }
 
-function getEmbedUrl(branch: UmarellaBranch): string | null {
+const FALLBACK_LOCATION = { latitude: 38.7103, longitude: -9.1369 };
+
+function getEmbedUrl(branch: UmarellaBranch): string {
   if (branch.mapEmbedUrl) return branch.mapEmbedUrl;
-  if (!branch.location) return null;
-
-  const { latitude, longitude } = branch.location;
-  const delta = 0.008;
-  const minLng = (longitude - delta).toFixed(6);
-  const minLat = (latitude - delta * 0.6).toFixed(6);
-  const maxLng = (longitude + delta).toFixed(6);
-  const maxLat = (latitude + delta * 0.6).toFixed(6);
-
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${minLng}%2C${minLat}%2C${maxLng}%2C${maxLat}&layer=mapnik&marker=${latitude}%2C${longitude}`;
+  const { latitude, longitude } = branch.location ?? FALLBACK_LOCATION;
+  return `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${latitude},${longitude}!6i15`;
 }
 
 export function Template1BranchMap({ branches }: Template1BranchMapProps) {
@@ -69,14 +63,14 @@ export function Template1BranchMap({ branches }: Template1BranchMapProps) {
           return (
             <TabsContent key={branch.id} value={branch.id} className="mt-0">
               <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100">
-                {embedUrl && (
-                  <iframe
-                    src={embedUrl}
-                    title={`Map for ${branch.name}`}
-                    loading="lazy"
-                    className="block aspect-[16/8] min-h-[320px] w-full border-0"
-                  />
-                )}
+                <iframe
+                  src={embedUrl}
+                  title={`Google Map for ${branch.name}`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="block aspect-[16/8] min-h-[320px] w-full border-0"
+                />
               </div>
 
               <div className="mt-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
