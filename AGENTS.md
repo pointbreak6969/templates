@@ -1,5 +1,16 @@
 # Project Rules
 
+## Project Overview
+
+- **Goal:** Build **five restaurant template websites** (`template1`–`template5`) inside a single Next.js App Router showcase project using the **Astryx** design system (`@astryxdesign/core`, `@astryxdesign/theme-neutral`, pre-compiled CSS alongside Tailwind CSS).
+- **Folder structure:**
+  - `src/app/page.tsx` — Root entry/gallery page (currently still the starter template; ask the user before designing).
+  - `src/app/layout.tsx` & `src/app/globals.css` — Root layout wrapping the app in `<Theme theme={themes[defaultThemeSlug]}>` from `src/astryx-themes.ts`, with layered Tailwind + Astryx stylesheets (`reset.css`, `astryx.css`, `theme.css`).
+  - `src/app/templates/template1` … `template5` — Next.js route trees (`/templates/template1`–`/templates/template5`), each with its own `layout.tsx` and `page.tsx` (currently minimal Astryx placeholders so each template can later wrap its own theme/shell).
+  - `src/templates/template1` … `template5` — Non-routing template modules (sections, restaurant data, and per-template Astryx theme customizations).
+  - `src/shared/` — Shared types, schemas, and helpers used across templates.
+- **Current status:** Base Astryx setup and `template1`–`template5` route/module scaffolding are in place and verified (`next build`, `eslint`, `astryx doctor`). The 5 restaurant concepts, themes, pages, and shared data models have **not** been decided yet — ask the user for their preferences before designing or building them.
+
 ## Stack & Scope
 
 - This is a **Next.js** project (check `package.json` and read the relevant guides in `node_modules/next/dist/docs/` before writing Next.js code).
