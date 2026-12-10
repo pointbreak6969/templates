@@ -10,9 +10,13 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { template1Data } from "./data";
+import type { Template1CarouselItem } from "./data";
 
-export function Template1Carousel() {
+interface Template1CarouselProps {
+  items: Template1CarouselItem[];
+}
+
+export function Template1Carousel({ items }: Template1CarouselProps) {
   const [api, setApi] = useState<CarouselApi>();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -47,6 +51,8 @@ export function Template1Carousel() {
     };
   }, [api, isPaused]);
 
+  if (items.length === 0) return null;
+
   return (
     <section
       id="signatures"
@@ -61,13 +67,9 @@ export function Template1Carousel() {
         }
       }}
     >
-      <Carousel
-        setApi={setApi}
-        opts={{ loop: true }}
-        className="w-full"
-      >
+      <Carousel setApi={setApi} opts={{ loop: true }} className="w-full">
         <CarouselContent className="ml-0">
-          {template1Data.carouselItems.map((item, index) => (
+          {items.map((item, index) => (
             <CarouselItem key={item.id} className="pl-0">
               <div className="relative h-[85svh] min-h-[520px] w-full overflow-hidden bg-neutral-900">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -86,11 +88,7 @@ export function Template1Carousel() {
                   <div className="mx-auto flex max-w-4xl flex-col items-center gap-3 text-center">
                     <span className="text-xs font-medium tracking-[0.18em] text-white/85 uppercase">
                       {String(index + 1).padStart(2, "0")} /{" "}
-                      {String(template1Data.carouselItems.length).padStart(
-                        2,
-                        "0"
-                      )}{" "}
-                      — {item.eyebrow}
+                      {String(items.length).padStart(2, "0")} — {item.eyebrow}
                     </span>
 
                     <h2
@@ -123,7 +121,7 @@ export function Template1Carousel() {
 
         <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20 px-6 sm:bottom-8 sm:px-12 lg:px-16">
           <div className="mx-auto flex max-w-7xl items-center justify-center gap-2">
-            {template1Data.carouselItems.map((item, index) => {
+            {items.map((item, index) => {
               const isSelected = index === selectedIndex;
               return (
                 <button

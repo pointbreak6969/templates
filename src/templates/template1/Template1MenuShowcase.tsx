@@ -4,10 +4,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import Link from "next/link";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
-import { template1Data, type Template1MenuCategory } from "./data";
+import type { Template1MenuCategory } from "./data";
 
 const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)";
-const CATEGORY_COUNT = template1Data.menuCategories.length;
 const SCROLL_INTERRUPT_KEYS = new Set([
   "ArrowUp",
   "ArrowDown",
@@ -18,15 +17,13 @@ const SCROLL_INTERRUPT_KEYS = new Set([
   " ",
 ]);
 
-function ViewMenuButton() {
+function ViewMenuButton({ label, href }: { label: string; href: string }) {
   return (
     <Button
       asChild
       className="h-12 rounded-full bg-[#4b6a88] px-10 text-xs font-medium tracking-[0.16em] text-white uppercase shadow-none transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-[#3f5973] active:scale-[0.97] sm:h-14 sm:px-12 sm:text-sm"
     >
-      <Link href="/templates/template1/menu">
-        {template1Data.viewMenuButtonLabel}
-      </Link>
+      <Link href={href}>{label}</Link>
     </Button>
   );
 }
@@ -104,7 +101,18 @@ function CategoryTrigger({
   );
 }
 
-export function Template1MenuShowcase() {
+interface Template1MenuShowcaseProps {
+  categories: Template1MenuCategory[];
+  viewMenuLabel: string;
+  menuHref: string;
+}
+
+export function Template1MenuShowcase({
+  categories,
+  viewMenuLabel,
+  menuHref,
+}: Template1MenuShowcaseProps) {
+  const categoryCount = categories.length;
   const [activeState, setActiveState] = useState<{
     index: number;
     direction: 1 | -1;
@@ -205,7 +213,7 @@ export function Template1MenuShowcase() {
   }, [positionDesktopIndicator]);
 
   const syncActiveIndexFromScroll = useCallback(() => {
-    if (scrollLockCleanupRef.current !== null) return;
+    if (scrollLockCleanupRef.current !== null || categoryCount === 0) return;
 
     const isDesktop = window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
 
@@ -222,8 +230,8 @@ export function Template1MenuShowcase() {
 
       const progress = Math.min(1, Math.max(0, -rect.top / scrollableDistance));
       const nextIndex = Math.min(
-        CATEGORY_COUNT - 1,
-        Math.floor(progress * CATEGORY_COUNT)
+        categoryCount - 1,
+        Math.floor(progress * categoryCount)
       );
       updateActiveIndex(nextIndex);
       return;
@@ -251,18 +259,18 @@ export function Template1MenuShowcase() {
     });
 
     if (atPageBottom) {
-      const lastCard = mobileCardRefs.current[CATEGORY_COUNT - 1];
+      const lastCard = mobileCardRefs.current[categoryCount - 1];
       if (lastCard) {
         const lastRect = lastCard.getBoundingClientRect();
         const lastCenter = lastRect.top + lastRect.height / 2;
         if (lastRect.top < window.innerHeight && lastCenter > viewportCenter) {
-          closestIndex = CATEGORY_COUNT - 1;
+          closestIndex = categoryCount - 1;
         }
       }
     }
 
     updateActiveIndex(closestIndex);
-  }, [updateActiveIndex]);
+  }, [categoryCount, updateActiveIndex]);
 
   const scheduleSync = useCallback(() => {
     if (scrollLockCleanupRef.current !== null) return;
@@ -297,6 +305,8 @@ export function Template1MenuShowcase() {
     };
   }, [scheduleSync, syncActiveIndexFromScroll]);
 
+  if (categoryCount === 0) return null;
+
   const scrollToCategory = (index: number) => {
     scrollLockCleanupRef.current?.();
     scrollLockCleanupRef.current = null;
@@ -323,7 +333,7 @@ export function Template1MenuShowcase() {
         const rect = container.getBoundingClientRect();
         const containerTop = window.scrollY + rect.top;
         const scrollableDistance = Math.max(0, rect.height - window.innerHeight);
-        const targetProgress = (index + 0.5) / CATEGORY_COUNT;
+        const targetProgress = (index + 0.5) / categoryCount;
         rawTargetTop = containerTop + targetProgress * scrollableDistance;
       }
     } else {
@@ -469,7 +479,7 @@ export function Template1MenuShowcase() {
                 />
 
                 <ol className="flex w-full flex-col gap-5">
-                  {template1Data.menuCategories.map((category, index) => (
+                  {categories.map((category, index) => (
                     <li
                       key={category.id}
                       ref={(el) => {
@@ -480,7 +490,7 @@ export function Template1MenuShowcase() {
                         category={category}
                         isActive={index === activeIndex}
                         onSelect={() => scrollToCategory(index)}
-                        titleClassName="text-5xl xl:text-[64px]"
+                        titleClassName="text-5xl xl:text-[56px]"
                         showIndicator={false}
                       />
                     </li>
@@ -489,12 +499,12 @@ export function Template1MenuShowcase() {
               </div>
 
               <div className="mt-6 pl-6">
-                <ViewMenuButton />
+                <ViewMenuButton label={viewMenuLabel} href={menuHref} />
               </div>
             </div>
 
             <div className="relative col-span-7 aspect-[4/4.3] w-full overflow-hidden bg-neutral-100">
-              {template1Data.menuCategories.map((category, index) => {
+              {categories.map((category, index) => {
                 const isActive = index === activeIndex;
                 return (
                   <div
@@ -523,7 +533,7 @@ export function Template1MenuShowcase() {
 
       {/* Mobile & tablet scroll-reveal stack */}
       <div className="flex flex-col gap-10 lg:hidden">
-        {template1Data.menuCategories.map((category, index) => {
+        {categories.map((category, index) => {
           const isActive = index === activeIndex;
           return (
             <article
@@ -557,7 +567,7 @@ export function Template1MenuShowcase() {
         })}
 
         <div>
-          <ViewMenuButton />
+          <ViewMenuButton label={viewMenuLabel} href={menuHref} />
         </div>
       </div>
     </section>

@@ -88,7 +88,7 @@ export function Template1SplitSection({
 
           <div className="mt-8">
             <Template1ReserveButton
-              href="/templates/template1/reserve"
+              href={data.ctaHref}
               label={data.ctaLabel}
               className="h-12 px-10 text-xs tracking-[0.16em] sm:h-14 sm:px-12 sm:text-sm"
             />

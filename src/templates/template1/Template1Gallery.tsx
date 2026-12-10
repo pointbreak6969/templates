@@ -1,18 +1,32 @@
 "use client";
 
-import { PerspectiveGallery } from "@/components/ui/perspective-gallery";
-import { template1Data } from "./data";
+import {
+  PerspectiveGallery,
+  type GalleryItem,
+} from "@/components/ui/perspective-gallery";
 
-export function Template1Gallery() {
-  const { gallery } = template1Data;
+interface Template1GalleryProps {
+  eyebrow: string;
+  title: string;
+  description: string;
+  items: GalleryItem[];
+}
+
+export function Template1Gallery({
+  eyebrow,
+  title,
+  description,
+  items,
+}: Template1GalleryProps) {
+  if (items.length === 0) return null;
 
   return (
     <div id="gallery" className="w-full border-t border-neutral-200/80">
       <PerspectiveGallery
-        eyebrow={gallery.eyebrow}
-        title={gallery.title}
-        description={gallery.description}
-        items={gallery.items}
+        eyebrow={eyebrow}
+        title={title}
+        description={description}
+        items={items}
         className="bg-white py-24 text-neutral-900 sm:py-32"
         headingStyle={{ fontFamily: "var(--font-template1-serif)" }}
         headingClassName="text-5xl font-normal tracking-[-0.01em] text-neutral-900 sm:text-6xl lg:text-7xl"

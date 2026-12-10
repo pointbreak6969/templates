@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
-import { template1Data } from "./data";
+import type { Template1ChromeData } from "./data";
 import { Template1ReserveButton } from "./Template1ReserveButton";
 
-export function Template1Footer() {
-  const { brandName, footer, reserveButtonLabel } = template1Data;
+interface Template1FooterProps {
+  data: Template1ChromeData;
+}
+
+export function Template1Footer({ data }: Template1FooterProps) {
+  const { brandName, footer, reserveButtonLabel, reserveHref } = data;
 
   return (
     <footer
@@ -23,18 +27,20 @@ export function Template1Footer() {
             <p className="max-w-xs text-sm leading-relaxed text-neutral-600">
               {footer.tagline}
             </p>
-            <div className="pt-2">
-              <Template1ReserveButton
-                href="/templates/template1/reserve"
-                label={reserveButtonLabel}
-                className="h-10 px-6 text-[11px] tracking-[0.14em]"
-              />
-            </div>
+            {reserveHref && (
+              <div className="pt-2">
+                <Template1ReserveButton
+                  href={reserveHref}
+                  label={reserveButtonLabel}
+                  className="h-10 px-6 text-[11px] tracking-[0.14em]"
+                />
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col gap-3 lg:col-span-3">
             <h3 className="text-xs font-medium tracking-[0.16em] text-neutral-500 uppercase">
-              Hours
+              Hours · {footer.location.branchName}
             </h3>
             <dl className="flex flex-col gap-2.5 text-sm">
               {footer.hours.map((entry) => (
@@ -54,29 +60,67 @@ export function Template1Footer() {
             </h3>
             <address className="flex flex-col gap-1.5 text-sm not-italic text-neutral-600">
               <span>{footer.location.addressLine1}</span>
-              <span>{footer.location.addressLine2}</span>
-              <span className="pt-1 text-neutral-900">
-                {footer.location.phone}
-              </span>
-              <span>{footer.location.email}</span>
+              {footer.location.addressLine2 && (
+                <span>{footer.location.addressLine2}</span>
+              )}
+              <span>{footer.location.cityLine}</span>
+              {footer.location.phone && (
+                <a
+                  href={`tel:${footer.location.phone}`}
+                  className="pt-1 text-neutral-900 hover:underline"
+                >
+                  {footer.location.phone}
+                </a>
+              )}
+              {footer.location.email && (
+                <a
+                  href={`mailto:${footer.location.email}`}
+                  className="hover:text-neutral-900 hover:underline"
+                >
+                  {footer.location.email}
+                </a>
+              )}
             </address>
+
+            {footer.socials.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-3">
+                {footer.socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-medium tracking-[0.1em] text-neutral-500 uppercase transition-colors hover:text-neutral-900"
+                  >
+                    {social.label}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="flex flex-col gap-3 lg:col-span-2">
-            <h3 className="text-xs font-medium tracking-[0.16em] text-neutral-500 uppercase">
-              Explore
-            </h3>
-            <nav aria-label="Footer navigation" className="flex flex-col gap-2">
-              {footer.links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="w-fit text-sm text-neutral-600 transition-colors duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-neutral-900"
+          <div className="flex flex-col gap-6 lg:col-span-2">
+            {footer.columns.map((column) => (
+              <div key={column.title} className="flex flex-col gap-2.5">
+                <h3 className="text-xs font-medium tracking-[0.16em] text-neutral-500 uppercase">
+                  {column.title}
+                </h3>
+                <nav
+                  aria-label={`${column.title} navigation`}
+                  className="flex flex-col gap-2"
                 >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
+                  {column.links.map((link) => (
+                    <Link
+                      key={`${column.title}-${link.href}-${link.label}`}
+                      href={link.href}
+                      className="w-fit text-sm text-neutral-600 transition-colors duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-neutral-900"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+            ))}
           </div>
         </div>
 
