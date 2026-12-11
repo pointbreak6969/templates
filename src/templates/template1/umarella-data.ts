@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { umarella } from "@/shared/umarella-demo";
 import {
+  buildDoormatFooterData,
   formatBranchHours,
   formatMoney,
   getMainBranch,
@@ -332,9 +333,10 @@ function navIconForHref(href: string): Template1NavItem["icon"] {
 }
 
 export async function getTemplate1ChromeData(): Promise<Template1ChromeData> {
-  const [siteData, restaurantData] = await Promise.all([
+  const [siteData, restaurantData, postsData] = await Promise.all([
     getUmarellaSite(),
     getUmarellaRestaurant(),
+    getUmarellaPosts(),
   ]);
 
   const mainBranch = getMainBranch(restaurantData);
@@ -524,6 +526,12 @@ export async function getTemplate1ChromeData(): Promise<Template1ChromeData> {
     homeHref: TEMPLATE1_BASE_PATH,
     reserveHref: hasBookableBranch ? `${TEMPLATE1_BASE_PATH}/reserve` : null,
     navItems,
+    doormatFooter: buildDoormatFooterData(
+      TEMPLATE1_BASE_PATH,
+      siteData,
+      restaurantData,
+      postsData.data
+    ),
     footer: {
       tagline:
         pick(footerConfig?.text, lang, lang) ??

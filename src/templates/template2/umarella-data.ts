@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { umarella } from "@/shared/umarella-demo";
 import {
+  buildDoormatFooterData,
   formatBranchHours,
   formatMoney,
   formatTagLabel,
@@ -109,9 +110,10 @@ async function getUmarellaPage(slug: string): Promise<UmarellaPageDetail | null>
 }
 
 export async function getTemplate2ChromeData(): Promise<Template2ChromeData> {
-  const [siteData, restaurantData] = await Promise.all([
+  const [siteData, restaurantData, postsData] = await Promise.all([
     getUmarellaSite(),
     getUmarellaRestaurant(),
+    getTemplate2Posts(),
   ]);
 
   const mainBranch = getMainBranch(restaurantData);
@@ -237,6 +239,12 @@ export async function getTemplate2ChromeData(): Promise<Template2ChromeData> {
     reserveHref: hasBookableBranch ? `${TEMPLATE2_BASE_PATH}/reserve` : null,
     reserveLabel: "Book a table",
     navItems,
+    doormatFooter: buildDoormatFooterData(
+      TEMPLATE2_BASE_PATH,
+      siteData,
+      restaurantData,
+      postsData.data
+    ),
     footer: {
       tagline:
         pick(footerConfig?.text, lang, lang) ??
@@ -682,6 +690,25 @@ export async function getTemplate2EventsPageData(): Promise<Template2EventsPageD
     spaces,
     testimonials,
     faq,
+  };
+}
+
+export async function getTemplate2PrivacyPageData(): Promise<{
+  chrome: Template2ChromeData;
+  title: string;
+  excerpt: string;
+  contentHtml: string;
+}> {
+  const [chrome, page] = await Promise.all([
+    getTemplate2ChromeData(),
+    getUmarellaPage("privacy"),
+  ]);
+
+  return {
+    chrome,
+    title: page?.title ?? "Privacy policy",
+    excerpt: page?.excerpt ?? "What we keep, and why.",
+    contentHtml: page?.content ?? "",
   };
 }
 

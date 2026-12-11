@@ -4,7 +4,9 @@ import type {
   UmarellaBranch,
   UmarellaMenuItem,
   UmarellaMoney,
+  UmarellaPostSummary,
   UmarellaRestaurant,
+  UmarellaSiteResponse,
 } from "./umarella-types";
 
 /**
@@ -311,4 +313,200 @@ export function collectAllBlocks(blocks: UmarellaBlock[]): UmarellaBlock[] {
     }
   }
   return result;
+}
+
+export interface DoormatFooterLink {
+  label: string;
+  href: string;
+  badge?: string;
+  external?: boolean;
+}
+
+export interface DoormatFooterColumn {
+  title: string;
+  items: DoormatFooterLink[];
+}
+
+export interface DoormatFooterData {
+  topColumns: DoormatFooterColumn[];
+  bottomColumns: DoormatFooterColumn[];
+  bottomLinks: DoormatFooterLink[];
+  copyright: string;
+}
+
+/**
+ * Builds an NN/g doormat footer structure from Umarella site, restaurant, and posts data.
+ */
+export function buildDoormatFooterData(
+  basePath: string,
+  siteData: UmarellaSiteResponse,
+  restaurantData: UmarellaRestaurant,
+  posts: UmarellaPostSummary[]
+): DoormatFooterData {
+  const mainBranch = getMainBranch(restaurantData);
+  const hasBookableBranch = restaurantData.branches.some(
+    (branch) => branch.booking.enabled
+  );
+  const branchHours = formatBranchHours(mainBranch);
+  const whatsapp = siteData.website.integrations?.whatsapp;
+  const whatsappUrl = whatsapp
+    ? `https://wa.me/${whatsapp.phone.replace(/[^\d]/g, "")}${
+        whatsapp.message
+          ? `?text=${encodeURIComponent(whatsapp.message)}`
+          : ""
+      }`
+    : null;
+
+  const topColumns: DoormatFooterColumn[] = [
+    {
+      title: "Menu & Dining",
+      items: [
+        { label: "Full Menu", href: `${basePath}/menu` },
+        { label: "Sunday Lunch", href: `${basePath}/menu`, badge: "Special" },
+        ...(hasBookableBranch
+          ? [
+              {
+                label: "Book a Table",
+                href: `${basePath}/reserve`,
+                badge: "Open",
+              },
+            ]
+          : []),
+        { label: "Our Dining Room", href: `${basePath}#gallery` },
+      ],
+    },
+    {
+      title: "Locations",
+      items: [
+        ...restaurantData.branches
+          .filter((branch) => branch.onWebsite)
+          .map((branch) => ({
+            label: branch.name,
+            href: branch.booking.enabled
+              ? `${basePath}/reserve?branch=${branch.slug}`
+              : `${basePath}/contact#contact-locations-heading`,
+          })),
+        {
+          label: "Maps & Directions",
+          href: `${basePath}/contact#contact-map-heading`,
+        },
+        {
+          label: "Opening Hours",
+          href: `${basePath}/contact#contact-locations-heading`,
+        },
+      ],
+    },
+    {
+      title: "Private Events",
+      items: [
+        { label: "Upstairs Room (40 Seats)", href: `${basePath}/private-events` },
+        { label: "Birthday Dinners", href: `${basePath}/private-events` },
+        { label: "Weddings & Celebrations", href: `${basePath}/private-events` },
+        { label: "Work Dinners", href: `${basePath}/private-events` },
+        { label: "Event FAQ", href: `${basePath}/contact#contact-faq-heading` },
+      ],
+    },
+    {
+      title: "Journal",
+      items: [
+        { label: "All Stories", href: `${basePath}/blog` },
+        ...posts.slice(0, 4).map((post, idx) => ({
+          label: post.title,
+          href: `${basePath}/blog/${post.slug}`,
+          ...(idx === 0 ? { badge: "New" } : {}),
+        })),
+      ],
+    },
+  ];
+
+  const bottomColumns: DoormatFooterColumn[] = [
+    {
+      title: "About",
+      items: [
+        { label: "Our Story", href: `${basePath}/about` },
+        { label: "Kitchen Standards", href: `${basePath}/about` },
+        { label: "Meet the Team", href: `${basePath}/about` },
+        { label: "Booking & House Policies", href: `${basePath}/about` },
+      ],
+    },
+    {
+      title: `Hours · ${mainBranch.address.city}`,
+      items: [
+        ...branchHours.map((entry) => ({
+          label: `${entry.label}: ${entry.value}`,
+          href: `${basePath}/contact#contact-locations-heading`,
+        })),
+        {
+          label: `${mainBranch.address.line1}, ${mainBranch.address.city}`,
+          href: `${basePath}/contact#contact-map-heading`,
+        },
+      ],
+    },
+    {
+      title: "Support & Contact",
+      items: [
+        ...(mainBranch.phone
+          ? [
+              {
+                label: mainBranch.phone,
+                href: `tel:${mainBranch.phone}`,
+                external: true,
+              },
+            ]
+          : []),
+        ...(mainBranch.email
+          ? [
+              {
+                label: mainBranch.email,
+                href: `mailto:${mainBranch.email}`,
+                external: true,
+              },
+            ]
+          : []),
+        { label: "Contact Us", href: `${basePath}/contact` },
+        ...(whatsappUrl
+          ? [
+              {
+                label: "Chat on WhatsApp",
+                href: whatsappUrl,
+                external: true,
+              },
+            ]
+          : []),
+      ],
+    },
+  ];
+
+  const socialLabels: Record<string, string> = {
+    instagram: "Instagram",
+    facebook: "Facebook",
+    tiktok: "TikTok",
+    tripadvisor: "Tripadvisor",
+  };
+  const showSocials = siteData.website.navigation.footer?.showSocials !== false;
+  const socials: DoormatFooterLink[] = showSocials
+    ? Object.entries(restaurantData.socials)
+        .filter(([, url]) => Boolean(url && /^https:/.test(url)))
+        .map(([key, url]) => ({
+          label: socialLabels[key] ?? key,
+          href: url as string,
+          external: true,
+        }))
+    : [];
+
+  const bottomLinks: DoormatFooterLink[] = [
+    { label: "Privacy", href: `${basePath}/privacy` },
+    { label: "Policies", href: `${basePath}/about` },
+    { label: "Contact", href: `${basePath}/contact` },
+    ...socials,
+  ];
+
+  const year = siteData.website.publishedAt?.slice(0, 4) ?? "2026";
+
+  return {
+    topColumns,
+    bottomColumns,
+    bottomLinks,
+    copyright: `${year} © ${restaurantData.name} | All rights reserved.`,
+  };
 }

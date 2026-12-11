@@ -1,3 +1,5 @@
+import type { DoormatFooterData } from "@/shared/umarella-helpers";
+
 export interface Template2NavItem {
   id: string;
   label: string;
@@ -32,6 +34,7 @@ export interface Template2ChromeData {
   reserveHref: string | null;
   reserveLabel: string;
   navItems: Template2NavItem[];
+  doormatFooter: DoormatFooterData;
   footer: Template2FooterData;
 }
 
