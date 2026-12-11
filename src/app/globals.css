@@ -133,31 +133,51 @@
 }
 
 :root {
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-drawer: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Colour tokens — override to re-skin the dissolve effect:
+     --ink    main text colour (defaults to currentColor)
+     --ink-2  primary accent   --ink-3  secondary accent */
+  --ink: currentColor;
+  --ink-2: #ff4fd8;
+  --ink-3: #4ff8ff;
 }
 
-@keyframes reserve-shade-cycle {
-  0%,
+@layer components {
+  /* 99 Dissolve — fading text effect: letters fade up out of a blur one by one */
+  .fx-fade {
+    font: 600 34px/1.1 "JetBrains Mono", monospace;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    display: inline-flex;
+  }
+
+  .fx-fade b {
+    font-weight: inherit;
+    display: inline-block;
+    animation: fx-fade 0.968s ease-in-out both;
+    animation-delay: calc(var(--i) * 0.09s);
+  }
+}
+
+@keyframes fx-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(6px);
+  }
   100% {
-    background-color: #9cbcd9;
-  }
-  25% {
-    background-color: #84acd1;
-  }
-  50% {
-    background-color: #6d9ac4;
-  }
-  75% {
-    background-color: #88afd3;
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
   }
 }
 
 @keyframes drawer-item-in {
   from {
     opacity: 0;
-    transform: translateX(-10px);
+    transform: translateX(-8px);
   }
   to {
     opacity: 1;
@@ -168,7 +188,7 @@
 @keyframes hero-reveal-from-blank {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -179,12 +199,19 @@
 .reserve-shade-button {
   background-color: #8bb1d4;
   color: #18181b;
-  animation: reserve-shade-cycle 7s ease-in-out infinite;
-  transition: transform 160ms var(--ease-out);
+  transition:
+    background-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reserve-shade-button:hover {
+    background-color: #79a3ca;
+  }
 }
 
 .reserve-shade-button:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .reserve-roll-track {
@@ -198,23 +225,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  will-change: transform, opacity;
 }
 
 .reserve-roll-primary {
   transform: translateY(0%);
   opacity: 1;
   transition:
-    transform 260ms var(--ease-out),
-    opacity 220ms var(--ease-out);
+    transform 200ms var(--ease-out),
+    opacity 180ms var(--ease-out);
 }
 
 .reserve-roll-secondary {
   transform: translateY(105%);
   opacity: 0;
   transition:
-    transform 260ms var(--ease-in-out),
-    opacity 220ms var(--ease-in-out);
+    transform 200ms var(--ease-out),
+    opacity 180ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -231,19 +257,21 @@
 
 .drawer-nav-item {
   opacity: 0;
-  transform: translateX(-10px);
-  animation: drawer-item-in 260ms var(--ease-out) forwards;
+  transform: translateX(-8px);
+  animation: drawer-item-in 220ms var(--ease-out) forwards;
 }
 
 .hero-welcome-reveal {
   opacity: 0;
-  animation: hero-reveal-from-blank 800ms ease-in both;
-  will-change: opacity, transform;
+  animation: hero-reveal-from-blank 420ms var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reserve-shade-button {
+  .fx-fade b {
     animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 
   .reserve-roll-primary,

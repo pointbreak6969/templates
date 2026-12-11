@@ -42,7 +42,7 @@ export function Template1CmsPage({
       <Template1Header data={chrome} />
 
       {isBlockPage ? (
-        <main className="flex w-full flex-col gap-12 pt-4 pb-24 sm:pb-32">
+        <main className="flex w-full flex-col gap-12 pt-8 pb-24 sm:pb-32">
           <h1 className="sr-only">{page.title}</h1>
           <Template1Blocks
             blocks={page.blocks}
@@ -51,15 +51,15 @@ export function Template1CmsPage({
           />
         </main>
       ) : (
-        <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pt-10 pb-24 sm:px-10 sm:pb-32">
+        <main className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-6 pt-12 pb-24 sm:px-10 sm:pb-32 lg:px-12">
           <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
             <header className="flex flex-col gap-3">
-              <span className="text-xs font-medium tracking-[0.18em] text-neutral-500 uppercase">
+              <span className="text-xs font-medium text-neutral-500 sm:text-sm">
                 {chrome.brandName}
               </span>
               <h1
                 style={{ fontFamily: "var(--font-template1-serif)" }}
-                className="text-5xl leading-[1.0] font-semibold tracking-[-0.02em] text-neutral-900 sm:text-6xl"
+                className="text-5xl leading-[1.02] font-medium tracking-[-0.02em] text-neutral-900 sm:text-6xl"
               >
                 {displayTitle}
               </h1>
@@ -71,7 +71,7 @@ export function Template1CmsPage({
             </header>
 
             {page.coverUrl && (
-              <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100">
+              <div className="overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={page.coverUrl}
@@ -82,7 +82,7 @@ export function Template1CmsPage({
             )}
 
             <div
-              className="flex flex-col gap-4 text-base leading-relaxed text-neutral-700 [&_a]:text-[#4b6a88] [&_a]:underline [&_h2]:mt-4 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:text-neutral-900 [&_h3]:mt-2 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-medium [&_h3]:text-neutral-900 [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-neutral-900"
+              className="flex flex-col gap-4 text-base leading-relaxed text-neutral-700 [&_a]:text-[#3f5973] [&_a]:underline [&_h2]:mt-4 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:text-neutral-900 [&_h3]:mt-2 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-medium [&_h3]:text-neutral-900 [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-neutral-900"
               dangerouslySetInnerHTML={{ __html: cleanHtml }}
             />
           </div>
@@ -90,15 +90,15 @@ export function Template1CmsPage({
           {featuresSection && (
             <section
               aria-label={featuresSection.title}
-              className="w-full border-t border-neutral-200 pt-14"
+              className="w-full border-t border-neutral-900/8 pt-16"
             >
               <div className="flex flex-col items-center text-center">
-                <span className="text-xs font-medium tracking-[0.18em] text-neutral-500 uppercase">
+                <span className="text-xs font-medium text-neutral-500 sm:text-sm">
                   {featuresSection.eyebrow}
                 </span>
                 <h2
                   style={{ fontFamily: "var(--font-template1-serif)" }}
-                  className="mt-2 text-4xl font-normal tracking-[-0.01em] text-neutral-900 sm:text-5xl"
+                  className="mt-2 text-4xl font-normal text-neutral-900 sm:text-5xl"
                 >
                   {featuresSection.title}
                 </h2>
@@ -108,10 +108,10 @@ export function Template1CmsPage({
                 {featuresSection.items.map((item) => (
                   <div
                     key={item.title}
-                    className="flex flex-col items-center rounded-2xl border border-neutral-200/80 bg-neutral-50/50 p-6 text-center"
+                    className="flex flex-col items-center rounded-2xl border border-neutral-900/8 bg-neutral-50/50 p-6 text-center"
                   >
                     {item.imageUrl && (
-                      <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-neutral-900/90 p-3">
+                      <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-neutral-900 p-3">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={item.imageUrl}
@@ -136,7 +136,7 @@ export function Template1CmsPage({
           )}
 
           {extraBlocks.length > 0 && (
-            <div className="border-t border-neutral-200 pt-14">
+            <div className="border-t border-neutral-900/8 pt-16">
               <Template1Blocks blocks={extraBlocks} context={blockContext} />
             </div>
           )}
@@ -144,19 +144,19 @@ export function Template1CmsPage({
           {isAboutPage && (
             <section
               aria-labelledby="about-policies-heading"
-              className="border-t border-neutral-200 pt-14"
+              className="border-t border-neutral-900/8 pt-16"
             >
-              <Card className="rounded-2xl border border-neutral-200 bg-white shadow-none ring-0">
+              <Card className="rounded-2xl border border-neutral-900/8 bg-white shadow-none ring-0">
                 <CardHeader>
-                  <span className="text-xs font-medium tracking-[0.16em] text-neutral-500 uppercase">
-                    House Information
+                  <span className="text-xs font-medium text-neutral-500">
+                    House information
                   </span>
                   <CardTitle
                     id="about-policies-heading"
                     style={{ fontFamily: "var(--font-template1-serif)" }}
-                    className="text-3xl font-normal tracking-[-0.01em] text-neutral-900 sm:text-4xl"
+                    className="text-3xl font-normal text-neutral-900 sm:text-4xl"
                   >
-                    Booking & House Policies
+                    Booking & house policies
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-6 text-sm text-neutral-600">
@@ -169,14 +169,14 @@ export function Template1CmsPage({
                     />
                   )}
 
-                  <Separator />
+                  <Separator className="bg-neutral-900/8" />
 
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                      <h3 className="mb-2 text-xs font-medium tracking-[0.14em] text-neutral-500 uppercase">
+                      <h3 className="mb-3 text-xs font-medium text-neutral-500">
                         Facilities
                       </h3>
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap gap-2">
                         {blockContext.restaurant.facilities.map((facility) => (
                           <Badge
                             key={facility}
@@ -190,16 +190,16 @@ export function Template1CmsPage({
                     </div>
 
                     <div>
-                      <h3 className="mb-2 text-xs font-medium tracking-[0.14em] text-neutral-500 uppercase">
-                        Payment Methods
+                      <h3 className="mb-3 text-xs font-medium text-neutral-500">
+                        Payment methods
                       </h3>
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap gap-2">
                         {blockContext.restaurant.paymentMethods.map(
                           (method) => (
                             <Badge
                               key={method}
                               variant="secondary"
-                              className="text-xs font-normal uppercase"
+                              className="text-xs font-normal"
                             >
                               {formatTagLabel(method)}
                             </Badge>

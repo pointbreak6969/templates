@@ -91,24 +91,26 @@ export function Template1MenuPage({
       <main className="mx-auto flex w-full max-w-7xl flex-col items-center px-6 pb-24 sm:px-10 sm:pb-32 lg:px-12">
         <section
           aria-label="Menu overview"
-          style={{ fontFamily: "var(--font-template1-serif)" }}
-          className="flex min-h-[38svh] w-full flex-col items-center justify-center py-12 text-center sm:min-h-[44svh]"
+          className="flex w-full flex-col items-center py-16 text-center sm:py-20"
         >
-          <span className="text-xs font-sans font-medium tracking-[0.18em] text-neutral-500 uppercase">
+          <span className="text-xs font-medium text-neutral-500 sm:text-sm">
             {restaurant.name}
           </span>
-          <h1 className="mt-2 w-full text-center text-7xl leading-[0.95] font-semibold tracking-[-0.02em] text-neutral-900 sm:text-[120px] md:text-[160px] lg:text-[196px]">
+          <h1
+            style={{ fontFamily: "var(--font-template1-serif)" }}
+            className="mt-3 w-full text-center text-6xl leading-[0.98] font-medium tracking-[-0.02em] text-neutral-900 sm:text-8xl lg:text-9xl"
+          >
             Menu
           </h1>
-          <p className="mt-6 max-w-xl font-sans text-base leading-relaxed text-neutral-600 sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
             {stripHtml(restaurant.description)}
           </p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 font-sans">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
             {restaurant.cuisines.map((cuisine) => (
               <Badge
                 key={cuisine}
                 variant="outline"
-                className="border-neutral-200 text-xs font-normal text-neutral-600"
+                className="border-neutral-900/10 text-xs font-normal text-neutral-600"
               >
                 {formatTagLabel(cuisine)}
               </Badge>
@@ -132,7 +134,7 @@ export function Template1MenuPage({
           }}
           className="w-full"
         >
-          <div className="flex w-full justify-center border-b border-neutral-200">
+          <div className="flex w-full justify-center border-b border-neutral-900/8">
             <TabsList
               variant="line"
               aria-label="Restaurant branches"
@@ -143,7 +145,7 @@ export function Template1MenuPage({
                   key={branch.id}
                   value={branch.id}
                   style={{ fontFamily: "var(--font-template1-serif)" }}
-                  className="relative h-auto flex-none rounded-none border-0 bg-transparent px-2 pt-2 pb-4 text-2xl font-normal tracking-[-0.01em] text-neutral-400 shadow-none transition-colors duration-200 ease-[var(--ease-out)] after:bg-[#3f5973] group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-[2px] data-active:bg-transparent data-active:text-neutral-900 data-active:shadow-none sm:text-3xl md:text-4xl [@media(hover:hover)_and_(pointer:fine)]:hover:text-neutral-700"
+                  className="relative h-auto flex-none rounded-none border-0 bg-transparent px-2 pt-2 pb-3 text-2xl font-normal text-neutral-400 shadow-none transition-colors duration-200 ease-[var(--ease-out)] after:bg-[#3f5973] group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-[2px] data-active:bg-transparent data-active:text-neutral-900 data-active:shadow-none sm:text-3xl md:text-4xl [@media(hover:hover)_and_(pointer:fine)]:hover:text-neutral-700"
                 >
                   {branch.name.replace(`${restaurant.name} `, "")}
                 </TabsTrigger>
@@ -159,12 +161,12 @@ export function Template1MenuPage({
                 value={branch.id}
                 className="mt-8 w-full animate-in fade-in-0 duration-300 ease-[var(--ease-out)] motion-reduce:animate-none sm:mt-10"
               >
-                <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-neutral-200/80 bg-neutral-50/60 px-6 py-4 text-center sm:flex-row sm:text-left">
-                  <div className="flex flex-col gap-0.5">
+                <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-neutral-900/8 bg-neutral-50/60 px-6 py-4 text-center sm:flex-row sm:text-left">
+                  <div className="flex flex-col gap-1">
                     <span className="text-sm font-medium text-neutral-900">
                       {branch.name}
                     </span>
-                    <span className="text-xs text-neutral-600">
+                    <span className="text-xs tabular-nums text-neutral-600">
                       {branch.address.line1}, {branch.address.postalCode}{" "}
                       {branch.address.city}
                       {branchHours[0]
@@ -176,8 +178,8 @@ export function Template1MenuPage({
                   {branch.booking.enabled && chrome.reserveHref ? (
                     <Template1ReserveButton
                       href={`${chrome.reserveHref}?branch=${branch.slug}`}
-                      label="Book This Branch"
-                      className="h-9 px-5 text-[11px] tracking-[0.14em]"
+                      label="Book this branch"
+                      className="h-10 px-5 text-xs"
                     />
                   ) : (
                     <Badge
@@ -201,7 +203,7 @@ export function Template1MenuPage({
                     variant={activeFilter === "all" ? "default" : "outline"}
                     onClick={() => setActiveFilter("all")}
                     className={cn(
-                      "rounded-full text-xs",
+                      "rounded-full text-xs tabular-nums",
                       activeFilter === "all" &&
                         "bg-[#4b6a88] text-white hover:bg-[#3f5973]"
                     )}
@@ -265,9 +267,9 @@ export function Template1MenuPage({
                 </div>
 
                 {sections.length === 0 ? (
-                  <div className="mt-14 rounded-2xl border border-neutral-200 p-10 text-center">
+                  <div className="mt-12 rounded-2xl border border-neutral-900/8 p-10 text-center">
                     <p className="text-sm text-neutral-600">
-                      No dishes match the selected filter at {branch.name}.
+                      No dishes match the selected filter at {branch.name}
                     </p>
                   </div>
                 ) : (
@@ -278,21 +280,21 @@ export function Template1MenuPage({
                         aria-labelledby={`section-${branch.id}-${section.id}`}
                         className="w-full"
                       >
-                        <div className="flex flex-col items-baseline justify-between gap-2 border-b border-neutral-200 pb-4 sm:flex-row">
+                        <div className="flex flex-col items-baseline justify-between gap-2 border-b border-neutral-900/8 pb-4 sm:flex-row">
                           <h2
                             id={`section-${branch.id}-${section.id}`}
                             style={{ fontFamily: "var(--font-template1-serif)" }}
-                            className="text-3xl font-normal tracking-[-0.01em] text-neutral-900 sm:text-4xl"
+                            className="text-3xl font-normal text-neutral-900 sm:text-4xl"
                           >
                             {section.title}
                           </h2>
-                          <span className="text-xs font-medium tracking-[0.16em] text-neutral-500 uppercase">
+                          <span className="text-xs font-medium tabular-nums text-neutral-500">
                             {section.items.length}{" "}
                             {section.items.length === 1 ? "selection" : "selections"}
                           </span>
                         </div>
 
-                        <ul className="grid grid-cols-1 gap-x-14 gap-y-8 pt-7 md:grid-cols-2">
+                        <ul className="grid grid-cols-1 gap-x-12 gap-y-8 pt-8 md:grid-cols-2">
                           {section.items.map((item) => {
                             const offerLabel = formatOfferLabel(item);
                             const isSetMenu = item.categories.length > 0;
@@ -303,15 +305,15 @@ export function Template1MenuPage({
                                   key={item.id}
                                   className="md:col-span-2"
                                 >
-                                  <Card className="rounded-2xl border border-neutral-200 bg-neutral-50/60 shadow-none ring-0">
-                                    <CardHeader className="border-b border-neutral-200/80 pb-4">
+                                  <Card className="rounded-2xl border border-neutral-900/8 bg-neutral-50/60 shadow-none ring-0">
+                                    <CardHeader className="border-b border-neutral-900/8 pb-4">
                                       <div className="flex flex-wrap items-baseline justify-between gap-4">
                                         <div className="flex flex-col gap-1">
                                           <Badge
                                             variant="secondary"
-                                            className="w-fit bg-[#8bb1d4]/20 text-[10px] tracking-[0.14em] text-[#3f5973] uppercase"
+                                            className="w-fit bg-[#8bb1d4]/20 text-xs font-medium text-[#3f5973]"
                                           >
-                                            Set Menu
+                                            Set menu
                                           </Badge>
                                           <CardTitle
                                             style={{
@@ -333,7 +335,7 @@ export function Template1MenuPage({
                                             {formatMoney(item.price)}
                                           </span>
                                           {item.validFrom && item.validTo && (
-                                            <p className="mt-0.5 text-xs text-neutral-500">
+                                            <p className="mt-1 text-xs tabular-nums text-neutral-500">
                                               {formatDateInZone(
                                                 item.validFrom,
                                                 branch.timezone
@@ -348,17 +350,17 @@ export function Template1MenuPage({
                                         </div>
                                       </div>
                                     </CardHeader>
-                                    <CardContent className="grid grid-cols-1 gap-6 pt-5 sm:grid-cols-3">
+                                    <CardContent className="grid grid-cols-1 gap-6 pt-6 sm:grid-cols-3">
                                       {item.categories.map((course) => (
                                         <div
                                           key={course.id}
                                           className="flex flex-col gap-2"
                                         >
-                                          <h3 className="text-xs font-medium tracking-[0.14em] text-[#3f5973] uppercase">
+                                          <h3 className="text-xs font-medium text-[#3f5973]">
                                             {course.name}
                                           </h3>
                                           <Separator />
-                                          <ul className="flex flex-col gap-1.5 text-sm text-neutral-700">
+                                          <ul className="flex flex-col gap-2 text-sm text-neutral-700">
                                             {course.items.map((courseItem) => (
                                               <li key={courseItem.id}>
                                                 {courseItem.name}
@@ -377,7 +379,7 @@ export function Template1MenuPage({
                               <li
                                 key={item.id}
                                 className={cn(
-                                  "flex flex-col gap-2 border-b border-neutral-200/70 pb-6",
+                                  "flex flex-col gap-2 border-b border-neutral-900/8 pb-6",
                                   item.soldOut && "opacity-65"
                                 )}
                               >
@@ -388,7 +390,7 @@ export function Template1MenuPage({
                                         fontFamily:
                                           "var(--font-template1-serif)",
                                       }}
-                                      className="text-2xl font-medium tracking-[-0.01em] text-neutral-900 sm:text-[26px]"
+                                      className="text-2xl font-medium text-neutral-900"
                                     >
                                       {item.name}
                                     </h3>
@@ -396,16 +398,16 @@ export function Template1MenuPage({
                                     {item.dishOfDay && !item.soldOut && (
                                       <Badge
                                         variant="secondary"
-                                        className="bg-[#8bb1d4]/20 text-[10px] tracking-[0.1em] text-[#3f5973] uppercase"
+                                        className="bg-[#8bb1d4]/20 text-xs font-medium text-[#3f5973]"
                                       >
-                                        Dish of the Day
+                                        Dish of the day
                                       </Badge>
                                     )}
 
                                     {offerLabel && (
                                       <Badge
                                         variant="secondary"
-                                        className="bg-emerald-50 text-[10px] tracking-[0.1em] text-emerald-800 uppercase"
+                                        className="bg-emerald-50 text-xs font-medium text-emerald-800"
                                       >
                                         {offerLabel}
                                       </Badge>
@@ -414,15 +416,15 @@ export function Template1MenuPage({
                                     {item.soldOut && (
                                       <Badge
                                         variant="outline"
-                                        className="border-neutral-300 text-[10px] tracking-[0.1em] text-neutral-500 uppercase"
+                                        className="border-neutral-300 text-xs text-neutral-500"
                                       >
-                                        Sold Out
+                                        Sold out
                                       </Badge>
                                     )}
 
                                     {item.spiceLevel > 0 && (
                                       <span
-                                        className="inline-flex items-center gap-0.5 text-amber-700"
+                                        className="inline-flex items-center gap-1 text-amber-700"
                                         title={`Spice level ${item.spiceLevel}/3`}
                                         aria-label={`Spice level ${item.spiceLevel} of 3`}
                                       >
@@ -431,7 +433,7 @@ export function Template1MenuPage({
                                         }).map((_, idx) => (
                                           <Flame
                                             key={idx}
-                                            className="size-3.5 fill-amber-600/30"
+                                            className="size-4 stroke-[1.5] fill-amber-600/20"
                                           />
                                         ))}
                                       </span>
@@ -444,7 +446,7 @@ export function Template1MenuPage({
                                         <span className="text-xs text-neutral-400 line-through">
                                           {formatMoney(item.price)}
                                         </span>
-                                        <span className="text-base font-semibold text-neutral-900">
+                                        <span className="text-base font-medium text-neutral-900">
                                           {formatMoney({
                                             amountMinor:
                                               item.offer.salePriceMinor,
@@ -461,18 +463,18 @@ export function Template1MenuPage({
                                 </div>
 
                                 {item.description && (
-                                  <p className="max-w-lg text-sm leading-relaxed text-neutral-600 sm:text-[15px]">
+                                  <p className="max-w-lg text-sm leading-relaxed text-neutral-600">
                                     {item.description}
                                   </p>
                                 )}
 
                                 {(item.dietary.length > 0 ||
                                   item.allergens.length > 0) && (
-                                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-xs">
+                                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs">
                                     {item.dietary.map((diet) => (
                                       <span
                                         key={diet}
-                                        className="font-medium tracking-[0.08em] text-[#4b6a88] uppercase"
+                                        className="font-medium text-[#3f5973]"
                                       >
                                         {formatTagLabel(diet)}
                                       </span>
@@ -495,7 +497,7 @@ export function Template1MenuPage({
                                         <span className="font-medium text-neutral-800">
                                           {opt.name}:{" "}
                                         </span>
-                                        <span>
+                                        <span className="tabular-nums">
                                           {opt.choices
                                             .map((choice) =>
                                               choice.priceDeltaMinor > 0

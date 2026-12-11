@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Template1HomeData } from "./data";
 import { Template1Carousel } from "./Template1Carousel";
 import { Template1Footer } from "./Template1Footer";
@@ -11,6 +12,14 @@ interface Template1HomeProps {
 }
 
 export function Template1Home({ data }: Template1HomeProps) {
+  const headline = data.welcomeSubjectPrefix
+    ? `${data.welcomeSubjectPrefix} ${data.brandName}`
+    : data.brandName;
+  const subhead =
+    data.heroTitle && data.heroTitle !== data.brandName
+      ? `${data.heroTitle} — ${data.heroSubtitle}`
+      : data.heroSubtitle;
+
   return (
     <div id="top" className="min-h-screen bg-white text-neutral-900">
       <Template1Header data={data.chrome} />
@@ -18,36 +27,53 @@ export function Template1Home({ data }: Template1HomeProps) {
       <main className="flex w-full flex-col items-center">
         <section
           aria-label="Welcome"
-          style={{ fontFamily: "var(--font-template1-serif)" }}
-          className="flex min-h-[58svh] w-full flex-col items-center justify-center px-4 py-10 text-center"
+          className="mx-auto flex w-full max-w-7xl flex-col items-center px-6 pt-16 pb-12 text-center sm:px-10 sm:pt-24 sm:pb-16 lg:px-12"
         >
           <span
             style={{ animationDelay: "0ms" }}
-            className="hero-welcome-reveal text-3xl font-normal tracking-[0.14em] text-neutral-900 uppercase sm:text-5xl md:text-[52px]"
+            className="hero-welcome-reveal text-sm font-medium text-neutral-500"
           >
             {data.welcomePrefix}
           </span>
-          <h1
-            style={{ animationDelay: "180ms" }}
-            className="hero-welcome-reveal mt-2 w-full text-center text-7xl leading-[0.95] font-semibold tracking-[-0.02em] text-neutral-900 sm:text-[120px] md:text-[160px] lg:text-[196px]"
+          <h1 className="sr-only">{headline}</h1>
+          <div
+            className="fx-fade mt-3 flex-wrap justify-center text-center text-6xl leading-[0.98] font-medium tracking-[-0.02em] sm:text-8xl lg:text-[120px]"
+            role="img"
+            aria-label={headline}
+            style={
+              {
+                "--ink": "#171717",
+                fontFamily: "var(--font-template1-serif)",
+              } as CSSProperties
+            }
           >
-            {data.welcomeSubjectPrefix} {data.brandName}
-          </h1>
+            {Array.from(headline).map((char, index) => (
+              <b
+                key={index}
+                aria-hidden="true"
+                style={{ "--i": index } as CSSProperties}
+              >
+                {char === " " ? "\u00A0" : char}
+              </b>
+            ))}
+          </div>
           <p
-            style={{ animationDelay: "360ms" }}
-            className="hero-welcome-reveal mt-6 max-w-xl font-sans text-sm leading-relaxed text-neutral-600 sm:text-base"
+            style={{ animationDelay: "180ms" }}
+            className="hero-welcome-reveal mt-6 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg"
           >
-            {data.heroTitle} — {data.heroSubtitle}
+            {subhead}
           </p>
         </section>
 
-        <div className="w-[75vw] overflow-hidden bg-neutral-100 md:w-[70vw] lg:w-[65vw]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={data.heroImage.src}
-            alt={data.heroImage.alt}
-            className="block h-auto w-full object-cover"
-          />
+        <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
+          <div className="overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={data.heroImage.src}
+              alt={data.heroImage.alt}
+              className="block aspect-[16/9] w-full object-cover"
+            />
+          </div>
         </div>
 
         <Template1MenuShowcase

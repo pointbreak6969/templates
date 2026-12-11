@@ -47,13 +47,11 @@ export function PerspectiveGallery({
 
   useEffect(() => {
     target.current = active;
-  }, [active]);
-
-  useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
-    const loop = () => {
-      pos.current += (target.current - pos.current) * (reduce ? 1 : 0.1);
+    let activeLoop = true;
+
+    const applyTransforms = () => {
       const w = Math.min(280, (stage.current?.clientWidth ?? 800) * 0.46);
       cards.current.forEach((el, i) => {
         if (!el) return;
@@ -63,11 +61,33 @@ export function PerspectiveGallery({
         el.style.opacity = String(1 - Math.min(a / 3.4, 0.85));
         el.style.zIndex = String(100 - Math.round(a * 10));
       });
-      raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [items.length]);
+
+    const step = () => {
+      if (!activeLoop) return;
+      const diff = target.current - pos.current;
+      if (reduce || Math.abs(diff) <= 0.002) {
+        pos.current = target.current;
+        applyTransforms();
+        return;
+      }
+      pos.current += diff * 0.14;
+      applyTransforms();
+      raf = requestAnimationFrame(step);
+    };
+
+    applyTransforms();
+    raf = requestAnimationFrame(step);
+
+    const onResize = () => applyTransforms();
+    window.addEventListener("resize", onResize, { passive: true });
+
+    return () => {
+      activeLoop = false;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [active, items.length]);
 
   const clamp = (n: number) => Math.max(0, Math.min(items.length - 1, n));
 
@@ -81,12 +101,12 @@ export function PerspectiveGallery({
         if (e.key === "ArrowLeft") setActive((a) => clamp(a - 1));
       }}
       className={cn(
-        "relative flex min-h-[620px] w-full flex-col items-center justify-center overflow-hidden bg-background px-6 py-20 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+        "relative flex min-h-[600px] w-full flex-col items-center justify-center overflow-hidden bg-background px-6 py-20 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:px-10 lg:px-12",
         className
       )}
     >
       {eyebrow && (
-        <span className="mb-3 text-xs font-medium tracking-[0.18em] text-neutral-500 uppercase sm:text-sm">
+        <span className="mb-3 text-xs font-medium text-neutral-500 sm:text-sm">
           {eyebrow}
         </span>
       )}
@@ -94,7 +114,7 @@ export function PerspectiveGallery({
       <h2
         style={headingStyle}
         className={cn(
-          "max-w-3xl text-center text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-6xl",
+          "max-w-3xl text-center text-4xl leading-tight font-medium tracking-[-0.02em] text-balance sm:text-6xl",
           headingClassName
         )}
       >
@@ -131,43 +151,26 @@ export function PerspectiveGallery({
               aria-label={`${it.title}, ${it.subtitle}`}
               aria-current={i === active}
               onClick={() => setActive(i)}
-              className="group relative block size-full overflow-hidden rounded-3xl border border-white/20 text-left shadow-2xl shadow-black/20 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              style={{
-                background: `radial-gradient(120% 90% at 25% 15%, oklch(0.88 0.13 ${it.hue}), transparent 55%), radial-gradient(100% 80% at 85% 90%, oklch(0.55 0.17 ${it.hue + 40}), transparent 60%), oklch(0.28 0.05 ${it.hue + 20})`,
-              }}
+              className="group relative block size-full overflow-hidden rounded-2xl border border-neutral-900/12 bg-[#1c1a18] text-left shadow-lg shadow-black/15 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               {it.imageSrc && (
-                <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={it.imageSrc}
-                    alt={it.imageAlt ?? it.title}
-                    className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03] motion-reduce:transition-none"
-                  />
-                </>
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={it.imageSrc}
+                  alt={it.imageAlt ?? it.title}
+                  className="absolute inset-0 size-full object-cover"
+                />
               )}
 
               <span
                 aria-hidden="true"
-                className={cn(
-                  "absolute inset-0",
-                  it.imageSrc
-                    ? "bg-gradient-to-t from-black/75 via-black/15 to-black/10"
-                    : "opacity-30 mix-blend-overlay [background-image:repeating-linear-gradient(115deg,transparent_0_14px,rgba(255,255,255,.35)_14px_15px)]"
-                )}
+                className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
               />
 
-              {!it.imageSrc && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent"
-                />
-              )}
-
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent p-5 pt-14 text-white">
+              <span className="absolute inset-x-0 bottom-0 p-5 pt-12 text-white">
                 <span
                   style={headingStyle}
-                  className="block text-xl leading-tight font-medium tracking-tight sm:text-2xl"
+                  className="block text-xl leading-tight font-medium sm:text-2xl"
                 >
                   {it.title}
                 </span>
@@ -188,9 +191,9 @@ export function PerspectiveGallery({
           aria-label="Previous"
           onClick={() => setActive((a) => clamp(a - 1))}
           disabled={active === 0}
-          className="size-10 rounded-full border-neutral-300 bg-white text-neutral-900 transition-[background-color,transform,opacity] duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-90 disabled:opacity-30"
+          className="size-10 rounded-full border-neutral-300 bg-white text-neutral-900 transition-[background-color,transform,opacity] duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-[0.98] disabled:opacity-30"
         >
-          <ChevronLeft className="size-4" />
+          <ChevronLeft className="size-4 stroke-[1.5]" />
         </Button>
 
         <p
@@ -207,9 +210,9 @@ export function PerspectiveGallery({
           aria-label="Next"
           onClick={() => setActive((a) => clamp(a + 1))}
           disabled={active === items.length - 1}
-          className="size-10 rounded-full border-neutral-300 bg-white text-neutral-900 transition-[background-color,transform,opacity] duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-90 disabled:opacity-30"
+          className="size-10 rounded-full border-neutral-300 bg-white text-neutral-900 transition-[background-color,transform,opacity] duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-[0.98] disabled:opacity-30"
         >
-          <ChevronRight className="size-4" />
+          <ChevronRight className="size-4 stroke-[1.5]" />
         </Button>
       </div>
     </section>
