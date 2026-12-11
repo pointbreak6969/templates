@@ -100,7 +100,7 @@ export function Template1PricingSection({
           <Card
             key={idx}
             className={cn(
-              "flex flex-col rounded-2xl bg-white shadow-none ring-0",
+              "group flex flex-col rounded-2xl bg-white shadow-none ring-0 transition-[transform,border-color,box-shadow] duration-200 ease-[var(--ease-out)] hover:-translate-y-1 hover:border-[#4b6a88] hover:shadow-[0_16px_40px_rgba(63,89,115,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
               plan.featured
                 ? "border border-[#4b6a88]"
                 : "border border-neutral-900/8"
@@ -142,7 +142,7 @@ export function Template1PricingSection({
                   .filter(Boolean)
                   .map((line, lineIdx) => (
                     <li key={lineIdx} className="flex items-center gap-3">
-                      <span className="size-1.5 shrink-0 rounded-full bg-[#4b6a88]" />
+                      <span className="size-1.5 shrink-0 rounded-full bg-[#4b6a88] transition-transform duration-200 group-hover:scale-125" />
                       <span>{line}</span>
                     </li>
                   ))}
@@ -154,9 +154,10 @@ export function Template1PricingSection({
                   variant={plan.featured ? "default" : "outline"}
                   onClick={() => handleSelectPlan(plan)}
                   className={cn(
-                    "mt-auto h-10 rounded-full text-sm font-medium",
-                    plan.featured &&
-                      "bg-[#4b6a88] text-white hover:bg-[#3f5973]"
+                    "mt-auto h-10 rounded-full text-sm font-medium transition-colors duration-200",
+                    plan.featured
+                      ? "bg-[#4b6a88] text-white hover:bg-[#3f5973] group-hover:bg-[#3f5973]"
+                      : "border-neutral-300 bg-white text-neutral-900 group-hover:border-[#4b6a88] group-hover:bg-[#4b6a88] group-hover:text-white hover:border-[#3f5973] hover:bg-[#3f5973] hover:text-white"
                   )}
                 >
                   {plan.buttonLabel}

@@ -139,6 +139,71 @@ export interface Template2MenuPageData {
   branches: Template2MenuBranch[];
 }
 
+export interface Template2EventPackage {
+  title: string;
+  price: string | null;
+  period: string;
+  features: string[];
+  featured: boolean;
+}
+
+export interface Template2EventSpaceCard {
+  title: string;
+  text: string;
+  imageUrl: string;
+}
+
+export interface Template2EventsPageData {
+  chrome: Template2ChromeData;
+  title: string;
+  subtitle: string;
+  announcement: string | null;
+  stats: { value: string; label: string }[];
+  room: {
+    heading: string;
+    bodyHtml: string;
+    imageUrl: string;
+    imageAlt: string;
+  };
+  packages: Template2EventPackage[];
+  spaces: Template2EventSpaceCard[];
+  testimonials: { quote: string; name: string }[];
+  faq: { question: string; answer: string }[];
+}
+
+export interface Template2AboutPageData {
+  chrome: Template2ChromeData;
+  title: string;
+  eyebrow: string;
+  heading: string;
+  excerpt: string;
+  contentHtml: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+  experience: {
+    value: string;
+    label: string;
+  };
+  features: {
+    eyebrow: string;
+    title: string;
+    items: { title: string; text: string; imageUrl: string | null }[];
+  } | null;
+  team: {
+    title: string;
+    members: { name: string; role: string; imageUrl: string | null }[];
+  } | null;
+  houseInfo: {
+    cancellationPolicyHtml: string;
+    cuisines: string[];
+    dietaryOptions: string[];
+    facilities: string[];
+    paymentMethods: string[];
+  };
+}
+
 export interface Template2HomeData {
   chrome: Template2ChromeData;
   eyebrow: string;

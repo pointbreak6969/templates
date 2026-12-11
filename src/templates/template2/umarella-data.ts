@@ -10,13 +10,21 @@ import {
   stripHtml,
 } from "@/shared/umarella-helpers";
 import type {
+  UmarellaAvailabilityResponse,
+  UmarellaBlock,
   UmarellaMenusResponse,
   UmarellaPageDetail,
+  UmarellaPostDetail,
+  UmarellaPostsResponse,
   UmarellaRestaurant,
   UmarellaSiteResponse,
 } from "@/shared/umarella-types";
 import type {
+  Template2AboutPageData,
   Template2ChromeData,
+  Template2EventPackage,
+  Template2EventsPageData,
+  Template2EventSpaceCard,
   Template2HeroDish,
   Template2HomeData,
   Template2MenuBranch,
@@ -63,6 +71,28 @@ async function getUmarellaMenus(): Promise<UmarellaMenusResponse> {
   cacheLife("hours");
   cacheTag("umarella-demo", "menus");
   return umarella<UmarellaMenusResponse>(`/v1/public/restaurants/${SLUG}/menus`);
+}
+
+export async function getTemplate2Posts(): Promise<UmarellaPostsResponse> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("umarella-demo", "posts");
+  return umarella<UmarellaPostsResponse>(`/v1/public/restaurants/${SLUG}/posts`);
+}
+
+export async function getTemplate2Post(
+  slug: string
+): Promise<UmarellaPostDetail | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("umarella-demo", "posts", `post:${slug}`);
+  try {
+    return await umarella<UmarellaPostDetail>(
+      `/v1/public/restaurants/${SLUG}/posts/${slug}`
+    );
+  } catch {
+    return null;
+  }
 }
 
 async function getUmarellaPage(slug: string): Promise<UmarellaPageDetail | null> {
@@ -469,6 +499,345 @@ function classifyMenuCategory(
   }
   if (kind === "STARTERS") return "appetizers";
   return "main-course";
+}
+
+async function getUmarellaInitialAvailability(
+  date = "2026-12-18",
+  partySize = 2
+): Promise<UmarellaAvailabilityResponse> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("umarella-demo", "availability");
+  return umarella<UmarellaAvailabilityResponse>(
+    `/v1/public/restaurants/${SLUG}/availability?date=${date}&partySize=${partySize}`
+  );
+}
+
+export async function getTemplate2ReservePageData(): Promise<{
+  chrome: Template2ChromeData;
+  restaurant: UmarellaRestaurant;
+  initialAvailability: UmarellaAvailabilityResponse;
+  featuredDish: {
+    name: string;
+    description: string;
+    price: string;
+    imageUrl: string;
+  } | null;
+}> {
+  const [chrome, restaurant, menusData, initialAvailability] = await Promise.all([
+    getTemplate2ChromeData(),
+    getUmarellaRestaurant(),
+    getUmarellaMenus(),
+    getUmarellaInitialAvailability(),
+  ]);
+
+  const dishOfDay = menusData.menus.find((m) => m.dishOfDay && !m.soldOut);
+  const featuredDish = dishOfDay
+    ? {
+        name: dishOfDay.name,
+        description:
+          dishOfDay.description ?? "Today's featured cut from the hearth.",
+        price: formatMoney(dishOfDay.price),
+        imageUrl: dishOfDay.imageUrl ?? restaurant.coverUrl ?? "",
+      }
+    : null;
+
+  return {
+    chrome,
+    restaurant,
+    initialAvailability,
+    featuredDish,
+  };
+}
+
+export async function getTemplate2EventsPageData(): Promise<Template2EventsPageData> {
+  const [chrome, restaurant, eventsPage] = await Promise.all([
+    getTemplate2ChromeData(),
+    getUmarellaRestaurant(),
+    getUmarellaPage("private-events"),
+  ]);
+
+  const mainBranch = getMainBranch(restaurant);
+  const blocks = eventsPage?.blocks ?? [];
+
+  const announcementBlock = blocks.find((b) => b.type === "Announcement");
+  const statsBlock = blocks.find((b) => b.type === "Stats");
+  const columnsBlock = blocks.find((b) => b.type === "Columns");
+  const pricingBlock = blocks.find((b) => b.type === "Pricing");
+  const cardsBlock = blocks.find((b) => b.type === "Cards");
+  const faqBlock = blocks.find((b) => b.type === "Faq");
+
+  let testimonials: { quote: string; name: string }[] = [];
+  for (const block of blocks) {
+    if (block.type === "Section" && Array.isArray(block.props.content)) {
+      const nested = (block.props.content as UmarellaBlock[]).find(
+        (b) => b.type === "Testimonials"
+      );
+      if (nested && Array.isArray(nested.props.items)) {
+        testimonials = nested.props.items as { quote: string; name: string }[];
+        break;
+      }
+    }
+  }
+
+  const firstCol = Array.isArray(columnsBlock?.props.first)
+    ? (columnsBlock.props.first as UmarellaBlock[])
+    : [];
+  const secondCol = Array.isArray(columnsBlock?.props.second)
+    ? (columnsBlock.props.second as UmarellaBlock[])
+    : [];
+
+  const roomHeadingBlock = firstCol.find((b) => b.type === "Heading");
+  const roomTextBlock = firstCol.find((b) => b.type === "Text");
+  const roomImageBlock = secondCol.find((b) => b.type === "Image");
+
+  const rawPlans = Array.isArray(pricingBlock?.props.plans)
+    ? (pricingBlock.props.plans as {
+        title?: string;
+        price?: number | null;
+        period?: string;
+        features?: string;
+        featured?: boolean;
+      }[])
+    : [];
+
+  const packages: Template2EventPackage[] = rawPlans.map((plan) => ({
+    title: plan.title ?? "Event Package",
+    price:
+      typeof plan.price === "number"
+        ? formatMoney({
+            amountMinor: plan.price,
+            currency: mainBranch.currency,
+          })
+        : null,
+    period: plan.period ?? "",
+    features: (plan.features ?? "")
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean),
+    featured: Boolean(plan.featured),
+  }));
+
+  const rawSpaces = Array.isArray(cardsBlock?.props.items)
+    ? (cardsBlock.props.items as {
+        imageUrl?: string;
+        title?: string;
+        text?: string;
+      }[])
+    : [];
+
+  const spaces: Template2EventSpaceCard[] = rawSpaces.map((item) => ({
+    title: item.title ?? "",
+    text: item.text ?? "",
+    imageUrl: item.imageUrl ?? restaurant.coverUrl ?? "",
+  }));
+
+  const stats = Array.isArray(statsBlock?.props.items)
+    ? (statsBlock.props.items as { value?: string; label?: string }[]).map(
+        (s) => ({
+          value: s.value ?? "",
+          label: s.label ?? "",
+        })
+      )
+    : [];
+
+  const faq = Array.isArray(faqBlock?.props.items)
+    ? (faqBlock.props.items as { question?: string; answer?: string }[]).map(
+        (f) => ({
+          question: f.question ?? "",
+          answer: f.answer ?? "",
+        })
+      )
+    : [];
+
+  return {
+    chrome,
+    title: eventsPage?.title ?? "Private events",
+    subtitle:
+      eventsPage?.excerpt ?? "A room of your own for up to 40 guests.",
+    announcement:
+      typeof announcementBlock?.props.text === "string"
+        ? announcementBlock.props.text
+        : null,
+    stats,
+    room: {
+      heading:
+        typeof roomHeadingBlock?.props.text === "string"
+          ? roomHeadingBlock.props.text
+          : "The room",
+      bodyHtml:
+        typeof roomTextBlock?.props.body === "string"
+          ? roomTextBlock.props.body
+          : "<p>Upstairs, with its own bar and windows onto the street.</p>",
+      imageUrl:
+        typeof roomImageBlock?.props.imageUrl === "string"
+          ? roomImageBlock.props.imageUrl
+          : (restaurant.coverUrl ?? ""),
+      imageAlt:
+        typeof roomImageBlock?.props.alt === "string"
+          ? roomImageBlock.props.alt
+          : "The private dining room",
+    },
+    packages,
+    spaces,
+    testimonials,
+    faq,
+  };
+}
+
+export async function getTemplate2ContactData(): Promise<{
+  chrome: Template2ChromeData;
+  restaurant: UmarellaRestaurant;
+  whatsapp: { phone: string; message?: string } | null;
+  faq: { title: string; items: { question: string; answer: string }[] } | null;
+}> {
+  const [chrome, siteData, restaurant, eventsPage] = await Promise.all([
+    getTemplate2ChromeData(),
+    getUmarellaSite(),
+    getUmarellaRestaurant(),
+    getUmarellaPage("private-events"),
+  ]);
+
+  const faqBlock = eventsPage?.blocks.find((b) => b.type === "Faq");
+  const faqItems = Array.isArray(faqBlock?.props.items)
+    ? (faqBlock.props.items as { question?: string; answer?: string }[]).map(
+        (f) => ({
+          question: f.question ?? "",
+          answer: f.answer ?? "",
+        })
+      )
+    : [];
+
+  return {
+    chrome,
+    restaurant,
+    whatsapp: siteData.website.integrations?.whatsapp ?? null,
+    faq:
+      faqItems.length > 0
+        ? {
+            title:
+              typeof faqBlock?.props.title === "string"
+                ? faqBlock.props.title
+                : "Questions",
+            items: faqItems,
+          }
+        : null,
+  };
+}
+
+export async function getTemplate2AboutPageData(): Promise<Template2AboutPageData> {
+  const [chrome, siteData, restaurant, aboutPage, eventsPage] =
+    await Promise.all([
+      getTemplate2ChromeData(),
+      getUmarellaSite(),
+      getUmarellaRestaurant(),
+      getUmarellaPage("about"),
+      getUmarellaPage("private-events"),
+    ]);
+
+  const mainBranch = getMainBranch(restaurant);
+  const lang = mainBranch.defaultLocale || "en";
+  const sections = siteData.website.sections.filter((s) => s.enabled);
+  const aboutSection = sections.find(
+    (s) => s.id === "about" || s.type === "about"
+  );
+  const featuresSectionRaw = sections.find(
+    (s) => s.id === "features" || s.type === "features"
+  );
+
+  const statsBlock = eventsPage?.blocks.find((b) => b.type === "Stats");
+  const statsItems = Array.isArray(statsBlock?.props.items)
+    ? (statsBlock.props.items as { value?: string; label?: string }[])
+    : [];
+  const yearsStat = statsItems.find((item) =>
+    item.label?.toLowerCase().includes("year")
+  );
+
+  const featureItems =
+    featuresSectionRaw?.content.items
+      ?.map((item) => ({
+        title: pick(item.title, lang, lang) ?? "",
+        text: pick(item.text, lang, lang) ?? "",
+        imageUrl: item.imageUrl ?? null,
+      }))
+      .filter((item) => item.title || item.text) ?? [];
+
+  const teamBlock = eventsPage?.blocks.find((b) => b.type === "Team");
+  const teamMembers = Array.isArray(teamBlock?.props.members)
+    ? (
+        teamBlock.props.members as {
+          imageUrl?: string | null;
+          name?: string;
+          role?: string;
+        }[]
+      ).map((member) => ({
+        name: member.name ?? "Team Member",
+        role: member.role ?? "",
+        imageUrl: member.imageUrl ?? null,
+      }))
+    : [];
+
+  const aboutImageUrl =
+    aboutPage?.coverUrl ??
+    restaurant.images.find((img) => img.url.includes("about"))?.url ??
+    restaurant.coverUrl ??
+    "";
+
+  const aboutImageAlt =
+    restaurant.images.find((img) => img.url === aboutImageUrl)?.alt ??
+    `${restaurant.name} kitchen`;
+
+  return {
+    chrome,
+    title: "About Us",
+    eyebrow: `${mainBranch.address.city} · Since 2009`,
+    heading:
+      pick(aboutSection?.content.title, lang, lang) ??
+      aboutPage?.title ??
+      "Our story",
+    excerpt:
+      aboutPage?.excerpt ??
+      pick(aboutSection?.content.body, lang, lang)?.replace(/\n/g, " ") ??
+      "",
+    contentHtml: aboutPage?.content ?? "",
+    image: {
+      src: aboutImageUrl,
+      alt: aboutImageAlt,
+    },
+    experience: {
+      value: yearsStat?.value ?? "17",
+      label: "Years\nExperience",
+    },
+    features:
+      featureItems.length > 0
+        ? {
+            eyebrow:
+              pick(featuresSectionRaw?.content.subtitle, lang, lang) ??
+              "Why choose us",
+            title:
+              pick(featuresSectionRaw?.content.title, lang, lang) ??
+              "Our strength",
+            items: featureItems,
+          }
+        : null,
+    team:
+      teamMembers.length > 0
+        ? {
+            title:
+              typeof teamBlock?.props.title === "string"
+                ? teamBlock.props.title
+                : "Who will look after you",
+            members: teamMembers,
+          }
+        : null,
+    houseInfo: {
+      cancellationPolicyHtml: restaurant.cancellationPolicy ?? "",
+      cuisines: restaurant.cuisines.map(formatTagLabel),
+      dietaryOptions: restaurant.dietaryOptions.map(formatTagLabel),
+      facilities: restaurant.facilities.map(formatTagLabel),
+      paymentMethods: restaurant.paymentMethods.map(formatTagLabel),
+    },
+  };
 }
 
 export async function getTemplate2MenuPageData(): Promise<Template2MenuPageData> {
