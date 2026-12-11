@@ -17,7 +17,7 @@ export default function Template2Layout({
 }: LayoutProps<"/templates/template2">) {
   return (
     <div
-      className={`${rubik.className} ${rubik.variable} w-full bg-white text-[#231E41]`}
+      className={`${rubik.className} ${rubik.variable} w-full bg-[#F7F0ED] text-[#30262D]`}
     >
       {children}
     </div>

@@ -20,29 +20,29 @@ export function Template2Hero({ data }: Template2HeroProps) {
         <div className="flex flex-col items-start lg:col-span-6">
           <Badge
             variant="secondary"
-            className="h-auto rounded-sm bg-[#F3F4F8] px-3 py-1.5 text-xs font-medium text-[#231E41]"
+            className="h-auto rounded-sm bg-[#EFE4DF] px-3 py-1.5 text-xs font-medium text-[#513449]"
           >
             {data.eyebrow}
           </Badge>
 
-          <h1 className="mt-6 max-w-xl text-4xl leading-[1.06] font-extrabold tracking-[-0.03em] text-[#231E41] sm:text-5xl lg:text-[62px]">
+          <h1 className="mt-6 max-w-xl text-4xl leading-[1.06] font-extrabold tracking-[-0.03em] text-[#30262D] sm:text-5xl lg:text-[62px]">
             {data.headline}
           </h1>
 
-          <p className="mt-6 max-w-md text-base leading-relaxed text-[#6F6F87]">
+          <p className="mt-6 max-w-md text-base leading-relaxed text-[#79576D]">
             {data.subtitle}
           </p>
 
           <div className="mt-9">
             <Button
               asChild
-              className="h-13 rounded-none bg-[#F5C332] px-7 text-sm font-semibold text-[#231E41] shadow-none transition-colors hover:bg-[#e7b524]"
+              className="h-13 rounded-none bg-[#513449] px-7 text-sm font-semibold text-[#F7F0ED] shadow-none transition-colors hover:bg-[#79576D]"
             >
               <Link
                 href={data.primaryCta.href}
                 className="inline-flex items-center gap-2.5"
               >
-                <UtensilsCrossed className="size-4 stroke-[2]" />
+                <UtensilsCrossed className="size-4 stroke-[2] text-[#C9A6A8]" />
                 <span>{data.primaryCta.label}</span>
               </Link>
             </Button>

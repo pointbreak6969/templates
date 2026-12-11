@@ -38,13 +38,13 @@ export function Template2Header({ data }: Template2HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#ECEEF4]/80 bg-white/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-[#513449]/12 bg-[#F7F0ED]/92 backdrop-blur-md">
       <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-6 sm:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12">
         <Link
           href={data.homeHref}
-          className="group flex shrink-0 items-center justify-self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C332]"
+          className="group flex shrink-0 items-center justify-self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A6A8]"
         >
-          <span className="text-xl font-bold tracking-tight text-[#231E41] transition-opacity group-hover:opacity-80">
+          <span className="text-xl font-bold tracking-tight text-[#30262D] transition-opacity group-hover:opacity-80">
             {data.brandName}
           </span>
         </Link>
@@ -65,14 +65,14 @@ export function Template2Header({ data }: Template2HeaderProps) {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap transition-colors hover:bg-transparent hover:text-[#D49B00] focus:bg-transparent",
-                        active ? "font-semibold text-[#231E41]" : "text-[#231E41]"
+                        "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap transition-colors hover:bg-transparent hover:text-[#79576D] focus:bg-transparent",
+                        active ? "font-semibold text-[#513449]" : "text-[#30262D]"
                       )}
                     >
                       {active && (
                         <span
                           aria-hidden="true"
-                          className="size-2 rounded-full bg-[#F5C332]"
+                          className="size-2 rounded-full bg-[#C9A6A8]"
                         />
                       )}
                       <span>{item.label}</span>
@@ -92,17 +92,17 @@ export function Template2Header({ data }: Template2HeaderProps) {
                 variant="ghost"
                 size="icon-lg"
                 aria-label="Open navigation menu"
-                className="rounded-full text-[#231E41] hover:bg-[#F3F4F8]"
+                className="rounded-full text-[#30262D] hover:bg-[#EFE4DF]"
               >
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-80 border-l border-[#ECEEF4] bg-white p-0 text-[#231E41]"
+              className="w-80 border-l border-[#513449]/12 bg-[#FCF9F7] p-0 text-[#30262D]"
             >
-              <SheetHeader className="border-b border-[#ECEEF4] px-6 py-5 text-left">
-                <SheetTitle className="text-xl font-bold text-[#231E41]">
+              <SheetHeader className="border-b border-[#513449]/12 px-6 py-5 text-left">
+                <SheetTitle className="text-xl font-bold text-[#30262D]">
                   {data.brandName}
                 </SheetTitle>
               </SheetHeader>
@@ -118,17 +118,17 @@ export function Template2Header({ data }: Template2HeaderProps) {
                         href={item.href}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex h-11 items-center gap-2.5 rounded-lg px-3 text-base font-medium transition-colors hover:bg-[#F5F6FA]",
+                          "flex h-11 items-center gap-2.5 rounded-lg px-3 text-base font-medium transition-colors hover:bg-[#EFE4DF]",
                           active
-                            ? "font-semibold text-[#231E41]"
-                            : "text-[#6F6F87]"
+                            ? "font-semibold text-[#513449]"
+                            : "text-[#79576D]"
                         )}
                       >
                         <span
                           aria-hidden="true"
                           className={cn(
                             "size-2 rounded-full",
-                            active ? "bg-[#F5C332]" : "bg-transparent"
+                            active ? "bg-[#C9A6A8]" : "bg-transparent"
                           )}
                         />
                         <span>{item.label}</span>
