@@ -27,7 +27,7 @@ export function Template1Gallery({
         title={title}
         description={description}
         items={items}
-        className="bg-white py-12 text-neutral-900 sm:py-24 lg:py-32"
+        className="bg-white py-10 text-neutral-900 sm:py-16 lg:py-24"
         headingStyle={{ fontFamily: "var(--font-template1-serif)" }}
         headingClassName="text-5xl font-normal tracking-[-0.01em] text-neutral-900 sm:text-6xl lg:text-7xl"
       />

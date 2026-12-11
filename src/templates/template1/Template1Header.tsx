@@ -91,7 +91,7 @@ export function Template1Header({ data }: Template1HeaderProps) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full border-b px-4 py-3 transition-[transform,background-color,border-color] duration-250 ease-[var(--ease-out)] motion-reduce:transition-none sm:px-8 sm:py-5",
+        "sticky top-0 z-40 w-full border-b py-3 transition-[transform,background-color,border-color] duration-250 ease-[var(--ease-out)] motion-reduce:transition-none sm:py-5",
         showHeader ? "translate-y-0" : "-translate-y-full",
         isScrolled
           ? "border-neutral-200/80 bg-white/95 backdrop-blur-md"
@@ -100,7 +100,7 @@ export function Template1Header({ data }: Template1HeaderProps) {
     >
       <nav
         aria-label="Primary navigation"
-        className="grid w-full grid-cols-3 items-center"
+        className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-6 sm:px-10 lg:px-12"
       >
         <div className="justify-self-start">
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
@@ -108,7 +108,7 @@ export function Template1Header({ data }: Template1HeaderProps) {
               <Button
                 variant="ghost"
                 size="lg"
-                className="h-auto gap-0 rounded-full px-2.5 py-2 text-base font-medium tracking-[0.16em] text-neutral-900 uppercase transition-transform duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-[0.97] sm:text-lg md:gap-3 md:px-4"
+                className="-ml-2.5 h-auto gap-0 rounded-full px-2.5 py-2 text-base font-medium tracking-[0.16em] text-neutral-900 uppercase transition-transform duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-[0.97] sm:text-lg md:-ml-4 md:gap-3 md:px-4"
               >
                 <Menu className="size-6 stroke-[1.6]" />
                 <span className="sr-only md:not-sr-only">
@@ -227,7 +227,7 @@ export function Template1Header({ data }: Template1HeaderProps) {
         <Link
           href={data.homeHref}
           style={{ fontFamily: "var(--font-template1-serif)" }}
-          className="justify-self-center text-center text-3xl font-medium tracking-[-0.02em] text-neutral-900 transition-opacity duration-150 ease-[var(--ease-out)] hover:opacity-75 sm:text-4xl md:text-[42px]"
+          className="justify-self-center whitespace-nowrap text-center text-3xl font-medium tracking-[-0.02em] text-neutral-900 transition-opacity duration-150 ease-[var(--ease-out)] hover:opacity-75 sm:text-4xl md:text-[42px]"
         >
           {data.brandName}
         </Link>

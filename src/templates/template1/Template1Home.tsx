@@ -35,13 +35,13 @@ export function Template1Home({ data }: Template1HomeProps) {
           </h1>
           <p
             style={{ animationDelay: "360ms" }}
-            className="hero-welcome-reveal mt-6 max-w-xl font-sans text-sm leading-relaxed text-neutral-600 sm:text-base"
+            className="hero-welcome-reveal mt-3 max-w-xl font-sans text-sm leading-relaxed text-neutral-600 sm:mt-5 sm:text-base"
           >
             {data.heroTitle} — {data.heroSubtitle}
           </p>
         </section>
 
-        <div className="w-[92vw] overflow-hidden bg-neutral-100 sm:w-[84vw] md:w-[70vw] lg:w-[65vw]">
+        <div className="mx-auto w-[92vw] overflow-hidden bg-neutral-100 sm:w-[84vw] md:w-[70vw] lg:w-[65vw]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={data.heroImage.src}

@@ -22,6 +22,128 @@ const defaults: GalleryItem[] = [
   { title: "Sand", subtitle: "Dry, bright, minimal", hue: 85 },
 ];
 
+interface GalleryCardProps {
+  item: GalleryItem;
+  isActive: boolean;
+  onClick: () => void;
+  headingStyle?: React.CSSProperties;
+}
+
+/**
+ * Shared gallery card rendering used by both the mobile horizontal scroll strip
+ * and the desktop 3D perspective stage.
+ */
+function GalleryCard({
+  item,
+  isActive,
+  onClick,
+  headingStyle,
+}: GalleryCardProps) {
+  return (
+    <button
+      type="button"
+      aria-label={`${item.title}, ${item.subtitle}`}
+      aria-current={isActive}
+      onClick={onClick}
+      className="group relative block size-full overflow-hidden rounded-3xl border border-white/20 text-left shadow-xl shadow-black/20 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background md:shadow-2xl"
+      style={{
+        background: `radial-gradient(120% 90% at 25% 15%, oklch(0.88 0.13 ${item.hue}), transparent 55%), radial-gradient(100% 80% at 85% 90%, oklch(0.55 0.17 ${item.hue + 40}), transparent 60%), oklch(0.28 0.05 ${item.hue + 20})`,
+      }}
+    >
+      {item.imageSrc && (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={item.imageSrc}
+            alt={item.imageAlt ?? item.title}
+            className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03] motion-reduce:transition-none"
+          />
+        </>
+      )}
+
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-0",
+          item.imageSrc
+            ? "bg-gradient-to-t from-black/75 via-black/15 to-black/10"
+            : "opacity-30 mix-blend-overlay [background-image:repeating-linear-gradient(115deg,transparent_0_14px,rgba(255,255,255,.35)_14px_15px)]"
+        )}
+      />
+
+      {!item.imageSrc && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent"
+        />
+      )}
+
+      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent p-5 pt-14 text-white">
+        <span
+          style={headingStyle}
+          className="block text-xl leading-tight font-medium tracking-tight sm:text-2xl"
+        >
+          {item.title}
+        </span>
+        <span className="mt-1 block text-xs text-white/80">
+          {item.subtitle}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+interface GalleryControlsProps {
+  active: number;
+  total: number;
+  onPrev: () => void;
+  onNext: () => void;
+  className?: string;
+}
+
+function GalleryControls({
+  active,
+  total,
+  onPrev,
+  onNext,
+  className,
+}: GalleryControlsProps) {
+  return (
+    <div className={cn("mt-6 flex items-center gap-4 md:mt-10", className)}>
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        aria-label="Previous"
+        onClick={onPrev}
+        disabled={active === 0}
+        className="size-10 rounded-full border-neutral-300 bg-white text-neutral-900 transition-[background-color,transform,opacity] duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-90 disabled:opacity-30"
+      >
+        <ChevronLeft className="size-4" />
+      </Button>
+
+      <p
+        className="w-16 text-center text-sm tabular-nums text-neutral-500"
+        aria-live="polite"
+      >
+        {active + 1} / {total}
+      </p>
+
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        aria-label="Next"
+        onClick={onNext}
+        disabled={active === total - 1}
+        className="size-10 rounded-full border-neutral-300 bg-white text-neutral-900 transition-[background-color,transform,opacity] duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-90 disabled:opacity-30"
+      >
+        <ChevronRight className="size-4" />
+      </Button>
+    </div>
+  );
+}
+
 export function PerspectiveGallery({
   eyebrow,
   title = "Your work, front and centre.",
@@ -40,10 +162,13 @@ export function PerspectiveGallery({
   headingClassName?: string;
 }) {
   const [active, setActive] = useState(Math.floor(items.length / 2));
+  const [mobileActive, setMobileActive] = useState(0);
   const stage = useRef<HTMLDivElement>(null);
+  const mobileStrip = useRef<HTMLDivElement>(null);
   const pos = useRef(active);
   const target = useRef(active);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
+  const mobileCards = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     target.current = active;
@@ -71,6 +196,36 @@ export function PerspectiveGallery({
 
   const clamp = (n: number) => Math.max(0, Math.min(items.length - 1, n));
 
+  const scrollMobileTo = (idx: number) => {
+    const next = clamp(idx);
+    const strip = mobileStrip.current;
+    const card = mobileCards.current[next];
+    setMobileActive(next);
+    if (!strip || !card) return;
+    strip.scrollTo({
+      left: card.offsetLeft - (strip.clientWidth - card.clientWidth) / 2,
+      behavior: "smooth",
+    });
+  };
+
+  const handleMobileScroll = () => {
+    const strip = mobileStrip.current;
+    if (!strip) return;
+    const center = strip.scrollLeft + strip.clientWidth / 2;
+    let closest = 0;
+    let minDist = Infinity;
+    mobileCards.current.forEach((card, i) => {
+      if (!card) return;
+      const cardCenter = card.offsetLeft + card.clientWidth / 2;
+      const dist = Math.abs(center - cardCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = i;
+      }
+    });
+    setMobileActive(closest);
+  };
+
   return (
     <section
       aria-roledescription="carousel"
@@ -81,7 +236,7 @@ export function PerspectiveGallery({
         if (e.key === "ArrowLeft") setActive((a) => clamp(a - 1));
       }}
       className={cn(
-        "relative flex min-h-[620px] w-full flex-col items-center justify-center overflow-hidden bg-background px-6 py-20 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+        "relative flex w-full flex-col items-center justify-center overflow-hidden bg-background px-6 py-20 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:min-h-[620px]",
         className
       )}
     >
@@ -105,6 +260,31 @@ export function PerspectiveGallery({
         {description}
       </p>
 
+      {/* Mobile native horizontal scroll-snap strip */}
+      <div
+        ref={mobileStrip}
+        onScroll={handleMobileScroll}
+        className="-mx-6 mt-8 flex w-[calc(100%+3rem)] snap-x snap-mandatory gap-4 overflow-x-auto px-6 py-4 [-ms-overflow-style:none] [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden"
+      >
+        {items.map((it, i) => (
+          <div
+            key={it.title}
+            ref={(el) => {
+              mobileCards.current[i] = el;
+            }}
+            className="h-80 w-[72vw] max-w-[18rem] shrink-0 snap-center"
+          >
+            <GalleryCard
+              item={it}
+              isActive={i === mobileActive}
+              onClick={() => scrollMobileTo(i)}
+              headingStyle={headingStyle}
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop 3D perspective stage */}
       <div
         ref={stage}
         onPointerMove={(e) => {
@@ -116,7 +296,7 @@ export function PerspectiveGallery({
             )
           );
         }}
-        className="relative mt-12 h-80 w-full max-w-5xl [perspective:1400px] [transform-style:preserve-3d] sm:h-96"
+        className="relative mt-12 hidden h-96 w-full max-w-5xl [perspective:1400px] [transform-style:preserve-3d] md:block"
       >
         {items.map((it, i) => (
           <div
@@ -124,94 +304,33 @@ export function PerspectiveGallery({
             ref={(el) => {
               cards.current[i] = el;
             }}
-            className="absolute top-0 left-1/2 h-full w-[min(15.5rem,54vw)] -ml-[min(7.75rem,27vw)] will-change-transform sm:w-[min(17rem,42vw)] sm:-ml-[min(8.5rem,21vw)]"
+            className="absolute top-0 left-1/2 h-full w-[min(17rem,42vw)] -ml-[min(8.5rem,21vw)] will-change-transform"
           >
-            <button
-              type="button"
-              aria-label={`${it.title}, ${it.subtitle}`}
-              aria-current={i === active}
+            <GalleryCard
+              item={it}
+              isActive={i === active}
               onClick={() => setActive(i)}
-              className="group relative block size-full overflow-hidden rounded-3xl border border-white/20 text-left shadow-2xl shadow-black/20 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              style={{
-                background: `radial-gradient(120% 90% at 25% 15%, oklch(0.88 0.13 ${it.hue}), transparent 55%), radial-gradient(100% 80% at 85% 90%, oklch(0.55 0.17 ${it.hue + 40}), transparent 60%), oklch(0.28 0.05 ${it.hue + 20})`,
-              }}
-            >
-              {it.imageSrc && (
-                <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={it.imageSrc}
-                    alt={it.imageAlt ?? it.title}
-                    className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03] motion-reduce:transition-none"
-                  />
-                </>
-              )}
-
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute inset-0",
-                  it.imageSrc
-                    ? "bg-gradient-to-t from-black/75 via-black/15 to-black/10"
-                    : "opacity-30 mix-blend-overlay [background-image:repeating-linear-gradient(115deg,transparent_0_14px,rgba(255,255,255,.35)_14px_15px)]"
-                )}
-              />
-
-              {!it.imageSrc && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent"
-                />
-              )}
-
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent p-5 pt-14 text-white">
-                <span
-                  style={headingStyle}
-                  className="block text-xl leading-tight font-medium tracking-tight sm:text-2xl"
-                >
-                  {it.title}
-                </span>
-                <span className="mt-1 block text-xs text-white/80">
-                  {it.subtitle}
-                </span>
-              </span>
-            </button>
+              headingStyle={headingStyle}
+            />
           </div>
         ))}
       </div>
 
-      <div className="mt-10 flex items-center gap-4">
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          aria-label="Previous"
-          onClick={() => setActive((a) => clamp(a - 1))}
-          disabled={active === 0}
-          className="size-10 rounded-full border-neutral-300 bg-white text-neutral-900 transition-[background-color,transform,opacity] duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-90 disabled:opacity-30"
-        >
-          <ChevronLeft className="size-4" />
-        </Button>
+      <GalleryControls
+        active={mobileActive}
+        total={items.length}
+        onPrev={() => scrollMobileTo(mobileActive - 1)}
+        onNext={() => scrollMobileTo(mobileActive + 1)}
+        className="md:hidden"
+      />
 
-        <p
-          className="w-16 text-center text-sm tabular-nums text-neutral-500"
-          aria-live="polite"
-        >
-          {active + 1} / {items.length}
-        </p>
-
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          aria-label="Next"
-          onClick={() => setActive((a) => clamp(a + 1))}
-          disabled={active === items.length - 1}
-          className="size-10 rounded-full border-neutral-300 bg-white text-neutral-900 transition-[background-color,transform,opacity] duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-90 disabled:opacity-30"
-        >
-          <ChevronRight className="size-4" />
-        </Button>
-      </div>
+      <GalleryControls
+        active={active}
+        total={items.length}
+        onPrev={() => setActive((a) => clamp(a - 1))}
+        onNext={() => setActive((a) => clamp(a + 1))}
+        className="hidden md:flex"
+      />
     </section>
   );
 }

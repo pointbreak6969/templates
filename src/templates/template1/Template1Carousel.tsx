@@ -57,7 +57,7 @@ export function Template1Carousel({ items }: Template1CarouselProps) {
     <section
       id="signatures"
       aria-label="Signature dishes and drinks"
-      className="mt-6 w-full sm:mt-16 md:mt-24"
+      className="mt-4 w-full sm:mt-10 md:mt-16"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}

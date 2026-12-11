@@ -35,6 +35,7 @@ interface CategoryLabelProps {
   titleClassName?: string;
   showIndicator?: boolean;
   indicatorDirection?: 1 | -1;
+  centered?: boolean;
 }
 
 function CategoryTrigger({
@@ -44,6 +45,7 @@ function CategoryTrigger({
   titleClassName,
   showIndicator = true,
   indicatorDirection = 1,
+  centered = false,
 }: CategoryLabelProps) {
   const indicatorOriginClass = isActive
     ? indicatorDirection > 0
@@ -54,8 +56,13 @@ function CategoryTrigger({
       : "origin-top";
 
   return (
-    <div className="relative pl-6">
-      {showIndicator && (
+    <div
+      className={cn(
+        "relative",
+        centered ? "flex flex-col items-center" : "pl-6"
+      )}
+    >
+      {showIndicator && !centered && (
         <span
           aria-hidden="true"
           className={cn(
@@ -72,9 +79,12 @@ function CategoryTrigger({
         onClick={onSelect}
         aria-current={isActive ? "step" : undefined}
         className={cn(
-          "h-auto w-full flex-col items-start justify-start gap-1.5 rounded-none border-0 bg-transparent p-0 text-left whitespace-normal shadow-none transition-[transform,opacity] duration-300 ease-[var(--ease-out)] hover:bg-transparent active:translate-y-0 motion-reduce:transition-none",
+          "h-auto w-full flex-col gap-1.5 rounded-none border-0 bg-transparent p-0 whitespace-normal shadow-none transition-[transform,opacity] duration-300 ease-[var(--ease-out)] hover:bg-transparent active:translate-y-0 motion-reduce:transition-none",
+          centered ? "items-center justify-center text-center" : "items-start justify-start text-left",
           isActive
-            ? "translate-x-1 opacity-100"
+            ? centered
+              ? "opacity-100"
+              : "translate-x-1 opacity-100"
             : "translate-x-0 opacity-65 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90"
         )}
       >
@@ -97,6 +107,16 @@ function CategoryTrigger({
           {category.description}
         </span>
       </Button>
+
+      {showIndicator && centered && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "mt-2.5 h-[2px] w-10 origin-center bg-[#3f5973] transition-[transform,opacity] duration-300 ease-[var(--ease-out)] motion-reduce:transition-none",
+            isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+          )}
+        />
+      )}
     </div>
   );
 }
@@ -461,7 +481,7 @@ export function Template1MenuShowcase({
     <section
       id="menu"
       aria-label="Dining categories"
-      className="mx-auto mt-12 w-full max-w-7xl px-4 pb-10 sm:mt-20 sm:px-10 sm:pb-16 lg:mt-32 lg:px-12 lg:pb-20"
+      className="mx-auto mt-10 w-full max-w-7xl px-6 pb-8 sm:mt-16 sm:px-10 sm:pb-12 lg:mt-24 lg:px-12 lg:pb-16"
     >
       {/* Desktop sticky scroll-driven showcase */}
       <div
@@ -503,7 +523,7 @@ export function Template1MenuShowcase({
               </div>
             </div>
 
-            <div className="relative col-span-7 aspect-[4/4.3] w-full overflow-hidden bg-neutral-100">
+            <div className="relative col-span-7 aspect-[4/4.3] w-full overflow-hidden rounded-[12%] bg-neutral-100">
               {categories.map((category, index) => {
                 const isActive = index === activeIndex;
                 return (
@@ -532,7 +552,7 @@ export function Template1MenuShowcase({
       </div>
 
       {/* Mobile & tablet scroll-reveal stack */}
-      <div className="flex flex-col gap-8 lg:hidden">
+      <div className="flex flex-col gap-7 lg:hidden">
         {categories.map((category, index) => {
           const isActive = index === activeIndex;
           return (
@@ -541,7 +561,7 @@ export function Template1MenuShowcase({
               ref={(el) => {
                 mobileCardRefs.current[index] = el;
               }}
-              className="flex flex-col gap-5"
+              className="flex flex-col items-center gap-4 text-center"
             >
               <CategoryTrigger
                 category={category}
@@ -549,9 +569,10 @@ export function Template1MenuShowcase({
                 onSelect={() => scrollToCategory(index)}
                 titleClassName="text-5xl sm:text-6xl"
                 indicatorDirection={activeDirection}
+                centered
               />
 
-              <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-[12%] bg-neutral-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={category.image.src}
@@ -566,7 +587,7 @@ export function Template1MenuShowcase({
           );
         })}
 
-        <div>
+        <div className="flex justify-center">
           <ViewMenuButton label={viewMenuLabel} href={menuHref} />
         </div>
       </div>
