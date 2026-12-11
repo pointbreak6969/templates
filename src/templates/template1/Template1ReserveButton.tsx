@@ -16,8 +16,8 @@ interface Template1ReserveButtonProps {
 }
 
 /**
- * Animated Reserve CTA button sharing the template1 shade-cycling background
- * and ease-out-to-ease-in hover label roll. Renders as a Next.js Link when
+ * Reserve CTA button sharing the template1 slate-blue accent fill
+ * and ease-out hover label roll. Renders as a Next.js Link when
  * `href` is provided, or a native button otherwise.
  */
 export function Template1ReserveButton({
@@ -30,7 +30,7 @@ export function Template1ReserveButton({
   disabled,
 }: Template1ReserveButtonProps) {
   const sharedClasses = cn(
-    "reserve-shade-button rounded-full border-0 font-medium uppercase shadow-none hover:brightness-[0.98]",
+    "reserve-shade-button rounded-full border-0 font-medium tracking-normal shadow-none",
     className
   );
 

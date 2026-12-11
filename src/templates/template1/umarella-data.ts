@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { umarella } from "@/shared/umarella-demo";
 import {
+  buildDoormatFooterData,
   formatBranchHours,
   formatMoney,
   getMainBranch,
@@ -129,7 +130,7 @@ const OCCASION_PACKAGES_BLOCKS: UmarellaBlock[] = [
     type: "Heading",
     props: {
       id: "occasion-packages-heading",
-      text: "Celebration & occasion packages",
+      text: "Private dining packages",
       level: "2",
       align: "center",
     },
@@ -145,7 +146,7 @@ const OCCASION_PACKAGES_BLOCKS: UmarellaBlock[] = [
           period: "per person",
           features:
             "Welcome sparkling glass\nThree-course sharing grill\nCake plating & service",
-          buttonLabel: "Ask",
+          buttonLabel: "Inquire",
           buttonHref: "/book",
           featured: false,
         },
@@ -155,7 +156,7 @@ const OCCASION_PACKAGES_BLOCKS: UmarellaBlock[] = [
           period: "per person",
           features:
             "Private room & bar access\nFour-course seasonal tasting\nPaired Portuguese wines\nDedicated events host",
-          buttonLabel: "Ask",
+          buttonLabel: "Inquire",
           buttonHref: "/book",
           featured: true,
         },
@@ -165,7 +166,7 @@ const OCCASION_PACKAGES_BLOCKS: UmarellaBlock[] = [
           period: "per person",
           features:
             "Projector & private bar\nThree courses from the hearth\nHouse wine & espresso",
-          buttonLabel: "Ask",
+          buttonLabel: "Inquire",
           buttonHref: "/book",
           featured: false,
         },
@@ -232,9 +233,9 @@ export async function getTemplate1FeaturesSection(): Promise<Template1FeaturesSe
   if (items.length === 0) return null;
   return {
     eyebrow:
-      pick(featuresSectionRaw?.content.subtitle, lang, lang) ?? "Why choose us",
+      pick(featuresSectionRaw?.content.subtitle, lang, lang) ?? "Kitchen standards",
     title:
-      pick(featuresSectionRaw?.content.title, lang, lang) ?? "Our strength",
+      pick(featuresSectionRaw?.content.title, lang, lang) ?? "From the hearth",
     items,
   };
 }
@@ -332,9 +333,10 @@ function navIconForHref(href: string): Template1NavItem["icon"] {
 }
 
 export async function getTemplate1ChromeData(): Promise<Template1ChromeData> {
-  const [siteData, restaurantData] = await Promise.all([
+  const [siteData, restaurantData, postsData] = await Promise.all([
     getUmarellaSite(),
     getUmarellaRestaurant(),
+    getUmarellaPosts(),
   ]);
 
   const mainBranch = getMainBranch(restaurantData);
@@ -516,14 +518,20 @@ export async function getTemplate1ChromeData(): Promise<Template1ChromeData> {
 
   return {
     brandName: restaurantData.name,
-    menuButtonLabel: "MENU",
-    reserveButtonLabel: "RESERVE",
+    menuButtonLabel: "Menu",
+    reserveButtonLabel: "Reserve",
     menuDescription:
       pick(footerConfig?.text, lang, lang) ??
       stripHtml(restaurantData.description),
     homeHref: TEMPLATE1_BASE_PATH,
     reserveHref: hasBookableBranch ? `${TEMPLATE1_BASE_PATH}/reserve` : null,
     navItems,
+    doormatFooter: buildDoormatFooterData(
+      TEMPLATE1_BASE_PATH,
+      siteData,
+      restaurantData,
+      postsData.data
+    ),
     footer: {
       tagline:
         pick(footerConfig?.text, lang, lang) ??
@@ -605,7 +613,7 @@ export async function getTemplate1HomeData(): Promise<Template1HomeData> {
       return {
         id: group.id,
         title: group.title,
-        description: `${sampleNames} — crafted fresh daily in ${mainBranch.address.city}.`,
+        description: sampleNames,
         image: {
           src:
             group.imageUrl ??
@@ -657,8 +665,8 @@ export async function getTemplate1HomeData(): Promise<Template1HomeData> {
 
   return {
     chrome,
-    welcomePrefix: "WELCOME",
-    welcomeSubjectPrefix: "to",
+    welcomePrefix: `${mainBranch.address.city} · Oak charcoal grill`,
+    welcomeSubjectPrefix: "",
     brandName: restaurantData.name,
     heroTitle:
       pick(heroSection?.content.title, lang, lang) ?? restaurantData.name,
@@ -676,7 +684,7 @@ export async function getTemplate1HomeData(): Promise<Template1HomeData> {
         `${restaurantData.name} dining room`,
     },
     viewMenuButtonLabel:
-      pick(heroSection?.content.buttonLabel, lang, lang) ?? "VIEW MENU",
+      pick(heroSection?.content.buttonLabel, lang, lang) ?? "View menu",
     menuHref: resolveTemplate1Href(heroSection?.content.buttonHref ?? "/menu"),
     menuCategories,
     carouselItems,

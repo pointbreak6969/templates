@@ -172,13 +172,11 @@ export function PerspectiveGallery({
 
   useEffect(() => {
     target.current = active;
-  }, [active]);
-
-  useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
-    const loop = () => {
-      pos.current += (target.current - pos.current) * (reduce ? 1 : 0.1);
+    let activeLoop = true;
+
+    const applyTransforms = () => {
       const w = Math.min(280, (stage.current?.clientWidth ?? 800) * 0.46);
       cards.current.forEach((el, i) => {
         if (!el) return;
@@ -188,11 +186,33 @@ export function PerspectiveGallery({
         el.style.opacity = String(1 - Math.min(a / 3.4, 0.85));
         el.style.zIndex = String(100 - Math.round(a * 10));
       });
-      raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [items.length]);
+
+    const step = () => {
+      if (!activeLoop) return;
+      const diff = target.current - pos.current;
+      if (reduce || Math.abs(diff) <= 0.002) {
+        pos.current = target.current;
+        applyTransforms();
+        return;
+      }
+      pos.current += diff * 0.14;
+      applyTransforms();
+      raf = requestAnimationFrame(step);
+    };
+
+    applyTransforms();
+    raf = requestAnimationFrame(step);
+
+    const onResize = () => applyTransforms();
+    window.addEventListener("resize", onResize, { passive: true });
+
+    return () => {
+      activeLoop = false;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [active, items.length]);
 
   const clamp = (n: number) => Math.max(0, Math.min(items.length - 1, n));
 
@@ -241,7 +261,7 @@ export function PerspectiveGallery({
       )}
     >
       {eyebrow && (
-        <span className="mb-3 text-xs font-medium tracking-[0.18em] text-neutral-500 uppercase sm:text-sm">
+        <span className="mb-3 text-xs font-medium text-neutral-500 sm:text-sm">
           {eyebrow}
         </span>
       )}
@@ -249,7 +269,7 @@ export function PerspectiveGallery({
       <h2
         style={headingStyle}
         className={cn(
-          "max-w-3xl text-center text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-6xl",
+          "max-w-3xl text-center text-4xl leading-tight font-medium tracking-[-0.02em] text-balance sm:text-6xl",
           headingClassName
         )}
       >

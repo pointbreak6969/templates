@@ -21,7 +21,7 @@ function ViewMenuButton({ label, href }: { label: string; href: string }) {
   return (
     <Button
       asChild
-      className="h-12 rounded-full bg-[#4b6a88] px-10 text-xs font-medium tracking-[0.16em] text-white uppercase shadow-none transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-[#3f5973] active:scale-[0.97] sm:h-14 sm:px-12 sm:text-sm"
+      className="h-11 rounded-full bg-[#4b6a88] px-8 text-sm font-medium text-white shadow-none transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-[#3f5973] active:scale-[0.98] sm:h-12 sm:px-10"
     >
       <Link href={href}>{label}</Link>
     </Button>
@@ -79,19 +79,16 @@ function CategoryTrigger({
         onClick={onSelect}
         aria-current={isActive ? "step" : undefined}
         className={cn(
-          "h-auto w-full flex-col gap-1.5 rounded-none border-0 bg-transparent p-0 whitespace-normal shadow-none transition-[transform,opacity] duration-300 ease-[var(--ease-out)] hover:bg-transparent active:translate-y-0 motion-reduce:transition-none",
-          centered ? "items-center justify-center text-center" : "items-start justify-start text-left",
+          "h-auto w-full flex-col items-start justify-start gap-2 rounded-none border-0 bg-transparent p-0 text-left whitespace-normal shadow-none transition-opacity duration-300 ease-[var(--ease-out)] hover:bg-transparent active:translate-y-0 motion-reduce:transition-none",
           isActive
-            ? centered
-              ? "opacity-100"
-              : "translate-x-1 opacity-100"
-            : "translate-x-0 opacity-65 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90"
+            ? "opacity-100"
+            : "opacity-65 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90"
         )}
       >
         <span
           style={{ fontFamily: "var(--font-template1-serif)" }}
           className={cn(
-            "leading-none font-normal tracking-[-0.01em] transition-colors duration-300 ease-[var(--ease-out)]",
+            "leading-none font-normal tracking-[-0.02em] transition-colors duration-300 ease-[var(--ease-out)]",
             isActive ? "text-neutral-900" : "text-neutral-400",
             titleClassName
           )}
@@ -100,7 +97,7 @@ function CategoryTrigger({
         </span>
         <span
           className={cn(
-            "max-w-md text-lg leading-snug font-normal transition-colors duration-300 ease-[var(--ease-out)] sm:text-[19px]",
+            "max-w-md text-base leading-snug font-normal transition-colors duration-300 ease-[var(--ease-out)] sm:text-lg",
             isActive ? "text-neutral-700" : "text-neutral-400"
           )}
         >
@@ -481,7 +478,7 @@ export function Template1MenuShowcase({
     <section
       id="menu"
       aria-label="Dining categories"
-      className="mx-auto mt-10 w-full max-w-7xl px-6 pb-8 sm:mt-16 sm:px-10 sm:pb-12 lg:mt-24 lg:px-12 lg:pb-16"
+      className="mx-auto mt-20 w-full max-w-7xl px-6 pb-20 sm:mt-28 sm:px-10 lg:px-12"
     >
       {/* Desktop sticky scroll-driven showcase */}
       <div
@@ -498,7 +495,7 @@ export function Template1MenuShowcase({
                   className="pointer-events-none absolute top-0 left-0 h-px w-[2px] origin-top bg-[#3f5973] opacity-0 will-change-transform motion-reduce:transition-none"
                 />
 
-                <ol className="flex w-full flex-col gap-5">
+                <ol className="flex w-full flex-col gap-6">
                   {categories.map((category, index) => (
                     <li
                       key={category.id}
@@ -510,7 +507,7 @@ export function Template1MenuShowcase({
                         category={category}
                         isActive={index === activeIndex}
                         onSelect={() => scrollToCategory(index)}
-                        titleClassName="text-5xl xl:text-[56px]"
+                        titleClassName="text-5xl xl:text-6xl"
                         showIndicator={false}
                       />
                     </li>
@@ -518,12 +515,12 @@ export function Template1MenuShowcase({
                 </ol>
               </div>
 
-              <div className="mt-6 pl-6">
+              <div className="mt-8 pl-6">
                 <ViewMenuButton label={viewMenuLabel} href={menuHref} />
               </div>
             </div>
 
-            <div className="relative col-span-7 aspect-[4/4.3] w-full overflow-hidden rounded-[12%] bg-neutral-100">
+            <div className="relative col-span-7 aspect-square w-full overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
               {categories.map((category, index) => {
                 const isActive = index === activeIndex;
                 return (
@@ -531,10 +528,10 @@ export function Template1MenuShowcase({
                     key={category.id}
                     aria-hidden={!isActive}
                     className={cn(
-                      "absolute inset-0 h-full w-full transition-[opacity,transform] duration-500 ease-[var(--ease-out)] motion-reduce:transition-none",
+                      "absolute inset-0 h-full w-full transition-opacity duration-300 ease-[var(--ease-out)] motion-reduce:transition-none",
                       isActive
-                        ? "z-10 scale-100 opacity-100"
-                        : "pointer-events-none z-0 scale-[1.03] opacity-0"
+                        ? "z-10 opacity-100"
+                        : "pointer-events-none z-0 opacity-0"
                     )}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -552,7 +549,7 @@ export function Template1MenuShowcase({
       </div>
 
       {/* Mobile & tablet scroll-reveal stack */}
-      <div className="flex flex-col gap-7 lg:hidden">
+      <div className="flex flex-col gap-12 lg:hidden">
         {categories.map((category, index) => {
           const isActive = index === activeIndex;
           return (
@@ -567,19 +564,19 @@ export function Template1MenuShowcase({
                 category={category}
                 isActive={isActive}
                 onSelect={() => scrollToCategory(index)}
-                titleClassName="text-5xl sm:text-6xl"
+                titleClassName="text-4xl sm:text-5xl"
                 indicatorDirection={activeDirection}
                 centered
               />
 
-              <div className="aspect-[4/3] w-full overflow-hidden rounded-[12%] bg-neutral-100">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={category.image.src}
                   alt={category.image.alt}
                   className={cn(
-                    "block h-full w-full object-cover transition-[transform,opacity] duration-500 ease-[var(--ease-out)] motion-reduce:transition-none",
-                    isActive ? "scale-100 opacity-100" : "scale-[1.02] opacity-85"
+                    "block h-full w-full object-cover transition-opacity duration-300 ease-[var(--ease-out)] motion-reduce:transition-none",
+                    isActive ? "opacity-100" : "opacity-85"
                   )}
                 />
               </div>

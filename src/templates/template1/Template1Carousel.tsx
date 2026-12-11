@@ -84,16 +84,16 @@ export function Template1Carousel({ items }: Template1CarouselProps) {
                   className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/50 to-black/60"
                 />
 
-                <div className="absolute inset-0 flex items-center justify-center px-6 sm:px-12 lg:px-16">
-                  <div className="mx-auto flex max-w-4xl flex-col items-center gap-3 text-center">
-                    <span className="text-xs font-medium tracking-[0.18em] text-white/85 uppercase">
+                <div className="absolute inset-0 flex items-center justify-center px-6 sm:px-10 lg:px-12">
+                  <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
+                    <span className="text-xs font-medium tabular-nums text-white/85">
                       {String(index + 1).padStart(2, "0")} /{" "}
-                      {String(items.length).padStart(2, "0")} — {item.eyebrow}
+                      {String(items.length).padStart(2, "0")} · {item.eyebrow}
                     </span>
 
                     <h2
                       style={{ fontFamily: "var(--font-template1-serif)" }}
-                      className="max-w-3xl text-5xl leading-[1.0] font-normal tracking-[-0.01em] text-white sm:text-7xl md:text-8xl"
+                      className="max-w-3xl text-5xl leading-[1.04] font-normal tracking-[-0.02em] text-white sm:text-7xl md:text-8xl"
                     >
                       {item.title}
                     </h2>
@@ -111,15 +111,15 @@ export function Template1Carousel({ items }: Template1CarouselProps) {
         <CarouselPrevious
           variant="outline"
           size="icon-lg"
-          className="left-4 z-20 size-11 border-white/25 bg-black/35 text-white backdrop-blur-sm transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-black/55 hover:text-white active:scale-[0.95] sm:left-8"
+          className="left-4 z-20 size-11 border-white/20 bg-neutral-950/75 text-white transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-neutral-950/90 hover:text-white active:scale-[0.98] sm:left-8"
         />
         <CarouselNext
           variant="outline"
           size="icon-lg"
-          className="right-4 z-20 size-11 border-white/25 bg-black/35 text-white backdrop-blur-sm transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-black/55 hover:text-white active:scale-[0.95] sm:right-8"
+          className="right-4 z-20 size-11 border-white/20 bg-neutral-950/75 text-white transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-neutral-950/90 hover:text-white active:scale-[0.98] sm:right-8"
         />
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20 px-6 sm:bottom-8 sm:px-12 lg:px-16">
+        <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20 px-6 sm:bottom-8 sm:px-10 lg:px-12">
           <div className="mx-auto flex max-w-7xl items-center justify-center gap-2">
             {items.map((item, index) => {
               const isSelected = index === selectedIndex;
@@ -131,10 +131,10 @@ export function Template1Carousel({ items }: Template1CarouselProps) {
                   aria-current={isSelected ? "true" : undefined}
                   onClick={() => api?.scrollTo(index)}
                   className={cn(
-                    "pointer-events-auto h-1.5 rounded-full transition-[width,background-color] duration-300 ease-[var(--ease-out)] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none",
+                    "pointer-events-auto h-1.5 w-6 rounded-full bg-white transition-opacity duration-200 ease-[var(--ease-out)] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none",
                     isSelected
-                      ? "w-8 bg-white"
-                      : "w-2 bg-white/45 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/75"
+                      ? "opacity-100"
+                      : "opacity-40 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-75"
                   )}
                 />
               );

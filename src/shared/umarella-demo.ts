@@ -943,8 +943,8 @@ export const pages: Record<string, UmarellaPageDetail> = {
       b("Stats", {
         items: [
           { value: "40", label: "Seats" },
-          { value: "17", label: "Years open" },
           { value: "200+", label: "Parties hosted" },
+          { value: "17", label: "Years open" },
         ],
       }),
       b("Columns", {

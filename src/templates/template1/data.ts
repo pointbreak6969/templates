@@ -1,4 +1,5 @@
 import type { GalleryItem } from "@/components/ui/perspective-gallery";
+import type { DoormatFooterData } from "@/shared/umarella-helpers";
 
 export interface Template1NavChild {
   label: string;
@@ -28,6 +29,7 @@ export interface Template1ChromeData {
   homeHref: string;
   reserveHref: string | null;
   navItems: Template1NavItem[];
+  doormatFooter: DoormatFooterData;
   footer: {
     tagline: string;
     hours: { label: string; value: string }[];

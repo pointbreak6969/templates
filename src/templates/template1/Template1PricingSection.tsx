@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -101,13 +100,13 @@ export function Template1PricingSection({
           <Card
             key={idx}
             className={cn(
-              "flex flex-col rounded-2xl bg-white shadow-none ring-0",
+              "group flex flex-col rounded-2xl bg-white shadow-none ring-0 transition-[transform,border-color,box-shadow] duration-200 ease-[var(--ease-out)] hover:-translate-y-1 hover:border-[#4b6a88] hover:shadow-[0_16px_40px_rgba(63,89,115,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
               plan.featured
-                ? "border-2 border-[#4b6a88]"
-                : "border border-neutral-200"
+                ? "border border-[#4b6a88]"
+                : "border border-neutral-900/8"
             )}
           >
-            <CardHeader className="pb-3">
+            <CardHeader className="pb-4">
               <div className="flex items-center justify-between gap-2">
                 <CardTitle
                   style={{ fontFamily: "var(--font-template1-serif)" }}
@@ -116,15 +115,15 @@ export function Template1PricingSection({
                   {plan.title}
                 </CardTitle>
                 {plan.featured && (
-                  <Badge className="bg-[#4b6a88] text-[10px] tracking-[0.12em] text-white uppercase">
-                    Popular
-                  </Badge>
+                  <span className="text-xs font-medium text-[#3f5973]">
+                    Most requested
+                  </span>
                 )}
               </div>
               <div className="pt-2">
                 <span
                   style={{ fontFamily: "var(--font-template1-serif)" }}
-                  className="text-4xl font-semibold text-neutral-900"
+                  className="text-4xl font-medium tabular-nums text-neutral-900"
                 >
                   {formatPlanPrice(plan)}
                 </span>
@@ -142,8 +141,8 @@ export function Template1PricingSection({
                   .split("\n")
                   .filter(Boolean)
                   .map((line, lineIdx) => (
-                    <li key={lineIdx} className="flex items-center gap-2">
-                      <span className="size-1.5 rounded-full bg-[#4b6a88]" />
+                    <li key={lineIdx} className="flex items-center gap-3">
+                      <span className="size-1.5 shrink-0 rounded-full bg-[#4b6a88] transition-transform duration-200 group-hover:scale-125" />
                       <span>{line}</span>
                     </li>
                   ))}
@@ -155,9 +154,10 @@ export function Template1PricingSection({
                   variant={plan.featured ? "default" : "outline"}
                   onClick={() => handleSelectPlan(plan)}
                   className={cn(
-                    "mt-auto rounded-full text-xs tracking-[0.14em] uppercase",
-                    plan.featured &&
-                      "bg-[#4b6a88] text-white hover:bg-[#3f5973]"
+                    "mt-auto h-10 rounded-full text-sm font-medium transition-colors duration-200",
+                    plan.featured
+                      ? "bg-[#4b6a88] text-white hover:bg-[#3f5973] group-hover:bg-[#3f5973]"
+                      : "border-neutral-300 bg-white text-neutral-900 group-hover:border-[#4b6a88] group-hover:bg-[#4b6a88] group-hover:text-white hover:border-[#3f5973] hover:bg-[#3f5973] hover:text-white"
                   )}
                 >
                   {plan.buttonLabel}
@@ -169,70 +169,70 @@ export function Template1PricingSection({
       </div>
 
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-        <DialogContent className="rounded-2xl border border-neutral-200 bg-white p-6 text-neutral-900 sm:max-w-lg">
+        <DialogContent className="rounded-2xl border border-neutral-900/10 bg-white p-6 text-neutral-900 sm:max-w-lg">
           <DialogHeader className="text-left">
-            <span className="text-[11px] font-medium tracking-[0.16em] text-neutral-500 uppercase">
-              Private Events Inquiry
+            <span className="text-xs font-medium text-neutral-500">
+              Private events
             </span>
             <DialogTitle
               style={{ fontFamily: "var(--font-template1-serif)" }}
-              className="text-3xl font-normal tracking-[-0.01em] text-neutral-900"
+              className="text-3xl font-normal text-neutral-900"
             >
               {submittedInquiry
-                ? "Inquiry Received"
-                : `Inquire About ${draft.packageTitle}`}
+                ? "Inquiry received"
+                : `Inquire about ${draft.packageTitle}`}
             </DialogTitle>
             <DialogDescription className="text-sm text-neutral-600">
               {submittedInquiry
-                ? "Thank you for reaching out to Casa Demo."
-                : "Share a few details about your gathering and our events coordinator will follow up with availability and a tailored proposal."}
+                ? "Your inquiry is with the Casa Demo events team"
+                : "Share your preferred date and party size and our events coordinator will reply with room availability and a menu proposal."}
             </DialogDescription>
           </DialogHeader>
 
           {submittedInquiry ? (
-            <div className="mt-2 flex flex-col gap-5">
+            <div className="mt-2 flex flex-col gap-4">
               <div className="flex items-start gap-3 rounded-xl border border-[#8bb1d4]/50 bg-[#8bb1d4]/15 p-4">
-                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#3f5973]" />
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 stroke-[1.5] text-[#3f5973]" />
                 <div className="flex flex-col gap-1">
                   <p className="text-sm font-medium text-neutral-900">
-                    Our representative will contact you shortly.
+                    We have received your request
                   </p>
                   <p className="text-xs leading-relaxed text-neutral-600">
-                    We have received your request for{" "}
-                    <span className="font-medium text-neutral-900">
-                      {submittedInquiry.packageTitle}
-                    </span>{" "}
-                    and will reach out to{" "}
+                    Our events team will write to{" "}
                     <span className="font-medium text-neutral-900">
                       {submittedInquiry.email}
                     </span>{" "}
-                    within one business day.
+                    within one business day regarding{" "}
+                    <span className="font-medium text-neutral-900">
+                      {submittedInquiry.packageTitle}
+                    </span>
+                    .
                   </p>
                 </div>
               </div>
 
-              <dl className="grid grid-cols-2 gap-4 rounded-xl border border-neutral-200 p-4 text-xs">
+              <dl className="grid grid-cols-2 gap-4 rounded-xl border border-neutral-900/8 p-4 text-xs">
                 <div>
-                  <dt className="text-neutral-500 uppercase">Package</dt>
-                  <dd className="mt-0.5 font-medium text-neutral-900">
+                  <dt className="text-neutral-500">Package</dt>
+                  <dd className="mt-1 font-medium text-neutral-900">
                     {submittedInquiry.packageTitle}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-neutral-500 uppercase">Guests</dt>
-                  <dd className="mt-0.5 font-medium text-neutral-900">
+                  <dt className="text-neutral-500">Guests</dt>
+                  <dd className="mt-1 font-medium tabular-nums text-neutral-900">
                     {submittedInquiry.guests} guests
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-neutral-500 uppercase">Preferred Date</dt>
-                  <dd className="mt-0.5 font-medium text-neutral-900">
+                  <dt className="text-neutral-500">Preferred date</dt>
+                  <dd className="mt-1 font-medium tabular-nums text-neutral-900">
                     {submittedInquiry.date}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-neutral-500 uppercase">Contact</dt>
-                  <dd className="mt-0.5 font-medium text-neutral-900">
+                  <dt className="text-neutral-500">Contact</dt>
+                  <dd className="mt-1 font-medium text-neutral-900">
                     {submittedInquiry.name}
                   </dd>
                 </div>
@@ -242,7 +242,7 @@ export function Template1PricingSection({
                 <Button
                   type="button"
                   onClick={() => handleOpenChange(false)}
-                  className="h-10 flex-1 rounded-full bg-[#4b6a88] text-xs font-medium tracking-[0.14em] text-white uppercase hover:bg-[#3f5973]"
+                  className="h-10 flex-1 rounded-full bg-[#4b6a88] text-sm font-medium text-white hover:bg-[#3f5973]"
                 >
                   Done
                 </Button>
@@ -250,16 +250,16 @@ export function Template1PricingSection({
                   type="button"
                   variant="outline"
                   onClick={() => setSubmittedInquiry(null)}
-                  className="h-10 rounded-full border-neutral-300 text-xs font-medium tracking-[0.14em] uppercase"
+                  className="h-10 rounded-full border-neutral-300 text-sm font-medium"
                 >
-                  Send Another
+                  Send another
                 </Button>
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-2 flex flex-col gap-4">
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="event-package">Selected Package</Label>
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="event-package">Selected package</Label>
                 <Select
                   value={draft.packageTitle}
                   onValueChange={(value) =>
@@ -287,8 +287,8 @@ export function Template1PricingSection({
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="event-date">Preferred Date</Label>
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="event-date">Preferred date</Label>
                   <Input
                     id="event-date"
                     type="date"
@@ -297,12 +297,12 @@ export function Template1PricingSection({
                     onChange={(e) =>
                       setDraft((prev) => ({ ...prev, date: e.target.value }))
                     }
-                    className="h-10 rounded-lg border-neutral-300"
+                    className="h-10 rounded-lg border-neutral-300 tabular-nums"
                   />
                 </div>
 
-                <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="event-guests">Estimated Guests</Label>
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="event-guests">Estimated guests</Label>
                   <Input
                     id="event-guests"
                     type="number"
@@ -313,13 +313,13 @@ export function Template1PricingSection({
                     onChange={(e) =>
                       setDraft((prev) => ({ ...prev, guests: e.target.value }))
                     }
-                    className="h-10 rounded-lg border-neutral-300"
+                    className="h-10 rounded-lg border-neutral-300 tabular-nums"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="event-name">Full Name</Label>
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="event-name">Full name</Label>
                 <Input
                   id="event-name"
                   type="text"
@@ -334,7 +334,7 @@ export function Template1PricingSection({
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   <Label htmlFor="event-email">Email</Label>
                   <Input
                     id="event-email"
@@ -349,28 +349,28 @@ export function Template1PricingSection({
                   />
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   <Label htmlFor="event-phone">Phone</Label>
                   <Input
                     id="event-phone"
                     type="tel"
                     required
-                    placeholder="+351912345678"
+                    placeholder="+351 912 345 678"
                     value={draft.phone}
                     onChange={(e) =>
                       setDraft((prev) => ({ ...prev, phone: e.target.value }))
                     }
-                    className="h-10 rounded-lg border-neutral-300"
+                    className="h-10 rounded-lg border-neutral-300 tabular-nums"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="event-notes">Event Details (Optional)</Label>
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="event-notes">Notes (optional)</Label>
                 <Textarea
                   id="event-notes"
                   rows={3}
-                  placeholder="Celebration details, dietary requirements, preferred wine pairing, or setup requests..."
+                  placeholder="Dietary requirements, wine pairing, or room setup"
                   value={draft.notes}
                   onChange={(e) =>
                     setDraft((prev) => ({ ...prev, notes: e.target.value }))
@@ -381,8 +381,8 @@ export function Template1PricingSection({
 
               <Template1ReserveButton
                 type="submit"
-                label="Submit Inquiry"
-                className="mt-1 h-11 w-full text-xs tracking-[0.16em]"
+                label="Submit inquiry"
+                className="mt-1 h-11 w-full text-sm"
               />
             </form>
           )}

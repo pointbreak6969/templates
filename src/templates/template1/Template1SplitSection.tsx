@@ -48,36 +48,36 @@ export function Template1SplitSection({
       aria-label={data.eyebrow}
       className="mx-auto w-full max-w-7xl px-6 py-5 sm:px-10 sm:py-8 lg:px-12 lg:py-10"
     >
-      <div className="grid grid-cols-1 items-center gap-3 sm:gap-4 lg:grid-cols-12 lg:gap-6">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <div
           className={cn(
-            "overflow-hidden rounded-2xl bg-neutral-100 transition-[opacity,transform] duration-500 ease-[var(--ease-out)] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none lg:col-span-7",
+            "overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100 transition-[opacity,transform] duration-400 ease-[var(--ease-out)] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none lg:col-span-6",
             isImageRight ? "lg:order-2" : "lg:order-1",
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
           )}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={data.image.src}
             alt={data.image.alt}
-            className="block aspect-[4/3.6] h-auto w-full object-cover lg:aspect-[16/11]"
+            className="block aspect-[4/3] h-auto w-full object-cover"
           />
         </div>
 
         <div
           className={cn(
-            "flex flex-col items-center text-center transition-[opacity,transform] delay-75 duration-500 ease-[var(--ease-out)] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none lg:col-span-5",
+            "flex flex-col items-start text-left transition-[opacity,transform] delay-75 duration-400 ease-[var(--ease-out)] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none lg:col-span-6",
             isImageRight ? "lg:order-1" : "lg:order-2",
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
           )}
         >
-          <span className="text-xs font-medium tracking-[0.18em] text-neutral-500 uppercase sm:text-sm">
+          <span className="text-xs font-medium text-neutral-500 sm:text-sm">
             {data.eyebrow}
           </span>
 
           <h2
             style={{ fontFamily: "var(--font-template1-serif)" }}
-            className="mt-1.5 max-w-md text-4xl leading-[1.04] font-normal tracking-[-0.01em] text-neutral-900 sm:text-5xl lg:text-6xl"
+            className="mt-3 max-w-md text-4xl leading-[1.06] font-normal tracking-[-0.02em] text-neutral-900 sm:text-5xl lg:text-6xl"
           >
             {data.heading}
           </h2>
@@ -90,7 +90,7 @@ export function Template1SplitSection({
             <Template1ReserveButton
               href={data.ctaHref}
               label={data.ctaLabel}
-              className="h-12 px-10 text-xs tracking-[0.16em] sm:h-14 sm:px-12 sm:text-sm"
+              className="h-11 px-8 text-sm sm:h-12 sm:px-10"
             />
           </div>
         </div>
