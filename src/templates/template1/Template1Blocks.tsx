@@ -288,61 +288,23 @@ function renderBlock(
 
     case "Hero": {
       const title = asString(p.title);
-      const subtitle = asString(p.subtitle);
-      const imageUrl = asString(p.imageUrl);
-      const buttonLabel = asString(p.buttonLabel);
-      const buttonHref = asString(p.buttonHref);
-      const note = asString(p.note);
       const align = asString(p.align, "center");
       const isLeft = align === "left";
+      if (!title) return null;
 
       return (
         <section
           className={cn(
-            "relative grid min-h-[420px] overflow-hidden rounded-2xl bg-neutral-900 text-white",
-            isLeft
-              ? "place-items-center justify-items-start text-left"
-              : "place-items-center text-center"
+            "flex w-full flex-col py-8 sm:py-12",
+            isLeft ? "items-start text-left" : "items-center text-center"
           )}
         >
-          {imageUrl && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={imageUrl}
-              alt=""
-              className="absolute inset-0 size-full object-cover opacity-55"
-            />
-          )}
-          <div
-            className={cn(
-              "relative flex max-w-3xl flex-col gap-4 px-6 py-16 md:px-12",
-              isLeft ? "items-start" : "items-center"
-            )}
+          <h2
+            style={{ fontFamily: "var(--font-template1-serif)" }}
+            className="text-5xl leading-[0.98] font-medium tracking-[-0.02em] text-neutral-900 sm:text-7xl lg:text-8xl"
           >
-            {title && (
-              <h2
-                style={{ fontFamily: "var(--font-template1-serif)" }}
-                className="text-5xl leading-[1.02] font-medium tracking-[-0.02em] sm:text-6xl md:text-7xl"
-              >
-                {title}
-              </h2>
-            )}
-            {subtitle && (
-              <p className="max-w-xl text-base leading-relaxed whitespace-pre-line text-white/90 sm:text-lg">
-                {subtitle}
-              </p>
-            )}
-            {buttonLabel && buttonHref && (
-              <div className="mt-2">
-                <Template1ReserveButton
-                  href={resolveTemplate1Href(buttonHref)}
-                  label={buttonLabel}
-                  className="h-11 px-8 text-sm"
-                />
-              </div>
-            )}
-            {note && <p className="text-xs text-white/75">{note}</p>}
-          </div>
+            {title}
+          </h2>
         </section>
       );
     }
