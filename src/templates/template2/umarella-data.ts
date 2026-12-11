@@ -1,7 +1,9 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { umarella } from "@/shared/umarella-demo";
 import {
+  formatBranchHours,
   formatMoney,
+  formatTagLabel,
   getMainBranch,
   pick,
   siteHref,
@@ -17,6 +19,11 @@ import type {
   Template2ChromeData,
   Template2HeroDish,
   Template2HomeData,
+  Template2MenuBranch,
+  Template2MenuCardItem,
+  Template2MenuCategoryKey,
+  Template2MenuCategorySection,
+  Template2MenuPageData,
   Template2NavItem,
 } from "./data";
 
@@ -142,11 +149,82 @@ export async function getTemplate2ChromeData(): Promise<Template2ChromeData> {
 
   pushNavItem("nav-contact", "Contact", `${TEMPLATE2_BASE_PATH}/contact`);
 
+  const footerConfig = siteData.website.navigation.footer;
+  const columns =
+    footerConfig?.columns?.map((col) => ({
+      title: pick(col.title, lang, lang) ?? "Links",
+      links: col.links
+        .map((link) => {
+          const resolved = siteHref(
+            TEMPLATE2_BASE_PATH,
+            link.href,
+            TEMPLATE2_PATH_ALIASES
+          );
+          if (!resolved) return null;
+          return {
+            label:
+              link.href === "/about"
+                ? "About Us"
+                : (pick(link.label, lang, lang) ?? link.href),
+            href: resolved,
+          };
+        })
+        .filter((link): link is { label: string; href: string } =>
+          Boolean(link)
+        ),
+    })) ?? [];
+
+  if (restaurantData.hasPosts) {
+    columns.push({
+      title: "Explore",
+      links: [
+        { label: "Journal", href: `${TEMPLATE2_BASE_PATH}/blog` },
+        { label: "Private Events", href: `${TEMPLATE2_BASE_PATH}/private-events` },
+        { label: "Contact", href: `${TEMPLATE2_BASE_PATH}/contact` },
+      ],
+    });
+  }
+
+  const socialLabels: Record<string, string> = {
+    instagram: "Instagram",
+    facebook: "Facebook",
+    tiktok: "TikTok",
+    tripadvisor: "Tripadvisor",
+  };
+  const socials =
+    footerConfig?.showSocials === false
+      ? []
+      : Object.entries(restaurantData.socials)
+          .filter(([, url]) => Boolean(url && /^https:/.test(url)))
+          .map(([key, url]) => ({
+            label: socialLabels[key] ?? key,
+            href: url as string,
+          }));
+
   return {
     brandName: restaurantData.name,
     homeHref: TEMPLATE2_BASE_PATH,
     reserveHref: hasBookableBranch ? `${TEMPLATE2_BASE_PATH}/reserve` : null,
+    reserveLabel: "Book a table",
     navItems,
+    footer: {
+      tagline:
+        pick(footerConfig?.text, lang, lang) ??
+        stripHtml(restaurantData.description),
+      hours: formatBranchHours(mainBranch),
+      location: {
+        branchName: mainBranch.name,
+        addressLine1: mainBranch.address.line1,
+        addressLine2: mainBranch.address.line2,
+        cityLine: `${mainBranch.address.postalCode} ${mainBranch.address.city}`,
+        phone: mainBranch.phone,
+        email: mainBranch.email,
+      },
+      columns,
+      socials,
+      cuisines: restaurantData.cuisines.map(formatTagLabel),
+      copyright: `© ${siteData.website.publishedAt?.slice(0, 4) ?? "2026"} ${restaurantData.name}. All rights reserved.`,
+    },
   };
 }
 
@@ -164,6 +242,12 @@ export async function getTemplate2HomeData(): Promise<Template2HomeData> {
   const mainBranch = getMainBranch(restaurantData);
   const lang = mainBranch.defaultLocale || "en";
   const sections = siteData.website.sections.filter((s) => s.enabled);
+  const gallerySection = sections.find(
+    (s) => s.id === "gallery" || s.type === "gallery"
+  );
+  const menuSection = sections.find(
+    (s) => s.id === "menu" || s.type === "menu"
+  );
   const heroSection = sections.find(
     (s) => s.id === "hero" || s.type === "hero"
   );
@@ -179,7 +263,7 @@ export async function getTemplate2HomeData(): Promise<Template2HomeData> {
   const pickedDishes: Template2HeroDish[] = [];
   const prioritized = [
     ...mainBranchDishes.filter((d) => d.featured),
-    ...mainBranchDishes,
+    ...mainBranchDishes.filter((d) => !d.featured),
   ];
 
   for (const item of prioritized) {
@@ -237,6 +321,58 @@ export async function getTemplate2HomeData(): Promise<Template2HomeData> {
     restaurantData.images.find((img) => img.url === aboutImageUrl)?.alt ??
     `${restaurantData.name} dining counter`;
 
+  const popularLimit = menuSection?.content.limit ?? 8;
+  const popularSource = prioritized.slice(0, popularLimit);
+  const popularItems = popularSource.map((item) => {
+    const activePrice = formatMoney(
+      item.offer
+        ? {
+            amountMinor: item.offer.salePriceMinor,
+            currency: item.price.currency,
+          }
+        : item.price
+    );
+
+    const tag =
+      item.spiceLevel >= 2
+        ? ({ label: "Hot", tone: "hot" } as const)
+        : item.dietary.includes("vegan")
+          ? ({ label: "Vegan", tone: "vegan" } as const)
+          : item.dietary.includes("vegetarian")
+            ? ({ label: "Vegetarian", tone: "vegan" } as const)
+            : null;
+
+    return {
+      id: item.id,
+      name: item.name,
+      description:
+        item.description ?? "Prepared fresh daily over oak charcoal.",
+      price: activePrice,
+      imageUrl: item.imageUrl ?? "",
+      tag,
+    };
+  });
+
+  const galleryLimit = gallerySection?.content.limit ?? 12;
+  const aspectPattern: ("portrait" | "landscape" | "square" | "tall")[] = [
+    "tall",
+    "landscape",
+    "square",
+    "portrait",
+    "square",
+    "tall",
+    "landscape",
+    "portrait",
+    "square",
+  ];
+  const galleryPhotos = restaurantData.images.slice(0, galleryLimit);
+  const galleryItems = galleryPhotos.map((photo, index) => ({
+    id: `gallery-${index}`,
+    src: photo.url,
+    alt: photo.alt,
+    aspect: aspectPattern[index % aspectPattern.length],
+  }));
+
   return {
     chrome,
     eyebrow: `${mainBranch.address.city} · Oak charcoal grill`,
@@ -271,5 +407,189 @@ export async function getTemplate2HomeData(): Promise<Template2HomeData> {
       },
       signOff: `${restaurantData.name} · Since 2009`,
     },
+    popularDishes: {
+      heading:
+        pick(menuSection?.content.title, lang, lang) ?? "Most popular dishes",
+      subtitle:
+        pick(menuSection?.content.subtitle, lang, lang) ??
+        "Meat, fish and vegetables cooked over oak charcoal.",
+      ctaLabel: "Full menu",
+      ctaHref: resolveTemplate2Href("/menu"),
+      items: popularItems,
+    },
+    gallery: {
+      eyebrow: `${mainBranch.address.city} · Gallery`,
+      heading: pick(gallerySection?.content.title, lang, lang) ?? "A look around",
+      subtitle:
+        "Inside the dining room, the counter by the grill, and evenings upstairs.",
+      ctaLabel: chrome.reserveLabel,
+      ctaHref: chrome.reserveHref,
+      items: galleryItems,
+    },
+  };
+}
+
+const MENU_CATEGORY_META: {
+  key: Template2MenuCategoryKey;
+  title: string;
+  subtitle: string;
+}[] = [
+  {
+    key: "appetizers",
+    title: "Appetizers",
+    subtitle: "Small plates and starters to share at the table.",
+  },
+  {
+    key: "main-course",
+    title: "Main Course",
+    subtitle: "Oak charcoal grill, seafood from the coast, and sides.",
+  },
+  {
+    key: "desserts",
+    title: "Desserts",
+    subtitle: "Traditional Portuguese sweets and chocolate finishes.",
+  },
+  {
+    key: "drinks",
+    title: "Drinks",
+    subtitle: "House wines, cold draught beer, and fresh refreshments.",
+  },
+];
+
+function classifyMenuCategory(
+  kind: string,
+  groupName: string | undefined
+): Template2MenuCategoryKey {
+  if (kind === "DRINKS") return "drinks";
+  if (
+    kind === "DESSERTS" ||
+    (groupName && groupName.toLowerCase().includes("sweet"))
+  ) {
+    return "desserts";
+  }
+  if (kind === "STARTERS") return "appetizers";
+  return "main-course";
+}
+
+export async function getTemplate2MenuPageData(): Promise<Template2MenuPageData> {
+  const [chrome, restaurantData, menusData] = await Promise.all([
+    getTemplate2ChromeData(),
+    getUmarellaRestaurant(),
+    getUmarellaMenus(),
+  ]);
+
+  const drinksFallback =
+    restaurantData.images.find((i) => i.alt.toLowerCase().includes("drink"))
+      ?.url ?? restaurantData.coverUrl ?? "";
+  const dessertFallback =
+    restaurantData.images.find((i) => i.alt.toLowerCase().includes("dessert"))
+      ?.url ?? restaurantData.coverUrl ?? "";
+  const starterFallback =
+    restaurantData.images.find((i) =>
+      i.alt.toLowerCase().includes("appetiser")
+    )?.url ?? restaurantData.coverUrl ?? "";
+  const mainFallback =
+    restaurantData.images.find((i) => i.alt.toLowerCase().includes("special"))
+      ?.url ?? restaurantData.coverUrl ?? "";
+
+  const categoryFallbackImage: Record<Template2MenuCategoryKey, string> = {
+    appetizers: starterFallback,
+    "main-course": mainFallback,
+    desserts: dessertFallback,
+    drinks: drinksFallback,
+  };
+
+  const categoryFallbackDescription: Record<Template2MenuCategoryKey, string> = {
+    appetizers: "Prepared fresh to start your meal.",
+    "main-course": "Cooked to order over oak charcoal.",
+    desserts: "Baked and plated fresh each day.",
+    drinks: "Served chilled from the bar and cellar.",
+  };
+
+  const branches: Template2MenuBranch[] = restaurantData.branches.map(
+    (branch) => {
+      const branchItems = menusData.menus.filter(
+        (item) => item.branchId === branch.id
+      );
+
+      const grouped = new Map<
+        Template2MenuCategoryKey,
+        Template2MenuCardItem[]
+      >(MENU_CATEGORY_META.map((meta) => [meta.key, []]));
+
+      for (const item of branchItems) {
+        const key = classifyMenuCategory(item.kind, item.group?.name);
+        const activePrice = formatMoney(
+          item.offer
+            ? {
+                amountMinor: item.offer.salePriceMinor,
+                currency: item.price.currency,
+              }
+            : item.price
+        );
+        const originalPrice = item.offer ? formatMoney(item.price) : null;
+
+        const badge: Template2MenuCardItem["badge"] = item.soldOut
+          ? { label: "Sold out", tone: "soldOut" }
+          : item.offer
+            ? { label: item.offer.label ?? "Offer", tone: "offer" }
+            : item.spiceLevel >= 2
+              ? { label: "Hot", tone: "hot" }
+              : item.dietary.includes("vegan")
+                ? { label: "Vegan", tone: "vegan" }
+                : item.dietary.includes("vegetarian")
+                  ? { label: "Vegetarian", tone: "vegan" }
+                  : null;
+
+        const fallbackParts: string[] = [];
+        if (item.group?.name) fallbackParts.push(item.group.name);
+        if (item.options.length > 0) {
+          fallbackParts.push(
+            item.options.map((o) => `${o.name}: ${o.choices.map((c) => c.name).join(", ")}`).join(" · ")
+          );
+        }
+
+        grouped.get(key)?.push({
+          id: item.id,
+          name: item.name,
+          description:
+            item.description ??
+            (fallbackParts.join(" — ") || categoryFallbackDescription[key]),
+          price: activePrice,
+          originalPrice,
+          imageUrl:
+            item.imageUrl ??
+            item.group?.imageUrl ??
+            categoryFallbackImage[key],
+          soldOut: item.soldOut,
+          badge,
+          dietary: item.dietary.map(formatTagLabel),
+        });
+      }
+
+      const categories: Template2MenuCategorySection[] = MENU_CATEGORY_META
+        .map((meta) => ({
+          ...meta,
+          items: grouped.get(meta.key) ?? [],
+        }))
+        .filter((cat) => cat.items.length > 0);
+
+      return {
+        id: branch.id,
+        slug: branch.slug,
+        name: branch.name,
+        city: branch.address.city,
+        addressLine: `${branch.address.line1}, ${branch.address.postalCode} ${branch.address.city}`,
+        bookingEnabled: branch.booking.enabled,
+        categories,
+      };
+    }
+  );
+
+  return {
+    chrome,
+    title: "Menu",
+    subtitle: stripHtml(restaurantData.description),
+    branches,
   };
 }

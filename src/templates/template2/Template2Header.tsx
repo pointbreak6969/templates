@@ -39,50 +39,49 @@ export function Template2Header({ data }: Template2HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#ECEEF4]/80 bg-white/92 backdrop-blur-md">
-      <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-6 sm:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12">
+      <div className="relative mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-12">
         <Link
           href={data.homeHref}
-          className="group flex shrink-0 items-center justify-self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C332]"
+          className="group flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C332]"
         >
           <span className="text-xl font-bold tracking-tight text-[#231E41] transition-opacity group-hover:opacity-80">
             {data.brandName}
           </span>
         </Link>
 
-        {/* Desktop navigation */}
-        <NavigationMenu
-          viewport={false}
-          className="hidden justify-self-center lg:flex"
-        >
-          <NavigationMenuList className="gap-1">
-            {data.navItems.map((item) => {
-              const active = isActive(item.href);
+        {/* Centered desktop navigation */}
+        <div className="hidden lg:absolute lg:top-1/2 lg:left-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2">
+          <NavigationMenu viewport={false} className="flex-none">
+            <NavigationMenuList className="gap-1">
+              {data.navItems.map((item) => {
+                const active = isActive(item.href);
 
-              return (
-                <NavigationMenuItem key={item.id}>
-                  <NavigationMenuLink asChild>
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap transition-colors hover:bg-transparent hover:text-[#D49B00] focus:bg-transparent",
-                        active ? "font-semibold text-[#231E41]" : "text-[#231E41]"
-                      )}
-                    >
-                      {active && (
-                        <span
-                          aria-hidden="true"
-                          className="size-2 rounded-full bg-[#F5C332]"
-                        />
-                      )}
-                      <span>{item.label}</span>
-                    </Link>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              );
-            })}
-          </NavigationMenuList>
-        </NavigationMenu>
+                return (
+                  <NavigationMenuItem key={item.id}>
+                    <NavigationMenuLink asChild>
+                      <Link
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-transparent hover:text-[#D49B00] focus:bg-transparent",
+                          active ? "font-semibold text-[#231E41]" : "text-[#231E41]"
+                        )}
+                      >
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="size-2 rounded-full bg-[#F5C332]"
+                          />
+                        )}
+                        <span>{item.label}</span>
+                      </Link>
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                );
+              })}
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
 
         {/* Mobile navigation drawer */}
         <div className="lg:hidden">

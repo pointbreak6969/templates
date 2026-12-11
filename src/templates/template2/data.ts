@@ -4,11 +4,35 @@ export interface Template2NavItem {
   href: string;
 }
 
+export interface Template2FooterColumn {
+  title: string;
+  links: { label: string; href: string }[];
+}
+
+export interface Template2FooterData {
+  tagline: string;
+  hours: { label: string; value: string }[];
+  location: {
+    branchName: string;
+    addressLine1: string;
+    addressLine2: string | null;
+    cityLine: string;
+    phone: string | null;
+    email: string | null;
+  };
+  columns: Template2FooterColumn[];
+  socials: { label: string; href: string }[];
+  cuisines: string[];
+  copyright: string;
+}
+
 export interface Template2ChromeData {
   brandName: string;
   homeHref: string;
   reserveHref: string | null;
+  reserveLabel: string;
   navItems: Template2NavItem[];
+  footer: Template2FooterData;
 }
 
 export interface Template2HeroDish {
@@ -34,6 +58,87 @@ export interface Template2AboutData {
   signOff: string;
 }
 
+export interface Template2PopularDish {
+  id: string;
+  name: string;
+  description: string;
+  price: string;
+  imageUrl: string;
+  tag: {
+    label: string;
+    tone: "vegan" | "hot";
+  } | null;
+}
+
+export interface Template2PopularDishesData {
+  heading: string;
+  subtitle: string;
+  ctaLabel: string;
+  ctaHref: string;
+  items: Template2PopularDish[];
+}
+
+export interface Template2GalleryItem {
+  id: string;
+  src: string;
+  alt: string;
+  aspect: "portrait" | "landscape" | "square" | "tall";
+}
+
+export interface Template2GalleryData {
+  eyebrow: string;
+  heading: string;
+  subtitle: string;
+  ctaLabel: string;
+  ctaHref: string | null;
+  items: Template2GalleryItem[];
+}
+
+export type Template2MenuCategoryKey =
+  | "appetizers"
+  | "main-course"
+  | "desserts"
+  | "drinks";
+
+export interface Template2MenuCardItem {
+  id: string;
+  name: string;
+  description: string;
+  price: string;
+  originalPrice: string | null;
+  imageUrl: string;
+  soldOut: boolean;
+  badge: {
+    label: string;
+    tone: "hot" | "vegan" | "offer" | "soldOut";
+  } | null;
+  dietary: string[];
+}
+
+export interface Template2MenuCategorySection {
+  key: Template2MenuCategoryKey;
+  title: string;
+  subtitle: string;
+  items: Template2MenuCardItem[];
+}
+
+export interface Template2MenuBranch {
+  id: string;
+  slug: string;
+  name: string;
+  city: string;
+  addressLine: string;
+  bookingEnabled: boolean;
+  categories: Template2MenuCategorySection[];
+}
+
+export interface Template2MenuPageData {
+  chrome: Template2ChromeData;
+  title: string;
+  subtitle: string;
+  branches: Template2MenuBranch[];
+}
+
 export interface Template2HomeData {
   chrome: Template2ChromeData;
   eyebrow: string;
@@ -49,4 +154,6 @@ export interface Template2HomeData {
     bottom: string;
   };
   about: Template2AboutData;
+  popularDishes: Template2PopularDishesData;
+  gallery: Template2GalleryData;
 }
