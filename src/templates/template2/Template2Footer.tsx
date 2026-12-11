@@ -1,20 +1,22 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import type { DoormatFooterColumn, DoormatFooterLink } from "@/shared/umarella-helpers";
+import type {
+  DoormatFooterColumn,
+  DoormatFooterLink,
+} from "@/shared/umarella-helpers";
 import type { Template2ChromeData } from "./data";
 
 function FooterLinkItem({ item }: { item: DoormatFooterLink }) {
   const linkClass =
-    "inline-flex items-center gap-2 text-sm font-medium text-[#231E41] transition-colors duration-150 hover:text-[#D49B00] sm:text-[15px]";
+    "inline-flex items-center gap-2 text-base font-normal text-[#1f1b16] transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#b04320]";
 
   const content = (
     <>
       <span>{item.label}</span>
       {item.badge && (
-        <Badge className="h-5 rounded-full bg-[#F5C332] px-2.5 text-[11px] font-bold text-[#231E41]">
+        <span className="text-sm font-medium text-[#b04320]">
           {item.badge}
-        </Badge>
+        </span>
       )}
     </>
   );
@@ -43,11 +45,9 @@ function FooterColumnGroup({ columns }: { columns: DoormatFooterColumn[] }) {
   return (
     <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 md:grid-cols-4 lg:gap-x-12">
       {columns.map((column) => (
-        <div key={column.title} className="flex flex-col gap-4">
-          <h3 className="text-xs font-medium text-[#6F6F87]">
-            {column.title}
-          </h3>
-          <ul className="flex flex-col gap-3">
+        <div key={column.title} className="flex flex-col gap-3">
+          <h3 className="text-sm font-medium text-[#70675c]">{column.title}</h3>
+          <ul className="flex flex-col gap-2.5">
             {column.items.map((item) => (
               <li key={`${column.title}-${item.label}-${item.href}`}>
                 <FooterLinkItem item={item} />
@@ -70,17 +70,17 @@ export function Template2Footer({ data }: Template2FooterProps) {
   return (
     <footer
       id="footer"
-      className="w-full border-t border-[#ECEEF4] bg-white text-[#231E41]"
+      className="w-full border-t border-[#1f1b16]/8 bg-[#fdfbf7] text-[#1f1b16]"
     >
-      <div className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-12">
-        <nav aria-label="Footer navigation" className="flex flex-col gap-14">
+      <div className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-8 sm:py-20 lg:px-12">
+        <nav aria-label="Footer navigation" className="flex flex-col gap-12">
           <FooterColumnGroup columns={doormatFooter.topColumns} />
           <FooterColumnGroup columns={doormatFooter.bottomColumns} />
         </nav>
 
-        <Separator className="mt-16 bg-[#ECEEF4]" />
+        <Separator className="mt-14 bg-[#1f1b16]/8" />
 
-        <div className="flex flex-col gap-4 pt-6 text-xs text-[#6F6F87] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 pt-6 text-sm text-[#70675c] sm:flex-row sm:items-center sm:justify-between">
           <p>{doormatFooter.copyright}</p>
 
           <nav
@@ -94,7 +94,7 @@ export function Template2Footer({ data }: Template2FooterProps) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors duration-150 hover:text-[#231E41]"
+                  className="transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#1f1b16]"
                 >
                   {link.label}
                 </a>
@@ -102,7 +102,7 @@ export function Template2Footer({ data }: Template2FooterProps) {
                 <Link
                   key={`${link.label}-${link.href}`}
                   href={link.href}
-                  className="transition-colors duration-150 hover:text-[#231E41]"
+                  className="transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#1f1b16]"
                 >
                   {link.label}
                 </Link>

@@ -98,7 +98,7 @@ export function Template1MenuPage({
           </span>
           <h1
             style={{ fontFamily: "var(--font-template1-serif)" }}
-            className="mt-3 w-full text-center text-6xl leading-[0.98] font-medium tracking-[-0.02em] text-neutral-900 sm:text-8xl lg:text-9xl"
+            className="mt-3 w-full text-center text-5xl leading-[0.98] font-medium tracking-[-0.02em] text-neutral-900 sm:text-7xl lg:text-8xl"
           >
             Menu
           </h1>
@@ -134,11 +134,11 @@ export function Template1MenuPage({
           }}
           className="w-full"
         >
-          <div className="flex w-full justify-center border-b border-neutral-900/8">
+          <div className="flex w-full justify-center">
             <TabsList
               variant="line"
               aria-label="Restaurant branches"
-              className="flex h-auto w-full flex-wrap items-center justify-center gap-6 bg-transparent p-0 sm:gap-12"
+              className="flex h-auto w-full flex-wrap items-center justify-center gap-6 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:gap-12"
             >
               {restaurant.branches.map((branch) => (
                 <TabsTrigger
@@ -284,7 +284,7 @@ export function Template1MenuPage({
                           <h2
                             id={`section-${branch.id}-${section.id}`}
                             style={{ fontFamily: "var(--font-template1-serif)" }}
-                            className="text-3xl font-normal text-neutral-900 sm:text-4xl"
+                            className="text-4xl font-semibold text-neutral-900 sm:text-5xl"
                           >
                             {section.title}
                           </h2>

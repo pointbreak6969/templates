@@ -19,7 +19,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -95,7 +94,7 @@ export function Template2ContactPage({
   };
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-white text-[#231E41]">
+    <div className="flex min-h-screen w-full flex-col bg-[#f7f4ee] text-[#1f1b16]">
       <Template2Header data={chrome} />
 
       <Template2PageBanner
@@ -103,36 +102,36 @@ export function Template2ContactPage({
         homeHref={chrome.homeHref}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-10 sm:py-16 lg:px-12">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12">
         {/* Top split: Message form + Direct Contact */}
         <section
           aria-label="Send a message"
-          className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12"
+          className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12"
         >
           <div className="lg:col-span-7">
-            <Card className="rounded-none border border-[#ECEEF4] bg-white p-0 shadow-[0_12px_32px_rgba(35,30,65,0.05)] ring-0">
-              <CardHeader className="border-b border-[#ECEEF4] bg-[#F3F4F8] px-6 py-5">
-                <CardTitle className="text-xl font-extrabold text-[#231E41]">
-                  Send Us a Message
+            <Card className="gap-0 rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-0 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0">
+              <CardHeader className="border-b border-[#1f1b16]/8 bg-[#efe9df]/45 px-6 py-5">
+                <CardTitle className="text-xl font-medium text-[#1f1b16]">
+                  Send us a message
                 </CardTitle>
-                <CardDescription className="mt-1 text-sm text-[#6F6F87]">
+                <CardDescription className="mt-1 text-base text-[#5e554a]">
                   Questions about tables, private dining, or allergies? Write to
                   our team directly.
                 </CardDescription>
               </CardHeader>
 
-              <CardContent className="p-6 sm:p-8">
+              <CardContent className="p-6">
                 {sentMessage ? (
-                  <div className="flex flex-col gap-4 border border-[#ECEEF4] bg-[#F3F4F8] p-6">
+                  <div className="flex flex-col gap-4 rounded-[12px] border border-[#1f1b16]/8 bg-[#f7f4ee] p-5">
                     <div className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-[#78B833]" />
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 stroke-[1.5] text-[#236b43]" />
                       <div>
-                        <h2 className="text-lg font-extrabold text-[#231E41]">
-                          Message Sent
+                        <h2 className="text-lg font-medium text-[#1f1b16]">
+                          Message sent
                         </h2>
-                        <p className="mt-1 text-sm text-[#6F6F87]">
+                        <p className="mt-1 text-base text-[#5e554a]">
                           Thank you, {name}. Our team will reply to{" "}
-                          <span className="font-semibold text-[#231E41]">
+                          <span className="font-medium text-[#1f1b16]">
                             {email}
                           </span>{" "}
                           shortly.
@@ -146,9 +145,9 @@ export function Template2ContactPage({
                         setSentMessage(false);
                         setMessage("");
                       }}
-                      className="h-10 w-fit rounded-none border-[#E2E5EE] bg-white px-5 text-xs font-semibold text-[#231E41]"
+                      className="h-10 w-fit rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] px-4 text-sm font-medium text-[#1f1b16] shadow-none hover:bg-[#efe9df]"
                     >
-                      Send Another Message
+                      Send another message
                     </Button>
                   </div>
                 ) : (
@@ -156,7 +155,7 @@ export function Template2ContactPage({
                     <div className="flex flex-col gap-2">
                       <Label
                         htmlFor="contact-branch"
-                        className="text-xs font-bold tracking-wide text-[#231E41] uppercase"
+                        className="text-sm font-medium text-[#5e554a]"
                       >
                         Location
                       </Label>
@@ -166,11 +165,11 @@ export function Template2ContactPage({
                       >
                         <SelectTrigger
                           id="contact-branch"
-                          className="h-11 w-full rounded-none border-[#E2E5EE] bg-white text-sm text-[#231E41]"
+                          className="h-10 w-full rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none"
                         >
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent className="rounded-[12px] border border-[#1f1b16]/10 bg-[#fdfbf7] text-[#1f1b16] shadow-[0_8px_24px_rgba(31,27,22,0.08)]">
                           {visibleBranches.map((branch) => (
                             <SelectItem key={branch.id} value={branch.id}>
                               {branch.name}
@@ -184,9 +183,9 @@ export function Template2ContactPage({
                       <div className="flex flex-col gap-2">
                         <Label
                           htmlFor="contact-name"
-                          className="text-xs font-bold tracking-wide text-[#231E41] uppercase"
+                          className="text-sm font-medium text-[#5e554a]"
                         >
-                          Your Name
+                          Your name
                         </Label>
                         <Input
                           id="contact-name"
@@ -194,14 +193,14 @@ export function Template2ContactPage({
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Full name"
                           required
-                          className="h-11 rounded-none border-[#E2E5EE] bg-white text-sm text-[#231E41]"
+                          className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none md:text-base"
                         />
                       </div>
 
                       <div className="flex flex-col gap-2">
                         <Label
                           htmlFor="contact-email"
-                          className="text-xs font-bold tracking-wide text-[#231E41] uppercase"
+                          className="text-sm font-medium text-[#5e554a]"
                         >
                           Email
                         </Label>
@@ -210,9 +209,9 @@ export function Template2ContactPage({
                           type="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="you@example.com"
+                          placeholder="name@domain.com"
                           required
-                          className="h-11 rounded-none border-[#E2E5EE] bg-white text-sm text-[#231E41]"
+                          className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none md:text-base"
                         />
                       </div>
                     </div>
@@ -220,7 +219,7 @@ export function Template2ContactPage({
                     <div className="flex flex-col gap-2">
                       <Label
                         htmlFor="contact-message"
-                        className="text-xs font-bold tracking-wide text-[#231E41] uppercase"
+                        className="text-sm font-medium text-[#5e554a]"
                       >
                         Message
                       </Label>
@@ -228,19 +227,19 @@ export function Template2ContactPage({
                         id="contact-message"
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        placeholder="How can we help?"
+                        placeholder="How can we help"
                         rows={4}
                         required
-                        className="rounded-none border-[#E2E5EE] bg-white text-sm text-[#231E41]"
+                        className="rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none md:text-base"
                       />
                     </div>
 
                     <Button
                       type="submit"
-                      className="h-12 w-full rounded-none bg-[#F5C332] px-7 text-sm font-semibold text-[#231E41] shadow-none transition-colors hover:bg-[#e7b524] sm:w-fit"
+                      className="h-11 w-full rounded-[8px] bg-[#b04320] px-5 text-base font-medium text-[#fdfbf7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#973718] sm:w-fit"
                     >
-                      <Send className="mr-2 size-4 stroke-[2]" />
-                      <span>Send Message</span>
+                      <Send className="mr-2 size-4 stroke-[1.5]" />
+                      <span>Send message</span>
                     </Button>
                   </form>
                 )}
@@ -250,21 +249,21 @@ export function Template2ContactPage({
 
           {/* Direct channels */}
           <div className="flex flex-col gap-6 lg:col-span-5">
-            <Card className="rounded-none border border-[#ECEEF4] bg-white p-0 shadow-[0_12px_32px_rgba(35,30,65,0.04)] ring-0">
-              <CardHeader className="border-b border-[#ECEEF4] bg-[#F3F4F8] px-6 py-5">
-                <CardTitle className="text-lg font-extrabold text-[#231E41]">
-                  Get in Touch Directly
+            <Card className="gap-0 rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-0 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0">
+              <CardHeader className="border-b border-[#1f1b16]/8 bg-[#efe9df]/45 px-6 py-5">
+                <CardTitle className="text-xl font-medium text-[#1f1b16]">
+                  Get in touch directly
                 </CardTitle>
               </CardHeader>
-              <CardContent className="flex flex-col gap-5 p-6 text-sm">
+              <CardContent className="flex flex-col gap-5 p-6 text-base">
                 <div className="flex flex-col gap-3">
                   {mainBranch.phone && (
                     <a
                       href={`tel:${mainBranch.phone}`}
-                      className="inline-flex items-center gap-3 font-semibold text-[#231E41] tabular-nums hover:text-[#D49B00]"
+                      className="inline-flex items-center gap-3 font-medium text-[#1f1b16] tabular-nums transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#b04320]"
                     >
-                      <span className="flex size-10 items-center justify-center bg-[#F3F4F8]">
-                        <Phone className="size-4 text-[#231E41]" />
+                      <span className="flex size-9 items-center justify-center rounded-[8px] bg-[#efe9df]">
+                        <Phone className="size-4 stroke-[1.5] text-[#5e554a]" />
                       </span>
                       <span>{mainBranch.phone}</span>
                     </a>
@@ -272,29 +271,29 @@ export function Template2ContactPage({
                   {mainBranch.email && (
                     <a
                       href={`mailto:${mainBranch.email}`}
-                      className="inline-flex items-center gap-3 font-semibold text-[#231E41] hover:text-[#D49B00]"
+                      className="inline-flex items-center gap-3 font-medium text-[#1f1b16] transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#b04320]"
                     >
-                      <span className="flex size-10 items-center justify-center bg-[#F3F4F8]">
-                        <Mail className="size-4 text-[#231E41]" />
+                      <span className="flex size-9 items-center justify-center rounded-[8px] bg-[#efe9df]">
+                        <Mail className="size-4 stroke-[1.5] text-[#5e554a]" />
                       </span>
                       <span>{mainBranch.email}</span>
                     </a>
                   )}
                 </div>
 
-                <Separator className="bg-[#ECEEF4]" />
+                <Separator className="bg-[#1f1b16]/8" />
 
                 <div className="flex flex-wrap gap-3">
                   {chrome.reserveHref && (
                     <Button
                       asChild
-                      className="h-11 rounded-none bg-[#F5C332] px-5 text-sm font-semibold text-[#231E41] shadow-none hover:bg-[#e7b524]"
+                      className="h-10 rounded-[8px] bg-[#1f1b16] px-4 text-base font-medium text-[#fdfbf7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#342d25]"
                     >
                       <Link
                         href={chrome.reserveHref}
                         className="inline-flex items-center gap-2"
                       >
-                        <Calendar className="size-4 stroke-[2]" />
+                        <Calendar className="size-4 stroke-[1.5]" />
                         <span>{chrome.reserveLabel}</span>
                       </Link>
                     </Button>
@@ -303,7 +302,7 @@ export function Template2ContactPage({
                     <Button
                       asChild
                       variant="outline"
-                      className="h-11 rounded-none border-[#E2E5EE] bg-white px-5 text-sm font-semibold text-[#231E41] shadow-none hover:border-[#231E41] hover:bg-[#F3F4F8]"
+                      className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] px-4 text-base font-medium text-[#1f1b16] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#efe9df]"
                     >
                       <a
                         href={whatsappUrl}
@@ -311,7 +310,7 @@ export function Template2ContactPage({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2"
                       >
-                        <MessageCircle className="size-4 stroke-[2]" />
+                        <MessageCircle className="size-4 stroke-[1.5] text-[#5e554a]" />
                         <span>WhatsApp</span>
                       </a>
                     </Button>
@@ -325,28 +324,22 @@ export function Template2ContactPage({
         {/* Locations & Opening Hours */}
         <section
           aria-labelledby="contact-locations-heading"
-          className="mt-20 flex flex-col gap-8"
+          className="mt-20 flex flex-col gap-6"
         >
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-6 w-1.5 bg-[#F5C332]" />
-                <h2
-                  id="contact-locations-heading"
-                  className="text-2xl font-extrabold tracking-tight text-[#231E41] sm:text-3xl"
-                >
-                  Locations & Opening Hours
-                </h2>
-              </div>
-              <Badge
-                variant="secondary"
-                className="rounded-none bg-[#F3F4F8] px-3 py-1 text-xs font-semibold text-[#231E41] tabular-nums"
+            <div className="flex items-baseline justify-between gap-4">
+              <h2
+                id="contact-locations-heading"
+                className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#1f1b16]"
               >
+                Locations & opening hours
+              </h2>
+              <span className="text-sm text-[#70675c] tabular-nums">
                 {visibleBranches.length}{" "}
                 {visibleBranches.length === 1 ? "location" : "locations"}
-              </Badge>
+              </span>
             </div>
-            <Separator className="mt-2 bg-[#ECEEF4]" />
+            <Separator className="mt-2 bg-[#1f1b16]/8" />
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -359,21 +352,25 @@ export function Template2ContactPage({
               return (
                 <Card
                   key={branch.id}
-                  className="group flex flex-col gap-0 rounded-none border border-[#ECEEF4] bg-white p-0 shadow-[0_12px_32px_rgba(35,30,65,0.04)] ring-0 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-[#F5C332] hover:shadow-[0_18px_40px_rgba(35,30,65,0.1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="flex flex-col gap-0 rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-0 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0 transition-colors duration-150 ease-[var(--t2-ease)] hover:border-[#1f1b16]/16"
                 >
-                  <CardHeader className="border-b border-[#ECEEF4] bg-[#F3F4F8] px-6 py-5">
+                  <CardHeader className="border-b border-[#1f1b16]/8 bg-[#efe9df]/45 px-6 py-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <CardTitle className="text-lg font-extrabold text-[#231E41]">
+                      <CardTitle className="text-lg font-medium text-[#1f1b16]">
                         {branch.name}
                       </CardTitle>
                       {branch.isDefault && (
-                        <Badge className="rounded-none bg-[#F5C332] px-2.5 py-0.5 text-xs font-bold text-[#231E41]">
-                          Main branch
-                        </Badge>
+                        <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#b04320]">
+                          <span
+                            aria-hidden="true"
+                            className="size-1.5 rounded-full bg-[#b04320]"
+                          />
+                          <span>Main branch</span>
+                        </span>
                       )}
                     </div>
-                    <CardDescription className="mt-2 flex items-start gap-2 text-sm text-[#6F6F87]">
-                      <MapPin className="mt-0.5 size-4 shrink-0 text-[#D49B00]" />
+                    <CardDescription className="mt-2 flex items-start gap-2 text-base text-[#5e554a]">
+                      <MapPin className="mt-1 size-4 shrink-0 stroke-[1.5] text-[#70675c]" />
                       <span>
                         {branch.address.line1}
                         {branch.address.line2
@@ -385,24 +382,24 @@ export function Template2ContactPage({
                     </CardDescription>
                   </CardHeader>
 
-                  <CardContent className="flex flex-1 flex-col gap-5 p-6 text-sm">
+                  <CardContent className="flex flex-1 flex-col gap-5 p-6 text-base">
                     {(branch.phone || branch.email) && (
-                      <div className="flex flex-col gap-2 text-xs text-[#6F6F87]">
+                      <div className="flex flex-col gap-2 text-sm text-[#5e554a]">
                         {branch.phone && (
                           <a
                             href={`tel:${branch.phone}`}
-                            className="inline-flex w-fit items-center gap-2 font-semibold text-[#231E41] tabular-nums hover:text-[#D49B00]"
+                            className="inline-flex w-fit items-center gap-2 font-medium text-[#1f1b16] tabular-nums hover:text-[#b04320]"
                           >
-                            <Phone className="size-3.5 text-[#D49B00]" />
+                            <Phone className="size-4 stroke-[1.5] text-[#70675c]" />
                             <span>{branch.phone}</span>
                           </a>
                         )}
                         {branch.email && (
                           <a
                             href={`mailto:${branch.email}`}
-                            className="inline-flex w-fit items-center gap-2 hover:text-[#231E41] hover:underline"
+                            className="inline-flex w-fit items-center gap-2 hover:text-[#1f1b16] hover:underline"
                           >
-                            <Mail className="size-3.5 text-[#D49B00]" />
+                            <Mail className="size-4 stroke-[1.5] text-[#70675c]" />
                             <span>{branch.email}</span>
                           </a>
                         )}
@@ -410,19 +407,19 @@ export function Template2ContactPage({
                     )}
 
                     <div className="flex flex-col gap-2">
-                      <h3 className="text-xs font-bold tracking-wide text-[#231E41] uppercase">
-                        Opening Hours
+                      <h3 className="text-sm font-medium text-[#70675c]">
+                        Opening hours
                       </h3>
-                      <dl className="flex flex-col gap-2 text-xs">
+                      <dl className="flex flex-col gap-1.5 text-sm">
                         {hours.map((entry) => (
                           <div
                             key={entry.label}
-                            className="flex items-center justify-between gap-2 bg-[#F3F4F8] px-3 py-2"
+                            className="flex items-center justify-between gap-2 rounded-[6px] bg-[#f7f4ee] px-3 py-2"
                           >
-                            <dt className="font-semibold text-[#231E41]">
+                            <dt className="font-medium text-[#1f1b16]">
                               {entry.label}
                             </dt>
-                            <dd className="text-[#6F6F87] tabular-nums">
+                            <dd className="text-[#5e554a] tabular-nums">
                               {entry.value}
                             </dd>
                           </div>
@@ -431,8 +428,8 @@ export function Template2ContactPage({
                     </div>
 
                     {branch.hours.special.length > 0 && (
-                      <div className="flex flex-col gap-1.5 border border-[#ECEEF4] bg-[#F3F4F8]/50 p-3 text-xs text-[#6F6F87]">
-                        <span className="font-bold text-[#231E41]">
+                      <div className="flex flex-col gap-1.5 rounded-[8px] border border-[#1f1b16]/8 bg-[#f7f4ee] p-3 text-sm text-[#5e554a]">
+                        <span className="font-medium text-[#1f1b16]">
                           Special hours
                         </span>
                         {branch.hours.special.map((special) => (
@@ -440,7 +437,7 @@ export function Template2ContactPage({
                             key={`${special.startDate}-${special.endDate}`}
                             className="tabular-nums"
                           >
-                            <span className="font-semibold text-[#231E41]">
+                            <span className="font-medium text-[#1f1b16]">
                               {special.startDate === special.endDate
                                 ? special.startDate
                                 : `${special.startDate} – ${special.endDate}`}
@@ -457,30 +454,24 @@ export function Template2ContactPage({
                       </div>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-2 border-t border-[#ECEEF4] pt-3 text-xs text-[#6F6F87]">
+                    <div className="flex flex-wrap items-center gap-2 border-t border-[#1f1b16]/8 pt-3 text-sm text-[#5e554a]">
                       {branch.booking.enabled ? (
                         <>
-                          <span className="inline-flex items-center gap-1.5 font-medium text-[#231E41] tabular-nums">
-                            <Users className="size-3.5 text-[#D49B00]" />
+                          <span className="inline-flex items-center gap-1.5 font-medium text-[#1f1b16] tabular-nums">
+                            <Users className="size-4 stroke-[1.5] text-[#70675c]" />
                             {branch.booking.minPartySize ?? 1}–
                             {branch.booking.maxPartySize ?? 10} guests
                           </span>
                           {branch.booking.waitlist && (
-                            <Badge
-                              variant="outline"
-                              className="rounded-none border-[#E2E5EE] text-xs"
-                            >
+                            <span className="rounded-[4px] border border-[#1f1b16]/10 bg-[#f7f4ee] px-2 py-0.5 text-sm text-[#5e554a]">
                               Waitlist available
-                            </Badge>
+                            </span>
                           )}
                         </>
                       ) : (
-                        <Badge
-                          variant="outline"
-                          className="rounded-none border-[#E2E5EE] text-xs"
-                        >
+                        <span className="rounded-[4px] border border-[#1f1b16]/10 bg-[#f7f4ee] px-2 py-0.5 text-sm text-[#5e554a]">
                           Walk-in only
-                        </Badge>
+                        </span>
                       )}
                     </div>
 
@@ -490,15 +481,16 @@ export function Template2ContactPage({
                           asChild
                           variant="outline"
                           size="sm"
-                          className="h-9 rounded-none border-[#E2E5EE] bg-white px-4 text-xs font-semibold text-[#231E41] shadow-none hover:border-[#231E41] hover:bg-[#F3F4F8]"
+                          className="h-9 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] px-3.5 text-sm font-medium text-[#1f1b16] shadow-none hover:bg-[#efe9df]"
                         >
                           <a
                             href={mapsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5"
                           >
                             <span>Open in Maps</span>
-                            <ExternalLink className="ml-2 size-3.5" />
+                            <ExternalLink className="size-3.5 stroke-[1.5] text-[#70675c]" />
                           </a>
                         </Button>
                       )}
@@ -506,7 +498,7 @@ export function Template2ContactPage({
                         <Button
                           asChild
                           size="sm"
-                          className="h-9 rounded-none bg-[#F5C332] px-4 text-xs font-semibold text-[#231E41] shadow-none hover:bg-[#e7b524]"
+                          className="h-9 rounded-[8px] bg-[#b04320] px-4 text-sm font-medium text-[#fdfbf7] shadow-none hover:bg-[#973718]"
                         >
                           <Link
                             href={`${chrome.homeHref}/reserve?branch=${branch.slug}`}
@@ -529,23 +521,20 @@ export function Template2ContactPage({
             aria-labelledby="contact-map-heading"
             className="mt-20 flex flex-col gap-6"
           >
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-6 w-1.5 bg-[#F5C332]" />
-              <h2
-                id="contact-map-heading"
-                className="text-2xl font-extrabold tracking-tight text-[#231E41] sm:text-3xl"
-              >
-                Find Us
-              </h2>
-            </div>
+            <h2
+              id="contact-map-heading"
+              className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#1f1b16]"
+            >
+              Find us
+            </h2>
 
             <Tabs defaultValue={mappable[0].id} className="w-full">
-              <TabsList className="h-auto flex-wrap gap-2 rounded-none bg-[#F3F4F8] p-1.5">
+              <TabsList className="h-auto flex-wrap gap-1 rounded-[8px] border border-[#1f1b16]/8 bg-[#efe9df] p-1 group-data-horizontal/tabs:h-auto">
                 {mappable.map((branch) => (
                   <TabsTrigger
                     key={branch.id}
                     value={branch.id}
-                    className="rounded-none px-4 py-2 text-sm font-semibold text-[#6F6F87] data-active:bg-[#F5C332] data-active:text-[#231E41] data-active:shadow-none"
+                    className="h-10 rounded-[6px] px-4 text-base font-medium text-[#5e554a] transition-colors duration-150 ease-[var(--t2-ease)] data-active:bg-[#fdfbf7] data-active:text-[#1f1b16] data-active:shadow-[0_1px_2px_rgba(31,27,22,0.06)]"
                   >
                     {branch.name}
                   </TabsTrigger>
@@ -560,20 +549,22 @@ export function Template2ContactPage({
 
                 return (
                   <TabsContent key={branch.id} value={branch.id} className="mt-6">
-                    <div className="overflow-hidden border border-[#ECEEF4] bg-[#F3F4F8]">
-                      <iframe
-                        src={embedUrl}
-                        title={`Google Map for ${branch.name}`}
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        allowFullScreen
-                        className="block aspect-[16/9] min-h-[320px] w-full border-0"
-                      />
+                    <div className="rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.04)]">
+                      <div className="overflow-hidden rounded-[8px] bg-[#efe9df]">
+                        <iframe
+                          src={embedUrl}
+                          title={`Google Map for ${branch.name}`}
+                          loading="lazy"
+                          referrerPolicy="no-referrer-when-downgrade"
+                          allowFullScreen
+                          className="block aspect-[16/9] min-h-[320px] w-full border-0"
+                        />
+                      </div>
                     </div>
 
                     <div className="mt-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-                      <p className="inline-flex items-center gap-2 text-sm text-[#6F6F87]">
-                        <MapPin className="size-4 shrink-0 text-[#D49B00]" />
+                      <p className="inline-flex items-center gap-2 text-base text-[#5e554a]">
+                        <MapPin className="size-4 shrink-0 stroke-[1.5] text-[#70675c]" />
                         <span>
                           {branch.name} · {branch.address.line1}
                           {branch.address.line2
@@ -588,15 +579,16 @@ export function Template2ContactPage({
                           asChild
                           variant="outline"
                           size="sm"
-                          className="h-9 rounded-none border-[#E2E5EE] bg-white px-4 text-xs font-semibold text-[#231E41] shadow-none hover:border-[#231E41] hover:bg-[#F3F4F8]"
+                          className="h-9 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] px-3.5 text-sm font-medium text-[#1f1b16] shadow-none hover:bg-[#efe9df]"
                         >
                           <a
                             href={googleMapsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5"
                           >
                             <span>Open in Google Maps</span>
-                            <ExternalLink className="ml-2 size-3.5" />
+                            <ExternalLink className="size-3.5 stroke-[1.5] text-[#70675c]" />
                           </a>
                         </Button>
                       )}
@@ -614,31 +606,28 @@ export function Template2ContactPage({
             aria-labelledby="contact-faq-heading"
             className="mt-20 flex flex-col gap-6"
           >
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-6 w-1.5 bg-[#F5C332]" />
-              <h2
-                id="contact-faq-heading"
-                className="text-2xl font-extrabold tracking-tight text-[#231E41] sm:text-3xl"
-              >
-                {faq.title}
-              </h2>
-            </div>
+            <h2
+              id="contact-faq-heading"
+              className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#1f1b16]"
+            >
+              {faq.title}
+            </h2>
 
             <Accordion
               type="single"
               collapsible
-              className="w-full border border-[#ECEEF4] bg-white px-6"
+              className="w-full rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] px-6 shadow-[0_1px_2px_rgba(31,27,22,0.04)]"
             >
               {faq.items.map((item, idx) => (
                 <AccordionItem
                   key={idx}
                   value={`faq-${idx}`}
-                  className="border-[#ECEEF4]"
+                  className="border-[#1f1b16]/8"
                 >
-                  <AccordionTrigger className="py-5 text-left text-base font-bold text-[#231E41] hover:no-underline">
+                  <AccordionTrigger className="py-5 text-left text-lg font-medium text-[#1f1b16] hover:no-underline">
                     {item.question}
                   </AccordionTrigger>
-                  <AccordionContent className="pb-5 text-sm leading-relaxed text-[#6F6F87]">
+                  <AccordionContent className="pb-5 text-base leading-[1.6] text-[#5e554a]">
                     {item.answer}
                   </AccordionContent>
                 </AccordionItem>

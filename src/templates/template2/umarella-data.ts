@@ -384,7 +384,7 @@ export async function getTemplate2HomeData(): Promise<Template2HomeData> {
       id: item.id,
       name: item.name,
       description:
-        item.description ?? "Prepared fresh daily over oak charcoal.",
+        item.description ?? "Prepared fresh daily over oak charcoal",
       price: activePrice,
       imageUrl: item.imageUrl ?? "",
       tag,
@@ -411,14 +411,27 @@ export async function getTemplate2HomeData(): Promise<Template2HomeData> {
     aspect: aspectPattern[index % aspectPattern.length],
   }));
 
+  const heroImageUrl =
+    heroSection?.content.imageUrl ??
+    restaurantData.coverUrl ??
+    pickedDishes[0]?.imageUrl ??
+    "";
+  const heroImageAlt =
+    restaurantData.images.find((img) => img.url === heroImageUrl)?.alt ??
+    `${restaurantData.name} dining room`;
+
   return {
     chrome,
-    eyebrow: `${mainBranch.address.city} · Oak charcoal grill`,
+    eyebrow: `${mainBranch.address.line1}, ${mainBranch.address.city} · Open since 2009`,
     headline:
       pick(heroSection?.content.title, lang, lang) ?? restaurantData.name,
     subtitle: heroSubtitle,
+    heroImage: {
+      src: heroImageUrl,
+      alt: heroImageAlt,
+    },
     primaryCta: {
-      label: pick(heroSection?.content.buttonLabel, lang, lang) ?? "Our menu",
+      label: pick(heroSection?.content.buttonLabel, lang, lang) ?? "See the menu",
       href: resolveTemplate2Href(heroSection?.content.buttonHref ?? "/menu"),
     },
     dishes: pickedDishes,
@@ -441,25 +454,25 @@ export async function getTemplate2HomeData(): Promise<Template2HomeData> {
       },
       experience: {
         value: yearsStat?.value ?? "17",
-        label: "Years\nExperience",
+        label: "Years open",
       },
-      signOff: `${restaurantData.name} · Since 2009`,
+      signOff: `${restaurantData.name}, since 2009`,
     },
     popularDishes: {
       heading:
-        pick(menuSection?.content.title, lang, lang) ?? "Most popular dishes",
+        pick(menuSection?.content.title, lang, lang) ?? "From the grill",
       subtitle:
         pick(menuSection?.content.subtitle, lang, lang) ??
-        "Meat, fish and vegetables cooked over oak charcoal.",
+        "Meat, fish and vegetables cooked over oak charcoal",
       ctaLabel: "Full menu",
       ctaHref: resolveTemplate2Href("/menu"),
       items: popularItems,
     },
     gallery: {
-      eyebrow: `${mainBranch.address.city} · Gallery`,
+      eyebrow: `${mainBranch.address.city} dining room`,
       heading: pick(gallerySection?.content.title, lang, lang) ?? "A look around",
       subtitle:
-        "Inside the dining room, the counter by the grill, and evenings upstairs.",
+        "Inside the dining room, the counter by the grill, and evenings upstairs",
       ctaLabel: chrome.reserveLabel,
       ctaHref: chrome.reserveHref,
       items: galleryItems,
@@ -475,22 +488,22 @@ const MENU_CATEGORY_META: {
   {
     key: "appetizers",
     title: "Appetizers",
-    subtitle: "Small plates and starters to share at the table.",
+    subtitle: "Small plates and starters to share at the table",
   },
   {
     key: "main-course",
-    title: "Main Course",
-    subtitle: "Oak charcoal grill, seafood from the coast, and sides.",
+    title: "Main course",
+    subtitle: "Oak charcoal grill, seafood from the coast, and sides",
   },
   {
     key: "desserts",
     title: "Desserts",
-    subtitle: "Traditional Portuguese sweets and chocolate finishes.",
+    subtitle: "Traditional Portuguese sweets and chocolate finishes",
   },
   {
     key: "drinks",
     title: "Drinks",
-    subtitle: "House wines, cold draught beer, and fresh refreshments.",
+    subtitle: "House wines, cold draught beer, and fresh refreshments",
   },
 ];
 
@@ -833,7 +846,7 @@ export async function getTemplate2AboutPageData(): Promise<Template2AboutPageDat
     },
     experience: {
       value: yearsStat?.value ?? "17",
-      label: "Years\nExperience",
+      label: "Years open",
     },
     features:
       featureItems.length > 0
@@ -896,10 +909,10 @@ export async function getTemplate2MenuPageData(): Promise<Template2MenuPageData>
   };
 
   const categoryFallbackDescription: Record<Template2MenuCategoryKey, string> = {
-    appetizers: "Prepared fresh to start your meal.",
-    "main-course": "Cooked to order over oak charcoal.",
-    desserts: "Baked and plated fresh each day.",
-    drinks: "Served chilled from the bar and cellar.",
+    appetizers: "Prepared fresh to start your meal",
+    "main-course": "Cooked to order over oak charcoal",
+    desserts: "Baked and plated fresh each day",
+    drinks: "Served chilled from the bar and cellar",
   };
 
   const branches: Template2MenuBranch[] = restaurantData.branches.map(

@@ -1,0 +1,66 @@
+/* Warm limestone & terracotta-ember design tokens for Template 2 (Casa Demo) */
+
+.template2-root {
+  --t2-bg: #f7f4ee;
+  --t2-surface: #fdfbf7;
+  --t2-raised: #efe9df;
+  --t2-border: rgba(31, 27, 22, 0.08);
+  --t2-border-strong: rgba(31, 27, 22, 0.16);
+  --t2-ink: #1f1b16;
+  --t2-ink-secondary: #5e554a;
+  --t2-ink-muted: #70675c;
+  --t2-accent: #b04320;
+  --t2-accent-hover: #973718;
+  --t2-accent-soft: rgba(176, 67, 32, 0.09);
+  --t2-positive: #236b43;
+  --t2-negative: #dc2626;
+  --t2-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Override shadcn semantic tokens inside Template 2 */
+  --background: #f7f4ee;
+  --foreground: #1f1b16;
+  --card: #fdfbf7;
+  --card-foreground: #1f1b16;
+  --popover: #fdfbf7;
+  --popover-foreground: #1f1b16;
+  --primary: #1f1b16;
+  --primary-foreground: #fdfbf7;
+  --secondary: #efe9df;
+  --secondary-foreground: #1f1b16;
+  --muted: #efe9df;
+  --muted-foreground: #70675c;
+  --accent: #efe9df;
+  --accent-foreground: #1f1b16;
+  --destructive: #dc2626;
+  --border: rgba(31, 27, 22, 0.1);
+  --input: rgba(31, 27, 22, 0.14);
+  --ring: rgba(176, 67, 32, 0.35);
+  --radius: 0.5rem;
+}
+
+.template2-display {
+  font-family: var(--font-template2-display), Georgia, serif;
+}
+
+@keyframes t2-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.t2-enter {
+  animation: t2-enter 380ms var(--t2-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t2-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

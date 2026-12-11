@@ -212,6 +212,10 @@ export interface Template2HomeData {
   eyebrow: string;
   headline: string;
   subtitle: string;
+  heroImage: {
+    src: string;
+    alt: string;
+  };
   primaryCta: {
     label: string;
     href: string;

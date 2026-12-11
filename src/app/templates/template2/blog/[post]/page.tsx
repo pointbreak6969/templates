@@ -31,7 +31,7 @@ export default function Template2PostRoute({
   params,
 }: PageProps<"/templates/template2/blog/[post]">) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#f7f4ee]" />}>
       <PostContent params={params} />
     </Suspense>
   );

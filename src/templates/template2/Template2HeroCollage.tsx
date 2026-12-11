@@ -1,96 +1,97 @@
-import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+import { Card } from "@/components/ui/card";
 import type { Template2HeroDish } from "./data";
 
 interface Template2HeroCollageProps {
+  heroImage?: {
+    src: string;
+    alt: string;
+  };
   dishes: Template2HeroDish[];
-  callouts: {
+  callouts?: {
     top: string;
     bottom: string;
   };
 }
 
 /**
- * Overlapping 3-plate circular dish collage with floating dish label callouts.
+ * Framed dining-room photograph paired with a grounded menu preview card
+ * listing today's featured dishes from the grill.
  */
 export function Template2HeroCollage({
+  heroImage,
   dishes,
-  callouts,
 }: Template2HeroCollageProps) {
-  const plateLeft = dishes[0];
-  const plateTopRight = dishes[1] ?? dishes[0];
-  const plateBottomRight = dishes[2] ?? dishes[0];
+  const leadImage = heroImage?.src
+    ? heroImage
+    : dishes[0]
+      ? { src: dishes[0].imageUrl, alt: dishes[0].alt }
+      : null;
+
+  const previewDishes = dishes.slice(0, 3);
 
   return (
-    <div className="relative mx-auto h-[430px] w-full max-w-[540px] select-none sm:h-[520px] lg:h-[560px]">
-      {/* Plate 2 (Top Right) — dark ceramic rim */}
-      {plateTopRight && (
-        <div className="absolute top-0 right-2 z-10 size-48 rounded-full bg-[#23252C] p-2.5 shadow-[0_24px_48px_rgba(35,30,65,0.16)] transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none sm:right-4 sm:size-60 lg:size-[250px]">
-          <div className="size-full overflow-hidden rounded-full bg-neutral-100">
+    <div className="flex flex-col gap-4">
+      {leadImage && (
+        <div className="rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_8px_24px_rgba(31,27,22,0.06)]">
+          <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#efe9df]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={plateTopRight.imageUrl}
-              alt={plateTopRight.alt}
-              className="size-full object-cover"
+              src={leadImage.src}
+              alt={leadImage.alt}
+              className="block size-full object-cover"
             />
           </div>
         </div>
       )}
 
-      {/* Plate 1 (Middle Left) — dark ceramic rim */}
-      {plateLeft && (
-        <div className="absolute top-[105px] left-2 z-20 size-44 rounded-full bg-[#2B2D35] p-2.5 shadow-[0_24px_48px_rgba(35,30,65,0.18)] transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none sm:top-[120px] sm:left-4 sm:size-56 lg:size-[236px]">
-          <div className="size-full overflow-hidden rounded-full bg-neutral-100">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={plateLeft.imageUrl}
-              alt={plateLeft.alt}
-              className="size-full object-cover"
-            />
+      {previewDishes.length > 0 && (
+        <Card className="gap-0 rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-4 shadow-[0_1px_2px_rgba(31,27,22,0.05)] ring-0">
+          <div className="flex items-center justify-between border-b border-[#1f1b16]/8 pb-3">
+            <div className="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-[#b04320]"
+              />
+              <span className="text-sm font-medium text-[#5e554a]">
+                Tonight from the grill
+              </span>
+            </div>
+            <Link
+              href="/templates/template2/menu"
+              className="text-sm font-medium text-[#b04320] transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#973718]"
+            >
+              See all dishes
+            </Link>
           </div>
-        </div>
-      )}
 
-      {/* Plate 3 (Bottom Right) — soft mint ceramic rim */}
-      {plateBottomRight && (
-        <div className="absolute right-6 bottom-2 z-10 size-48 rounded-full bg-[#BCE4DA] p-2.5 shadow-[0_24px_48px_rgba(35,30,65,0.14)] transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none sm:right-10 sm:bottom-2 sm:size-60 lg:size-[248px]">
-          <div className="size-full overflow-hidden rounded-full bg-neutral-100">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={plateBottomRight.imageUrl}
-              alt={plateBottomRight.alt}
-              className="size-full object-cover"
-            />
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {previewDishes.map((dish) => (
+              <div
+                key={dish.id}
+                className="flex items-center gap-3 rounded-[8px] bg-[#f7f4ee] p-2"
+              >
+                <div className="size-12 shrink-0 overflow-hidden rounded-[4px] bg-[#efe9df]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={dish.imageUrl}
+                    alt={dish.alt}
+                    className="block size-full object-cover"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-base font-medium text-[#1f1b16]">
+                    {dish.name}
+                  </p>
+                  <p className="mt-0.5 text-sm text-[#70675c] tabular-nums">
+                    {dish.price}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
+        </Card>
       )}
-
-      {/* Top floating dish label */}
-      <div className="absolute top-[52px] right-[105px] z-30 sm:top-[64px] sm:right-[150px]">
-        <Badge
-          variant="secondary"
-          className="relative h-auto rounded-xl border border-[#ECEEF4] bg-white px-4 py-2.5 text-xs font-semibold text-[#231E41] shadow-[0_12px_32px_rgba(35,30,65,0.12)] sm:text-sm"
-        >
-          {callouts.top}
-        </Badge>
-        <span
-          aria-hidden="true"
-          className="absolute -bottom-1.5 right-6 size-3 rotate-45 border-r border-b border-[#ECEEF4] bg-white"
-        />
-      </div>
-
-      {/* Bottom floating dish label */}
-      <div className="absolute bottom-[136px] left-[24%] z-30 sm:bottom-[160px] sm:left-[26%]">
-        <Badge
-          variant="secondary"
-          className="relative h-auto rounded-xl border border-[#ECEEF4] bg-white px-4 py-2.5 text-xs font-semibold text-[#231E41] shadow-[0_12px_32px_rgba(35,30,65,0.12)] sm:text-sm"
-        >
-          {callouts.bottom}
-        </Badge>
-        <span
-          aria-hidden="true"
-          className="absolute -bottom-1.5 right-6 size-3 rotate-45 border-r border-b border-[#ECEEF4] bg-white"
-        />
-      </div>
     </div>
   );
 }

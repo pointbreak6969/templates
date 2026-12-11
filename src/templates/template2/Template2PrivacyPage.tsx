@@ -24,28 +24,28 @@ export function Template2PrivacyPage({
   const cleanHtml = sanitizeRichHtml(contentHtml);
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-white text-[#231E41]">
+    <div className="flex min-h-screen w-full flex-col bg-[#f7f4ee] text-[#1f1b16]">
       <Template2Header data={chrome} />
 
       <Template2PageBanner title={title} homeHref={chrome.homeHref} />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:px-10 sm:py-16">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:px-8 sm:py-16">
         <Button
           asChild
           variant="outline"
-          className="h-10 rounded-none border-[#E2E5EE] bg-white px-4 text-xs font-semibold text-[#231E41] shadow-none hover:border-[#231E41] hover:bg-[#F3F4F8]"
+          className="h-10 rounded-[8px] border-[#1f1b16]/12 bg-[#fdfbf7] px-4 text-sm font-medium text-[#1f1b16] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#efe9df]"
         >
           <Link href={chrome.homeHref} className="inline-flex items-center gap-2">
-            <ArrowLeft className="size-3.5" />
-            <span>Back to Home</span>
+            <ArrowLeft className="size-4 stroke-[1.5] text-[#5e554a]" />
+            <span>Back to home</span>
           </Link>
         </Button>
 
-        <Card className="mt-8 rounded-none border border-[#ECEEF4] bg-white p-6 shadow-[0_12px_32px_rgba(35,30,65,0.04)] ring-0 sm:p-8">
+        <Card className="mt-8 rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-6 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0 sm:p-8">
           <CardContent className="flex flex-col gap-4 p-0">
-            <p className="text-base font-semibold text-[#231E41]">{excerpt}</p>
+            <p className="text-lg font-medium text-[#1f1b16]">{excerpt}</p>
             <div
-              className="flex flex-col gap-3 text-[15px] leading-relaxed text-[#6F6F87] [&_h2]:mt-3 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-[#231E41]"
+              className="flex flex-col gap-3 text-base leading-[1.65] text-[#5e554a] sm:text-lg [&_h2]:mt-3 [&_h2]:text-xl [&_h2]:font-medium [&_h2]:text-[#1f1b16]"
               dangerouslySetInnerHTML={{ __html: cleanHtml }}
             />
           </CardContent>

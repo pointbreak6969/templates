@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -44,7 +43,7 @@ export function Template2BlogPage({
   );
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-white text-[#231E41]">
+    <div className="flex min-h-screen w-full flex-col bg-[#f7f4ee] text-[#1f1b16]">
       <Template2Header data={chrome} />
 
       <Template2PageBanner
@@ -52,18 +51,15 @@ export function Template2BlogPage({
         homeHref={chrome.homeHref}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-10 sm:py-16 lg:px-12">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-6 w-1.5 bg-[#F5C332]" />
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#231E41] sm:text-3xl">
-                Stories from the Grill
-              </h2>
-            </div>
-            <p className="max-w-xl text-sm text-[#6F6F87]">
+            <h2 className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#1f1b16]">
+              Stories from the kitchen
+            </h2>
+            <p className="max-w-xl text-base text-[#5e554a]">
               Seasonal menus, local producers, recipes, and evenings at{" "}
-              {chrome.brandName}.
+              {chrome.brandName}
             </p>
           </div>
 
@@ -78,10 +74,10 @@ export function Template2BlogPage({
                 onClick={() => setActiveCategory("all")}
                 variant={activeCategory === "all" ? "default" : "outline"}
                 className={cn(
-                  "h-10 rounded-none px-4 text-xs font-semibold shadow-none",
+                  "h-10 rounded-[8px] px-4 text-sm font-medium tabular-nums shadow-none transition-colors duration-150 ease-[var(--t2-ease)]",
                   activeCategory === "all"
-                    ? "bg-[#F5C332] text-[#231E41] hover:bg-[#e7b524]"
-                    : "border-[#E2E5EE] bg-white text-[#231E41] hover:bg-[#F3F4F8]"
+                    ? "bg-[#1f1b16] text-[#fdfbf7] hover:bg-[#342d25]"
+                    : "border-[#1f1b16]/12 bg-[#fdfbf7] text-[#1f1b16] hover:bg-[#efe9df]"
                 )}
               >
                 All ({posts.length})
@@ -93,10 +89,10 @@ export function Template2BlogPage({
                   onClick={() => setActiveCategory(cat)}
                   variant={activeCategory === cat ? "default" : "outline"}
                   className={cn(
-                    "h-10 rounded-none px-4 text-xs font-semibold shadow-none",
+                    "h-10 rounded-[8px] px-4 text-sm font-medium shadow-none transition-colors duration-150 ease-[var(--t2-ease)]",
                     activeCategory === cat
-                      ? "bg-[#F5C332] text-[#231E41] hover:bg-[#e7b524]"
-                      : "border-[#E2E5EE] bg-white text-[#231E41] hover:bg-[#F3F4F8]"
+                      ? "bg-[#1f1b16] text-[#fdfbf7] hover:bg-[#342d25]"
+                      : "border-[#1f1b16]/12 bg-[#fdfbf7] text-[#1f1b16] hover:bg-[#efe9df]"
                   )}
                 >
                   {cat}
@@ -106,50 +102,52 @@ export function Template2BlogPage({
           )}
         </div>
 
-        <Separator className="mt-6 mb-10 bg-[#ECEEF4]" />
+        <Separator className="mt-6 mb-10 bg-[#1f1b16]/8" />
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredPosts.map((post) => (
             <Link
               key={post.slug}
               href={`${chrome.homeHref}/blog/${post.slug}`}
-              className="group flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C332]"
+              className="group flex rounded-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b04320]/40"
             >
-              <Card className="flex w-full flex-col gap-0 overflow-hidden rounded-none border border-[#ECEEF4] bg-white p-0 shadow-[0_12px_32px_rgba(35,30,65,0.04)] ring-0 transition-[transform,border-color,box-shadow] duration-200 ease-out group-hover:-translate-y-1.5 group-hover:border-[#F5C332] group-hover:shadow-[0_20px_48px_rgba(35,30,65,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <Card className="flex w-full flex-col gap-0 overflow-hidden rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0 transition-colors duration-150 ease-[var(--t2-ease)] group-hover:border-[#1f1b16]/16">
                 {post.coverUrl && (
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3F4F8]">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#efe9df]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={post.coverUrl}
                       alt={post.title}
                       loading="lazy"
-                      className="block size-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                      className="block size-full object-cover"
                     />
-                    {post.category && (
-                      <Badge className="absolute top-3 left-3 rounded-none bg-[#F5C332] px-2.5 py-1 text-xs font-bold text-[#231E41]">
-                        {post.category}
-                      </Badge>
-                    )}
                   </div>
                 )}
 
-                <div className="flex items-center justify-between bg-[#F3F4F8] px-5 py-3 text-xs font-semibold text-[#6F6F87] transition-colors duration-200 group-hover:bg-[#231E41] group-hover:text-white">
-                  <span className="tabular-nums">
-                    {formatDateInZone(post.publishedAt)}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[#231E41] group-hover:text-[#F5C332]">
-                    <span>Read story</span>
-                    <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </span>
-                </div>
+                <CardContent className="flex flex-1 flex-col gap-3 px-3 pt-4 pb-3">
+                  <div className="flex items-center justify-between gap-2 text-sm text-[#70675c]">
+                    <span className="tabular-nums">
+                      {formatDateInZone(post.publishedAt)}
+                    </span>
+                    {post.category && (
+                      <span className="font-medium text-[#b04320]">
+                        {post.category}
+                      </span>
+                    )}
+                  </div>
 
-                <CardContent className="flex flex-1 flex-col gap-3 p-5">
-                  <h3 className="text-xl leading-snug font-extrabold text-[#231E41] transition-colors duration-200 group-hover:text-[#D49B00]">
+                  <h3 className="text-xl leading-[1.3] font-medium text-[#1f1b16] transition-colors duration-150 ease-[var(--t2-ease)] group-hover:text-[#b04320]">
                     {post.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#6F6F87]">
+
+                  <p className="text-base leading-[1.55] text-[#5e554a]">
                     {post.excerpt}
                   </p>
+
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-[#1f1b16]">
+                    <span>Read story</span>
+                    <ArrowRight className="size-3.5 stroke-[1.5] text-[#70675c] transition-transform duration-150 ease-[var(--t2-ease)] group-hover:translate-x-0.5" />
+                  </span>
                 </CardContent>
               </Card>
             </Link>
@@ -172,7 +170,7 @@ export function Template2PostPage({
   const cleanContent = sanitizeRichHtml(post.content);
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-white text-[#231E41]">
+    <div className="flex min-h-screen w-full flex-col bg-[#f7f4ee] text-[#1f1b16]">
       <Template2Header data={chrome} />
 
       <Template2PageBanner
@@ -182,89 +180,90 @@ export function Template2PostPage({
         parentCrumb={{ label: "Journal", href: `${chrome.homeHref}/blog` }}
       />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:px-10 sm:py-16">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:px-8 sm:py-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Button
             asChild
             variant="outline"
-            className="h-10 rounded-none border-[#E2E5EE] bg-white px-4 text-xs font-semibold text-[#231E41] shadow-none hover:border-[#231E41] hover:bg-[#F3F4F8]"
+            className="h-10 rounded-[8px] border-[#1f1b16]/12 bg-[#fdfbf7] px-4 text-sm font-medium text-[#1f1b16] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#efe9df]"
           >
             <Link
               href={`${chrome.homeHref}/blog`}
               className="inline-flex items-center gap-2"
             >
-              <ArrowLeft className="size-3.5" />
-              <span>Back to Journal</span>
+              <ArrowLeft className="size-4 stroke-[1.5] text-[#5e554a]" />
+              <span>Back to journal</span>
             </Link>
           </Button>
 
-          <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#6F6F87]">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-[#70675c]">
             {post.category && (
-              <Badge className="rounded-none bg-[#F5C332] px-2.5 py-1 text-xs font-bold text-[#231E41]">
+              <span className="font-medium text-[#b04320]">
                 {post.category}
-              </Badge>
+              </span>
             )}
             <span className="tabular-nums">
               {formatDateInZone(post.publishedAt)}
             </span>
-            {post.author && <span>· By {post.author}</span>}
+            {post.author && <span>By {post.author}</span>}
           </div>
         </div>
 
         <article className="mt-8 flex flex-col gap-8">
           {post.coverUrl && (
-            <div className="overflow-hidden bg-[#F3F4F8] shadow-[0_20px_48px_rgba(35,30,65,0.08)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={post.coverUrl}
-                alt={post.title}
-                className="aspect-[16/10] w-full object-cover"
-              />
+            <div className="rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.04)]">
+              <div className="overflow-hidden rounded-[8px] bg-[#efe9df]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={post.coverUrl}
+                  alt={post.title}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </div>
             </div>
           )}
 
           <div
-            className="flex flex-col gap-4 text-[15px] leading-relaxed text-[#6F6F87] [&_a]:font-semibold [&_a]:text-[#231E41] [&_a]:underline [&_a]:decoration-[#F5C332] [&_a]:underline-offset-4 [&_blockquote]:border-l-4 [&_blockquote]:border-[#F5C332] [&_blockquote]:bg-[#F3F4F8] [&_blockquote]:p-5 [&_blockquote]:font-semibold [&_blockquote]:text-[#231E41] [&_h2]:mt-4 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:text-[#231E41] [&_h3]:mt-2 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-[#231E41] [&_img]:my-2 [&_img]:w-full [&_img]:object-cover [&_li]:ml-5 [&_li]:list-disc [&_ol_li]:list-decimal [&_strong]:font-semibold [&_strong]:text-[#231E41]"
+            className="flex flex-col gap-4 text-base leading-[1.65] text-[#5e554a] sm:text-lg [&_a]:font-medium [&_a]:text-[#b04320] [&_a]:underline [&_a]:decoration-[#b04320]/40 [&_a]:underline-offset-4 [&_blockquote]:rounded-[8px] [&_blockquote]:border-l-2 [&_blockquote]:border-[#b04320] [&_blockquote]:bg-[#efe9df]/60 [&_blockquote]:p-5 [&_blockquote]:font-medium [&_blockquote]:text-[#1f1b16] [&_h2]:mt-4 [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-[#1f1b16] [&_h3]:mt-2 [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-[#1f1b16] [&_img]:my-2 [&_img]:w-full [&_img]:rounded-[8px] [&_img]:object-cover [&_li]:ml-5 [&_li]:list-disc [&_ol_li]:list-decimal [&_strong]:font-medium [&_strong]:text-[#1f1b16]"
             dangerouslySetInnerHTML={{ __html: cleanContent }}
           />
 
           {post.tags.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-[#ECEEF4] pt-6">
-              <span className="mr-1 text-xs font-bold tracking-wide text-[#231E41] uppercase">
-                Tags:
+            <div className="flex flex-wrap items-center gap-2 border-t border-[#1f1b16]/8 pt-6">
+              <span className="mr-1 text-sm font-medium text-[#70675c]">
+                Tags
               </span>
               {post.tags.map((tag) => (
-                <Badge
+                <span
                   key={tag}
-                  variant="secondary"
-                  className="rounded-none bg-[#F3F4F8] px-2.5 py-1 text-xs font-semibold text-[#231E41]"
+                  className="rounded-[6px] border border-[#1f1b16]/10 bg-[#fdfbf7] px-3 py-1 text-sm text-[#5e554a]"
                 >
-                  #{tag}
-                </Badge>
+                  {tag}
+                </span>
               ))}
             </div>
           )}
 
           {chrome.reserveHref && (
-            <Card className="rounded-none border border-[#ECEEF4] bg-[#F3F4F8] p-6 shadow-none ring-0">
+            <Card className="rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-6 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0">
               <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <h2 className="text-lg font-extrabold text-[#231E41]">
+                  <h2 className="text-xl font-medium text-[#1f1b16]">
                     Join us at {chrome.brandName}
                   </h2>
-                  <p className="mt-1 text-sm text-[#6F6F87]">
-                    Book a table online for lunch or dinner over oak charcoal.
+                  <p className="mt-1 text-base text-[#5e554a]">
+                    Book a table online for lunch or dinner over oak charcoal
                   </p>
                 </div>
                 <Button
                   asChild
-                  className="h-11 shrink-0 rounded-none bg-[#F5C332] px-6 text-sm font-semibold text-[#231E41] shadow-none hover:bg-[#e7b524]"
+                  className="h-10 shrink-0 rounded-[8px] bg-[#b04320] px-5 text-base font-medium text-[#fdfbf7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#973718]"
                 >
                   <Link
                     href={chrome.reserveHref}
                     className="inline-flex items-center gap-2"
                   >
-                    <Calendar className="size-4 stroke-[2]" />
+                    <Calendar className="size-4 stroke-[1.5]" />
                     <span>{chrome.reserveLabel}</span>
                   </Link>
                 </Button>

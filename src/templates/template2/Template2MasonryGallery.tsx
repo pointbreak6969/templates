@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Calendar, Expand } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -38,21 +37,15 @@ export function Template2MasonryGallery({
     <section
       id="gallery"
       aria-label={data.heading}
-      className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-24 lg:px-12 lg:py-28"
+      className="mx-auto w-full max-w-7xl border-t border-[#1f1b16]/8 px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
       {/* Header row */}
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col items-start">
-          <Badge
-            variant="secondary"
-            className="h-auto rounded-sm bg-[#F3F4F8] px-3 py-1.5 text-xs font-medium text-[#231E41]"
-          >
-            {data.eyebrow}
-          </Badge>
-          <h2 className="mt-4 text-3xl leading-[1.12] font-extrabold tracking-[-0.02em] text-[#231E41] sm:text-4xl lg:text-[42px]">
+          <h2 className="text-3xl leading-[1.15] font-medium tracking-[-0.02em] text-[#1f1b16] sm:text-4xl lg:text-[44px]">
             {data.heading}
           </h2>
-          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#6F6F87]">
+          <p className="mt-3 max-w-md text-base leading-[1.6] text-[#5e554a] sm:text-lg">
             {data.subtitle}
           </p>
         </div>
@@ -60,13 +53,14 @@ export function Template2MasonryGallery({
         {data.ctaHref && (
           <Button
             asChild
-            className="h-12 w-fit rounded-none bg-[#F5C332] px-6 text-sm font-semibold text-[#231E41] shadow-none transition-colors hover:bg-[#e7b524]"
+            variant="outline"
+            className="h-10 w-fit rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] px-4 text-base font-medium text-[#1f1b16] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#efe9df]"
           >
             <Link
               href={data.ctaHref}
-              className="inline-flex items-center gap-2.5"
+              className="inline-flex items-center gap-2"
             >
-              <Calendar className="size-4 stroke-[2]" />
+              <Calendar className="size-4 stroke-[1.5] text-[#5e554a]" />
               <span>{data.ctaLabel}</span>
             </Link>
           </Button>
@@ -78,32 +72,34 @@ export function Template2MasonryGallery({
         {data.items.map((item) => (
           <Card
             key={item.id}
-            className="group break-inside-avoid gap-0 overflow-hidden rounded-none border-0 bg-white p-0 shadow-[0_12px_32px_rgba(35,30,65,0.06)] ring-0"
+            className="group break-inside-avoid gap-0 overflow-hidden rounded-[14px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0 transition-colors duration-150 ease-[var(--t2-ease)] hover:border-[#1f1b16]/16"
           >
             <button
               type="button"
               onClick={() => setSelectedItem(item)}
               aria-label={`View ${item.alt}`}
-              className={cn(
-                "relative block w-full overflow-hidden bg-neutral-100 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C332] focus-visible:ring-offset-2",
-                ASPECT_CLASSES[item.aspect]
-              )}
+              className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b04320]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fdfbf7]"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                className="block size-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-              />
+              <div
+                className={cn(
+                  "w-full overflow-hidden rounded-[6px] bg-[#efe9df]",
+                  ASPECT_CLASSES[item.aspect]
+                )}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  className="block size-full object-cover"
+                />
+              </div>
 
-              <div className="pointer-events-none absolute inset-0 flex items-end justify-between bg-gradient-to-t from-[#231E41]/75 via-[#231E41]/15 to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                <span className="text-sm font-semibold text-white">
+              <div className="flex items-center justify-between gap-3 px-2 pt-2.5 pb-1">
+                <span className="truncate text-sm font-medium text-[#5e554a]">
                   {item.alt}
                 </span>
-                <span className="flex size-9 shrink-0 items-center justify-center bg-[#F5C332] text-[#231E41]">
-                  <Expand className="size-4 stroke-[2]" />
-                </span>
+                <Expand className="size-4 shrink-0 stroke-[1.5] text-[#70675c] transition-colors duration-150 ease-[var(--t2-ease)] group-hover:text-[#1f1b16]" />
               </div>
             </button>
           </Card>
@@ -117,10 +113,10 @@ export function Template2MasonryGallery({
           if (!open) setSelectedItem(null);
         }}
       >
-        <DialogContent className="max-w-3xl gap-3 rounded-none border border-[#ECEEF4] bg-white p-3 text-[#231E41] shadow-[0_24px_60px_rgba(35,30,65,0.2)] ring-0 sm:max-w-3xl">
+        <DialogContent className="max-w-3xl gap-3 rounded-[16px] border border-[#1f1b16]/10 bg-[#fdfbf7] p-3 text-[#1f1b16] shadow-[0_8px_24px_rgba(31,27,22,0.08)] ring-0 sm:max-w-3xl">
           {selectedItem && (
             <>
-              <div className="overflow-hidden bg-neutral-100">
+              <div className="overflow-hidden rounded-[8px] bg-[#efe9df]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={selectedItem.src}
@@ -128,11 +124,11 @@ export function Template2MasonryGallery({
                   className="max-h-[75vh] w-full object-cover"
                 />
               </div>
-              <div className="px-1 pb-1">
-                <DialogTitle className="text-base font-bold text-[#231E41]">
+              <div className="px-2 pb-1">
+                <DialogTitle className="text-lg font-medium text-[#1f1b16]">
                   {selectedItem.alt}
                 </DialogTitle>
-                <DialogDescription className="mt-0.5 text-xs text-[#6F6F87]">
+                <DialogDescription className="mt-0.5 text-sm text-[#70675c]">
                   {data.eyebrow}
                 </DialogDescription>
               </div>

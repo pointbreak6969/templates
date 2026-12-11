@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@/components/ui/card";
 import type { Template2AboutData } from "./data";
 
 interface Template2AboutSectionProps {
@@ -6,21 +5,21 @@ interface Template2AboutSectionProps {
 }
 
 /**
- * Short About Us section below the hero: left portrait image with an
- * overlapping years-of-experience card and geometric accents, right story copy.
+ * About section below the hero: framed kitchen/counter photograph on the left
+ * with an integrated caption bar, and story copy on the right.
  */
 export function Template2AboutSection({ data }: Template2AboutSectionProps) {
   return (
     <section
       id="about"
       aria-label="About us"
-      className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-24 lg:px-12 lg:py-28"
+      className="mx-auto w-full max-w-7xl border-t border-[#1f1b16]/8 px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
-      <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-16">
-        {/* Left image + overlapping experience card */}
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        {/* Left framed portrait */}
         <div className="lg:col-span-6">
-          <div className="relative mx-auto max-w-[460px] pb-10 sm:pr-10">
-            <div className="relative overflow-hidden bg-neutral-100 shadow-[0_24px_48px_rgba(35,30,65,0.12)]">
+          <figure className="mx-auto max-w-md rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.05)]">
+            <div className="overflow-hidden rounded-[8px] bg-[#efe9df]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={data.image.src}
@@ -29,53 +28,30 @@ export function Template2AboutSection({ data }: Template2AboutSectionProps) {
                 className="block aspect-[4/5] w-full object-cover"
               />
             </div>
-
-            {/* Subtle geometric accents matching the reference */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-3 left-10 z-20 size-7 rounded-full border-[5px] border-white shadow-[0_6px_16px_rgba(35,30,65,0.12)]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[54%] right-8 z-20 size-3.5 rounded-full bg-[#F5C332]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-16 -left-5 z-20 size-11 rounded-full bg-[#F5C332] shadow-sm"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-1 left-12 z-20 size-16 rounded-full border-[11px] border-white shadow-[0_10px_24px_rgba(35,30,65,0.12)]"
-            />
-
-            {/* Overlapping experience badge card */}
-            <Card className="absolute right-0 bottom-0 z-30 w-44 rounded-none border-0 bg-white p-2.5 shadow-[0_20px_50px_rgba(35,30,65,0.12)] ring-0 sm:w-48">
-              <CardContent className="flex flex-col items-center justify-center border border-dashed border-[#E2E5EE] px-4 py-6 text-center">
-                <span className="text-4xl leading-none font-extrabold tracking-tight text-[#231E41] tabular-nums sm:text-5xl">
-                  {data.experience.value}
-                </span>
-                <span className="mt-2.5 text-sm leading-snug font-semibold whitespace-pre-line text-[#231E41]">
-                  {data.experience.label}
-                </span>
-              </CardContent>
-            </Card>
-          </div>
+            <figcaption className="flex items-center justify-between px-2 pt-3 pb-1 text-sm text-[#5e554a] tabular-nums">
+              <span className="font-medium text-[#1f1b16]">
+                {data.experience.value} {data.experience.label.toLowerCase()}
+              </span>
+              <span className="text-[#70675c]">Lisboa · Since 2009</span>
+            </figcaption>
+          </figure>
         </div>
 
-        {/* Right heading + short description */}
+        {/* Right heading + story copy */}
         <div className="flex flex-col items-start lg:col-span-6">
-          <h2 className="max-w-md text-3xl leading-[1.12] font-extrabold tracking-[-0.02em] text-[#231E41] sm:text-4xl lg:text-[42px]">
+          <h2 className="max-w-md text-3xl leading-[1.15] font-medium tracking-[-0.02em] text-[#1f1b16] sm:text-4xl lg:text-[44px]">
             {data.heading}
           </h2>
 
-          <div className="mt-6 flex max-w-lg flex-col gap-5 text-[15px] leading-relaxed text-[#6F6F87]">
+          <div className="mt-6 flex max-w-lg flex-col gap-4 text-base leading-[1.65] text-[#5e554a] sm:text-lg">
             {data.paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </div>
 
-          <p className="mt-7 font-serif text-xl italic tracking-tight text-[#231E41]/80">
-            {data.signOff}
+          <p className="mt-8 flex items-center gap-3 text-base font-medium text-[#70675c]">
+            <span aria-hidden="true" className="h-px w-6 bg-[#b04320]" />
+            <span>{data.signOff}</span>
           </p>
         </div>
       </div>

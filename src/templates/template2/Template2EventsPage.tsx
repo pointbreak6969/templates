@@ -1,14 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Calendar, Check, CheckCircle2, Sparkles } from "lucide-react";
+import { Calendar, Check, CheckCircle2 } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -44,7 +43,7 @@ interface Template2EventsPageProps {
 export function Template2EventsPage({ data }: Template2EventsPageProps) {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState(
-    data.packages[1]?.title ?? data.packages[0]?.title ?? "Private Dinner"
+    data.packages[1]?.title ?? data.packages[0]?.title ?? "Private dinner"
   );
   const [eventDate, setEventDate] = useState("2026-12-20");
   const [guestCount, setGuestCount] = useState("24");
@@ -71,7 +70,7 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
   const safeRoomHtml = sanitizeRichHtml(data.room.bodyHtml);
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-white text-[#231E41]">
+    <div className="flex min-h-screen w-full flex-col bg-[#f7f4ee] text-[#1f1b16]">
       <Template2Header data={data.chrome} />
 
       <Template2PageBanner
@@ -79,30 +78,33 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
         homeHref={data.chrome.homeHref}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-10 sm:py-16 lg:px-12">
-        {/* Announcement + Split Intro */}
-        <section aria-label="The room" className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12">
+        {/* Split intro */}
+        <section
+          aria-label="The room"
+          className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12"
+        >
           <div className="flex flex-col items-start lg:col-span-6">
             {data.announcement && (
-              <Badge
-                variant="secondary"
-                className="mb-5 h-auto gap-2 rounded-sm bg-[#F3F4F8] px-3 py-1.5 text-xs font-semibold text-[#231E41]"
-              >
-                <Sparkles className="size-3.5 text-[#D49B00]" />
+              <p className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-[#5e554a]">
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 rounded-full bg-[#b04320]"
+                />
                 <span>{data.announcement}</span>
-              </Badge>
+              </p>
             )}
 
-            <h2 className="text-3xl leading-[1.12] font-extrabold tracking-[-0.02em] text-[#231E41] sm:text-4xl lg:text-[42px]">
+            <h2 className="text-3xl leading-[1.15] font-medium tracking-[-0.02em] text-[#1f1b16] sm:text-4xl lg:text-[44px]">
               {data.room.heading}
             </h2>
 
-            <p className="mt-4 text-base font-medium text-[#231E41]">
+            <p className="mt-4 text-lg font-medium text-[#1f1b16]">
               {data.subtitle}
             </p>
 
             <div
-              className="mt-4 flex flex-col gap-3 text-[15px] leading-relaxed text-[#6F6F87] [&_li]:ml-5 [&_li]:list-disc"
+              className="mt-4 flex flex-col gap-3 text-base leading-[1.65] text-[#5e554a] sm:text-lg [&_li]:ml-5 [&_li]:list-disc"
               dangerouslySetInnerHTML={{ __html: safeRoomHtml }}
             />
 
@@ -110,38 +112,40 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
               <Button
                 type="button"
                 onClick={() => openInquiryDialog()}
-                className="h-12 rounded-none bg-[#F5C332] px-7 text-sm font-semibold text-[#231E41] shadow-none transition-colors hover:bg-[#e7b524]"
+                className="h-11 rounded-[8px] bg-[#b04320] px-5 text-base font-medium text-[#fdfbf7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#973718]"
               >
-                <Calendar className="mr-2 size-4 stroke-[2]" />
-                <span>Request an Event</span>
+                <Calendar className="mr-2 size-4 stroke-[1.5]" />
+                <span>Request an event</span>
               </Button>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden bg-[#F3F4F8] shadow-[0_24px_48px_rgba(35,30,65,0.1)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={data.room.imageUrl}
-                alt={data.room.imageAlt}
-                className="block aspect-[4/3] w-full object-cover"
-              />
+            <div className="rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.05)]">
+              <div className="overflow-hidden rounded-[8px] bg-[#efe9df]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={data.room.imageUrl}
+                  alt={data.room.imageAlt}
+                  className="block aspect-[4/3] w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </section>
 
         {/* Stats strip */}
         {data.stats.length > 0 && (
-          <dl className="mt-16 grid grid-cols-1 gap-6 border border-[#ECEEF4] bg-[#F3F4F8] p-8 sm:grid-cols-3">
+          <dl className="mt-16 grid grid-cols-1 gap-6 rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-8 shadow-[0_1px_2px_rgba(31,27,22,0.04)] sm:grid-cols-3">
             {data.stats.map((stat) => (
               <div
                 key={stat.label}
                 className="flex flex-col items-center text-center"
               >
-                <dd className="text-4xl font-extrabold text-[#231E41] tabular-nums sm:text-5xl">
+                <dd className="text-4xl font-medium text-[#1f1b16] tabular-nums sm:text-5xl">
                   {stat.value}
                 </dd>
-                <dt className="mt-2 text-xs font-bold tracking-wide text-[#6F6F87] uppercase">
+                <dt className="mt-2 text-sm font-normal text-[#70675c]">
                   {stat.label}
                 </dt>
               </div>
@@ -149,63 +153,64 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
           </dl>
         )}
 
-        {/* Event Packages */}
+        {/* Event packages */}
         {data.packages.length > 0 && (
           <section
             aria-label="Event packages"
-            className="mt-20 flex flex-col gap-8"
+            className="mt-20 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-6 w-1.5 bg-[#F5C332]" />
-                <h2 className="text-2xl font-extrabold tracking-tight text-[#231E41] sm:text-3xl">
-                  Choose Your Evening
-                </h2>
-              </div>
-              <p className="text-sm text-[#6F6F87]">
-                Select a package to open the event inquiry form.
+              <h2 className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#1f1b16]">
+                Choose your evening
+              </h2>
+              <p className="text-base text-[#5e554a]">
+                Select a package to open the event inquiry form
               </p>
-              <Separator className="mt-2 bg-[#ECEEF4]" />
+              <Separator className="mt-2 bg-[#1f1b16]/8" />
             </div>
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {data.packages.map((pkg) => (
                 <Card
                   key={pkg.title}
                   className={cn(
-                    "group flex flex-col justify-between gap-0 rounded-none border bg-white p-0 shadow-[0_12px_32px_rgba(35,30,65,0.04)] ring-0 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1.5 hover:border-[#F5C332] hover:shadow-[0_20px_48px_rgba(35,30,65,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+                    "flex flex-col justify-between gap-0 rounded-[16px] border bg-[#fdfbf7] p-6 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0 transition-colors duration-150 ease-[var(--t2-ease)]",
                     pkg.featured
-                      ? "border-[#F5C332]"
-                      : "border-[#ECEEF4]"
+                      ? "border-[#b04320]/40"
+                      : "border-[#1f1b16]/8 hover:border-[#1f1b16]/16"
                   )}
                 >
                   <div>
-                    <div
-                      className={cn(
-                        "flex items-stretch justify-between transition-colors duration-200",
-                        pkg.featured
-                          ? "bg-[#231E41] text-white"
-                          : "bg-[#F3F4F8] text-[#231E41] group-hover:bg-[#231E41] group-hover:text-white"
-                      )}
-                    >
-                      <div className="flex items-center gap-2 px-5 py-4">
-                        <h3 className="text-lg font-extrabold">{pkg.title}</h3>
+                    <div className="flex items-baseline justify-between gap-3 border-b border-[#1f1b16]/8 pb-4">
+                      <div className="min-w-0">
+                        {pkg.featured && (
+                          <span className="mb-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#b04320]">
+                            <span
+                              aria-hidden="true"
+                              className="size-1.5 rounded-full bg-[#b04320]"
+                            />
+                            <span>Most popular</span>
+                          </span>
+                        )}
+                        <h3 className="text-xl font-medium text-[#1f1b16]">
+                          {pkg.title}
+                        </h3>
                       </div>
-                      <div className="flex shrink-0 items-center bg-[#F5C332] px-4 py-4 text-sm font-extrabold text-[#231E41] tabular-nums">
+                      <span className="shrink-0 text-lg font-medium text-[#1f1b16] tabular-nums">
                         {pkg.price ?? "Custom"}
-                      </div>
+                      </span>
                     </div>
 
-                    <CardContent className="flex flex-col gap-4 p-6">
+                    <CardContent className="flex flex-col gap-4 px-0 pt-4 pb-6">
                       {pkg.period && (
-                        <p className="text-xs font-bold tracking-wide text-[#6F6F87] uppercase">
+                        <p className="text-sm font-medium text-[#70675c]">
                           {pkg.period}
                         </p>
                       )}
-                      <ul className="flex flex-col gap-2.5 text-sm text-[#6F6F87]">
+                      <ul className="flex flex-col gap-2.5 text-base text-[#5e554a]">
                         {pkg.features.map((feature) => (
                           <li key={feature} className="flex items-start gap-2.5">
-                            <Check className="mt-0.5 size-4 shrink-0 text-[#D49B00] transition-transform duration-200 group-hover:scale-110" />
+                            <Check className="mt-1 size-4 shrink-0 stroke-[1.5] text-[#70675c]" />
                             <span>{feature}</span>
                           </li>
                         ))}
@@ -213,15 +218,19 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                     </CardContent>
                   </div>
 
-                  <div className="px-6 pb-6">
-                    <Button
-                      type="button"
-                      onClick={() => openInquiryDialog(pkg.title)}
-                      className="h-11 w-full rounded-none bg-[#F5C332] text-sm font-semibold text-[#231E41] shadow-none transition-colors hover:bg-[#e7b524] group-hover:bg-[#e7b524]"
-                    >
-                      Inquire about {pkg.title}
-                    </Button>
-                  </div>
+                  <Button
+                    type="button"
+                    onClick={() => openInquiryDialog(pkg.title)}
+                    variant={pkg.featured ? "default" : "outline"}
+                    className={cn(
+                      "h-11 w-full rounded-[8px] text-base font-medium shadow-none transition-colors duration-150 ease-[var(--t2-ease)]",
+                      pkg.featured
+                        ? "bg-[#b04320] text-[#fdfbf7] hover:bg-[#973718]"
+                        : "border-[#1f1b16]/14 bg-[#fdfbf7] text-[#1f1b16] hover:bg-[#efe9df]"
+                    )}
+                  >
+                    Inquire about {pkg.title}
+                  </Button>
                 </Card>
               ))}
             </div>
@@ -232,38 +241,38 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
         {data.spaces.length > 0 && (
           <section
             aria-label="Event setups"
-            className="mt-20 flex flex-col gap-8"
+            className="mt-20 flex flex-col gap-6"
           >
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-6 w-1.5 bg-[#F5C332]" />
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#231E41] sm:text-3xl">
-                How We Set the Room
+            <div className="flex flex-col gap-2">
+              <h2 className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#1f1b16]">
+                How we set the room
               </h2>
+              <Separator className="mt-2 bg-[#1f1b16]/8" />
             </div>
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {data.spaces.map((space) => (
                 <Card
                   key={space.title}
-                  className="group gap-0 overflow-hidden rounded-none border border-[#ECEEF4] bg-white p-0 shadow-[0_12px_32px_rgba(35,30,65,0.04)] ring-0 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-[#F5C332] hover:shadow-[0_18px_40px_rgba(35,30,65,0.1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="gap-0 overflow-hidden rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#F3F4F8]">
+                  <div className="aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[#efe9df]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={space.imageUrl}
                       alt={space.title}
                       loading="lazy"
-                      className="block size-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                      className="block size-full object-cover"
                     />
                   </div>
-                  <div className="bg-[#F3F4F8] px-4 py-3.5 transition-colors duration-200 group-hover:bg-[#F5C332]">
-                    <h3 className="text-base font-bold text-[#231E41]">
+                  <div className="px-3 pt-4 pb-3">
+                    <h3 className="text-lg font-medium text-[#1f1b16]">
                       {space.title}
                     </h3>
+                    <p className="mt-1.5 text-base leading-[1.55] text-[#5e554a]">
+                      {space.text}
+                    </p>
                   </div>
-                  <p className="p-4 text-sm leading-relaxed text-[#6F6F87]">
-                    {space.text}
-                  </p>
                 </Card>
               ))}
             </div>
@@ -275,23 +284,20 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
           <section className="mt-20 grid grid-cols-1 gap-12 lg:grid-cols-12">
             {data.testimonials.length > 0 && (
               <div className="flex flex-col gap-6 lg:col-span-6">
-                <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="h-6 w-1.5 bg-[#F5C332]" />
-                  <h2 className="text-2xl font-extrabold tracking-tight text-[#231E41]">
-                    What Guests Say
-                  </h2>
-                </div>
+                <h2 className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#1f1b16]">
+                  What guests say
+                </h2>
                 <div className="flex flex-col gap-4">
                   {data.testimonials.map((t, idx) => (
                     <Card
                       key={idx}
-                      className="rounded-none border border-[#ECEEF4] bg-[#F3F4F8] p-5 shadow-none ring-0"
+                      className="rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-5 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0"
                     >
-                      <blockquote className="text-sm leading-relaxed font-medium text-[#231E41]">
+                      <blockquote className="text-base leading-[1.6] text-[#1f1b16]">
                         &ldquo;{t.quote}&rdquo;
                       </blockquote>
-                      <p className="mt-2 text-xs font-bold text-[#6F6F87]">
-                        — {t.name}
+                      <p className="mt-3 text-sm font-medium text-[#70675c]">
+                        {t.name}
                       </p>
                     </Card>
                   ))}
@@ -301,27 +307,24 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
 
             {data.faq.length > 0 && (
               <div className="flex flex-col gap-6 lg:col-span-6">
-                <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="h-6 w-1.5 bg-[#F5C332]" />
-                  <h2 className="text-2xl font-extrabold tracking-tight text-[#231E41]">
-                    Frequently Asked Questions
-                  </h2>
-                </div>
+                <h2 className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#1f1b16]">
+                  Frequently asked questions
+                </h2>
                 <Accordion
                   type="single"
                   collapsible
-                  className="border border-[#ECEEF4] bg-white px-5"
+                  className="rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] px-6 shadow-[0_1px_2px_rgba(31,27,22,0.04)]"
                 >
                   {data.faq.map((item, idx) => (
                     <AccordionItem
                       key={idx}
                       value={`faq-${idx}`}
-                      className="border-[#ECEEF4]"
+                      className="border-[#1f1b16]/8"
                     >
-                      <AccordionTrigger className="py-4 text-left text-sm font-bold text-[#231E41] hover:no-underline">
+                      <AccordionTrigger className="py-4 text-left text-base font-medium text-[#1f1b16] hover:no-underline">
                         {item.question}
                       </AccordionTrigger>
-                      <AccordionContent className="pb-4 text-sm text-[#6F6F87]">
+                      <AccordionContent className="pb-4 text-base leading-[1.6] text-[#5e554a]">
                         {item.answer}
                       </AccordionContent>
                     </AccordionItem>
@@ -335,33 +338,33 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
 
       {/* Event Inquiry Form Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-lg rounded-none border border-[#ECEEF4] bg-white p-0 text-[#231E41] shadow-[0_24px_60px_rgba(35,30,65,0.2)] ring-0 sm:max-w-lg">
-          <DialogHeader className="border-b border-[#ECEEF4] bg-[#F3F4F8] px-6 py-5 text-left">
-            <DialogTitle className="text-xl font-extrabold text-[#231E41]">
-              {submittedRef ? "Event Inquiry Sent" : "Plan Your Private Event"}
+        <DialogContent className="max-w-lg rounded-[16px] border border-[#1f1b16]/10 bg-[#fdfbf7] p-0 text-[#1f1b16] shadow-[0_8px_24px_rgba(31,27,22,0.08)] ring-0 sm:max-w-lg">
+          <DialogHeader className="border-b border-[#1f1b16]/8 bg-[#efe9df]/45 px-6 py-5 text-left">
+            <DialogTitle className="text-xl font-medium text-[#1f1b16]">
+              {submittedRef ? "Event inquiry sent" : "Plan your private event"}
             </DialogTitle>
-            <DialogDescription className="text-sm text-[#6F6F87]">
+            <DialogDescription className="text-base text-[#5e554a]">
               {submittedRef
                 ? "Our events coordinator replies within one day."
-                : "Tell us about your occasion and preferred package."}
+                : "Tell us about your occasion and preferred package"}
             </DialogDescription>
           </DialogHeader>
 
           {submittedRef ? (
             <div className="flex flex-col gap-5 p-6">
-              <div className="flex items-start gap-3 border border-[#ECEEF4] bg-[#F3F4F8] p-4">
-                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#78B833]" />
-                <div className="text-sm">
-                  <p className="font-bold text-[#231E41]">
+              <div className="flex items-start gap-3 rounded-[12px] border border-[#1f1b16]/8 bg-[#f7f4ee] p-4">
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 stroke-[1.5] text-[#236b43]" />
+                <div className="text-base">
+                  <p className="font-medium text-[#1f1b16] tabular-nums">
                     Inquiry {submittedRef} received
                   </p>
-                  <p className="mt-1 text-[#6F6F87]">
-                    Thank you, {contactName}. We&apos;ve logged your request for{" "}
-                    <span className="font-semibold text-[#231E41]">
+                  <p className="mt-1 leading-[1.55] text-[#5e554a]">
+                    Thank you, {contactName}. Your request for{" "}
+                    <span className="font-medium text-[#1f1b16]">
                       {selectedPackage}
                     </span>{" "}
-                    ({guestCount} guests on {eventDate}) and will follow up at{" "}
-                    {contactEmail}.
+                    ({guestCount} guests on {eventDate}) has been logged. We
+                    will follow up at {contactEmail}.
                   </p>
                 </div>
               </div>
@@ -370,7 +373,7 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                 <Button
                   type="button"
                   onClick={() => setDialogOpen(false)}
-                  className="h-11 rounded-none bg-[#F5C332] px-6 text-sm font-semibold text-[#231E41] shadow-none hover:bg-[#e7b524]"
+                  className="h-10 rounded-[8px] bg-[#1f1b16] px-5 text-base font-medium text-[#fdfbf7] shadow-none hover:bg-[#342d25]"
                 >
                   Done
                 </Button>
@@ -384,7 +387,7 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
               <div className="flex flex-col gap-2">
                 <Label
                   htmlFor="event-package"
-                  className="text-xs font-bold tracking-wide text-[#231E41] uppercase"
+                  className="text-sm font-medium text-[#5e554a]"
                 >
                   Package
                 </Label>
@@ -394,11 +397,11 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                 >
                   <SelectTrigger
                     id="event-package"
-                    className="h-11 w-full rounded-none border-[#E2E5EE] bg-white text-sm text-[#231E41]"
+                    className="h-10 w-full rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none"
                   >
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="rounded-[12px] border border-[#1f1b16]/10 bg-[#fdfbf7] text-[#1f1b16] shadow-[0_8px_24px_rgba(31,27,22,0.08)]">
                     {data.packages.map((pkg) => (
                       <SelectItem key={pkg.title} value={pkg.title}>
                         {pkg.title} {pkg.price ? `(${pkg.price})` : ""}
@@ -412,9 +415,9 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                 <div className="flex flex-col gap-2">
                   <Label
                     htmlFor="event-date"
-                    className="text-xs font-bold tracking-wide text-[#231E41] uppercase"
+                    className="text-sm font-medium text-[#5e554a]"
                   >
-                    Preferred Date
+                    Preferred date
                   </Label>
                   <Input
                     id="event-date"
@@ -422,16 +425,16 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
                     required
-                    className="h-11 rounded-none border-[#E2E5EE] bg-white text-sm text-[#231E41] tabular-nums"
+                    className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] tabular-nums shadow-none md:text-base"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <Label
                     htmlFor="event-guests"
-                    className="text-xs font-bold tracking-wide text-[#231E41] uppercase"
+                    className="text-sm font-medium text-[#5e554a]"
                   >
-                    Estimated Guests
+                    Estimated guests
                   </Label>
                   <Input
                     id="event-guests"
@@ -441,7 +444,7 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                     value={guestCount}
                     onChange={(e) => setGuestCount(e.target.value)}
                     required
-                    className="h-11 rounded-none border-[#E2E5EE] bg-white text-sm text-[#231E41] tabular-nums"
+                    className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] tabular-nums shadow-none md:text-base"
                   />
                 </div>
               </div>
@@ -450,9 +453,9 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                 <div className="flex flex-col gap-2">
                   <Label
                     htmlFor="event-name"
-                    className="text-xs font-bold tracking-wide text-[#231E41] uppercase"
+                    className="text-sm font-medium text-[#5e554a]"
                   >
-                    Your Name
+                    Your name
                   </Label>
                   <Input
                     id="event-name"
@@ -460,14 +463,14 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="Full name"
                     required
-                    className="h-11 rounded-none border-[#E2E5EE] bg-white text-sm text-[#231E41]"
+                    className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none md:text-base"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <Label
                     htmlFor="event-phone"
-                    className="text-xs font-bold tracking-wide text-[#231E41] uppercase"
+                    className="text-sm font-medium text-[#5e554a]"
                   >
                     Phone
                   </Label>
@@ -478,7 +481,7 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                     onChange={(e) => setContactPhone(e.target.value)}
                     placeholder="+351 912 345 678"
                     required
-                    className="h-11 rounded-none border-[#E2E5EE] bg-white text-sm text-[#231E41] tabular-nums"
+                    className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] tabular-nums shadow-none md:text-base"
                   />
                 </div>
               </div>
@@ -486,7 +489,7 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
               <div className="flex flex-col gap-2">
                 <Label
                   htmlFor="event-email"
-                  className="text-xs font-bold tracking-wide text-[#231E41] uppercase"
+                  className="text-sm font-medium text-[#5e554a]"
                 >
                   Email
                 </Label>
@@ -495,26 +498,26 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                   type="email"
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
-                  placeholder="you@example.com"
+                  placeholder="name@domain.com"
                   required
-                  className="h-11 rounded-none border-[#E2E5EE] bg-white text-sm text-[#231E41]"
+                  className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none md:text-base"
                 />
               </div>
 
               <div className="flex flex-col gap-2">
                 <Label
                   htmlFor="event-notes"
-                  className="text-xs font-bold tracking-wide text-[#231E41] uppercase"
+                  className="text-sm font-medium text-[#5e554a]"
                 >
-                  Event Details & Dietary Notes
+                  Event details & dietary notes
                 </Label>
                 <Textarea
                   id="event-notes"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Occasion, music, cake, or dietary preferences..."
+                  placeholder="Occasion, seating preference, or dietary notes"
                   rows={3}
-                  className="rounded-none border-[#E2E5EE] bg-white text-sm text-[#231E41]"
+                  className="rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none md:text-base"
                 />
               </div>
 
@@ -523,15 +526,15 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                   type="button"
                   variant="outline"
                   onClick={() => setDialogOpen(false)}
-                  className="h-11 rounded-none border-[#E2E5EE] bg-white px-5 text-sm font-semibold text-[#231E41]"
+                  className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] px-4 text-base font-medium text-[#1f1b16] shadow-none hover:bg-[#efe9df]"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
-                  className="h-11 rounded-none bg-[#F5C332] px-6 text-sm font-semibold text-[#231E41] shadow-none hover:bg-[#e7b524]"
+                  className="h-10 rounded-[8px] bg-[#b04320] px-5 text-base font-medium text-[#fdfbf7] shadow-none hover:bg-[#973718]"
                 >
-                  Submit Inquiry
+                  Submit inquiry
                 </Button>
               </DialogFooter>
             </form>
