@@ -30,8 +30,8 @@ export function Template1Home({ data }: Template1HomeProps) {
           className="mx-auto flex w-full max-w-7xl flex-col items-center px-6 pt-16 pb-12 text-center sm:px-10 sm:pt-24 sm:pb-16 lg:px-12"
         >
           <span
-            style={{ animationDelay: "0ms" }}
-            className="hero-welcome-reveal text-sm font-medium text-neutral-500"
+            style={{ "--i": 2 } as CSSProperties}
+            className="fx-fade-item text-sm font-medium text-neutral-500"
           >
             {data.welcomePrefix}
           </span>
@@ -51,21 +51,24 @@ export function Template1Home({ data }: Template1HomeProps) {
               <b
                 key={index}
                 aria-hidden="true"
-                style={{ "--i": index } as CSSProperties}
+                style={{ "--i": index + 3 } as CSSProperties}
               >
                 {char === " " ? "\u00A0" : char}
               </b>
             ))}
           </div>
           <p
-            style={{ animationDelay: "180ms" }}
-            className="hero-welcome-reveal mt-6 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg"
+            style={{ "--i": 8 } as CSSProperties}
+            className="fx-fade-item mt-6 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg"
           >
             {subhead}
           </p>
         </section>
 
-        <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
+        <div
+          style={{ "--i": 10 } as CSSProperties}
+          className="fx-fade-item mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12"
+        >
           <div className="overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

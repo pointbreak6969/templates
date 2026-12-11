@@ -153,11 +153,19 @@
     display: inline-flex;
   }
 
-  .fx-fade b {
-    font-weight: inherit;
+  .fx-fade b,
+  .fx-fade-item {
     display: inline-block;
     animation: fx-fade 0.968s ease-in-out both;
-    animation-delay: calc(var(--i) * 0.09s);
+    animation-delay: calc(var(--i, 0) * 0.09s);
+  }
+
+  .fx-fade b {
+    font-weight: inherit;
+  }
+
+  .fx-fade-item {
+    display: block;
   }
 }
 
@@ -182,17 +190,6 @@
   to {
     opacity: 1;
     transform: translateX(0);
-  }
-}
-
-@keyframes hero-reveal-from-blank {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -261,13 +258,9 @@
   animation: drawer-item-in 220ms var(--ease-out) forwards;
 }
 
-.hero-welcome-reveal {
-  opacity: 0;
-  animation: hero-reveal-from-blank 420ms var(--ease-out) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .fx-fade b {
+  .fx-fade b,
+  .fx-fade-item {
     animation: none;
     opacity: 1;
     transform: none;
@@ -280,12 +273,6 @@
   }
 
   .drawer-nav-item {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-
-  .hero-welcome-reveal {
     opacity: 1;
     transform: none;
     animation: none;

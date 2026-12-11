@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -97,18 +97,22 @@ export function Template1Header({ data }: Template1HeaderProps) {
     >
       <nav
         aria-label="Primary navigation"
-        className="mx-auto grid w-full max-w-7xl grid-cols-3 items-center px-6 py-4 sm:px-10 lg:px-12"
+        className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-6 py-4 sm:px-10 lg:px-12"
       >
-        <div className="justify-self-start">
+        <div
+          className="fx-fade-item justify-self-start"
+          style={{ "--i": 0 } as CSSProperties}
+        >
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild>
               <Button
                 variant="ghost"
                 size="lg"
-                className="h-10 gap-2.5 rounded-full px-4 text-sm font-medium text-neutral-900 transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-[0.98]"
+                aria-label={data.menuButtonLabel}
+                className="size-11 rounded-full p-0 text-base font-medium text-neutral-900 transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-neutral-100 active:scale-[0.98] md:h-11 md:w-auto md:gap-2.5 md:px-4 md:text-lg"
               >
-                <Menu className="size-4 stroke-[1.5]" />
-                <span>{data.menuButtonLabel}</span>
+                <Menu className="size-5 stroke-[1.5]" />
+                <span className="hidden md:inline">{data.menuButtonLabel}</span>
               </Button>
             </SheetTrigger>
 
@@ -144,14 +148,14 @@ export function Template1Header({ data }: Template1HeaderProps) {
                           style={{ animationDelay: `${index * 40}ms` }}
                           aria-current={isCurrent ? "page" : undefined}
                           className={cn(
-                            "group/nav drawer-nav-item flex h-10 items-center gap-3 rounded-lg px-3 text-base font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                            "group/nav drawer-nav-item flex h-11 items-center gap-3 rounded-lg px-3 text-lg font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                             isCurrent
                               ? "text-neutral-900"
                               : "text-neutral-600 [@media(hover:hover)_and_(pointer:fine)]:hover:text-neutral-900"
                           )}
                         >
                           <span className="flex w-5 shrink-0 items-center justify-center">
-                            <Icon className="size-4 stroke-[1.5] text-neutral-500 transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover/nav:text-neutral-900" />
+                            <Icon className="size-5 stroke-[1.5] text-neutral-500 transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover/nav:text-neutral-900" />
                           </span>
                           <span className="relative inline-block py-1">
                             <span>{item.label}</span>
@@ -180,7 +184,7 @@ export function Template1Header({ data }: Template1HeaderProps) {
                                     isChildCurrent ? "page" : undefined
                                   }
                                   className={cn(
-                                    "flex h-9 items-center rounded-lg px-2 text-sm font-medium transition-colors duration-150",
+                                    "flex h-10 items-center rounded-lg px-2 text-base font-medium transition-colors duration-150",
                                     isChildCurrent
                                       ? "text-neutral-900"
                                       : "text-neutral-500 hover:text-neutral-900"
@@ -201,21 +205,29 @@ export function Template1Header({ data }: Template1HeaderProps) {
           </Sheet>
         </div>
 
-        <Link
-          href={data.homeHref}
-          style={{ fontFamily: "var(--font-template1-serif)" }}
-          className="justify-self-center text-center text-2xl font-medium text-neutral-900 transition-opacity duration-150 ease-[var(--ease-out)] hover:opacity-75 sm:text-3xl md:text-4xl"
+        <div
+          className="fx-fade-item justify-self-center"
+          style={{ "--i": 1 } as CSSProperties}
         >
-          {data.brandName}
-        </Link>
+          <Link
+            href={data.homeHref}
+            style={{ fontFamily: "var(--font-template1-serif)" }}
+            className="block text-center text-3xl font-medium text-neutral-900 transition-opacity duration-150 ease-[var(--ease-out)] hover:opacity-75 sm:text-4xl lg:text-5xl"
+          >
+            {data.brandName}
+          </Link>
+        </div>
 
-        <div className="justify-self-end">
+        <div
+          className="fx-fade-item hidden justify-self-end md:block"
+          style={{ "--i": 2 } as CSSProperties}
+        >
           {data.reserveHref && (
             <Template1ReserveButton
               href={data.reserveHref}
               label={data.reserveButtonLabel}
-              icon={<Calendar className="size-4 stroke-[1.5]" />}
-              className="h-10 gap-2 px-5 text-sm sm:h-11 sm:px-6"
+              icon={<Calendar className="size-5 stroke-[1.5]" />}
+              className="h-11 gap-2.5 px-6 text-base sm:h-12 sm:px-7 sm:text-lg"
             />
           )}
         </div>
