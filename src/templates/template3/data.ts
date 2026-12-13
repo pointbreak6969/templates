@@ -17,6 +17,7 @@ export interface Template3FooterColumn {
 export interface Template3BranchSummary {
   id: string;
   name: string;
+  slug: string;
   city: string;
   addressLine: string;
   hoursSummary: string;
@@ -25,9 +26,12 @@ export interface Template3BranchSummary {
 
 export interface Template3ChromeData {
   brandName: string;
+  basePath: string;
   homeHref: string;
   reserveHref: string | null;
   reserveLabel: string;
+  hasContactPage: boolean;
+  hasMenuPage: boolean;
   navItems: Template3NavItem[];
   footer: {
     tagline: string;
@@ -39,7 +43,7 @@ export interface Template3ChromeData {
       cityLine: string;
       phone: string | null;
       email: string | null;
-    };
+    } | null;
     branches: Template3BranchSummary[];
     columns: Template3FooterColumn[];
     socials: { label: string; href: string }[];
@@ -51,15 +55,16 @@ export interface Template3HeroData {
   eyebrow: string;
   title: string;
   subtitle: string;
-  imageUrl: string;
+  imageUrl: string | null;
   imageAlt: string;
   primaryCta: {
     label: string;
     href: string;
-  };
+  } | null;
   secondaryCta: {
     label: string;
     href: string;
+    isReserve?: boolean;
   } | null;
 }
 
@@ -71,9 +76,9 @@ export interface Template3FeaturedDish {
   price: string;
   originalPrice: string | null;
   badgeText: string | null;
-  imageUrl: string;
+  imageUrl: string | null;
   imageAlt: string;
-  href: string;
+  href: string | null;
 }
 
 export interface Template3VideoStoryData {
@@ -84,9 +89,9 @@ export interface Template3VideoStoryData {
   watchLabel: string;
   watchCaption: string;
   images: {
-    main: { src: string; alt: string };
-    topLeft: { src: string; alt: string };
-    bottomRight: { src: string; alt: string };
+    main: { src: string; alt: string } | null;
+    topLeft: { src: string; alt: string } | null;
+    bottomRight: { src: string; alt: string } | null;
   };
 }
 
@@ -95,9 +100,13 @@ export interface Template3ExperienceItem {
   title: string;
   eyebrow: string;
   description: string;
-  imageUrl: string;
+  imageUrl: string | null;
   imageAlt: string;
-  href: string;
+  isIcon?: boolean;
+  cta: {
+    label: string;
+    href: string;
+  } | null;
 }
 
 export interface Template3MenuBannerData {
@@ -106,7 +115,7 @@ export interface Template3MenuBannerData {
   description: string;
   ctaLabel: string;
   ctaHref: string;
-  backgroundImageUrl: string;
+  backgroundImageUrl: string | null;
 }
 
 export interface Template3TestimonialItem {
@@ -124,25 +133,41 @@ export interface Template3TestimonialsData {
   items: Template3TestimonialItem[];
 }
 
+export interface Template3CustomSectionData {
+  id: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  imageUrl: string | null;
+  imageAlt: string;
+  cta: {
+    label: string;
+    href: string;
+    external: boolean;
+  } | null;
+}
+
 export interface Template3ReserveShowcaseData {
+  mode: "reserve" | "visit";
   eyebrow: string;
   title: string;
   description: string;
   images: {
-    main: { src: string; alt: string };
-    topInset: { src: string; alt: string };
-    bottomInset: { src: string; alt: string };
+    main: { src: string; alt: string } | null;
+    topInset: { src: string; alt: string } | null;
+    bottomInset: { src: string; alt: string } | null;
   };
   primaryAction: {
     eyebrow: string;
     label: string;
     href: string;
-  };
+    icon: "calendar" | "pin" | "menu";
+  } | null;
   secondaryAction: {
     eyebrow: string;
     label: string;
     href: string;
-  };
+  } | null;
   branches: Template3BranchSummary[];
 }
 
@@ -153,16 +178,17 @@ export interface Template3HomeData {
     eyebrow: string;
     title: string;
     items: Template3FeaturedDish[];
-  };
-  videoStory: Template3VideoStoryData;
+  } | null;
+  videoStory: Template3VideoStoryData | null;
   experiences: {
     eyebrow: string;
     title: string;
     items: Template3ExperienceItem[];
-  };
-  menuBanner: Template3MenuBannerData;
-  testimonials: Template3TestimonialsData;
-  reserveShowcase: Template3ReserveShowcaseData;
+  } | null;
+  menuBanner: Template3MenuBannerData | null;
+  testimonials: Template3TestimonialsData | null;
+  customSections: Template3CustomSectionData[];
+  reserveShowcase: Template3ReserveShowcaseData | null;
 }
 
 export interface Template3TeamMember {
@@ -189,7 +215,7 @@ export interface Template3AboutData {
     eyebrow: string;
     title: string;
     subtitle: string;
-    imageUrl: string;
+    imageUrl: string | null;
   };
   intro: {
     eyebrow: string;
@@ -198,18 +224,18 @@ export interface Template3AboutData {
     contentHtml: string;
     stats: Template3StatItem[];
   };
-  videoStory: Template3VideoStoryData;
+  videoStory: Template3VideoStoryData | null;
   strengths: {
     eyebrow: string;
     title: string;
     items: Template3StrengthItem[];
-  };
+  } | null;
   team: {
     eyebrow: string;
     title: string;
     members: Template3TeamMember[];
-  };
-  testimonials: Template3TestimonialsData;
+  } | null;
+  testimonials: Template3TestimonialsData | null;
 }
 
 export interface Template3BlogPostCard {
@@ -235,7 +261,7 @@ export interface Template3BlogIndexData {
     eyebrow: string;
     title: string;
     subtitle: string;
-    imageUrl: string;
+    imageUrl: string | null;
   };
   posts: Template3BlogPostCard[];
   sidebar: Template3BlogSidebarData;
@@ -253,49 +279,66 @@ export interface Template3EventPricingPlan {
 export interface Template3EventsData {
   chrome: Template3ChromeData;
   currency: string;
+  showPrices: boolean;
   banner: {
     eyebrow: string;
     title: string;
     subtitle: string;
     note: string;
-    imageUrl: string;
+    imageUrl: string | null;
   };
   announcement: {
     text: string;
     buttonLabel: string;
   } | null;
+  contentHtml: string;
   stats: Template3StatItem[];
   room: {
+    eyebrow: string;
     title: string;
     bodyHtml: string;
-    imageUrl: string;
+    imageUrl: string | null;
     imageAlt: string;
     caption: string;
-  };
+  } | null;
   foodToShare: {
+    eyebrow: string;
     title: string;
     bodyHtml: string;
-    imageUrl: string;
-    ctaLabel: string;
-    ctaHref: string;
-  };
+    imageUrl: string | null;
+    cta: {
+      label: string;
+      href: string;
+    } | null;
+  } | null;
   occasions: string[];
   gallery: { imageUrl: string; alt: string }[];
   pricing: {
     title: string;
     plans: Template3EventPricingPlan[];
-  };
+  } | null;
   tabs: { title: string; body: string }[];
   faq: {
     title: string;
     items: { question: string; answer: string }[];
-  };
+  } | null;
   bookingBanner: {
     title: string;
     body: string;
-    buttonLabel: string;
-    buttonHref: string;
+    reserveCta: {
+      label: string;
+      href: string;
+    } | null;
   };
 }
 
-
+export interface Template3PrivacyData {
+  chrome: Template3ChromeData;
+  banner: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    imageUrl: string | null;
+  };
+  contentHtml: string;
+}

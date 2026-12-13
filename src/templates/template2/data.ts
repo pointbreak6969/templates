@@ -21,7 +21,7 @@ export interface Template2FooterData {
     cityLine: string;
     phone: string | null;
     email: string | null;
-  };
+  } | null;
   columns: Template2FooterColumn[];
   socials: { label: string; href: string }[];
   cuisines: string[];
@@ -29,8 +29,16 @@ export interface Template2FooterData {
 }
 
 export interface Template2ChromeData {
+  basePath: string;
   brandName: string;
+  logoUrl: string | null;
   homeHref: string;
+  menuHref: string | null;
+  aboutHref: string | null;
+  eventsHref: string | null;
+  blogHref: string | null;
+  contactHref: string | null;
+  privacyHref: string | null;
   reserveHref: string | null;
   reserveLabel: string;
   navItems: Template2NavItem[];
@@ -43,30 +51,37 @@ export interface Template2HeroDish {
   name: string;
   price: string;
   badgeText: string;
-  imageUrl: string;
+  imageUrl: string | null;
   alt: string;
 }
 
-export interface Template2AboutData {
+export interface Template2AboutSectionData {
   heading: string;
   paragraphs: string[];
   image: {
     src: string;
     alt: string;
-  };
+  } | null;
   experience: {
     value: string;
     label: string;
-  };
+  } | null;
+  locationLabel: string | null;
   signOff: string;
+  cta: {
+    label: string;
+    href: string;
+  } | null;
 }
+
+export type Template2AboutData = Template2AboutSectionData;
 
 export interface Template2PopularDish {
   id: string;
   name: string;
   description: string;
   price: string;
-  imageUrl: string;
+  imageUrl: string | null;
   tag: {
     label: string;
     tone: "vegan" | "hot";
@@ -77,8 +92,21 @@ export interface Template2PopularDishesData {
   heading: string;
   subtitle: string;
   ctaLabel: string;
-  ctaHref: string;
+  ctaHref: string | null;
   items: Template2PopularDish[];
+}
+
+export interface Template2CustomSectionItem {
+  id: string;
+  eyebrow: string | null;
+  title: string;
+  body: string;
+  imageUrl: string | null;
+  imageAlt: string;
+  cta: {
+    label: string;
+    href: string;
+  } | null;
 }
 
 export interface Template2GalleryItem {
@@ -109,7 +137,7 @@ export interface Template2MenuCardItem {
   description: string;
   price: string;
   originalPrice: string | null;
-  imageUrl: string;
+  imageUrl: string | null;
   soldOut: boolean;
   badge: {
     label: string;
@@ -137,6 +165,8 @@ export interface Template2MenuBranch {
 
 export interface Template2MenuPageData {
   chrome: Template2ChromeData;
+  hasMenuPage: boolean;
+  hasMenuItems: boolean;
   title: string;
   subtitle: string;
   branches: Template2MenuBranch[];
@@ -153,11 +183,12 @@ export interface Template2EventPackage {
 export interface Template2EventSpaceCard {
   title: string;
   text: string;
-  imageUrl: string;
+  imageUrl: string | null;
 }
 
 export interface Template2EventsPageData {
   chrome: Template2ChromeData;
+  hasEventsPage: boolean;
   title: string;
   subtitle: string;
   announcement: string | null;
@@ -165,7 +196,7 @@ export interface Template2EventsPageData {
   room: {
     heading: string;
     bodyHtml: string;
-    imageUrl: string;
+    imageUrl: string | null;
     imageAlt: string;
   };
   packages: Template2EventPackage[];
@@ -176,6 +207,7 @@ export interface Template2EventsPageData {
 
 export interface Template2AboutPageData {
   chrome: Template2ChromeData;
+  hasAboutPage: boolean;
   title: string;
   eyebrow: string;
   heading: string;
@@ -184,11 +216,11 @@ export interface Template2AboutPageData {
   image: {
     src: string;
     alt: string;
-  };
+  } | null;
   experience: {
     value: string;
     label: string;
-  };
+  } | null;
   features: {
     eyebrow: string;
     title: string;
@@ -215,17 +247,15 @@ export interface Template2HomeData {
   heroImage: {
     src: string;
     alt: string;
-  };
+  } | null;
   primaryCta: {
     label: string;
     href: string;
-  };
+  } | null;
+  previewHeading: string;
   dishes: Template2HeroDish[];
-  callouts: {
-    top: string;
-    bottom: string;
-  };
-  about: Template2AboutData;
-  popularDishes: Template2PopularDishesData;
-  gallery: Template2GalleryData;
+  about: Template2AboutSectionData | null;
+  popularDishes: Template2PopularDishesData | null;
+  customSections: Template2CustomSectionItem[];
+  gallery: Template2GalleryData | null;
 }

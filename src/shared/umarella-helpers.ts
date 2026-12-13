@@ -53,11 +53,14 @@ export function siteHref(
 
 /**
  * Formats integer minor currency units into a localized display price.
+ * Returns empty string when `showPrices` is explicitly `false`.
  */
 export function formatMoney(
   money: UmarellaMoney,
-  locale = "en-GB"
+  locale = "en-GB",
+  showPrices = true
 ): string {
+  if (!showPrices) return "";
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: money.currency,
@@ -177,15 +180,55 @@ export function sanitizeRichHtml(html: string | null | undefined): string {
   );
 }
 
+const FALLBACK_EMPTY_BRANCH: UmarellaBranch = {
+  id: "fallback-branch",
+  name: "",
+  slug: "main",
+  onWebsite: true,
+  isDefault: true,
+  address: {
+    line1: "",
+    line2: null,
+    city: "",
+    region: null,
+    postalCode: "",
+    countryCode: "",
+  },
+  location: null,
+  mapEmbedUrl: null,
+  phone: null,
+  email: null,
+  timezone: "UTC",
+  currency: "EUR",
+  locales: ["en"],
+  defaultLocale: "en",
+  hours: { days: [], special: [] },
+  booking: { enabled: false },
+};
+
 /**
- * Returns the main default branch for a restaurant.
+ * Returns the main default branch if at least one branch exists, or `null`.
+ */
+export function getOptionalMainBranch(
+  restaurant: UmarellaRestaurant
+): UmarellaBranch | null {
+  const branches = restaurant.branches ?? [];
+  const visible = branches.filter((b) => b.onWebsite !== false);
+  const pool = visible.length > 0 ? visible : branches;
+  return pool.find((branch) => branch.isDefault) ?? pool[0] ?? null;
+}
+
+/**
+ * Returns the main default branch for a restaurant (or a safe empty shell if `branches` is empty).
  */
 export function getMainBranch(
   restaurant: UmarellaRestaurant
 ): UmarellaBranch {
   return (
-    restaurant.branches.find((branch) => branch.isDefault) ??
-    restaurant.branches[0]
+    getOptionalMainBranch(restaurant) ?? {
+      ...FALLBACK_EMPTY_BRANCH,
+      name: restaurant.name,
+    }
   );
 }
 
@@ -234,9 +277,9 @@ export function formatBranchHours(
 
 const KIND_LABELS: Record<string, string> = {
   STARTERS: "Starters",
-  MAIN: "From the Grill & Kitchen",
+  MAIN: "Main Courses",
   SIDES: "Sides",
-  DRINKS: "Drinks & Cellar",
+  DRINKS: "Drinks",
   SPECIAL_OFFERS: "Set Menus & Offers",
   OTHER: "Specialties",
 };
@@ -334,22 +377,70 @@ export interface DoormatFooterData {
   copyright: string;
 }
 
+export interface DoormatFooterOptions {
+  hasReservations?: boolean;
+  hasMenuPage?: boolean;
+  hasAboutPage?: boolean;
+  hasEventsPage?: boolean;
+  hasPrivacyPage?: boolean;
+  hasContactPage?: boolean;
+  hasBlog?: boolean;
+  hasGallerySection?: boolean;
+  eventsTitle?: string;
+}
+
 /**
- * Builds an NN/g doormat footer structure from Umarella site, restaurant, and posts data.
+ * Builds a dynamic NN/g doormat footer structure strictly from enabled Umarella routes,
+ * active branches, and live posts — omitting disabled sections or hardcoded demo copy.
  */
 export function buildDoormatFooterData(
   basePath: string,
   siteData: UmarellaSiteResponse,
   restaurantData: UmarellaRestaurant,
-  posts: UmarellaPostSummary[]
+  posts: UmarellaPostSummary[],
+  options: DoormatFooterOptions = {}
 ): DoormatFooterData {
-  const mainBranch = getMainBranch(restaurantData);
-  const hasBookableBranch = restaurantData.branches.some(
-    (branch) => branch.booking.enabled
+  const mainBranch = getOptionalMainBranch(restaurantData);
+  const standard = siteData.website.pages?.standard ?? {};
+  const ctas = siteData.website.navigation?.ctas ?? {};
+
+  const visibleBranches = (restaurantData.branches ?? []).filter(
+    (branch) => branch.onWebsite !== false
   );
-  const branchHours = formatBranchHours(mainBranch);
+  const hasReservations =
+    options.hasReservations ??
+    (standard.reservations !== false &&
+      standard.book !== false &&
+      ctas.book !== false &&
+      visibleBranches.some((branch) => branch.booking?.enabled));
+  const hasMenuPage = options.hasMenuPage ?? standard.menu !== false;
+  const hasAboutPage =
+    options.hasAboutPage ??
+    (standard.about !== false &&
+      (restaurantData.entryPages ?? []).some((p) => p.slug === "about"));
+  const hasEventsPage =
+    options.hasEventsPage ??
+    (standard.events !== false &&
+      (restaurantData.entryPages ?? []).some(
+        (p) => p.slug === "private-events" || p.slug === "events"
+      ));
+  const hasPrivacyPage =
+    options.hasPrivacyPage ??
+    (standard.privacy !== false &&
+      (restaurantData.entryPages ?? []).some((p) => p.slug === "privacy"));
+  const hasContactPage = options.hasContactPage ?? standard.contact !== false;
+  const hasBlog =
+    options.hasBlog ?? (Boolean(restaurantData.hasPosts) && posts.length > 0);
+  const hasGallerySection =
+    options.hasGallerySection ??
+    ((siteData.website.sections ?? []).some(
+      (s) => s.enabled !== false && (s.id === "gallery" || s.type === "gallery")
+    ) &&
+      (restaurantData.images ?? []).length > 0);
+
+  const branchHours = mainBranch ? formatBranchHours(mainBranch) : [];
   const whatsapp = siteData.website.integrations?.whatsapp;
-  const whatsappUrl = whatsapp
+  const whatsappUrl = whatsapp?.phone
     ? `https://wa.me/${whatsapp.phone.replace(/[^\d]/g, "")}${
         whatsapp.message
           ? `?text=${encodeURIComponent(whatsapp.message)}`
@@ -357,56 +448,76 @@ export function buildDoormatFooterData(
       }`
     : null;
 
-  const topColumns: DoormatFooterColumn[] = [
-    {
+  const homeHref = basePath || "/";
+  const topColumns: DoormatFooterColumn[] = [];
+
+  const diningItems: DoormatFooterLink[] = [
+    ...(hasMenuPage
+      ? [{ label: "Full Menu", href: `${basePath}/menu` }]
+      : []),
+    ...(hasReservations
+      ? [
+          {
+            label: "Book a Table",
+            href: `${basePath}/reserve`,
+            badge: "Open",
+          },
+        ]
+      : []),
+    ...(hasGallerySection
+      ? [{ label: "Gallery", href: `${homeHref}#gallery` }]
+      : []),
+  ];
+  if (diningItems.length > 0) {
+    topColumns.push({
       title: "Menu & Dining",
+      items: diningItems,
+    });
+  }
+
+  const locationItems: DoormatFooterLink[] = [
+    ...visibleBranches.map((branch) => ({
+      label: branch.name,
+      href:
+        hasReservations && branch.booking?.enabled
+          ? `${basePath}/reserve?branch=${branch.slug}`
+          : hasContactPage
+            ? `${basePath}/contact`
+            : homeHref,
+    })),
+    ...(hasContactPage
+      ? [
+          {
+            label: "Directions & Hours",
+            href: `${basePath}/contact`,
+          },
+        ]
+      : []),
+  ];
+  if (locationItems.length > 0) {
+    topColumns.push({
+      title: visibleBranches.length > 1 ? "Locations" : "Location",
+      items: locationItems,
+    });
+  }
+
+  if (hasEventsPage) {
+    topColumns.push({
+      title: options.eventsTitle ?? "Private Events",
       items: [
-        { label: "Full Menu", href: `${basePath}/menu` },
-        { label: "Sunday Lunch", href: `${basePath}/menu`, badge: "Special" },
-        ...(hasBookableBranch
-          ? [
-              {
-                label: "Book a Table",
-                href: `${basePath}/reserve`,
-                badge: "Open",
-              },
-            ]
+        {
+          label: options.eventsTitle ?? "Private Events & Gatherings",
+          href: `${basePath}/private-events`,
+        },
+        ...(hasContactPage
+          ? [{ label: "Event Inquiries", href: `${basePath}/contact` }]
           : []),
-        { label: "Our Dining Room", href: `${basePath}#gallery` },
       ],
-    },
-    {
-      title: "Locations",
-      items: [
-        ...restaurantData.branches
-          .filter((branch) => branch.onWebsite)
-          .map((branch) => ({
-            label: branch.name,
-            href: branch.booking.enabled
-              ? `${basePath}/reserve?branch=${branch.slug}`
-              : `${basePath}/contact#contact-locations-heading`,
-          })),
-        {
-          label: "Maps & Directions",
-          href: `${basePath}/contact#contact-map-heading`,
-        },
-        {
-          label: "Opening Hours",
-          href: `${basePath}/contact#contact-locations-heading`,
-        },
-      ],
-    },
-    {
-      title: "Private Events",
-      items: [
-        { label: "Upstairs Room (40 Seats)", href: `${basePath}/private-events` },
-        { label: "Birthday Dinners", href: `${basePath}/private-events` },
-        { label: "Weddings & Celebrations", href: `${basePath}/private-events` },
-        { label: "Work Dinners", href: `${basePath}/private-events` },
-        { label: "Event FAQ", href: `${basePath}/contact#contact-faq-heading` },
-      ],
-    },
-    {
+    });
+  }
+
+  if (hasBlog) {
+    topColumns.push({
       title: "Journal",
       items: [
         { label: "All Stories", href: `${basePath}/blog` },
@@ -416,66 +527,84 @@ export function buildDoormatFooterData(
           ...(idx === 0 ? { badge: "New" } : {}),
         })),
       ],
-    },
-  ];
+    });
+  }
 
-  const bottomColumns: DoormatFooterColumn[] = [
-    {
+  const bottomColumns: DoormatFooterColumn[] = [];
+
+  if (hasAboutPage) {
+    bottomColumns.push({
       title: "About",
-      items: [
-        { label: "Our Story", href: `${basePath}/about` },
-        { label: "Kitchen Standards", href: `${basePath}/about` },
-        { label: "Meet the Team", href: `${basePath}/about` },
-        { label: "Booking & House Policies", href: `${basePath}/about` },
-      ],
-    },
-    {
-      title: `Hours · ${mainBranch.address.city}`,
-      items: [
-        ...branchHours.map((entry) => ({
-          label: `${entry.label}: ${entry.value}`,
-          href: `${basePath}/contact#contact-locations-heading`,
-        })),
-        {
-          label: `${mainBranch.address.line1}, ${mainBranch.address.city}`,
-          href: `${basePath}/contact#contact-map-heading`,
-        },
-      ],
-    },
-    {
-      title: "Support & Contact",
-      items: [
-        ...(mainBranch.phone
-          ? [
-              {
-                label: mainBranch.phone,
-                href: `tel:${mainBranch.phone}`,
-                external: true,
-              },
-            ]
-          : []),
-        ...(mainBranch.email
-          ? [
-              {
-                label: mainBranch.email,
-                href: `mailto:${mainBranch.email}`,
-                external: true,
-              },
-            ]
-          : []),
-        { label: "Contact Us", href: `${basePath}/contact` },
-        ...(whatsappUrl
-          ? [
-              {
-                label: "Chat on WhatsApp",
-                href: whatsappUrl,
-                external: true,
-              },
-            ]
-          : []),
-      ],
-    },
+      items: [{ label: "Our Story", href: `${basePath}/about` }],
+    });
+  }
+
+  if (mainBranch) {
+    const addressSummary = [mainBranch.address.line1, mainBranch.address.city]
+      .filter(Boolean)
+      .join(", ");
+    const hoursItems: DoormatFooterLink[] = [
+      ...branchHours.map((entry) => ({
+        label: `${entry.label}: ${entry.value}`,
+        href: hasContactPage ? `${basePath}/contact` : homeHref,
+      })),
+      ...(addressSummary
+        ? [
+            {
+              label: addressSummary,
+              href: hasContactPage ? `${basePath}/contact` : homeHref,
+            },
+          ]
+        : []),
+    ];
+    if (hoursItems.length > 0) {
+      bottomColumns.push({
+        title: mainBranch.address.city
+          ? `Hours · ${mainBranch.address.city}`
+          : "Hours",
+        items: hoursItems,
+      });
+    }
+  }
+
+  const contactItems: DoormatFooterLink[] = [
+    ...(mainBranch?.phone
+      ? [
+          {
+            label: mainBranch.phone,
+            href: `tel:${mainBranch.phone}`,
+            external: true,
+          },
+        ]
+      : []),
+    ...(mainBranch?.email
+      ? [
+          {
+            label: mainBranch.email,
+            href: `mailto:${mainBranch.email}`,
+            external: true,
+          },
+        ]
+      : []),
+    ...(hasContactPage
+      ? [{ label: "Contact Us", href: `${basePath}/contact` }]
+      : []),
+    ...(whatsappUrl
+      ? [
+          {
+            label: "Chat on WhatsApp",
+            href: whatsappUrl,
+            external: true,
+          },
+        ]
+      : []),
   ];
+  if (contactItems.length > 0) {
+    bottomColumns.push({
+      title: "Contact",
+      items: contactItems,
+    });
+  }
 
   const socialLabels: Record<string, string> = {
     instagram: "Instagram",
@@ -483,10 +612,10 @@ export function buildDoormatFooterData(
     tiktok: "TikTok",
     tripadvisor: "Tripadvisor",
   };
-  const showSocials = siteData.website.navigation.footer?.showSocials !== false;
+  const showSocials = siteData.website.navigation?.footer?.showSocials !== false;
   const socials: DoormatFooterLink[] = showSocials
-    ? Object.entries(restaurantData.socials)
-        .filter(([, url]) => Boolean(url && /^https:/.test(url)))
+    ? Object.entries(restaurantData.socials ?? {})
+        .filter(([, url]) => Boolean(url && /^https:/i.test(url)))
         .map(([key, url]) => ({
           label: socialLabels[key] ?? key,
           href: url as string,
@@ -495,9 +624,13 @@ export function buildDoormatFooterData(
     : [];
 
   const bottomLinks: DoormatFooterLink[] = [
-    { label: "Privacy", href: `${basePath}/privacy` },
-    { label: "Policies", href: `${basePath}/about` },
-    { label: "Contact", href: `${basePath}/contact` },
+    ...(hasPrivacyPage
+      ? [{ label: "Privacy", href: `${basePath}/privacy` }]
+      : []),
+    ...(hasAboutPage ? [{ label: "About", href: `${basePath}/about` }] : []),
+    ...(hasContactPage
+      ? [{ label: "Contact", href: `${basePath}/contact` }]
+      : []),
     ...socials,
   ];
 

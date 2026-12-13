@@ -44,6 +44,10 @@ export interface UmarellaSiteResponse {
         columns?: UmarellaFooterColumn[];
       };
     };
+    /** Owner display preferences. */
+    display?: {
+      showPrices?: boolean;
+    };
     seo?: {
       title?: LangMap;
       description?: LangMap;

@@ -15,6 +15,7 @@ import type {
   UmarellaSiteResponse,
   UmarellaWaitlistResponse,
 } from "./umarella-types";
+import { findTenant, slugFromHost, type FakeTenant } from "./fake-tenants";
 
 /**
  * Sample data in the exact shape of Umarella's public API, to build a restaurant website before the API is deployed.
@@ -1229,7 +1230,8 @@ export const seo: UmarellaSeoResponse = {
 
 // ---------------------------------------------------------------- fetch
 
-const R = "^/v1/public/restaurants/demo";
+// Any slug resolves; the active fake tenant decides the settings.
+const R = "^/v1/public/restaurants/[^/]+";
 const last = (path: string) => path.split("/").pop() ?? "";
 const routes: [
   string,
@@ -1322,7 +1324,8 @@ const routes: [
 /** `fetch` for the public API: sample data while API_URL is empty, the real thing once it is set. */
 export async function umarella<T = unknown>(
   path: string,
-  init: RequestInit = {}
+  init: RequestInit = {},
+  tenantOverride?: string | null
 ): Promise<T> {
   if (API_URL) {
     const response = await fetch(API_URL + path, init);
@@ -1336,10 +1339,190 @@ export async function umarella<T = unknown>(
     ([routeMethod, pattern]) =>
       routeMethod === method && new RegExp(pattern).test(pathname)
   );
+  // Which restaurant row: explicit override, /restaurants/{slug}/..., or /sites/resolve?host={slug}.localhost
+  const explicitSlug =
+    tenantOverride && tenantOverride !== "live"
+      ? tenantOverride
+      : (pathname.match(/^\/v1\/public\/restaurants\/([^/]+)/)?.[1] ??
+        slugFromHost(searchParams.get("host")));
+  const tenant = findTenant(explicitSlug);
+  if (!tenant) {
+    throw { code: "NOT_FOUND", message: "No restaurant with that slug or host" };
+  }
+  if (
+    !tenant.reservations &&
+    /\/(availability|reservations|waitlist)/.test(pathname)
+  ) {
+    throw { code: "BOOKING_DISABLED", message: "Online booking is turned off" };
+  }
+  if (tenant.hasPosts === false && /\/posts(\/|$)/.test(pathname)) {
+    if (/\/posts\/[^/]+$/.test(pathname)) {
+      throw { code: "NOT_FOUND", message: "Post not found" };
+    }
+    return { data: [] } as T;
+  }
+  const pageMatch = pathname.match(/\/pages\/([^/]+)$/);
+  if (pageMatch && tenant.disabledPages?.includes(pageMatch[1])) {
+    throw { code: "NOT_FOUND", message: "Page not enabled" };
+  }
   const found = route?.[2](searchParams, pathname, init);
   // The same shape as the API's errors.
   if (!found) {
     throw { code: "NOT_FOUND", message: "Not in the sample data" };
   }
-  return structuredClone(found) as T;
+  return applyTenant(structuredClone(found), tenant) as T;
+}
+
+const RICH_BLOCK_TYPES = new Set([
+  "Team",
+  "Testimonials",
+  "Video",
+  "Stats",
+  "Faq",
+  "Pricing",
+  "Cards",
+  "Carousel",
+  "Gallery",
+  "Logos",
+]);
+
+function stripBlocksRecursive(blocks: UmarellaBlock[]): UmarellaBlock[] {
+  return blocks
+    .filter((block) => !RICH_BLOCK_TYPES.has(block.type))
+    .map((block) => {
+      if (block.type === "Section" && Array.isArray(block.props.content)) {
+        return {
+          ...block,
+          props: {
+            ...block.props,
+            content: stripBlocksRecursive(block.props.content as UmarellaBlock[]),
+          },
+        };
+      }
+      return block;
+    });
+}
+
+/** Layers a fake tenant's saved settings (name, theme, booking, prices, sections) over the sample data. */
+function applyTenant(data: unknown, tenant: FakeTenant): unknown {
+  const d = data as Partial<
+    UmarellaSiteResponse &
+      UmarellaRestaurant &
+      UmarellaMenusResponse &
+      UmarellaPageDetail
+  >;
+  // Site resolve response
+  if (d && typeof d === "object" && "website" in d && d.website && d.restaurant) {
+    const s = d as UmarellaSiteResponse;
+    s.restaurant = { slug: tenant.slug, name: tenant.name };
+    s.website.subdomain = tenant.slug;
+    s.website.template = { key: tenant.template, version: 1 };
+    s.website.theme = {
+      ...s.website.theme,
+      ...tenant.theme,
+      ...(tenant.emptyGallery ? { logoUrl: null } : {}),
+    };
+    s.website.display = { showPrices: tenant.showPrices };
+    s.website.navigation.ctas = {
+      ...s.website.navigation.ctas,
+      book: tenant.reservations,
+    };
+    if (!tenant.reservations) {
+      s.website.pages.standard = {
+        ...s.website.pages.standard,
+        reservations: false,
+        book: false,
+      };
+    }
+    if (tenant.disabledPages?.length) {
+      const updatedStandard = { ...s.website.pages.standard };
+      for (const pageKey of tenant.disabledPages) {
+        updatedStandard[pageKey] = false;
+      }
+      s.website.pages.standard = updatedStandard;
+    }
+    if (tenant.disabledSections?.length) {
+      const disabled = new Set(tenant.disabledSections);
+      s.website.sections = s.website.sections.map((sec) =>
+        disabled.has(sec.id) || disabled.has(sec.type)
+          ? { ...sec, enabled: false }
+          : sec
+      );
+    }
+    if (tenant.emptyGallery) {
+      s.website.sections = s.website.sections.map((sec) => ({
+        ...sec,
+        content: { ...sec.content, imageUrl: null },
+      }));
+    }
+    if (tenant.stripBranchContacts && s.website.integrations) {
+      delete s.website.integrations.whatsapp;
+    }
+  }
+  // Restaurant response
+  if (d && typeof d === "object" && "branches" in d && Array.isArray(d.branches)) {
+    const r = d as UmarellaRestaurant;
+    r.slug = tenant.slug;
+    r.name = tenant.name;
+    if (tenant.hasPosts === false) {
+      r.hasPosts = false;
+    }
+    if (tenant.disabledPages?.length) {
+      const disabled = new Set(tenant.disabledPages);
+      r.entryPages = r.entryPages.filter((ep) => !disabled.has(ep.slug));
+    }
+    if (tenant.emptyGallery) {
+      r.coverUrl = null;
+      r.logoUrl = null;
+      r.images = [];
+    }
+    if (tenant.stripSocials) {
+      r.socials = {};
+    }
+    if (tenant.singleBranchOnly) {
+      r.branches = r.branches.slice(0, 1);
+    }
+    if (!tenant.reservations || tenant.stripBranchContacts) {
+      r.branches = r.branches.map((b) => ({
+        ...b,
+        ...(!tenant.reservations
+          ? { booking: { ...b.booking, enabled: false } }
+          : {}),
+        ...(tenant.stripBranchContacts ? { phone: null, email: null } : {}),
+      }));
+    }
+  }
+  // Menus response
+  if (d && typeof d === "object" && "menus" in d && Array.isArray(d.menus)) {
+    const m = d as UmarellaMenusResponse;
+    if (tenant.emptyMenus) {
+      m.menus = [];
+    } else {
+      if (tenant.singleBranchOnly) {
+        m.menus = m.menus.filter((item) => item.branchId === LISBOA);
+      }
+      if (tenant.stripDishImages) {
+        m.menus = m.menus.slice(0, 4).map((item) => ({
+          ...item,
+          imageUrl: null,
+          group: item.group ? { ...item.group, imageUrl: null } : null,
+        }));
+      }
+    }
+  }
+  // CMS Page response
+  if (
+    d &&
+    typeof d === "object" &&
+    "blocks" in d &&
+    Array.isArray(d.blocks) &&
+    tenant.stripRichBlocks
+  ) {
+    const p = d as UmarellaPageDetail;
+    p.blocks = stripBlocksRecursive(p.blocks);
+    if (tenant.emptyGallery) {
+      p.coverUrl = null;
+    }
+  }
+  return data;
 }
