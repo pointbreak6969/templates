@@ -43,7 +43,7 @@ export function Template2BlogPage({
   );
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-[#f7f4ee] text-[#1f1b16]">
+    <div className="flex min-h-screen w-full flex-col bg-[#F7F0ED] text-[#30262D]">
       <Template2Header data={chrome} />
 
       <Template2PageBanner
@@ -54,10 +54,10 @@ export function Template2BlogPage({
       <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-2">
-            <h2 className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#1f1b16]">
+            <h2 className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#30262D]">
               Stories from the kitchen
             </h2>
-            <p className="max-w-xl text-base text-[#5e554a]">
+            <p className="max-w-xl text-base text-[#79576D]">
               Seasonal menus, local producers, recipes, and evenings at{" "}
               {chrome.brandName}
             </p>
@@ -76,8 +76,8 @@ export function Template2BlogPage({
                 className={cn(
                   "h-10 rounded-[8px] px-4 text-sm font-medium tabular-nums shadow-none transition-colors duration-150 ease-[var(--t2-ease)]",
                   activeCategory === "all"
-                    ? "bg-[#1f1b16] text-[#fdfbf7] hover:bg-[#342d25]"
-                    : "border-[#1f1b16]/12 bg-[#fdfbf7] text-[#1f1b16] hover:bg-[#efe9df]"
+                    ? "bg-[#513449] text-[#FCF9F7] hover:bg-[#79576D]"
+                    : "border-[#30262D]/12 bg-[#FCF9F7] text-[#30262D] hover:bg-[#EFE4DF]"
                 )}
               >
                 All ({posts.length})
@@ -91,8 +91,8 @@ export function Template2BlogPage({
                   className={cn(
                     "h-10 rounded-[8px] px-4 text-sm font-medium shadow-none transition-colors duration-150 ease-[var(--t2-ease)]",
                     activeCategory === cat
-                      ? "bg-[#1f1b16] text-[#fdfbf7] hover:bg-[#342d25]"
-                      : "border-[#1f1b16]/12 bg-[#fdfbf7] text-[#1f1b16] hover:bg-[#efe9df]"
+                      ? "bg-[#513449] text-[#FCF9F7] hover:bg-[#79576D]"
+                      : "border-[#30262D]/12 bg-[#FCF9F7] text-[#30262D] hover:bg-[#EFE4DF]"
                   )}
                 >
                   {cat}
@@ -102,18 +102,18 @@ export function Template2BlogPage({
           )}
         </div>
 
-        <Separator className="mt-6 mb-10 bg-[#1f1b16]/8" />
+        <Separator className="mt-6 mb-10 bg-[#513449]/8" />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredPosts.map((post) => (
             <Link
               key={post.slug}
               href={`${chrome.homeHref}/blog/${post.slug}`}
-              className="group flex rounded-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b04320]/40"
+              className="group flex rounded-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A6A8]/70"
             >
-              <Card className="flex w-full flex-col gap-0 overflow-hidden rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0 transition-colors duration-150 ease-[var(--t2-ease)] group-hover:border-[#1f1b16]/16">
+              <Card className="flex w-full flex-col gap-0 overflow-hidden rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0 transition-colors duration-150 ease-[var(--t2-ease)] group-hover:border-[#30262D]/16">
                 {post.coverUrl && (
-                  <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#efe9df]">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#EFE4DF]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={post.coverUrl}
@@ -125,28 +125,28 @@ export function Template2BlogPage({
                 )}
 
                 <CardContent className="flex flex-1 flex-col gap-3 px-3 pt-4 pb-3">
-                  <div className="flex items-center justify-between gap-2 text-sm text-[#70675c]">
+                  <div className="flex items-center justify-between gap-2 text-sm text-[#79576D]">
                     <span className="tabular-nums">
                       {formatDateInZone(post.publishedAt)}
                     </span>
                     {post.category && (
-                      <span className="font-medium text-[#b04320]">
+                      <span className="font-medium text-[#513449]">
                         {post.category}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-xl leading-[1.3] font-medium text-[#1f1b16] transition-colors duration-150 ease-[var(--t2-ease)] group-hover:text-[#b04320]">
+                  <h3 className="text-xl leading-[1.3] font-medium text-[#30262D] transition-colors duration-150 ease-[var(--t2-ease)] group-hover:text-[#513449]">
                     {post.title}
                   </h3>
 
-                  <p className="text-base leading-[1.55] text-[#5e554a]">
+                  <p className="text-base leading-[1.55] text-[#79576D]">
                     {post.excerpt}
                   </p>
 
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-[#1f1b16]">
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-[#30262D]">
                     <span>Read story</span>
-                    <ArrowRight className="size-3.5 stroke-[1.5] text-[#70675c] transition-transform duration-150 ease-[var(--t2-ease)] group-hover:translate-x-0.5" />
+                    <ArrowRight className="size-3.5 stroke-[1.5] text-[#79576D] transition-transform duration-150 ease-[var(--t2-ease)] group-hover:translate-x-0.5" />
                   </span>
                 </CardContent>
               </Card>
@@ -170,7 +170,7 @@ export function Template2PostPage({
   const cleanContent = sanitizeRichHtml(post.content);
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-[#f7f4ee] text-[#1f1b16]">
+    <div className="flex min-h-screen w-full flex-col bg-[#F7F0ED] text-[#30262D]">
       <Template2Header data={chrome} />
 
       <Template2PageBanner
@@ -185,20 +185,20 @@ export function Template2PostPage({
           <Button
             asChild
             variant="outline"
-            className="h-10 rounded-[8px] border-[#1f1b16]/12 bg-[#fdfbf7] px-4 text-sm font-medium text-[#1f1b16] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#efe9df]"
+            className="h-10 rounded-[8px] border-[#30262D]/12 bg-[#FCF9F7] px-4 text-sm font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
           >
             <Link
               href={`${chrome.homeHref}/blog`}
               className="inline-flex items-center gap-2"
             >
-              <ArrowLeft className="size-4 stroke-[1.5] text-[#5e554a]" />
+              <ArrowLeft className="size-4 stroke-[1.5] text-[#79576D]" />
               <span>Back to journal</span>
             </Link>
           </Button>
 
-          <div className="flex flex-wrap items-center gap-3 text-sm text-[#70675c]">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-[#79576D]">
             {post.category && (
-              <span className="font-medium text-[#b04320]">
+              <span className="font-medium text-[#513449]">
                 {post.category}
               </span>
             )}
@@ -211,8 +211,8 @@ export function Template2PostPage({
 
         <article className="mt-8 flex flex-col gap-8">
           {post.coverUrl && (
-            <div className="rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.04)]">
-              <div className="overflow-hidden rounded-[8px] bg-[#efe9df]">
+            <div className="rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.04)]">
+              <div className="overflow-hidden rounded-[8px] bg-[#EFE4DF]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={post.coverUrl}
@@ -224,19 +224,19 @@ export function Template2PostPage({
           )}
 
           <div
-            className="flex flex-col gap-4 text-base leading-[1.65] text-[#5e554a] sm:text-lg [&_a]:font-medium [&_a]:text-[#b04320] [&_a]:underline [&_a]:decoration-[#b04320]/40 [&_a]:underline-offset-4 [&_blockquote]:rounded-[8px] [&_blockquote]:border-l-2 [&_blockquote]:border-[#b04320] [&_blockquote]:bg-[#efe9df]/60 [&_blockquote]:p-5 [&_blockquote]:font-medium [&_blockquote]:text-[#1f1b16] [&_h2]:mt-4 [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-[#1f1b16] [&_h3]:mt-2 [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-[#1f1b16] [&_img]:my-2 [&_img]:w-full [&_img]:rounded-[8px] [&_img]:object-cover [&_li]:ml-5 [&_li]:list-disc [&_ol_li]:list-decimal [&_strong]:font-medium [&_strong]:text-[#1f1b16]"
+            className="flex flex-col gap-4 text-base leading-[1.65] text-[#79576D] sm:text-lg [&_a]:font-medium [&_a]:text-[#513449] [&_a]:underline [&_a]:decoration-[#C9A6A8] [&_a]:underline-offset-4 [&_blockquote]:rounded-[8px] [&_blockquote]:border-l-2 [&_blockquote]:border-[#C9A6A8] [&_blockquote]:bg-[#EFE4DF]/60 [&_blockquote]:p-5 [&_blockquote]:font-medium [&_blockquote]:text-[#30262D] [&_h2]:mt-4 [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-[#30262D] [&_h3]:mt-2 [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-[#30262D] [&_img]:my-2 [&_img]:w-full [&_img]:rounded-[8px] [&_img]:object-cover [&_li]:ml-5 [&_li]:list-disc [&_ol_li]:list-decimal [&_strong]:font-medium [&_strong]:text-[#30262D]"
             dangerouslySetInnerHTML={{ __html: cleanContent }}
           />
 
           {post.tags.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-[#1f1b16]/8 pt-6">
-              <span className="mr-1 text-sm font-medium text-[#70675c]">
+            <div className="flex flex-wrap items-center gap-2 border-t border-[#30262D]/8 pt-6">
+              <span className="mr-1 text-sm font-medium text-[#79576D]">
                 Tags
               </span>
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-[6px] border border-[#1f1b16]/10 bg-[#fdfbf7] px-3 py-1 text-sm text-[#5e554a]"
+                  className="rounded-[6px] border border-[#30262D]/10 bg-[#FCF9F7] px-3 py-1 text-sm text-[#79576D]"
                 >
                   {tag}
                 </span>
@@ -245,19 +245,19 @@ export function Template2PostPage({
           )}
 
           {chrome.reserveHref && (
-            <Card className="rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-6 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0">
+            <Card className="rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-6 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0">
               <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <h2 className="text-xl font-medium text-[#1f1b16]">
+                  <h2 className="text-xl font-medium text-[#30262D]">
                     Join us at {chrome.brandName}
                   </h2>
-                  <p className="mt-1 text-base text-[#5e554a]">
+                  <p className="mt-1 text-base text-[#79576D]">
                     Book a table online for lunch or dinner over oak charcoal
                   </p>
                 </div>
                 <Button
                   asChild
-                  className="h-10 shrink-0 rounded-[8px] bg-[#b04320] px-5 text-base font-medium text-[#fdfbf7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#973718]"
+                  className="h-10 shrink-0 rounded-[8px] bg-[#513449] px-5 text-base font-medium text-[#FCF9F7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#79576D]"
                 >
                   <Link
                     href={chrome.reserveHref}

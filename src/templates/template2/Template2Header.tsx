@@ -43,17 +43,17 @@ export function Template2Header({ data }: Template2HeaderProps) {
     : data.navItems;
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#1f1b16]/8 bg-[#f7f4ee]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-[#30262D]/8 bg-[#F7F0ED]/92 backdrop-blur-md">
       <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-6 px-6 sm:px-8 lg:px-12">
         <Link
           href={data.homeHref}
-          className="inline-flex shrink-0 items-center gap-2.5 rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b04320]/40"
+          className="inline-flex shrink-0 items-center gap-2.5 rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A6A8]/70"
         >
           <span
             aria-hidden="true"
-            className="size-2 rounded-full bg-[#b04320]"
+            className="size-2 rounded-full bg-[#C9A6A8]"
           />
-          <span className="text-xl font-semibold text-[#1f1b16]">
+          <span className="text-xl font-semibold text-[#30262D]">
             {data.brandName}
           </span>
         </Link>
@@ -70,10 +70,10 @@ export function Template2Header({ data }: Template2HeaderProps) {
                     <NavigationMenuLink
                       asChild
                       className={cn(
-                        "inline-flex h-10 flex-row items-center gap-2 rounded-[8px] px-3 text-lg whitespace-nowrap transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#efe9df]/70 hover:text-[#1f1b16] focus:bg-[#efe9df]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b04320]/40",
+                        "inline-flex h-10 flex-row items-center gap-2 rounded-[8px] px-3 text-lg whitespace-nowrap transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]/70 hover:text-[#30262D] focus:bg-[#EFE4DF]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A6A8]/70",
                         active
-                          ? "font-medium text-[#1f1b16]"
-                          : "font-normal text-[#5e554a]"
+                          ? "font-medium text-[#30262D]"
+                          : "font-normal text-[#79576D]"
                       )}
                     >
                       <Link
@@ -83,7 +83,7 @@ export function Template2Header({ data }: Template2HeaderProps) {
                         {active && (
                           <span
                             aria-hidden="true"
-                            className="size-1.5 rounded-full bg-[#b04320]"
+                            className="size-1.5 rounded-full bg-[#C9A6A8]"
                           />
                         )}
                         <span>{item.label}</span>
@@ -98,7 +98,7 @@ export function Template2Header({ data }: Template2HeaderProps) {
           {data.reserveHref && (
             <Button
               asChild
-              className="h-10 rounded-[8px] bg-[#1f1b16] px-4 text-base font-medium text-[#fdfbf7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#342d25]"
+              className="h-10 rounded-[8px] bg-[#513449] px-4 text-base font-medium text-[#FCF9F7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#79576D]"
             >
               <Link href={data.reserveHref}>{data.reserveLabel}</Link>
             </Button>
@@ -113,20 +113,20 @@ export function Template2Header({ data }: Template2HeaderProps) {
                 variant="ghost"
                 size="icon-sm"
                 aria-label="Open navigation menu"
-                className="size-9 rounded-[8px] text-[#1f1b16] hover:bg-[#efe9df]"
+                className="size-9 rounded-[8px] text-[#30262D] hover:bg-[#EFE4DF]"
               >
                 <Menu className="size-4 stroke-[1.5]" />
               </Button>
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-80 border-l border-[#1f1b16]/10 bg-[#fdfbf7] p-0 text-[#1f1b16]"
+              className="w-80 border-l border-[#30262D]/10 bg-[#FCF9F7] p-0 text-[#30262D]"
             >
-              <SheetHeader className="border-b border-[#1f1b16]/8 px-6 py-4 text-left">
-                <SheetTitle className="flex items-center gap-2.5 text-base font-semibold text-[#1f1b16]">
+              <SheetHeader className="border-b border-[#30262D]/8 px-6 py-4 text-left">
+                <SheetTitle className="flex items-center gap-2.5 text-base font-semibold text-[#30262D]">
                   <span
                     aria-hidden="true"
-                    className="size-2 rounded-full bg-[#b04320]"
+                    className="size-2 rounded-full bg-[#C9A6A8]"
                   />
                   <span>{data.brandName}</span>
                 </SheetTitle>
@@ -144,10 +144,10 @@ export function Template2Header({ data }: Template2HeaderProps) {
                         href={item.href}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex h-11 items-center gap-2.5 rounded-[8px] px-3 text-lg transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#efe9df]/70",
+                          "flex h-11 items-center gap-2.5 rounded-[8px] px-3 text-lg transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]/70",
                           active
-                            ? "bg-[#efe9df] font-medium text-[#1f1b16]"
-                            : "font-normal text-[#5e554a]"
+                            ? "bg-[#EFE4DF] font-medium text-[#30262D]"
+                            : "font-normal text-[#79576D]"
                         )}
                       >
                         <span
@@ -155,7 +155,7 @@ export function Template2Header({ data }: Template2HeaderProps) {
                           className="flex w-2 shrink-0 items-center justify-center"
                         >
                           {active && (
-                            <span className="size-1.5 rounded-full bg-[#b04320]" />
+                            <span className="size-1.5 rounded-full bg-[#C9A6A8]" />
                           )}
                         </span>
                         <span>{item.label}</span>
@@ -165,11 +165,11 @@ export function Template2Header({ data }: Template2HeaderProps) {
                 })}
 
                 {data.reserveHref && (
-                  <div className="mt-4 border-t border-[#1f1b16]/8 pt-4">
+                  <div className="mt-4 border-t border-[#30262D]/8 pt-4">
                     <SheetClose asChild>
                       <Button
                         asChild
-                        className="h-10 w-full rounded-[8px] bg-[#b04320] text-sm font-medium text-[#fdfbf7] shadow-none hover:bg-[#973718]"
+                        className="h-10 w-full rounded-[8px] bg-[#513449] text-sm font-medium text-[#FCF9F7] shadow-none hover:bg-[#79576D]"
                       >
                         <Link href={data.reserveHref}>{data.reserveLabel}</Link>
                       </Button>

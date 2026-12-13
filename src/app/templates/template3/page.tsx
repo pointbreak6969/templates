@@ -1,10 +1,7 @@
-export default function Template3Page() {
-  return (
-    <main className="p-6">
-      <h1 className="text-2xl font-bold">Template 3</h1>
-      <p className="mt-2 text-muted-foreground">
-        Placeholder route for restaurant template 3.
-      </p>
-    </main>
-  );
+import { Template3Home } from "@/templates/template3/Template3Home";
+import { getTemplate3HomeData } from "@/templates/template3/umarella-data";
+
+export default async function Template3Page() {
+  const data = await getTemplate3HomeData();
+  return <Template3Home data={data} />;
 }

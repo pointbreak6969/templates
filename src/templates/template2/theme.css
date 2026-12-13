@@ -1,40 +1,40 @@
-/* Warm limestone & terracotta-ember design tokens for Template 2 (Casa Demo) */
+/* Plum, mauve & dusty-rose design tokens for Template 2 (Casa Demo) */
 
 .template2-root {
-  --t2-bg: #f7f4ee;
-  --t2-surface: #fdfbf7;
-  --t2-raised: #efe9df;
-  --t2-border: rgba(31, 27, 22, 0.08);
-  --t2-border-strong: rgba(31, 27, 22, 0.16);
-  --t2-ink: #1f1b16;
-  --t2-ink-secondary: #5e554a;
-  --t2-ink-muted: #70675c;
-  --t2-accent: #b04320;
-  --t2-accent-hover: #973718;
-  --t2-accent-soft: rgba(176, 67, 32, 0.09);
+  --t2-bg: #F7F0ED;
+  --t2-surface: #FCF9F7;
+  --t2-raised: #EFE4DF;
+  --t2-border: rgba(48, 38, 45, 0.1);
+  --t2-border-strong: rgba(48, 38, 45, 0.18);
+  --t2-ink: #30262D;
+  --t2-ink-secondary: #79576D;
+  --t2-ink-muted: #79576D;
+  --t2-accent: #C9A6A8;
+  --t2-accent-hover: #79576D;
+  --t2-accent-soft: rgba(201, 166, 168, 0.22);
   --t2-positive: #236b43;
   --t2-negative: #dc2626;
   --t2-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Override shadcn semantic tokens inside Template 2 */
-  --background: #f7f4ee;
-  --foreground: #1f1b16;
-  --card: #fdfbf7;
-  --card-foreground: #1f1b16;
-  --popover: #fdfbf7;
-  --popover-foreground: #1f1b16;
-  --primary: #1f1b16;
-  --primary-foreground: #fdfbf7;
-  --secondary: #efe9df;
-  --secondary-foreground: #1f1b16;
-  --muted: #efe9df;
-  --muted-foreground: #70675c;
-  --accent: #efe9df;
-  --accent-foreground: #1f1b16;
+  --background: #F7F0ED;
+  --foreground: #30262D;
+  --card: #FCF9F7;
+  --card-foreground: #30262D;
+  --popover: #FCF9F7;
+  --popover-foreground: #30262D;
+  --primary: #513449;
+  --primary-foreground: #FCF9F7;
+  --secondary: #EFE4DF;
+  --secondary-foreground: #30262D;
+  --muted: #EFE4DF;
+  --muted-foreground: #79576D;
+  --accent: #C9A6A8;
+  --accent-foreground: #30262D;
   --destructive: #dc2626;
-  --border: rgba(31, 27, 22, 0.1);
-  --input: rgba(31, 27, 22, 0.14);
-  --ring: rgba(176, 67, 32, 0.35);
+  --border: rgba(48, 38, 45, 0.12);
+  --input: rgba(48, 38, 45, 0.16);
+  --ring: rgba(201, 166, 168, 0.55);
   --radius: 0.5rem;
 }
 

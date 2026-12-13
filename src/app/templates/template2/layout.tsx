@@ -24,7 +24,7 @@ export default function Template2Layout({
 }: LayoutProps<"/templates/template2">) {
   return (
     <div
-      className={`${instrumentSans.className} ${instrumentSans.variable} ${newsreader.variable} template2-root w-full bg-[#f7f4ee] text-[#1f1b16] antialiased`}
+      className={`${instrumentSans.className} ${instrumentSans.variable} ${newsreader.variable} template2-root w-full bg-[#F7F0ED] text-[#30262D] antialiased`}
     >
       {children}
     </div>

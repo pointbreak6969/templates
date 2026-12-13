@@ -280,7 +280,7 @@ export function Template2ReservePage({
   );
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-[#f7f4ee] text-[#1f1b16]">
+    <div className="flex min-h-screen w-full flex-col bg-[#F7F0ED] text-[#30262D]">
       <Template2Header data={chrome} />
 
       <Template2PageBanner
@@ -292,12 +292,12 @@ export function Template2ReservePage({
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           {/* Table reservation form column */}
           <div className="lg:col-span-7">
-            <Card className="gap-0 rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-0 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0">
-              <CardHeader className="border-b border-[#1f1b16]/8 bg-[#efe9df]/45 px-6 py-5">
-                <CardTitle className="text-xl font-medium text-[#1f1b16]">
+            <Card className="gap-0 rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-0 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0">
+              <CardHeader className="border-b border-[#30262D]/8 bg-[#EFE4DF]/45 px-6 py-5">
+                <CardTitle className="text-xl font-medium text-[#30262D]">
                   Book a table
                 </CardTitle>
-                <CardDescription className="mt-1 text-base text-[#5e554a]">
+                <CardDescription className="mt-1 text-base text-[#79576D]">
                   Select your branch, date, party size, and arrival time.
                 </CardDescription>
               </CardHeader>
@@ -308,16 +308,16 @@ export function Template2ReservePage({
                   onValueChange={(v) => setCardMode(v as "book" | "manage")}
                   className="w-full"
                 >
-                  <TabsList className="grid h-auto w-full grid-cols-2 rounded-[8px] border border-[#1f1b16]/8 bg-[#efe9df] p-1 group-data-horizontal/tabs:h-auto">
+                  <TabsList className="grid h-auto w-full grid-cols-2 rounded-[8px] border border-[#30262D]/8 bg-[#EFE4DF] p-1 group-data-horizontal/tabs:h-auto">
                     <TabsTrigger
                       value="book"
-                      className="h-10 rounded-[6px] text-base font-medium text-[#5e554a] transition-colors duration-150 ease-[var(--t2-ease)] data-active:bg-[#fdfbf7] data-active:text-[#1f1b16] data-active:shadow-[0_1px_2px_rgba(31,27,22,0.06)]"
+                      className="h-10 rounded-[6px] text-base font-medium text-[#79576D] transition-colors duration-150 ease-[var(--t2-ease)] data-active:bg-[#FCF9F7] data-active:text-[#30262D] data-active:shadow-[0_1px_2px_rgba(48,38,45,0.06)]"
                     >
                       New reservation
                     </TabsTrigger>
                     <TabsTrigger
                       value="manage"
-                      className="h-10 rounded-[6px] text-base font-medium text-[#5e554a] transition-colors duration-150 ease-[var(--t2-ease)] data-active:bg-[#fdfbf7] data-active:text-[#1f1b16] data-active:shadow-[0_1px_2px_rgba(31,27,22,0.06)]"
+                      className="h-10 rounded-[6px] text-base font-medium text-[#79576D] transition-colors duration-150 ease-[var(--t2-ease)] data-active:bg-[#FCF9F7] data-active:text-[#30262D] data-active:shadow-[0_1px_2px_rgba(48,38,45,0.06)]"
                     >
                       Manage booking
                     </TabsTrigger>
@@ -325,16 +325,16 @@ export function Template2ReservePage({
 
                   <TabsContent value="book" className="mt-6">
                     {confirmedBooking ? (
-                      <div className="flex flex-col gap-5 rounded-[12px] border border-[#1f1b16]/8 bg-[#f7f4ee] p-6">
+                      <div className="flex flex-col gap-5 rounded-[12px] border border-[#30262D]/8 bg-[#F7F0ED] p-6">
                         <div className="flex items-start gap-3">
                           <CheckCircle2 className="mt-0.5 size-4 shrink-0 stroke-[1.5] text-[#236b43]" />
                           <div>
-                            <h2 className="text-xl font-medium text-[#1f1b16]">
+                            <h2 className="text-xl font-medium text-[#30262D]">
                               Table reserved
                             </h2>
-                            <p className="mt-1 text-base text-[#5e554a]">
+                            <p className="mt-1 text-base text-[#79576D]">
                               Reference{" "}
-                              <span className="font-medium text-[#1f1b16] tabular-nums">
+                              <span className="font-medium text-[#30262D] tabular-nums">
                                 {confirmedBooking.reference}
                               </span>{" "}
                               is confirmed for {confirmedBooking.partySize}{" "}
@@ -346,22 +346,22 @@ export function Template2ReservePage({
                           </div>
                         </div>
 
-                        <Separator className="bg-[#1f1b16]/8" />
+                        <Separator className="bg-[#513449]/8" />
 
                         <dl className="grid grid-cols-1 gap-3 text-base sm:grid-cols-2">
                           <div>
-                            <dt className="text-sm font-medium text-[#70675c]">
+                            <dt className="text-sm font-medium text-[#79576D]">
                               Branch
                             </dt>
-                            <dd className="mt-0.5 font-medium text-[#1f1b16]">
+                            <dd className="mt-0.5 font-medium text-[#30262D]">
                               {selectedBranch.name}
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-sm font-medium text-[#70675c]">
+                            <dt className="text-sm font-medium text-[#79576D]">
                               Date & time
                             </dt>
-                            <dd className="mt-0.5 font-medium text-[#1f1b16] tabular-nums">
+                            <dd className="mt-0.5 font-medium text-[#30262D] tabular-nums">
                               {formatDateInZone(
                                 confirmedBooking.startsAt,
                                 selectedBranch.timezone
@@ -385,7 +385,7 @@ export function Template2ReservePage({
                                 confirmedBooking.manageToken
                               );
                             }}
-                            className="h-10 rounded-[8px] bg-[#1f1b16] px-5 text-base font-medium text-[#fdfbf7] shadow-none hover:bg-[#342d25]"
+                            className="h-10 rounded-[8px] bg-[#513449] px-5 text-base font-medium text-[#FCF9F7] shadow-none hover:bg-[#79576D]"
                           >
                             View or cancel booking
                           </Button>
@@ -393,18 +393,18 @@ export function Template2ReservePage({
                             type="button"
                             variant="outline"
                             onClick={() => setConfirmedBooking(null)}
-                            className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] px-5 text-base font-medium text-[#1f1b16] shadow-none hover:bg-[#efe9df]"
+                            className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-5 text-base font-medium text-[#30262D] shadow-none hover:bg-[#EFE4DF]"
                           >
                             Book another table
                           </Button>
                         </div>
                       </div>
                     ) : waitlistResult ? (
-                      <div className="flex flex-col gap-4 rounded-[12px] border border-[#1f1b16]/8 bg-[#f7f4ee] p-6">
-                        <h2 className="text-xl font-medium text-[#1f1b16]">
+                      <div className="flex flex-col gap-4 rounded-[12px] border border-[#30262D]/8 bg-[#F7F0ED] p-6">
+                        <h2 className="text-xl font-medium text-[#30262D]">
                           Added to waitlist
                         </h2>
-                        <p className="text-base text-[#5e554a]">
+                        <p className="text-base text-[#79576D]">
                           Your party of {waitlistResult.partySize} for{" "}
                           {formatTimeInZone(
                             waitlistResult.desiredStart,
@@ -417,7 +417,7 @@ export function Template2ReservePage({
                           type="button"
                           variant="outline"
                           onClick={() => setWaitlistResult(null)}
-                          className="h-10 w-fit rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] px-5 text-base font-medium text-[#1f1b16] shadow-none hover:bg-[#efe9df]"
+                          className="h-10 w-fit rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-5 text-base font-medium text-[#30262D] shadow-none hover:bg-[#EFE4DF]"
                         >
                           Back to form
                         </Button>
@@ -429,7 +429,7 @@ export function Template2ReservePage({
                           <div className="flex flex-col gap-2">
                             <Label
                               htmlFor="reserve-branch"
-                              className="text-sm font-medium text-[#5e554a]"
+                              className="text-sm font-medium text-[#79576D]"
                             >
                               Branch
                             </Label>
@@ -439,11 +439,11 @@ export function Template2ReservePage({
                             >
                               <SelectTrigger
                                 id="reserve-branch"
-                                className="h-10 w-full rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none"
+                                className="h-10 w-full rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] text-base text-[#30262D] shadow-none"
                               >
                                 <SelectValue placeholder="Choose branch" />
                               </SelectTrigger>
-                              <SelectContent className="rounded-[12px] border border-[#1f1b16]/10 bg-[#fdfbf7] text-[#1f1b16] shadow-[0_8px_24px_rgba(31,27,22,0.08)]">
+                              <SelectContent className="rounded-[12px] border border-[#30262D]/10 bg-[#FCF9F7] text-[#30262D] shadow-[0_8px_24px_rgba(48,38,45,0.08)]">
                                 {restaurant.branches.map((branch) => (
                                   <SelectItem key={branch.id} value={branch.id}>
                                     {branch.name}
@@ -456,7 +456,7 @@ export function Template2ReservePage({
                           <div className="flex flex-col gap-2">
                             <Label
                               htmlFor="reserve-date"
-                              className="text-sm font-medium text-[#5e554a]"
+                              className="text-sm font-medium text-[#79576D]"
                             >
                               Date
                             </Label>
@@ -467,14 +467,14 @@ export function Template2ReservePage({
                               onChange={(e) => handleDateChange(e.target.value)}
                               disabled={!selectedBranch.booking.enabled}
                               required
-                              className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] tabular-nums shadow-none md:text-base"
+                              className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] text-base text-[#30262D] tabular-nums shadow-none md:text-base"
                             />
                           </div>
 
                           <div className="flex flex-col gap-2">
                             <Label
                               htmlFor="reserve-party"
-                              className="text-sm font-medium text-[#5e554a]"
+                              className="text-sm font-medium text-[#79576D]"
                             >
                               Guests
                             </Label>
@@ -485,11 +485,11 @@ export function Template2ReservePage({
                             >
                               <SelectTrigger
                                 id="reserve-party"
-                                className="h-10 w-full rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] tabular-nums shadow-none"
+                                className="h-10 w-full rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] text-base text-[#30262D] tabular-nums shadow-none"
                               >
                                 <SelectValue />
                               </SelectTrigger>
-                              <SelectContent className="rounded-[12px] border border-[#1f1b16]/10 bg-[#fdfbf7] text-[#1f1b16] shadow-[0_8px_24px_rgba(31,27,22,0.08)]">
+                              <SelectContent className="rounded-[12px] border border-[#30262D]/10 bg-[#FCF9F7] text-[#30262D] shadow-[0_8px_24px_rgba(48,38,45,0.08)]">
                                 {Array.from(
                                   { length: maxParty - minParty + 1 },
                                   (_, idx) => minParty + idx
@@ -504,8 +504,8 @@ export function Template2ReservePage({
                         </div>
 
                         {!selectedBranch.booking.enabled ? (
-                          <div className="rounded-[12px] border border-[#1f1b16]/8 bg-[#f7f4ee] p-5 text-base text-[#5e554a]">
-                            <p className="font-medium text-[#1f1b16]">
+                          <div className="rounded-[12px] border border-[#30262D]/8 bg-[#F7F0ED] p-5 text-base text-[#79576D]">
+                            <p className="font-medium text-[#30262D]">
                               Walk-in service only at {selectedBranch.name}
                             </p>
                             <p className="mt-1">
@@ -518,10 +518,10 @@ export function Template2ReservePage({
                             {/* Time slots */}
                             <div className="flex flex-col gap-2.5">
                               <div className="flex items-center justify-between">
-                                <Label className="text-sm font-medium text-[#5e554a]">
+                                <Label className="text-sm font-medium text-[#79576D]">
                                   Available times
                                 </Label>
-                                <span className="text-sm text-[#70675c] tabular-nums">
+                                <span className="text-sm text-[#79576D] tabular-nums">
                                   {isLoadingSlots
                                     ? "Updating times"
                                     : `${availability.durationMin} min seating`}
@@ -549,10 +549,10 @@ export function Template2ReservePage({
                                       className={cn(
                                         "h-11 flex-col gap-0 rounded-[8px] border text-sm font-medium tabular-nums shadow-none transition-colors duration-150 ease-[var(--t2-ease)]",
                                         isSelected
-                                          ? "border-[#b04320] bg-[#b04320] text-[#fdfbf7] hover:bg-[#973718]"
-                                          : "border-[#1f1b16]/12 bg-[#f7f4ee] text-[#1f1b16] hover:bg-[#efe9df]",
+                                          ? "border-[#513449] bg-[#513449] text-[#FCF9F7] hover:bg-[#79576D]"
+                                          : "border-[#30262D]/12 bg-[#F7F0ED] text-[#30262D] hover:bg-[#EFE4DF]",
                                         disabled &&
-                                          "bg-[#fdfbf7] text-[#70675c] line-through opacity-45"
+                                          "bg-[#FCF9F7] text-[#79576D] line-through opacity-45"
                                       )}
                                     >
                                       <span>{timeLabel}</span>
@@ -561,8 +561,8 @@ export function Template2ReservePage({
                                           className={cn(
                                             "text-xs font-normal",
                                             isSelected
-                                              ? "text-[#fdfbf7]/85"
-                                              : "text-[#70675c]"
+                                              ? "text-[#FCF9F7]/85"
+                                              : "text-[#79576D]"
                                           )}
                                         >
                                           Waitlist
@@ -579,7 +579,7 @@ export function Template2ReservePage({
                               <div className="flex flex-col gap-2">
                                 <Label
                                   htmlFor="guest-name"
-                                  className="text-sm font-medium text-[#5e554a]"
+                                  className="text-sm font-medium text-[#79576D]"
                                 >
                                   Full name
                                 </Label>
@@ -589,14 +589,14 @@ export function Template2ReservePage({
                                   onChange={(e) => setName(e.target.value)}
                                   placeholder="Your name"
                                   required
-                                  className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none md:text-base"
+                                  className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] text-base text-[#30262D] shadow-none md:text-base"
                                 />
                               </div>
 
                               <div className="flex flex-col gap-2">
                                 <Label
                                   htmlFor="guest-email"
-                                  className="text-sm font-medium text-[#5e554a]"
+                                  className="text-sm font-medium text-[#79576D]"
                                 >
                                   Email
                                 </Label>
@@ -607,7 +607,7 @@ export function Template2ReservePage({
                                   onChange={(e) => setEmail(e.target.value)}
                                   placeholder="name@domain.com"
                                   required
-                                  className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none md:text-base"
+                                  className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] text-base text-[#30262D] shadow-none md:text-base"
                                 />
                               </div>
                             </div>
@@ -615,7 +615,7 @@ export function Template2ReservePage({
                             <div className="flex flex-col gap-2">
                               <Label
                                 htmlFor="guest-phone"
-                                className="text-sm font-medium text-[#5e554a]"
+                                className="text-sm font-medium text-[#79576D]"
                               >
                                 Phone
                               </Label>
@@ -626,14 +626,14 @@ export function Template2ReservePage({
                                 onChange={(e) => setPhone(e.target.value)}
                                 placeholder="+351 912 345 678"
                                 required
-                                className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] tabular-nums shadow-none md:text-base"
+                                className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] text-base text-[#30262D] tabular-nums shadow-none md:text-base"
                               />
                             </div>
 
                             <div className="flex flex-col gap-2">
                               <Label
                                 htmlFor="guest-notes"
-                                className="text-sm font-medium text-[#5e554a]"
+                                className="text-sm font-medium text-[#79576D]"
                               >
                                 Special requests (optional)
                               </Label>
@@ -645,7 +645,7 @@ export function Template2ReservePage({
                                 }
                                 placeholder="Allergies, seating preference, or occasion"
                                 rows={3}
-                                className="rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none md:text-base"
+                                className="rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] text-base text-[#30262D] shadow-none md:text-base"
                               />
                             </div>
 
@@ -661,7 +661,7 @@ export function Template2ReservePage({
                             <Button
                               type="submit"
                               disabled={isSubmitting || !selectedSlot}
-                              className="h-11 w-full rounded-[8px] bg-[#b04320] px-5 text-base font-medium text-[#fdfbf7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#973718] sm:w-fit"
+                              className="h-11 w-full rounded-[8px] bg-[#513449] px-5 text-base font-medium text-[#FCF9F7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#79576D] sm:w-fit"
                             >
                               <CalendarCheck className="mr-2 size-4 stroke-[1.5]" />
                               {isSubmitting
@@ -684,7 +684,7 @@ export function Template2ReservePage({
                         <div className="flex flex-col gap-2">
                           <Label
                             htmlFor="manage-ref"
-                            className="text-sm font-medium text-[#5e554a]"
+                            className="text-sm font-medium text-[#79576D]"
                           >
                             Booking reference
                           </Label>
@@ -693,13 +693,13 @@ export function Template2ReservePage({
                             value={manageRef}
                             onChange={(e) => setManageRef(e.target.value)}
                             placeholder="Reference code"
-                            className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none md:text-base"
+                            className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] text-base text-[#30262D] shadow-none md:text-base"
                           />
                         </div>
                         <div className="flex flex-col gap-2">
                           <Label
                             htmlFor="manage-token"
-                            className="text-sm font-medium text-[#5e554a]"
+                            className="text-sm font-medium text-[#79576D]"
                           >
                             Manage token
                           </Label>
@@ -708,7 +708,7 @@ export function Template2ReservePage({
                             value={manageToken}
                             onChange={(e) => setManageToken(e.target.value)}
                             placeholder="Access token"
-                            className="h-10 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] text-base text-[#1f1b16] shadow-none md:text-base"
+                            className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] text-base text-[#30262D] shadow-none md:text-base"
                           />
                         </div>
                       </div>
@@ -717,7 +717,7 @@ export function Template2ReservePage({
                         type="button"
                         disabled={isManaging || !manageRef || !manageToken}
                         onClick={() => void handleFetchReservation()}
-                        className="h-10 w-fit rounded-[8px] bg-[#1f1b16] px-5 text-base font-medium text-[#fdfbf7] shadow-none hover:bg-[#342d25]"
+                        className="h-10 w-fit rounded-[8px] bg-[#513449] px-5 text-base font-medium text-[#FCF9F7] shadow-none hover:bg-[#79576D]"
                       >
                         {isManaging ? "Searching" : "Find reservation"}
                       </Button>
@@ -732,16 +732,16 @@ export function Template2ReservePage({
                       )}
 
                       {reservationDetail && (
-                        <div className="flex flex-col gap-4 rounded-[12px] border border-[#1f1b16]/8 bg-[#f7f4ee] p-5">
+                        <div className="flex flex-col gap-4 rounded-[12px] border border-[#30262D]/8 bg-[#F7F0ED] p-5">
                           <div className="flex items-center justify-between gap-3">
-                            <span className="text-lg font-medium text-[#1f1b16] tabular-nums">
+                            <span className="text-lg font-medium text-[#30262D] tabular-nums">
                               {reservationDetail.reference}
                             </span>
-                            <span className="rounded-[6px] border border-[#1f1b16]/10 bg-[#fdfbf7] px-2.5 py-1 text-sm font-medium text-[#1f1b16]">
+                            <span className="rounded-[6px] border border-[#30262D]/10 bg-[#FCF9F7] px-2.5 py-1 text-sm font-medium text-[#30262D]">
                               {reservationDetail.status}
                             </span>
                           </div>
-                          <p className="text-base text-[#5e554a] tabular-nums">
+                          <p className="text-base text-[#79576D] tabular-nums">
                             {formatDateInZone(
                               reservationDetail.startsAt,
                               reservationDetail.timezone
@@ -757,7 +757,7 @@ export function Template2ReservePage({
                               : "guests"}
                           </p>
                           {reservationDetail.specialRequests && (
-                            <p className="text-base text-[#5e554a]">
+                            <p className="text-base text-[#79576D]">
                               Notes: {reservationDetail.specialRequests}
                             </p>
                           )}
@@ -784,15 +784,15 @@ export function Template2ReservePage({
 
           {/* Right sidebar: branch hours, policy, featured dish */}
           <div className="flex flex-col gap-6 lg:col-span-5">
-            <Card className="gap-0 rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-0 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0">
-              <CardHeader className="border-b border-[#1f1b16]/8 bg-[#efe9df]/45 px-6 py-4">
-                <CardTitle className="flex items-center gap-2 text-lg font-medium text-[#1f1b16]">
-                  <MapPin className="size-4 stroke-[1.5] text-[#70675c]" />
+            <Card className="gap-0 rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-0 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0">
+              <CardHeader className="border-b border-[#30262D]/8 bg-[#EFE4DF]/45 px-6 py-4">
+                <CardTitle className="flex items-center gap-2 text-lg font-medium text-[#30262D]">
+                  <MapPin className="size-4 stroke-[1.5] text-[#79576D]" />
                   <span>{selectedBranch.name}</span>
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-5 p-6 text-base">
-                <div className="text-[#5e554a]">
+                <div className="text-[#79576D]">
                   <p>{selectedBranch.address.line1}</p>
                   {selectedBranch.address.line2 && (
                     <p>{selectedBranch.address.line2}</p>
@@ -804,18 +804,18 @@ export function Template2ReservePage({
                   {selectedBranch.phone && (
                     <a
                       href={`tel:${selectedBranch.phone}`}
-                      className="mt-2 inline-block font-medium text-[#1f1b16] tabular-nums hover:text-[#b04320]"
+                      className="mt-2 inline-block font-medium text-[#30262D] tabular-nums hover:text-[#513449]"
                     >
                       {selectedBranch.phone}
                     </a>
                   )}
                 </div>
 
-                <Separator className="bg-[#1f1b16]/8" />
+                <Separator className="bg-[#513449]/8" />
 
                 <div className="flex flex-col gap-2.5">
-                  <p className="flex items-center gap-2 text-sm font-medium text-[#70675c]">
-                    <Clock className="size-4 stroke-[1.5] text-[#70675c]" />
+                  <p className="flex items-center gap-2 text-sm font-medium text-[#79576D]">
+                    <Clock className="size-4 stroke-[1.5] text-[#79576D]" />
                     <span>Opening hours</span>
                   </p>
                   <dl className="flex flex-col gap-2">
@@ -824,10 +824,10 @@ export function Template2ReservePage({
                         key={entry.label}
                         className="flex items-center justify-between gap-4"
                       >
-                        <dt className="font-medium text-[#1f1b16]">
+                        <dt className="font-medium text-[#30262D]">
                           {entry.label}
                         </dt>
-                        <dd className="text-[#5e554a] tabular-nums">
+                        <dd className="text-[#79576D] tabular-nums">
                           {entry.value}
                         </dd>
                       </div>
@@ -837,9 +837,9 @@ export function Template2ReservePage({
 
                 {policyHtml && (
                   <>
-                    <Separator className="bg-[#1f1b16]/8" />
+                    <Separator className="bg-[#513449]/8" />
                     <div
-                      className="flex flex-col gap-1.5 text-sm leading-[1.6] text-[#5e554a]"
+                      className="flex flex-col gap-1.5 text-sm leading-[1.6] text-[#79576D]"
                       dangerouslySetInnerHTML={{ __html: policyHtml }}
                     />
                   </>
@@ -848,8 +848,8 @@ export function Template2ReservePage({
             </Card>
 
             {featuredDish && (
-              <Card className="gap-0 overflow-hidden rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0">
-                <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#efe9df]">
+              <Card className="gap-0 overflow-hidden rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0">
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#EFE4DF]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={featuredDish.imageUrl}
@@ -859,22 +859,22 @@ export function Template2ReservePage({
                   />
                 </div>
                 <div className="flex flex-col gap-2 px-3 pt-4 pb-3">
-                  <div className="flex items-center gap-2 text-sm font-medium text-[#b04320]">
+                  <div className="flex items-center gap-2 text-sm font-medium text-[#513449]">
                     <span
                       aria-hidden="true"
-                      className="size-1.5 rounded-full bg-[#b04320]"
+                      className="size-1.5 rounded-full bg-[#C9A6A8]"
                     />
                     <span>Dish of the day</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="truncate text-lg font-medium text-[#1f1b16]">
+                    <h3 className="truncate text-lg font-medium text-[#30262D]">
                       {featuredDish.name}
                     </h3>
-                    <span className="shrink-0 text-base font-medium text-[#1f1b16] tabular-nums">
+                    <span className="shrink-0 text-base font-medium text-[#30262D] tabular-nums">
                       {featuredDish.price}
                     </span>
                   </div>
-                  <p className="text-base leading-[1.55] text-[#5e554a]">
+                  <p className="text-base leading-[1.55] text-[#79576D]">
                     {featuredDish.description}
                   </p>
                 </div>

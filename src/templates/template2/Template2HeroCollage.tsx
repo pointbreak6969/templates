@@ -33,8 +33,8 @@ export function Template2HeroCollage({
   return (
     <div className="flex flex-col gap-4">
       {leadImage && (
-        <div className="rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_8px_24px_rgba(31,27,22,0.06)]">
-          <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#efe9df]">
+        <div className="rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_8px_24px_rgba(48,38,45,0.06)]">
+          <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#EFE4DF]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={leadImage.src}
@@ -46,20 +46,20 @@ export function Template2HeroCollage({
       )}
 
       {previewDishes.length > 0 && (
-        <Card className="gap-0 rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-4 shadow-[0_1px_2px_rgba(31,27,22,0.05)] ring-0">
-          <div className="flex items-center justify-between border-b border-[#1f1b16]/8 pb-3">
+        <Card className="gap-0 rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-4 shadow-[0_1px_2px_rgba(48,38,45,0.05)] ring-0">
+          <div className="flex items-center justify-between border-b border-[#30262D]/8 pb-3">
             <div className="flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className="size-1.5 rounded-full bg-[#b04320]"
+                className="size-1.5 rounded-full bg-[#C9A6A8]"
               />
-              <span className="text-sm font-medium text-[#5e554a]">
+              <span className="text-sm font-medium text-[#79576D]">
                 Tonight from the grill
               </span>
             </div>
             <Link
               href="/templates/template2/menu"
-              className="text-sm font-medium text-[#b04320] transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#973718]"
+              className="text-sm font-medium text-[#513449] transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#79576D]"
             >
               See all dishes
             </Link>
@@ -69,9 +69,9 @@ export function Template2HeroCollage({
             {previewDishes.map((dish) => (
               <div
                 key={dish.id}
-                className="flex items-center gap-3 rounded-[8px] bg-[#f7f4ee] p-2"
+                className="flex items-center gap-3 rounded-[8px] bg-[#F7F0ED] p-2"
               >
-                <div className="size-12 shrink-0 overflow-hidden rounded-[4px] bg-[#efe9df]">
+                <div className="size-12 shrink-0 overflow-hidden rounded-[4px] bg-[#EFE4DF]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={dish.imageUrl}
@@ -80,10 +80,10 @@ export function Template2HeroCollage({
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-base font-medium text-[#1f1b16]">
+                  <p className="truncate text-base font-medium text-[#30262D]">
                     {dish.name}
                   </p>
-                  <p className="mt-0.5 text-sm text-[#70675c] tabular-nums">
+                  <p className="mt-0.5 text-sm text-[#79576D] tabular-nums">
                     {dish.price}
                   </p>
                 </div>

@@ -37,15 +37,15 @@ export function Template2MasonryGallery({
     <section
       id="gallery"
       aria-label={data.heading}
-      className="mx-auto w-full max-w-7xl border-t border-[#1f1b16]/8 px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="mx-auto w-full max-w-7xl border-t border-[#30262D]/8 px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
       {/* Header row */}
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col items-start">
-          <h2 className="text-3xl leading-[1.15] font-medium tracking-[-0.02em] text-[#1f1b16] sm:text-4xl lg:text-[44px]">
+          <h2 className="text-3xl leading-[1.15] font-medium tracking-[-0.02em] text-[#30262D] sm:text-4xl lg:text-[44px]">
             {data.heading}
           </h2>
-          <p className="mt-3 max-w-md text-base leading-[1.6] text-[#5e554a] sm:text-lg">
+          <p className="mt-3 max-w-md text-base leading-[1.6] text-[#79576D] sm:text-lg">
             {data.subtitle}
           </p>
         </div>
@@ -54,13 +54,13 @@ export function Template2MasonryGallery({
           <Button
             asChild
             variant="outline"
-            className="h-10 w-fit rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] px-4 text-base font-medium text-[#1f1b16] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#efe9df]"
+            className="h-10 w-fit rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-4 text-base font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
           >
             <Link
               href={data.ctaHref}
               className="inline-flex items-center gap-2"
             >
-              <Calendar className="size-4 stroke-[1.5] text-[#5e554a]" />
+              <Calendar className="size-4 stroke-[1.5] text-[#79576D]" />
               <span>{data.ctaLabel}</span>
             </Link>
           </Button>
@@ -72,17 +72,17 @@ export function Template2MasonryGallery({
         {data.items.map((item) => (
           <Card
             key={item.id}
-            className="group break-inside-avoid gap-0 overflow-hidden rounded-[14px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0 transition-colors duration-150 ease-[var(--t2-ease)] hover:border-[#1f1b16]/16"
+            className="group break-inside-avoid gap-0 overflow-hidden rounded-[14px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0 transition-colors duration-150 ease-[var(--t2-ease)] hover:border-[#30262D]/16"
           >
             <button
               type="button"
               onClick={() => setSelectedItem(item)}
               aria-label={`View ${item.alt}`}
-              className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b04320]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fdfbf7]"
+              className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A6A8]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCF9F7]"
             >
               <div
                 className={cn(
-                  "w-full overflow-hidden rounded-[6px] bg-[#efe9df]",
+                  "w-full overflow-hidden rounded-[6px] bg-[#EFE4DF]",
                   ASPECT_CLASSES[item.aspect]
                 )}
               >
@@ -96,10 +96,10 @@ export function Template2MasonryGallery({
               </div>
 
               <div className="flex items-center justify-between gap-3 px-2 pt-2.5 pb-1">
-                <span className="truncate text-sm font-medium text-[#5e554a]">
+                <span className="truncate text-sm font-medium text-[#79576D]">
                   {item.alt}
                 </span>
-                <Expand className="size-4 shrink-0 stroke-[1.5] text-[#70675c] transition-colors duration-150 ease-[var(--t2-ease)] group-hover:text-[#1f1b16]" />
+                <Expand className="size-4 shrink-0 stroke-[1.5] text-[#79576D] transition-colors duration-150 ease-[var(--t2-ease)] group-hover:text-[#30262D]" />
               </div>
             </button>
           </Card>
@@ -113,10 +113,10 @@ export function Template2MasonryGallery({
           if (!open) setSelectedItem(null);
         }}
       >
-        <DialogContent className="max-w-3xl gap-3 rounded-[16px] border border-[#1f1b16]/10 bg-[#fdfbf7] p-3 text-[#1f1b16] shadow-[0_8px_24px_rgba(31,27,22,0.08)] ring-0 sm:max-w-3xl">
+        <DialogContent className="max-w-3xl gap-3 rounded-[16px] border border-[#30262D]/10 bg-[#FCF9F7] p-3 text-[#30262D] shadow-[0_8px_24px_rgba(48,38,45,0.08)] ring-0 sm:max-w-3xl">
           {selectedItem && (
             <>
-              <div className="overflow-hidden rounded-[8px] bg-[#efe9df]">
+              <div className="overflow-hidden rounded-[8px] bg-[#EFE4DF]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={selectedItem.src}
@@ -125,10 +125,10 @@ export function Template2MasonryGallery({
                 />
               </div>
               <div className="px-2 pb-1">
-                <DialogTitle className="text-lg font-medium text-[#1f1b16]">
+                <DialogTitle className="text-lg font-medium text-[#30262D]">
                   {selectedItem.alt}
                 </DialogTitle>
-                <DialogDescription className="mt-0.5 text-sm text-[#70675c]">
+                <DialogDescription className="mt-0.5 text-sm text-[#79576D]">
                   {data.eyebrow}
                 </DialogDescription>
               </div>

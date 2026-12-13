@@ -32,7 +32,7 @@ export default function Template2ReserveRoute({
   searchParams,
 }: PageProps<"/templates/template2/reserve">) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#f7f4ee]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F7F0ED]" />}>
       <ReserveContent searchParams={searchParams} />
     </Suspense>
   );

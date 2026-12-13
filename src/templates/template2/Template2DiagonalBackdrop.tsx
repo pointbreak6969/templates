@@ -11,7 +11,7 @@ export function Template2DiagonalBackdrop({
   children,
 }: Template2DiagonalBackdropProps) {
   return (
-    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#f7f4ee] text-[#1f1b16]">
+    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#F7F0ED] text-[#30262D]">
       {children}
     </div>
   );

@@ -20,7 +20,7 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
   );
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-[#f7f4ee] text-[#1f1b16]">
+    <div className="flex min-h-screen w-full flex-col bg-[#F7F0ED] text-[#30262D]">
       <Template2Header data={data.chrome} />
 
       <Template2PageBanner
@@ -36,8 +36,8 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
         >
           {/* Left framed portrait */}
           <div className="lg:col-span-6">
-            <figure className="mx-auto max-w-md rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-2 shadow-[0_1px_2px_rgba(31,27,22,0.05)]">
-              <div className="overflow-hidden rounded-[8px] bg-[#efe9df]">
+            <figure className="mx-auto max-w-md rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.05)]">
+              <div className="overflow-hidden rounded-[8px] bg-[#EFE4DF]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={data.image.src}
@@ -45,30 +45,30 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
                   className="block aspect-[4/5] w-full object-cover"
                 />
               </div>
-              <figcaption className="flex items-center justify-between px-2 pt-3 pb-1 text-sm text-[#5e554a] tabular-nums">
-                <span className="font-medium text-[#1f1b16]">
+              <figcaption className="flex items-center justify-between px-2 pt-3 pb-1 text-sm text-[#79576D] tabular-nums">
+                <span className="font-medium text-[#30262D]">
                   {data.experience.value} {data.experience.label.toLowerCase()}
                 </span>
-                <span className="text-[#70675c]">{data.eyebrow}</span>
+                <span className="text-[#79576D]">{data.eyebrow}</span>
               </figcaption>
             </figure>
           </div>
 
           {/* Right copy */}
           <div className="flex flex-col items-start lg:col-span-6">
-            <h2 className="text-3xl leading-[1.15] font-medium tracking-[-0.02em] text-[#1f1b16] sm:text-4xl lg:text-[44px]">
+            <h2 className="text-3xl leading-[1.15] font-medium tracking-[-0.02em] text-[#30262D] sm:text-4xl lg:text-[44px]">
               {data.heading}
             </h2>
 
             {data.excerpt && (
-              <p className="mt-4 text-lg font-medium text-[#1f1b16]">
+              <p className="mt-4 text-lg font-medium text-[#30262D]">
                 {data.excerpt}
               </p>
             )}
 
             {cleanStoryHtml && (
               <div
-                className="mt-4 flex flex-col gap-3 text-base leading-[1.65] text-[#5e554a] sm:text-lg [&_h2]:mt-3 [&_h2]:text-xl [&_h2]:font-medium [&_h2]:text-[#1f1b16] [&_h3]:mt-2 [&_h3]:text-lg [&_h3]:font-medium [&_h3]:text-[#1f1b16] [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-medium [&_strong]:text-[#1f1b16]"
+                className="mt-4 flex flex-col gap-3 text-base leading-[1.65] text-[#79576D] sm:text-lg [&_h2]:mt-3 [&_h2]:text-xl [&_h2]:font-medium [&_h2]:text-[#30262D] [&_h3]:mt-2 [&_h3]:text-lg [&_h3]:font-medium [&_h3]:text-[#30262D] [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-medium [&_strong]:text-[#30262D]"
                 dangerouslySetInnerHTML={{ __html: cleanStoryHtml }}
               />
             )}
@@ -76,7 +76,7 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button
                 asChild
-                className="h-11 rounded-[8px] bg-[#b04320] px-5 text-base font-medium text-[#fdfbf7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#973718]"
+                className="h-11 rounded-[8px] bg-[#513449] px-5 text-base font-medium text-[#FCF9F7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#79576D]"
               >
                 <Link
                   href={`${data.chrome.homeHref}/menu`}
@@ -91,13 +91,13 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
                 <Button
                   asChild
                   variant="outline"
-                  className="h-11 rounded-[8px] border-[#1f1b16]/14 bg-[#fdfbf7] px-5 text-base font-medium text-[#1f1b16] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#efe9df]"
+                  className="h-11 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-5 text-base font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
                 >
                   <Link
                     href={data.chrome.reserveHref}
                     className="inline-flex items-center gap-2"
                   >
-                    <Calendar className="size-4 stroke-[1.5] text-[#5e554a]" />
+                    <Calendar className="size-4 stroke-[1.5] text-[#79576D]" />
                     <span>{data.chrome.reserveLabel}</span>
                   </Link>
                 </Button>
@@ -113,23 +113,23 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
             className="mt-20 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-2">
-              <h2 className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#1f1b16]">
+              <h2 className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#30262D]">
                 {data.features.title}
               </h2>
-              <p className="text-base text-[#5e554a]">{data.features.eyebrow}</p>
-              <Separator className="mt-2 bg-[#1f1b16]/8" />
+              <p className="text-base text-[#79576D]">{data.features.eyebrow}</p>
+              <Separator className="mt-2 bg-[#513449]/8" />
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {data.features.items.map((item) => (
                 <Card
                   key={item.title}
-                  className="gap-0 rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-6 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0"
+                  className="gap-0 rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-6 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0"
                 >
-                  <h3 className="text-lg font-medium text-[#1f1b16]">
+                  <h3 className="text-lg font-medium text-[#30262D]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-base leading-[1.55] text-[#5e554a]">
+                  <p className="mt-2 text-base leading-[1.55] text-[#79576D]">
                     {item.text}
                   </p>
                 </Card>
@@ -145,20 +145,20 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
             className="mt-20 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-2">
-              <h2 className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#1f1b16]">
+              <h2 className="text-3xl leading-[1.2] font-medium tracking-[-0.015em] text-[#30262D]">
                 {data.team.title}
               </h2>
-              <Separator className="mt-2 bg-[#1f1b16]/8" />
+              <Separator className="mt-2 bg-[#513449]/8" />
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
               {data.team.members.map((member) => (
                 <Card
                   key={member.name}
-                  className="rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-0 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0"
+                  className="rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-0 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0"
                 >
                   <CardContent className="flex items-center gap-4 p-5">
-                    <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#1f1b16]/10 bg-[#efe9df] text-lg font-medium text-[#1f1b16]">
+                    <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#30262D]/10 bg-[#EFE4DF] text-lg font-medium text-[#30262D]">
                       {member.imageUrl ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
@@ -171,11 +171,11 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-lg font-medium text-[#1f1b16]">
+                      <p className="truncate text-lg font-medium text-[#30262D]">
                         {member.name}
                       </p>
                       {member.role && (
-                        <p className="mt-0.5 text-base text-[#70675c]">
+                        <p className="mt-0.5 text-base text-[#79576D]">
                           {member.role}
                         </p>
                       )}
@@ -192,12 +192,12 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
           aria-label="Booking and house policies"
           className="mt-20"
         >
-          <Card className="gap-0 rounded-[16px] border border-[#1f1b16]/8 bg-[#fdfbf7] p-0 shadow-[0_1px_2px_rgba(31,27,22,0.04)] ring-0">
-            <CardHeader className="border-b border-[#1f1b16]/8 bg-[#efe9df]/45 px-6 py-5">
-              <span className="text-sm font-medium text-[#70675c]">
+          <Card className="gap-0 rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-0 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0">
+            <CardHeader className="border-b border-[#30262D]/8 bg-[#EFE4DF]/45 px-6 py-5">
+              <span className="text-sm font-medium text-[#79576D]">
                 House information
               </span>
-              <CardTitle className="mt-1 text-2xl font-medium text-[#1f1b16]">
+              <CardTitle className="mt-1 text-2xl font-medium text-[#30262D]">
                 Booking & house policies
               </CardTitle>
             </CardHeader>
@@ -205,16 +205,16 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
             <CardContent className="flex flex-col gap-6 p-6">
               {cleanPolicyHtml && (
                 <div
-                  className="flex flex-col gap-2 text-base leading-[1.6] text-[#5e554a] [&_strong]:font-medium [&_strong]:text-[#1f1b16]"
+                  className="flex flex-col gap-2 text-base leading-[1.6] text-[#79576D] [&_strong]:font-medium [&_strong]:text-[#30262D]"
                   dangerouslySetInnerHTML={{ __html: cleanPolicyHtml }}
                 />
               )}
 
-              <Separator className="bg-[#1f1b16]/8" />
+              <Separator className="bg-[#513449]/8" />
 
               <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                 <div>
-                  <h3 className="mb-3 text-sm font-medium text-[#70675c]">
+                  <h3 className="mb-3 text-sm font-medium text-[#79576D]">
                     Cuisines & dietary
                   </h3>
                   <div className="flex flex-wrap gap-2">
@@ -224,7 +224,7 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
                     ].map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-[6px] border border-[#1f1b16]/10 bg-[#f7f4ee] px-3 py-1 text-sm font-normal text-[#1f1b16]"
+                        className="rounded-[6px] border border-[#30262D]/10 bg-[#F7F0ED] px-3 py-1 text-sm font-normal text-[#30262D]"
                       >
                         {tag}
                       </span>
@@ -233,14 +233,14 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
                 </div>
 
                 <div>
-                  <h3 className="mb-3 text-sm font-medium text-[#70675c]">
+                  <h3 className="mb-3 text-sm font-medium text-[#79576D]">
                     Facilities
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {data.houseInfo.facilities.map((facility) => (
                       <span
                         key={facility}
-                        className="rounded-[6px] border border-[#1f1b16]/10 bg-[#f7f4ee] px-3 py-1 text-sm font-normal text-[#1f1b16]"
+                        className="rounded-[6px] border border-[#30262D]/10 bg-[#F7F0ED] px-3 py-1 text-sm font-normal text-[#30262D]"
                       >
                         {facility}
                       </span>
@@ -249,14 +249,14 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
                 </div>
 
                 <div>
-                  <h3 className="mb-3 text-sm font-medium text-[#70675c]">
+                  <h3 className="mb-3 text-sm font-medium text-[#79576D]">
                     Payment methods
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {data.houseInfo.paymentMethods.map((method) => (
                       <span
                         key={method}
-                        className="rounded-[6px] border border-[#1f1b16]/10 bg-[#f7f4ee] px-3 py-1 text-sm font-normal text-[#1f1b16]"
+                        className="rounded-[6px] border border-[#30262D]/10 bg-[#F7F0ED] px-3 py-1 text-sm font-normal text-[#30262D]"
                       >
                         {method}
                       </span>
