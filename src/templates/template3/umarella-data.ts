@@ -10,6 +10,7 @@ import {
   stripHtml,
 } from "@/shared/umarella-helpers";
 import type {
+  UmarellaAvailabilityResponse,
   UmarellaBlock,
   UmarellaMenusResponse,
   UmarellaPageDetail,
@@ -1117,6 +1118,44 @@ export async function getTemplate3ContactData(): Promise<{
             items: faqItems,
           }
         : null,
+  };
+}
+
+export async function getUmarellaInitialAvailability(
+  date = "2026-12-18",
+  partySize = 2
+): Promise<UmarellaAvailabilityResponse> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("umarella-demo", "availability");
+  return umarella<UmarellaAvailabilityResponse>(
+    `/v1/public/restaurants/${SLUG}/availability?date=${date}&partySize=${partySize}`
+  );
+}
+
+export async function getTemplate3ReservePageData(): Promise<{
+  chrome: Template3ChromeData;
+  restaurant: UmarellaRestaurant;
+  initialAvailability: UmarellaAvailabilityResponse;
+  bannerImage: string;
+}> {
+  const [chrome, restaurant, initialAvailability] = await Promise.all([
+    getTemplate3ChromeData(),
+    getUmarellaRestaurant(),
+    getUmarellaInitialAvailability(),
+  ]);
+
+  const bannerImage =
+    restaurant.images.find((img) => img.kind === "COVER")?.url ??
+    restaurant.images[0]?.url ??
+    restaurant.coverUrl ??
+    "";
+
+  return {
+    chrome,
+    restaurant,
+    initialAvailability,
+    bannerImage,
   };
 }
 

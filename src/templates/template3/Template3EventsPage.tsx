@@ -395,12 +395,12 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
                 defaultValue={data.tabs[0].title}
                 className="mt-6 w-full"
               >
-                <TabsList className="grid h-auto w-full grid-cols-3 rounded-full bg-[#E9DEC9] p-1">
+                <TabsList className="grid h-auto w-full grid-cols-3 rounded-full bg-[#E9DEC9] p-1 group-data-horizontal/tabs:h-auto">
                   {data.tabs.map((tab) => (
                     <TabsTrigger
                       key={tab.title}
                       value={tab.title}
-                      className="rounded-full py-2 text-xs font-medium text-[#285C46] data-active:bg-[#183D32] data-active:text-[#F4EBDD] data-active:shadow-sm sm:text-sm"
+                      className="h-auto rounded-full py-2 text-xs font-medium text-[#285C46] data-active:bg-[#183D32] data-active:text-[#F4EBDD] data-active:shadow-sm sm:text-sm"
                     >
                       {tab.title}
                     </TabsTrigger>

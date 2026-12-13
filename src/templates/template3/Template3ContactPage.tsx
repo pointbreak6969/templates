@@ -128,12 +128,12 @@ export function Template3ContactPage({
             </div>
 
             <Tabs defaultValue={mappableBranches[0].id} className="w-full">
-              <TabsList className="mb-6 flex h-auto w-full flex-wrap justify-start gap-1.5 rounded-full bg-[#E9DEC9] p-1.5 sm:w-fit">
+              <TabsList className="mb-6 flex h-auto w-full flex-wrap justify-start gap-1.5 rounded-full bg-[#E9DEC9] p-1.5 group-data-horizontal/tabs:h-auto sm:w-fit">
                 {mappableBranches.map((branch) => (
                   <TabsTrigger
                     key={branch.id}
                     value={branch.id}
-                    className="rounded-full px-5 py-2 text-xs font-medium text-[#285C46] data-active:bg-[#183D32] data-active:text-[#F4EBDD] data-active:shadow-sm sm:text-sm"
+                    className="h-auto rounded-full px-5 py-2 text-xs font-medium text-[#285C46] data-active:bg-[#183D32] data-active:text-[#F4EBDD] data-active:shadow-sm sm:text-sm"
                   >
                     {branch.name}
                   </TabsTrigger>

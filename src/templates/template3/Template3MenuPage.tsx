@@ -203,12 +203,12 @@ export function Template3MenuPage({
             }}
             className="w-full max-w-2xl items-center"
           >
-            <TabsList className="flex h-auto w-full flex-wrap justify-center gap-1 rounded-full bg-[#E9DEC9] p-1.5">
+            <TabsList className="flex h-auto w-full flex-wrap justify-center gap-1 rounded-full bg-[#E9DEC9] p-1.5 group-data-horizontal/tabs:h-auto">
               {restaurant.branches.map((branch) => (
                 <TabsTrigger
                   key={branch.id}
                   value={branch.id}
-                  className="rounded-full px-5 py-2 text-xs font-medium text-[#285C46] data-active:bg-[#183D32] data-active:text-[#F4EBDD] data-active:shadow-sm sm:text-sm"
+                  className="h-auto rounded-full px-5 py-2 text-xs font-medium text-[#285C46] data-active:bg-[#183D32] data-active:text-[#F4EBDD] data-active:shadow-sm sm:text-sm"
                 >
                   {branch.name}
                 </TabsTrigger>
