@@ -133,7 +133,7 @@ export function Template6Header({ data }: Template6HeaderProps) {
                 size="icon"
                 aria-label="Open navigation drawer"
                 className={cn(
-                  "rounded-md transition-colors",
+                  "rounded-md transition-colors lg:hidden",
                   scrolled
                     ? "text-[#222222] hover:bg-neutral-100 hover:text-[#ec1d25]"
                     : "text-white hover:bg-white/10 hover:text-[#ec1d25]"

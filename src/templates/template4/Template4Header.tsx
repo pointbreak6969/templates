@@ -170,16 +170,6 @@ export function Template4Header({ data }: Template4HeaderProps) {
 
           {/* Mobile Drawer */}
           <div className="flex items-center gap-2 lg:hidden">
-            {data.reserveHref && (
-              <Button
-                asChild
-                size="sm"
-                className="h-8 rounded-[2px] border-0 bg-[#e52b34] px-3 text-[11px] font-semibold tracking-wider text-white uppercase shadow-none hover:bg-[#c82028]"
-              >
-                <Link href={data.reserveHref}>Book</Link>
-              </Button>
-            )}
-
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <Button
