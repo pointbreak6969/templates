@@ -1,0 +1,441 @@
+/* CaterServ-scoped tokens, hover signatures and WOW-style entrance animations. */
+
+.t7-root {
+  --t7-primary: #d4a762;
+  --t7-primary-deep: #b98f4d;
+  --t7-dark: #050709;
+  --t7-ink: #222222;
+  --t7-muted: #9a9a9a;
+  --t7-light: #fffcf8;
+  --t7-border: #e9e2d6;
+  color: var(--t7-muted);
+  font-family: var(--font-template7-body), "Open Sans", sans-serif;
+}
+
+.t7-script {
+  font-family: var(--font-template7-script), "Playball", cursive;
+  font-weight: 400;
+}
+
+.t7-body {
+  font-family: var(--font-template7-body), "Open Sans", sans-serif;
+}
+
+/* Reference eyebrow pill: white background, gold ring, uppercase micro type. */
+.t7-eyebrow {
+  display: inline-block;
+  border: 1px solid var(--t7-primary);
+  border-radius: 9999px;
+  background: var(--t7-light);
+  padding: 0.35rem 1.15rem;
+  color: var(--t7-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* Primary CaterServ pill button. */
+.t7-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 9999px;
+  background: var(--t7-primary);
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.t7-btn:hover,
+.t7-btn:focus-visible {
+  background: var(--t7-dark);
+  color: var(--t7-primary);
+}
+
+.t7-btn-outline {
+  background: transparent;
+  border: 1px solid var(--t7-primary);
+  color: var(--t7-primary);
+}
+
+.t7-btn-outline:hover,
+.t7-btn-outline:focus-visible {
+  background: var(--t7-primary);
+  color: #ffffff;
+}
+
+/* Hero: transparent plate image sitting on the light section. */
+.t7-hero-image {
+  filter: drop-shadow(0 22px 34px rgba(5, 7, 9, 0.16));
+}
+
+/* ------------------------------------------------------------- WOW reveals */
+
+.t7-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.t7-reveal.is-visible {
+  animation-duration: 1.4s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t7-reveal-up.is-visible {
+  animation-name: t7-bounce-in-up;
+}
+
+.t7-reveal-down.is-visible {
+  animation-name: t7-bounce-in-down;
+}
+
+.t7-reveal-left.is-visible {
+  animation-name: t7-bounce-in-left;
+}
+
+.t7-reveal-right.is-visible {
+  animation-name: t7-bounce-in-right;
+}
+
+.t7-reveal-zoom.is-visible {
+  animation-name: t7-zoom-in;
+}
+
+@keyframes t7-bounce-in-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, -8px, 0);
+  }
+  80% {
+    transform: translate3d(0, 3px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes t7-bounce-in-down {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -48px, 0);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, 8px, 0);
+  }
+  80% {
+    transform: translate3d(0, -3px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes t7-bounce-in-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-56px, 0, 0);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(8px, 0, 0);
+  }
+  80% {
+    transform: translate3d(-3px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes t7-bounce-in-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(56px, 0, 0);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(-8px, 0, 0);
+  }
+  80% {
+    transform: translate3d(3px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes t7-zoom-in {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.72, 0.72, 0.72);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t7-reveal,
+  .t7-reveal.is-visible {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------- service cards */
+
+.t7-service-item {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--t7-light);
+  box-shadow: 0 0 45px rgba(0, 0, 0, 0.08);
+}
+
+.t7-service-item::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0;
+  background: var(--t7-primary);
+  transition: height 1s ease;
+  z-index: 0;
+}
+
+.t7-service-item:hover::after {
+  height: 100%;
+}
+
+.t7-service-content {
+  position: relative;
+  z-index: 1;
+}
+
+.t7-service-content .t7-service-icon,
+.t7-service-content p,
+.t7-service-content a {
+  transition: color 1s ease, background-color 1s ease;
+}
+
+.t7-service-item:hover .t7-service-icon {
+  color: var(--t7-dark);
+}
+
+.t7-service-item:hover .t7-service-content p {
+  color: #ffffff;
+}
+
+.t7-service-content .t7-service-link {
+  background: var(--t7-primary);
+  color: #ffffff;
+}
+
+.t7-service-item:hover .t7-service-link {
+  background: #ffffff;
+  color: var(--t7-dark);
+}
+
+/* -------------------------------------------------------------- gallery */
+
+.t7-event-img {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.t7-event-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: rgba(212, 167, 98, 0.78);
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+}
+
+.t7-event-img:hover .t7-event-overlay,
+.t7-event-img:focus-within .t7-event-overlay {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------- video play pulse */
+
+.t7-play {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: var(--t7-dark);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.t7-play::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  background: var(--t7-primary);
+  animation: t7-pulse-border 1500ms ease-out infinite;
+  z-index: -1;
+}
+
+.t7-play:hover {
+  background: var(--t7-primary);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+@keyframes t7-pulse-border {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------- editorial hover */
+
+.t7-zoom-frame {
+  overflow: hidden;
+}
+
+.t7-zoom-frame img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t7-zoom-frame:hover img {
+  transform: scale(1.12);
+}
+
+.t7-blog-content {
+  transition: color 0.4s ease;
+}
+
+.t7-blog-item:hover .t7-blog-title {
+  color: var(--t7-primary);
+}
+
+/* --------------------------------------------------------------- team cards */
+
+.t7-team-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.t7-team-icon .t7-share-link {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.t7-team-item:hover .t7-share-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.t7-team-item .t7-team-content {
+  transition: background-color 0.7s ease, color 0.7s ease;
+}
+
+.t7-team-item:hover .t7-team-content {
+  background: var(--t7-primary) !important;
+}
+
+.t7-team-item:hover .t7-team-content h3 {
+  color: var(--t7-dark);
+}
+
+.t7-team-item:hover .t7-team-content p {
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------- testimonials */
+
+.t7-testimonial {
+  border: 1px solid var(--t7-primary);
+  border-radius: 8px;
+  background: var(--t7-light);
+}
+
+.t7-marquee {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  animation: t7-marquee-left 38s linear infinite;
+}
+
+.t7-marquee-reverse {
+  animation-name: t7-marquee-right;
+}
+
+.t7-marquee-wrap:hover .t7-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes t7-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes t7-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t7-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* -------------------------------------------------------------- menu list */
+
+.t7-menu-divider {
+  border-bottom: 1px dashed var(--t7-primary);
+}
+
+/* --------------------------------------------------------- dark accent band */
+
+.t7-faq-trigger:hover {
+  color: var(--t7-primary);
+}
