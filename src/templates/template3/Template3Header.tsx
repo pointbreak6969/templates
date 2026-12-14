@@ -87,21 +87,8 @@ export function Template3Header({ data }: Template3HeaderProps) {
           </NavigationMenuList>
         </NavigationMenu>
 
-        <div className="flex items-center gap-2 justify-self-end">
-          {data.reserveHref && (
-            <Button
-              asChild
-              className="hidden h-10 rounded-full border-0 bg-[#183D32] px-5 text-sm font-medium text-[#F4EBDD] shadow-none transition-colors hover:bg-[#285C46] sm:inline-flex"
-            >
-              <Link href={data.reserveHref} className="inline-flex items-center gap-2">
-                <Calendar className="size-4 stroke-[1.75] text-[#C6A15B]" />
-                <span>{data.reserveLabel}</span>
-              </Link>
-            </Button>
-          )}
-
-          <div className="lg:hidden">
-            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+        <div className="flex items-center gap-2 justify-self-end lg:hidden">
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <Button
                   variant="ghost"
@@ -178,7 +165,6 @@ export function Template3Header({ data }: Template3HeaderProps) {
                 )}
               </SheetContent>
             </Sheet>
-          </div>
         </div>
       </div>
     </header>
