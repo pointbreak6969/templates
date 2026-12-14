@@ -71,15 +71,6 @@ export {
   TEMPLATE4_PATH_ALIASES,
 };
 
-export function resolveTemplate4Href(
-  href: string | undefined | null,
-  basePath = TEMPLATE4_BASE_PATH
-): string {
-  return (
-    siteHref(basePath, href, TEMPLATE4_PATH_ALIASES) ?? joinBase(basePath, "/")
-  );
-}
-
 function resolveBasePath(siteCtx?: SiteContext): string {
   return siteCtx ? siteCtx.basePath : TEMPLATE4_BASE_PATH;
 }
@@ -518,14 +509,6 @@ async function buildBlogCardsFromSummaries(
       tags: detail?.tags ?? [],
     };
   });
-}
-
-export async function getTemplate4BlogCards(
-  siteCtx?: SiteContext
-): Promise<Template4BlogPostCard[]> {
-  const bundle = await resolveBundle(siteCtx);
-  if (!bundle.capabilities.hasBlog) return [];
-  return buildBlogCardsFromSummaries(bundle.ctx, bundle.posts.data);
 }
 
 function buildBlogSidebar(

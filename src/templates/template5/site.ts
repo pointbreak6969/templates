@@ -16,7 +16,6 @@ import { Template5PostPage } from "./Template5PostPage";
 import { Template5PrivacyPage } from "./Template5PrivacyPage";
 import { Template5ReservePage } from "./Template5ReservePage";
 import { TEMPLATE5_BASE_PATH } from "./data";
-import { template5FontClassName, template5RootStyle } from "./fonts";
 import "./theme.css";
 import {
   getTemplate5AboutData,
@@ -30,17 +29,6 @@ import {
   getTemplate5PrivacyPageData,
   getTemplate5ReservePageData,
 } from "./umarella-data";
-
-function Template5Shell({ children }: { children: ReactNode }) {
-  return createElement(
-    "div",
-    {
-      style: template5RootStyle,
-      className: `${template5FontClassName} t5-root w-full bg-white text-[#212025] antialiased`,
-    },
-    children
-  );
-}
 
 async function renderHome(ctx: SiteContext): Promise<ReactNode> {
   const data = await getTemplate5HomeData(ctx);
@@ -156,7 +144,6 @@ async function renderReserve(
 }
 
 export const template5Site: TemplateSite = {
-  Shell: Template5Shell,
   render: async (ctx, path, searchParams) => {
     const [first, second] = path;
 

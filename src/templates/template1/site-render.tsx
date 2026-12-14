@@ -12,7 +12,6 @@ import { Template1ContactPage } from "./Template1ContactPage";
 import { Template1Home } from "./Template1Home";
 import { Template1MenuPage } from "./Template1MenuPage";
 import { Template1ReservePage } from "./Template1ReservePage";
-import { cormorantGaramond } from "./fonts";
 import {
   getTemplate1BlogIndexData,
   getTemplate1BlogPostData,
@@ -24,12 +23,6 @@ import {
   getTemplate1Metadata,
   getTemplate1ReservePageData,
 } from "./umarella-data";
-
-function Template1Shell({ children }: { children: ReactNode }) {
-  return (
-    <div className={`${cormorantGaramond.variable} w-full`}>{children}</div>
-  );
-}
 
 const PAGE_FALLBACK = <div className="min-h-screen bg-white" />;
 
@@ -141,7 +134,6 @@ async function renderPage(
 }
 
 export const template1Site: TemplateSite = {
-  Shell: Template1Shell,
   render: renderPage,
   metadata: (ctx: SiteContext, path: string[]): Promise<Metadata> =>
     getTemplate1Metadata(path, ctx),

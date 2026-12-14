@@ -32,7 +32,6 @@ import type {
   UmarellaMenuItem,
   UmarellaNavItem,
   UmarellaPageDetail,
-  UmarellaPostDetail,
   UmarellaPostsResponse,
   UmarellaRestaurant,
   UmarellaSiteResponse,
@@ -75,13 +74,6 @@ async function resolveBundle(
   siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
 ): Promise<UmarellaSiteBundle> {
   return fetchUmarellaBundle(contextFromSiteContext(siteCtx));
-}
-
-export function resolveTemplate2Href(
-  href: string | undefined | null,
-  basePath = TEMPLATE2_BASE_PATH
-): string {
-  return siteHref(basePath, href, TEMPLATE2_PATH_ALIASES) ?? joinBase(basePath, "/");
 }
 
 /* ------------------------------------------------------------------ chrome */
@@ -1231,15 +1223,6 @@ export async function getTemplate2Posts(
   const restaurant = await fetchUmarellaRestaurant(reqCtx);
   if (!restaurant.hasPosts) return { data: [] };
   return fetchUmarellaPosts(reqCtx);
-}
-
-export async function getTemplate2Post(
-  slug: string,
-  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
-): Promise<UmarellaPostDetail | null> {
-  const bundle = await resolveBundle(siteCtx);
-  if (!bundle.capabilities.hasBlog) return null;
-  return fetchUmarellaPost(bundle.ctx, slug);
 }
 
 export async function getTemplate2BlogPageData(

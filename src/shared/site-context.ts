@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 
 /**
  * Which restaurant a template is rendering, and where its links point.
- * - Theme previews (/templates/templateN):  { slug: "demo", host: "demo.localhost", basePath: "/templates/templateN" }
- * - Live tenant sites (sakura.localhost):    { slug: "sakura", host: "sakura.localhost", basePath: "" }
+ * - Demo (/templates/templateN):              { slug: "demo", host: "demo.localhost", basePath: "/templates/templateN" }
+ * - Live (/templates/templateN/<slug>):       { slug, host: "<slug>.umarella.cloud", basePath: "/templates/templateN/<slug>", live: true }
  * Plain serialisable object, so it can be passed to "use cache" functions (it becomes part of the cache key)
  * and to Client Components as a prop.
  */
@@ -37,10 +37,6 @@ export function liveContext(
   };
 }
 
-export function tenantContext(slug: string, basePath = ""): SiteContext {
-  return { slug, host: `${slug}.localhost`, basePath };
-}
-
 /** Joins a base path and a site path: ("", "/menu") → "/menu", ("/templates/template1", "/") → "/templates/template1". */
 export function joinBase(basePath: string, path = "/"): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
@@ -51,12 +47,10 @@ export function joinBase(basePath: string, path = "/"): string {
 export type SiteSearchParams = Record<string, string | string[] | undefined>;
 
 /**
- * What each template exposes so the subdomain router (src/app/sites/[tenant]) can render it.
+ * What each template exposes so the live preview routes (/templates/templateN/<slug>) can render it.
  * `path` is the URL path split into segments, e.g. [] for home, ["menu"], ["blog", "my-post"].
  */
 export interface TemplateSite {
-  /** Fonts + root wrapper (the same one the template's /templates/templateN/layout.tsx uses). */
-  Shell: (props: { children: ReactNode }) => ReactNode;
   /**
    * Renders the page for `path`, calling notFound() for unknown paths.
    * searchParams stays a Promise: only await it inside a <Suspense> (e.g. the reserve page), so other pages stay cacheable.

@@ -16,7 +16,6 @@ import { Template4PostPage } from "./Template4PostPage";
 import { Template4PrivacyPage } from "./Template4PrivacyPage";
 import { Template4ReservePage } from "./Template4ReservePage";
 import { TEMPLATE4_BASE_PATH } from "./data";
-import { template4FontClassName, template4RootStyle } from "./fonts";
 import {
   getTemplate4AboutData,
   getTemplate4BlogIndexData,
@@ -29,17 +28,6 @@ import {
   getTemplate4PrivacyPageData,
   getTemplate4ReservePageData,
 } from "./umarella-data";
-
-function Template4Shell({ children }: { children: ReactNode }) {
-  return createElement(
-    "div",
-    {
-      style: template4RootStyle,
-      className: `${template4FontClassName} w-full bg-white text-[#666666] antialiased`,
-    },
-    children
-  );
-}
 
 async function renderHome(ctx: SiteContext): Promise<ReactNode> {
   const data = await getTemplate4HomeData(ctx);
@@ -153,7 +141,6 @@ async function renderReserve(
 }
 
 export const template4Site: TemplateSite = {
-  Shell: Template4Shell,
   render: async (ctx, path, searchParams) => {
     const [first, second] = path;
 

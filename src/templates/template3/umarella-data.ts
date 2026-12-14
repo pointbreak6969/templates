@@ -57,7 +57,6 @@ import {
   type Template3FooterColumn,
   type Template3HomeData,
   type Template3NavItem,
-  type Template3PrivacyData,
   type Template3ReserveShowcaseData,
   type Template3StatItem,
   type Template3StrengthItem,
@@ -1824,31 +1823,6 @@ export async function getTemplate3ReservePageData(
     restaurant,
     initialAvailability,
     bannerImage,
-  };
-}
-
-export async function getTemplate3PrivacyData(
-  siteCtx?: SiteContext
-): Promise<Template3PrivacyData | null> {
-  const { bundle, basePath } = await getTemplate3Bundle(siteCtx);
-  const { restaurant, privacyPage, capabilities } = bundle;
-
-  if (!capabilities.hasPrivacyPage || !privacyPage) {
-    return null;
-  }
-
-  return {
-    chrome: buildTemplate3Chrome(bundle, basePath),
-    banner: {
-      eyebrow: restaurant.name,
-      title: privacyPage.title || "Privacy Policy",
-      subtitle: privacyPage.excerpt?.trim() ?? "",
-      imageUrl:
-        privacyPage.coverUrl?.trim() ||
-        restaurant.coverUrl?.trim() ||
-        null,
-    },
-    contentHtml: privacyPage.content ?? "",
   };
 }
 

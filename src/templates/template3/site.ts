@@ -7,7 +7,6 @@ import {
   type SiteSearchParams,
   type TemplateSite,
 } from "@/shared/site-context";
-import { template3Serif } from "./fonts";
 import { Template3AboutPage } from "./Template3AboutPage";
 import { Template3BlogPage } from "./Template3BlogPage";
 import { Template3ContactPage } from "./Template3ContactPage";
@@ -27,16 +26,6 @@ import {
   getTemplate3Metadata,
   getTemplate3ReservePageData,
 } from "./umarella-data";
-
-function Template3Shell({ children }: { children: ReactNode }) {
-  return createElement(
-    "div",
-    {
-      className: `${template3Serif.variable} w-full bg-[#F4EBDD] text-[#183D32]`,
-    },
-    children
-  );
-}
 
 async function renderTemplate3(
   ctx: SiteContext,
@@ -141,7 +130,6 @@ async function renderTemplate3(
 }
 
 export const template3Site: TemplateSite = {
-  Shell: Template3Shell,
   render: renderTemplate3,
   metadata: (ctx: SiteContext, path: string[]): Promise<Metadata> =>
     getTemplate3Metadata(path, ctx),

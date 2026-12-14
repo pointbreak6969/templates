@@ -1,10 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { cookies, headers } from "next/headers";
-import {
-  ACTIVE_TENANT_SLUG,
-  resolveTenantKey,
-  SCENARIO_COOKIE_NAME,
-} from "./fake-tenants";
+import { headers } from "next/headers";
 import {
   computeSiteCapabilities,
   type SiteCapabilities,
@@ -46,27 +41,24 @@ export function contextFromSiteContext(
 
 export const DEFAULT_UMARELLA_CONTEXT: UmarellaRequestContext = {
   host: process.env.UMARELLA_SITE_HOST ?? "localhost",
-  scenario: resolveTenantKey(ACTIVE_TENANT_SLUG),
+  scenario: "demo",
 };
 
 /**
- * Reads the request host and active mock scenario cookie inside a `<Suspense>` boundary.
+ * Reads the request host inside a `<Suspense>` boundary.
  */
 export async function getUmarellaRequestContext(): Promise<UmarellaRequestContext> {
-  const [headerStore, cookieStore] = await Promise.all([headers(), cookies()]);
+  const headerStore = await headers();
   const rawHost =
     process.env.UMARELLA_SITE_HOST ??
     headerStore.get("x-forwarded-host") ??
     headerStore.get("host") ??
     "localhost";
   const host = rawHost.split(",")[0].trim() || "localhost";
-  const cookieScenario = API_URL
-    ? "live"
-    : resolveTenantKey(cookieStore.get(SCENARIO_COOKIE_NAME)?.value);
 
   return {
     host,
-    scenario: cookieScenario,
+    scenario: API_URL ? "live" : "demo",
   };
 }
 

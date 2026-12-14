@@ -425,12 +425,6 @@ export async function getTemplate1FeaturesSection(
   };
 }
 
-export async function getTemplate1Testimonials(
-  siteCtx?: SiteContext
-): Promise<Template1Testimonial[]> {
-  return readTestimonials(await resolveBundle(siteCtx));
-}
-
 function readTestimonials(bundle: UmarellaSiteBundle): Template1Testimonial[] {
   const block = findBlockAcrossPages(
     [bundle.aboutPage, bundle.eventsPage],
@@ -465,13 +459,6 @@ function buildDishesOfDay(
       imageUrl: item.imageUrl,
       href: joinBase(basePath, "/menu"),
     }));
-}
-
-export async function getTemplate1DishesOfDay(
-  siteCtx?: SiteContext
-): Promise<Template1DishOfDayData[]> {
-  const bundle = await resolveBundle(siteCtx);
-  return buildDishesOfDay(bundle, resolveBasePath(siteCtx));
 }
 
 function buildMenuCategories(

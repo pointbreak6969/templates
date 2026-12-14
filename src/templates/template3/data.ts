@@ -333,13 +333,3 @@ export interface Template3EventsData {
   };
 }
 
-export interface Template3PrivacyData {
-  chrome: Template3ChromeData;
-  banner: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    imageUrl: string | null;
-  };
-  contentHtml: string;
-}

@@ -7,7 +7,6 @@ import type {
   TemplateSite,
 } from "@/shared/site-context";
 import "@/templates/template2/theme.css";
-import { template2FontClassName } from "./fonts";
 import { Template2Home } from "./Template2Home";
 import { Template2AboutPage } from "./Template2AboutPage";
 import { Template2BlogPage, Template2PostPage } from "./Template2BlogPage";
@@ -28,17 +27,6 @@ import {
   getTemplate2PrivacyPageData,
   getTemplate2ReservePageData,
 } from "./umarella-data";
-
-/** The same fonts + root wrapper as src/app/templates/template2/layout.tsx. */
-function Template2Shell({ children }: { children: ReactNode }): ReactNode {
-  return createElement(
-    "div",
-    {
-      className: `${template2FontClassName} template2-root w-full bg-[#F7F0ED] text-[#30262D] antialiased`,
-    },
-    children
-  );
-}
 
 async function renderReserve(
   ctx: SiteContext,
@@ -140,7 +128,6 @@ async function renderPath(
 
 /** The backend-driven tenant site for Template 2 (subdomain rendering). */
 export const template2Site: TemplateSite = {
-  Shell: Template2Shell,
   render: (ctx, path, searchParams) => renderPath(ctx, path, searchParams),
   metadata: (ctx, path): Promise<Metadata> => getTemplate2Metadata(path, ctx),
 };

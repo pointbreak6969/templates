@@ -1,46 +1,55 @@
-import { Suspense } from "react";
-import type { Metadata } from "next";
-import type { SiteSearchParams } from "@/shared/site-context";
-import { HomeShowcaseBuilder } from "@/templates/showcase/HomeShowcaseBuilder";
-import { fetchRestaurantShowcase } from "@/templates/showcase/restaurant-showcase";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
-export const metadata: Metadata = {
-  title: "Restaurant Templates · Demo & Live Preview Builder",
-  description:
-    "Browse the built-in restaurant template demos or paste a live restaurant link to preview all five template themes.",
-};
+const TEMPLATES = [
+  { id: "template1", name: "Template 1" },
+  { id: "template2", name: "Template 2" },
+  { id: "template3", name: "Template 3" },
+  { id: "template4", name: "Template 4" },
+  { id: "template5", name: "Template 5" },
+];
 
-async function HomeContent({
-  searchParams,
-}: {
-  searchParams: Promise<SiteSearchParams>;
-}) {
-  const resolved = await searchParams;
-  const rawUrl = resolved.url;
-  const url = typeof rawUrl === "string" ? rawUrl.trim() : "";
-
-  if (!url) {
-    return <HomeShowcaseBuilder />;
-  }
-
-  const result = await fetchRestaurantShowcase(url);
+export default function Home() {
   return (
-    <HomeShowcaseBuilder
-      initialUrl={url}
-      initialData={result.data ?? null}
-      initialError={result.error ?? null}
-    />
-  );
-}
-
-export default function Home({
-  searchParams,
-}: {
-  searchParams: Promise<SiteSearchParams>;
-}) {
-  return (
-    <Suspense fallback={<HomeShowcaseBuilder />}>
-      <HomeContent searchParams={searchParams} />
-    </Suspense>
+    <main className="mx-auto w-full max-w-5xl px-6 py-16">
+      <h1 className="text-3xl font-semibold tracking-tight">
+        Restaurant templates
+      </h1>
+      <p className="mt-2 text-muted-foreground">
+        Open a template with demo data, or append a restaurant slug to preview
+        live data, e.g.{" "}
+        <code className="font-mono text-sm">/templates/template1/&lt;slug&gt;</code>.
+      </p>
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {TEMPLATES.map((template) => (
+          <Card key={template.id}>
+            <CardHeader>
+              <CardTitle>{template.name}</CardTitle>
+              <CardDescription className="font-mono text-xs">
+                /templates/{template.id}
+              </CardDescription>
+            </CardHeader>
+            <CardContent />
+            <CardFooter>
+              <Button asChild size="sm">
+                <Link href={`/templates/${template.id}`}>
+                  Open
+                  <ArrowUpRight className="size-3.5" />
+                </Link>
+              </Button>
+            </CardFooter>
+          </Card>
+        ))}
+      </div>
+    </main>
   );
 }
