@@ -38,20 +38,24 @@ export function Template4AboutPage({ data }: Template4AboutPageProps) {
       <main className="flex w-full flex-col">
         {/* Story Split */}
         <section className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-20 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="aspect-[4/3] overflow-hidden bg-[#fafafa]">
-              {data.story.imageUrl && (
-                /* eslint-disable-next-line @next/next/no-img-element */
+          {data.story.imageUrl && (
+            <div className="lg:col-span-6">
+              <div className="aspect-[4/3] overflow-hidden bg-[#fafafa]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={data.story.imageUrl}
                   alt={data.story.title}
                   className="size-full object-cover"
                 />
-              )}
+              </div>
             </div>
-          </div>
+          )}
 
-          <div className="lg:col-span-6 lg:pl-4">
+          <div
+            className={
+              data.story.imageUrl ? "lg:col-span-6 lg:pl-4" : "lg:col-span-12"
+            }
+          >
             <Template4SectionHeading
               eyebrow={data.story.eyebrow}
               title={data.story.title}
@@ -62,10 +66,12 @@ export function Template4AboutPage({ data }: Template4AboutPageProps) {
                 {data.story.excerpt}
               </p>
             )}
-            <div
-              className="mt-4 space-y-3 text-[15px] leading-[1.85] text-[#666666]"
-              dangerouslySetInnerHTML={{ __html: cleanStoryHtml }}
-            />
+            {cleanStoryHtml && (
+              <div
+                className="mt-4 space-y-3 text-[15px] leading-[1.85] text-[#666666]"
+                dangerouslySetInnerHTML={{ __html: cleanStoryHtml }}
+              />
+            )}
           </div>
         </section>
 
@@ -221,13 +227,14 @@ export function Template4AboutPage({ data }: Template4AboutPageProps) {
           </section>
         )}
 
-        <Template4CtaBanner
-          title={data.cta.title}
-          buttonLabel={data.cta.buttonLabel}
-          buttonHref={data.cta.buttonHref}
-        />
+        {data.cta && (
+          <Template4CtaBanner
+            title={data.cta.title}
+            buttonLabel={data.cta.buttonLabel}
+            buttonHref={data.cta.buttonHref}
+          />
+        )}
       </main>
-
       <Template4Footer data={data.chrome} />
     </div>
   );

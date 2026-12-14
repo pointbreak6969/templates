@@ -1,22 +1,18 @@
+import { notFound } from "next/navigation";
+import { demoContext } from "@/shared/site-context";
+import { TEMPLATE3_BASE_PATH } from "@/templates/template3/data";
 import { Template3MenuPage } from "@/templates/template3/Template3MenuPage";
-import {
-  getTemplate3ChromeData,
-  getUmarellaMenus,
-  getUmarellaRestaurant,
-} from "@/templates/template3/umarella-data";
+import { getTemplate3MenuPageData } from "@/templates/template3/umarella-data";
 
 export default async function Template3MenuRoutePage() {
-  const [chrome, restaurant, menusData] = await Promise.all([
-    getTemplate3ChromeData(),
-    getUmarellaRestaurant(),
-    getUmarellaMenus(),
-  ]);
+  const data = await getTemplate3MenuPageData(demoContext(TEMPLATE3_BASE_PATH));
+  if (!data) notFound();
 
   return (
     <Template3MenuPage
-      chrome={chrome}
-      restaurant={restaurant}
-      menus={menusData.menus}
+      chrome={data.chrome}
+      restaurant={data.restaurant}
+      menus={data.menus}
     />
   );
 }

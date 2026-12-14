@@ -17,6 +17,11 @@ interface Template3VideoStoryProps {
 }
 
 export function Template3VideoStory({ data }: Template3VideoStoryProps) {
+  const mainImage =
+    data.images.main ?? data.images.topLeft ?? data.images.bottomRight;
+  const topLeftImage = data.images.main ? data.images.topLeft : null;
+  const bottomRightImage = data.images.main ? data.images.bottomRight : null;
+
   return (
     <section
       id="story"
@@ -24,7 +29,11 @@ export function Template3VideoStory({ data }: Template3VideoStoryProps) {
       className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-24 lg:px-12 lg:py-28"
     >
       <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
-        <div className="flex flex-col items-start lg:col-span-6 lg:pr-8">
+        <div
+          className={`flex flex-col items-start ${
+            mainImage ? "lg:col-span-6 lg:pr-8" : "lg:col-span-12"
+          }`}
+        >
           <p className="text-xs font-medium tracking-wider text-[#285C46] uppercase">
             {data.eyebrow}
           </p>
@@ -109,39 +118,45 @@ export function Template3VideoStory({ data }: Template3VideoStoryProps) {
           )}
         </div>
 
-        <div className="lg:col-span-6">
-          <div className="relative mx-auto max-w-[560px] sm:pb-14 sm:pl-14">
-            <div className="overflow-hidden rounded-2xl border border-[#183D32]/12 bg-[#EDE2CF] shadow-[0_24px_48px_rgba(24,61,50,0.12)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={data.images.main.src}
-                alt={data.images.main.alt}
-                loading="lazy"
-                className="block aspect-[4/5] w-full object-cover"
-              />
-            </div>
+        {mainImage && (
+          <div className="lg:col-span-6">
+            <div className="relative mx-auto max-w-[560px] sm:pb-14 sm:pl-14">
+              <div className="overflow-hidden rounded-2xl border border-[#183D32]/12 bg-[#EDE2CF] shadow-[0_24px_48px_rgba(24,61,50,0.12)]">
 
-            <div className="pointer-events-none absolute top-10 left-0 hidden w-36 overflow-hidden rounded-xl border-4 border-[#FAF5EC] bg-[#EDE2CF] shadow-[0_16px_36px_rgba(24,61,50,0.16)] sm:block lg:w-44">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={data.images.topLeft.src}
-                alt={data.images.topLeft.alt}
-                loading="lazy"
-                className="block aspect-square w-full object-cover"
-              />
-            </div>
+                <img
+                  src={mainImage.src}
+                  alt={mainImage.alt}
+                  loading="lazy"
+                  className="block aspect-[4/5] w-full object-cover"
+                />
+              </div>
 
-            <div className="pointer-events-none absolute right-8 bottom-0 hidden w-40 overflow-hidden rounded-xl border-4 border-[#FAF5EC] bg-[#EDE2CF] shadow-[0_16px_36px_rgba(24,61,50,0.16)] sm:block lg:w-48">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={data.images.bottomRight.src}
-                alt={data.images.bottomRight.alt}
-                loading="lazy"
-                className="block aspect-[4/3] w-full object-cover"
-              />
+              {topLeftImage && (
+                <div className="pointer-events-none absolute top-10 left-0 hidden w-36 overflow-hidden rounded-xl border-4 border-[#FAF5EC] bg-[#EDE2CF] shadow-[0_16px_36px_rgba(24,61,50,0.16)] sm:block lg:w-44">
+  
+                  <img
+                    src={topLeftImage.src}
+                    alt={topLeftImage.alt}
+                    loading="lazy"
+                    className="block aspect-square w-full object-cover"
+                  />
+                </div>
+              )}
+
+              {bottomRightImage && (
+                <div className="pointer-events-none absolute right-8 bottom-0 hidden w-40 overflow-hidden rounded-xl border-4 border-[#FAF5EC] bg-[#EDE2CF] shadow-[0_16px_36px_rgba(24,61,50,0.16)] sm:block lg:w-48">
+  
+                  <img
+                    src={bottomRightImage.src}
+                    alt={bottomRightImage.alt}
+                    loading="lazy"
+                    className="block aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+              )}
             </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

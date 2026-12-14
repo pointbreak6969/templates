@@ -15,9 +15,9 @@ import type {
   UmarellaRestaurant,
 } from "@/shared/umarella-types";
 import {
-  TEMPLATE4_BASE_PATH,
   type Template4BlogPostCard,
   type Template4ChromeData,
+  type Template4CtaLink,
   type Template4HeroSlide,
   type Template4MenuPreviewGroup,
   type Template4TeamMember,
@@ -32,7 +32,7 @@ import { Template4SectionHeading } from "./Template4SectionHeading";
 interface Template4HomeProps {
   chrome: Template4ChromeData;
   restaurant: UmarellaRestaurant;
-  initialAvailability: UmarellaAvailabilityResponse;
+  initialAvailability: UmarellaAvailabilityResponse | null;
   heroSlides: Template4HeroSlide[];
   about: {
     eyebrow: string;
@@ -40,13 +40,14 @@ interface Template4HomeProps {
     paragraphs: string[];
     imageUrl: string;
     imageAlt: string;
-  };
+  } | null;
   introBanner: {
     eyebrow: string;
     title: string;
+    subtitle: string;
     imageUrl: string;
-    href: string;
-  };
+    cta: Template4CtaLink | null;
+  } | null;
   menuGroups: Template4MenuPreviewGroup[];
   testimonials: {
     eyebrow: string;
@@ -63,17 +64,16 @@ interface Template4HomeProps {
     eyebrow: string;
     title: string;
     body: string;
-    primaryImageUrl: string;
-    secondaryImageUrl: string;
-    ctaLabel: string;
-    ctaHref: string;
-  };
+    items: { title: string; text: string }[];
+    images: { src: string; alt: string }[];
+    cta: Template4CtaLink | null;
+  } | null;
   recentPosts: Template4BlogPostCard[];
   bottomCta: {
     title: string;
     buttonLabel: string;
     buttonHref: string;
-  };
+  } | null;
 }
 
 function formatDateLabel(isoDate: string | null): string {
@@ -107,7 +107,8 @@ export function Template4Home({
 
       <main className="flex w-full flex-col">
         {/* 1. Taste.it Hero Slider */}
-        <section aria-label="Featured showcase" className="relative w-full">
+        {heroSlides.length > 0 && (
+          <section aria-label="Featured showcase" className="relative w-full">
           <Carousel opts={{ loop: true }} className="w-full">
             <CarouselContent className="-ml-0">
               {heroSlides.map((slide) => (
@@ -166,103 +167,133 @@ export function Template4Home({
             <CarouselPrevious className="left-4 hidden size-10 border-white/25 bg-black/40 text-white hover:bg-[#e52b34] hover:text-white sm:inline-flex" />
             <CarouselNext className="right-4 hidden size-10 border-white/25 bg-black/40 text-white hover:bg-[#e52b34] hover:text-white sm:inline-flex" />
           </Carousel>
-        </section>
+          </section>
+        )}
 
         {/* 2. Split Red Quick-Book Card + Welcome / About */}
-        <section aria-label="Book a table and story" className="w-full bg-white">
-          <div className="mx-auto max-w-6xl px-0 sm:px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <Template4QuickBookCard
-                  restaurant={restaurant}
-                  initialAvailability={initialAvailability}
-                />
-              </div>
-
-              <div className="relative isolate overflow-hidden bg-[#fafafa] lg:col-span-8">
-                {about.imageUrl && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={about.imageUrl}
-                    alt={about.imageAlt}
-                    loading="lazy"
-                    className="absolute inset-0 -z-20 size-full object-cover object-right opacity-20 lg:opacity-30"
-                  />
-                )}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-10 bg-gradient-to-r from-white via-white/90 to-white/60"
-                />
-
-                <div className="flex h-full flex-col justify-center px-7 py-14 sm:px-12 lg:py-20">
-                  <div className="max-w-lg">
-                    <Template4SectionHeading
-                      eyebrow={about.eyebrow}
-                      title={about.title}
-                      align="left"
+        {(initialAvailability || about) && (
+          <section aria-label="Book a table and story" className="w-full bg-white">
+            <div className="mx-auto max-w-6xl px-0 sm:px-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12">
+                {initialAvailability && (
+                  <div className="lg:col-span-4">
+                    <Template4QuickBookCard
+                      restaurant={restaurant}
+                      initialAvailability={initialAvailability}
+                      reserveHref={
+                        chrome.reserveHref ?? `${chrome.basePath}/reserve`
+                      }
                     />
-                    <div className="mt-6 space-y-4 text-[15px] leading-[1.85] text-[#666666]">
-                      {about.paragraphs.map((paragraph, idx) => (
-                        <p key={idx}>{paragraph}</p>
-                      ))}
-                    </div>
-                    <div className="mt-7">
-                      <Button
-                        asChild
-                        className="h-11 rounded-[2px] border-0 bg-[#e52b34] px-6 text-sm font-medium text-white shadow-none hover:bg-[#c82028]"
-                      >
-                        <Link href={`${TEMPLATE4_BASE_PATH}/about`}>
-                          Discover our story
-                        </Link>
-                      </Button>
+                  </div>
+                )}
+
+                {about && (
+                  <div
+                    className={`relative isolate overflow-hidden bg-[#fafafa] ${
+                      initialAvailability ? "lg:col-span-8" : "lg:col-span-12"
+                    }`}
+                  >
+                    {about.imageUrl && (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={about.imageUrl}
+                        alt={about.imageAlt}
+                        loading="lazy"
+                        className="absolute inset-0 -z-20 size-full object-cover object-right opacity-20 lg:opacity-30"
+                      />
+                    )}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 bg-gradient-to-r from-white via-white/90 to-white/60"
+                    />
+
+                    <div className="flex h-full flex-col justify-center px-7 py-14 sm:px-12 lg:py-20">
+                      <div className="max-w-lg">
+                        <Template4SectionHeading
+                          eyebrow={about.eyebrow}
+                          title={about.title}
+                          align="left"
+                        />
+                        {about.paragraphs.length > 0 && (
+                          <div className="mt-6 space-y-4 text-[15px] leading-[1.85] text-[#666666]">
+                            {about.paragraphs.map((paragraph, idx) => (
+                              <p key={idx}>{paragraph}</p>
+                            ))}
+                          </div>
+                        )}
+                        {chrome.aboutHref && (
+                          <div className="mt-7">
+                            <Button
+                              asChild
+                              className="h-11 rounded-[2px] border-0 bg-[#e52b34] px-6 text-sm font-medium text-white shadow-none hover:bg-[#c82028]"
+                            >
+                              <Link href={chrome.aboutHref}>
+                                Discover our story
+                              </Link>
+                            </Button>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* 3. Full-bleed Intro Banner */}
-        <section
-          aria-label={introBanner.title}
-          className="relative isolate flex w-full items-center justify-center overflow-hidden bg-[#1a1a1a] px-6 py-24 text-center sm:py-28"
-        >
-          {introBanner.imageUrl && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={introBanner.imageUrl}
-              alt=""
+        {introBanner && (
+          <section
+            aria-label={introBanner.title}
+            className="relative isolate flex w-full items-center justify-center overflow-hidden bg-[#1a1a1a] px-6 py-24 text-center sm:py-28"
+          >
+            {introBanner.imageUrl && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={introBanner.imageUrl}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="absolute inset-0 -z-20 size-full object-cover"
+              />
+            )}
+            <div
               aria-hidden="true"
-              loading="lazy"
-              className="absolute inset-0 -z-20 size-full object-cover"
+              className="absolute inset-0 -z-10 bg-black/55"
             />
-          )}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-black/55"
-          />
 
-          <div className="mx-auto flex max-w-3xl flex-col items-center">
-            <span className="text-xs font-bold tracking-[0.3em] text-white/90 uppercase">
-              {introBanner.eyebrow}
-            </span>
-            <h2 className="mt-3 text-3xl leading-tight font-black text-white sm:text-[42px]">
-              {introBanner.title}
-            </h2>
-            <Button
-              asChild
-              variant="outline"
-              className="mt-6 h-11 rounded-[2px] border-white/85 bg-transparent px-7 text-sm font-medium text-white shadow-none hover:bg-white hover:text-[#e52b34]"
-            >
-              <Link href={introBanner.href}>Explore private events</Link>
-            </Button>
-          </div>
-        </section>
+            <div className="mx-auto flex max-w-3xl flex-col items-center">
+              <span className="text-xs font-bold tracking-[0.3em] text-white/90 uppercase">
+                {introBanner.eyebrow}
+              </span>
+              <h2 className="mt-3 text-3xl leading-tight font-black text-white sm:text-[42px]">
+                {introBanner.title}
+              </h2>
+              {introBanner.subtitle && (
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+                  {introBanner.subtitle}
+                </p>
+              )}
+              {introBanner.cta && (
+                <Button
+                  asChild
+                  variant="outline"
+                  className="mt-6 h-11 rounded-[2px] border-white/85 bg-transparent px-7 text-sm font-medium text-white shadow-none hover:bg-white hover:text-[#e52b34]"
+                >
+                  <Link href={introBanner.cta.href}>
+                    {introBanner.cta.label}
+                  </Link>
+                </Button>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* 4. Dashed-Border Menu Showcase */}
-        <section className="w-full bg-white px-6 py-20 sm:py-28">
-          <div className="mx-auto max-w-6xl">
+        {menuGroups.length > 0 && (
+          <section className="w-full bg-white px-6 py-20 sm:py-28">
+            <div className="mx-auto max-w-6xl">
             <Template4SectionHeading
               eyebrow="Specialties"
               title="Our Menu"
@@ -312,9 +343,11 @@ export function Template4Home({
                               {item.name}
                             </h4>
                             <div className="shrink-0 text-right">
-                              <span className="text-lg font-semibold text-[#e52b34] tabular-nums">
-                                {item.price}
-                              </span>
+                              {item.price && (
+                                <span className="text-lg font-semibold text-[#e52b34] tabular-nums">
+                                  {item.price}
+                                </span>
+                              )}
                               {item.originalPrice && (
                                 <span className="block text-xs text-[#999999] line-through tabular-nums">
                                   {item.originalPrice}
@@ -333,18 +366,19 @@ export function Template4Home({
               ))}
             </div>
 
-            <div className="mt-12 text-center">
-              <Button
-                asChild
-                className="h-12 rounded-[2px] border border-[#e52b34] bg-[#e52b34] px-8 text-sm font-medium text-white shadow-none transition-colors hover:bg-transparent hover:text-[#e52b34]"
-              >
-                <Link href={`${TEMPLATE4_BASE_PATH}/menu`}>
-                  View Full Menu
-                </Link>
-              </Button>
+            {chrome.menuHref && (
+              <div className="mt-12 text-center">
+                <Button
+                  asChild
+                  className="h-12 rounded-[2px] border border-[#e52b34] bg-[#e52b34] px-8 text-sm font-medium text-white shadow-none transition-colors hover:bg-transparent hover:text-[#e52b34]"
+                >
+                  <Link href={chrome.menuHref}>View Full Menu</Link>
+                </Button>
+              </div>
+            )}
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* 5. Testimonials Section */}
         {testimonials.items.length > 0 && (
@@ -475,51 +509,72 @@ export function Template4Home({
         )}
 
         {/* 7. Perfect Ingredients / Secrets Split */}
-        <section className="w-full bg-white px-6 py-20 sm:py-24">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="grid grid-cols-2 gap-4 lg:col-span-6">
-              <div className="aspect-[3/4] overflow-hidden bg-[#fafafa]">
-                {ingredients.primaryImageUrl && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={ingredients.primaryImageUrl}
-                    alt="Oak charcoal cooking"
-                    loading="lazy"
-                    className="size-full object-cover"
-                  />
-                )}
-              </div>
-              <div className="aspect-[3/4] overflow-hidden bg-[#fafafa]">
-                {ingredients.secondaryImageUrl && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={ingredients.secondaryImageUrl}
-                    alt="Seasonal ingredients"
-                    loading="lazy"
-                    className="size-full object-cover"
-                  />
-                )}
-              </div>
-            </div>
+        {ingredients && (
+          <section className="w-full bg-white px-6 py-20 sm:py-24">
+            <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+              {ingredients.images.length > 0 && (
+                <div
+                  className={
+                    ingredients.images.length >= 2
+                      ? "grid grid-cols-2 gap-4 lg:col-span-6"
+                      : "lg:col-span-6"
+                  }
+                >
+                  {ingredients.images.slice(0, 2).map((img, idx) => (
+                    <div
+                      key={img.src}
+                      className={
+                        ingredients.images.length >= 2
+                          ? "aspect-[3/4] overflow-hidden bg-[#fafafa]"
+                          : "aspect-[4/3] overflow-hidden bg-[#fafafa]"
+                      }
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={img.src}
+                        alt={
+                          img.alt ||
+                          (idx === 0 ? "Kitchen craft" : "Seasonal ingredients")
+                        }
+                        loading="lazy"
+                        className="size-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
 
-            <div className="lg:col-span-6 lg:pl-6">
-              <Template4SectionHeading
-                eyebrow={ingredients.eyebrow}
-                title={ingredients.title}
-                align="left"
-              />
-              <p className="mt-6 text-[15px] leading-[1.9] text-[#666666]">
-                {ingredients.body}
-              </p>
-              <Button
-                asChild
-                className="mt-7 h-11 rounded-[2px] border border-[#e52b34] bg-[#e52b34] px-6 text-sm font-medium text-white shadow-none hover:bg-transparent hover:text-[#e52b34]"
+              <div
+                className={`${
+                  ingredients.images.length > 0
+                    ? "lg:col-span-6 lg:pl-6"
+                    : "lg:col-span-12"
+                }`}
               >
-                <Link href={ingredients.ctaHref}>{ingredients.ctaLabel}</Link>
-              </Button>
+                <Template4SectionHeading
+                  eyebrow={ingredients.eyebrow}
+                  title={ingredients.title}
+                  align="left"
+                />
+                {ingredients.body && (
+                  <p className="mt-6 text-[15px] leading-[1.9] text-[#666666]">
+                    {ingredients.body}
+                  </p>
+                )}
+                {ingredients.cta && (
+                  <Button
+                    asChild
+                    className="mt-7 h-11 rounded-[2px] border border-[#e52b34] bg-[#e52b34] px-6 text-sm font-medium text-white shadow-none hover:bg-transparent hover:text-[#e52b34]"
+                  >
+                    <Link href={ingredients.cta.href}>
+                      {ingredients.cta.label}
+                    </Link>
+                  </Button>
+                )}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* 8. Recent Blog / Journal */}
         {recentPosts.length > 0 && (
@@ -538,7 +593,7 @@ export function Template4Home({
                     className="group relative bg-white pb-1.5"
                   >
                     <Link
-                      href={`${TEMPLATE4_BASE_PATH}/blog/${post.slug}`}
+                      href={`${chrome.basePath}/blog/${post.slug}`}
                       className="block h-[250px] overflow-hidden bg-[#eeeeee]"
                     >
                       {post.coverUrl && (
@@ -561,7 +616,7 @@ export function Template4Home({
 
                       <h3 className="mt-2.5 text-xl leading-snug font-semibold text-black">
                         <Link
-                          href={`${TEMPLATE4_BASE_PATH}/blog/${post.slug}`}
+                          href={`${chrome.basePath}/blog/${post.slug}`}
                           className="transition-colors hover:text-[#e52b34]"
                         >
                           {post.title}
@@ -579,7 +634,7 @@ export function Template4Home({
                           className="h-9 rounded-[2px] border border-[#e52b34] bg-[#e52b34] px-4 text-xs font-medium text-white shadow-none hover:bg-transparent hover:text-[#e52b34]"
                         >
                           <Link
-                            href={`${TEMPLATE4_BASE_PATH}/blog/${post.slug}`}
+                            href={`${chrome.basePath}/blog/${post.slug}`}
                           >
                             Read more
                           </Link>
@@ -604,11 +659,13 @@ export function Template4Home({
         )}
 
         {/* 9. Crimson CTA Banner */}
-        <Template4CtaBanner
-          title={bottomCta.title}
-          buttonLabel={bottomCta.buttonLabel}
-          buttonHref={bottomCta.buttonHref}
-        />
+        {bottomCta && (
+          <Template4CtaBanner
+            title={bottomCta.title}
+            buttonLabel={bottomCta.buttonLabel}
+            buttonHref={bottomCta.buttonHref}
+          />
+        )}
       </main>
 
       <Template4Footer data={chrome} />

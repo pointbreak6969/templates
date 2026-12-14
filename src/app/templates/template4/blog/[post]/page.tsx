@@ -2,12 +2,17 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Template4PostPage } from "@/templates/template4/Template4PostPage";
 import {
+  fetchUmarellaPosts,
   getTemplate4BlogPostData,
-  getUmarellaPosts,
 } from "@/templates/template4/umarella-data";
+import { TEMPLATE4_BASE_PATH } from "@/templates/template4/data";
+import { demoContext } from "@/shared/site-context";
+import { contextFromSiteContext } from "@/shared/umarella-client";
 
 export async function generateStaticParams() {
-  const postsData = await getUmarellaPosts();
+  const postsData = await fetchUmarellaPosts(
+    contextFromSiteContext(demoContext(TEMPLATE4_BASE_PATH))
+  );
   return postsData.data.map((entry) => ({ post: entry.slug }));
 }
 
@@ -17,7 +22,10 @@ async function PostContent({
   params: Promise<{ post: string }>;
 }) {
   const { post: slug } = await params;
-  const data = await getTemplate4BlogPostData(slug);
+  const data = await getTemplate4BlogPostData(
+    slug,
+    demoContext(TEMPLATE4_BASE_PATH)
+  );
   if (!data) notFound();
 
   return (

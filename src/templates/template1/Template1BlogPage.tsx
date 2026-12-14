@@ -7,10 +7,10 @@ import type {
   UmarellaPostDetail,
   UmarellaPostSummary,
 } from "@/shared/umarella-types";
+import { joinBase } from "@/shared/site-context";
 import type { Template1ChromeData } from "./data";
 import { Template1Footer } from "./Template1Footer";
 import { Template1Header } from "./Template1Header";
-import { TEMPLATE1_BASE_PATH } from "./umarella-data";
 
 export function Template1BlogPage({
   chrome,
@@ -47,7 +47,7 @@ export function Template1BlogPage({
           {posts.map((post) => (
             <Link
               key={post.slug}
-              href={`${TEMPLATE1_BASE_PATH}/blog/${post.slug}`}
+              href={joinBase(chrome.basePath, `/blog/${post.slug}`)}
               className="group flex"
             >
               <Card className="flex w-full flex-col overflow-hidden rounded-2xl border border-neutral-900/8 bg-white pt-0 shadow-none ring-0 transition-colors duration-150 group-hover:border-neutral-900/20">
@@ -115,7 +115,7 @@ export function Template1PostPage({
 
       <main className="mx-auto w-full max-w-3xl px-6 pt-10 pb-24 sm:px-10 sm:pb-32">
         <Link
-          href={`${TEMPLATE1_BASE_PATH}/blog`}
+          href={joinBase(chrome.basePath, "/blog")}
           className="inline-flex items-center gap-2 text-sm font-medium text-neutral-500 transition-colors duration-150 hover:text-neutral-900"
         >
           <ArrowLeft className="size-4 stroke-[1.5]" />

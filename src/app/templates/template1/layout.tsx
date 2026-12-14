@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond } from "next/font/google";
+import { demoContext } from "@/shared/site-context";
+import { cormorantGaramond } from "@/templates/template1/fonts";
+import { getTemplate1Metadata } from "@/templates/template1/umarella-data";
 
-const cormorantGaramond = Cormorant_Garamond({
-  variable: "--font-template1-serif",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const SITE_CTX = demoContext("/templates/template1");
 
-export const metadata: Metadata = {
-  title: "Casa Demo · Charcoal grill in Lisbon",
-  description: "Meat, fish and vegetables over oak charcoal. Book online.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getTemplate1Metadata([], SITE_CTX);
+}
 
 export default function Template1Layout({
   children,

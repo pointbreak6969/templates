@@ -49,11 +49,10 @@ import { Template2Footer } from "./Template2Footer";
 import { Template2Header } from "./Template2Header";
 import { Template2PageBanner } from "./Template2PageBanner";
 
-const FALLBACK_LOCATION = { latitude: 38.7103, longitude: -9.1369 };
-
-function getEmbedUrl(branch: UmarellaBranch): string {
+function getEmbedUrl(branch: UmarellaBranch): string | null {
   if (branch.mapEmbedUrl) return branch.mapEmbedUrl;
-  const { latitude, longitude } = branch.location ?? FALLBACK_LOCATION;
+  if (!branch.location) return null;
+  const { latitude, longitude } = branch.location;
   return `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${latitude},${longitude}!6i15`;
 }
 
@@ -80,13 +79,17 @@ export function Template2ContactPage({
   const [message, setMessage] = useState("");
   const [sentMessage, setSentMessage] = useState(false);
 
-  const whatsappUrl = whatsapp
+  const whatsappUrl = whatsapp?.phone
     ? `https://wa.me/${whatsapp.phone.replace(/[^\d]/g, "")}${
         whatsapp.message
           ? `?text=${encodeURIComponent(whatsapp.message)}`
           : ""
       }`
     : null;
+
+  const hasDirectChannels = Boolean(
+    mainBranch.phone || mainBranch.email || chrome.reserveHref || whatsappUrl
+  );
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -108,7 +111,13 @@ export function Template2ContactPage({
           aria-label="Send a message"
           className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12"
         >
-          <div className="lg:col-span-7">
+          <div
+            className={
+              hasDirectChannels
+                ? "lg:col-span-7"
+                : "lg:col-span-8 lg:col-start-3"
+            }
+          >
             <Card className="gap-0 rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-0 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0">
               <CardHeader className="border-b border-[#30262D]/8 bg-[#EFE4DF]/45 px-6 py-5">
                 <CardTitle className="text-xl font-medium text-[#30262D]">
@@ -152,32 +161,34 @@ export function Template2ContactPage({
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                    <div className="flex flex-col gap-2">
-                      <Label
-                        htmlFor="contact-branch"
-                        className="text-sm font-medium text-[#79576D]"
-                      >
-                        Location
-                      </Label>
-                      <Select
-                        value={selectedBranchId}
-                        onValueChange={setSelectedBranchId}
-                      >
-                        <SelectTrigger
-                          id="contact-branch"
-                          className="h-10 w-full rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] text-base text-[#30262D] shadow-none"
+                    {visibleBranches.length > 1 && (
+                      <div className="flex flex-col gap-2">
+                        <Label
+                          htmlFor="contact-branch"
+                          className="text-sm font-medium text-[#79576D]"
                         >
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent className="rounded-[12px] border border-[#30262D]/10 bg-[#FCF9F7] text-[#30262D] shadow-[0_8px_24px_rgba(48,38,45,0.08)]">
-                          {visibleBranches.map((branch) => (
-                            <SelectItem key={branch.id} value={branch.id}>
-                              {branch.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
+                          Location
+                        </Label>
+                        <Select
+                          value={selectedBranchId}
+                          onValueChange={setSelectedBranchId}
+                        >
+                          <SelectTrigger
+                            id="contact-branch"
+                            className="h-10 w-full rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] text-base text-[#30262D] shadow-none"
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="rounded-[12px] border border-[#30262D]/10 bg-[#FCF9F7] text-[#30262D] shadow-[0_8px_24px_rgba(48,38,45,0.08)]">
+                            {visibleBranches.map((branch) => (
+                              <SelectItem key={branch.id} value={branch.id}>
+                                {branch.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div className="flex flex-col gap-2">
@@ -248,77 +259,86 @@ export function Template2ContactPage({
           </div>
 
           {/* Direct channels */}
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            <Card className="gap-0 rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-0 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0">
-              <CardHeader className="border-b border-[#30262D]/8 bg-[#EFE4DF]/45 px-6 py-5">
-                <CardTitle className="text-xl font-medium text-[#30262D]">
-                  Get in touch directly
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-5 p-6 text-base">
-                <div className="flex flex-col gap-3">
-                  {mainBranch.phone && (
-                    <a
-                      href={`tel:${mainBranch.phone}`}
-                      className="inline-flex items-center gap-3 font-medium text-[#30262D] tabular-nums transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#513449]"
-                    >
-                      <span className="flex size-9 items-center justify-center rounded-[8px] bg-[#EFE4DF]">
-                        <Phone className="size-4 stroke-[1.5] text-[#79576D]" />
-                      </span>
-                      <span>{mainBranch.phone}</span>
-                    </a>
+          {hasDirectChannels && (
+            <div className="flex flex-col gap-6 lg:col-span-5">
+              <Card className="gap-0 rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-0 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0">
+                <CardHeader className="border-b border-[#30262D]/8 bg-[#EFE4DF]/45 px-6 py-5">
+                  <CardTitle className="text-xl font-medium text-[#30262D]">
+                    Get in touch directly
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-5 p-6 text-base">
+                  {(mainBranch.phone || mainBranch.email) && (
+                    <div className="flex flex-col gap-3">
+                      {mainBranch.phone && (
+                        <a
+                          href={`tel:${mainBranch.phone}`}
+                          className="inline-flex items-center gap-3 font-medium text-[#30262D] tabular-nums transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#513449]"
+                        >
+                          <span className="flex size-9 items-center justify-center rounded-[8px] bg-[#EFE4DF]">
+                            <Phone className="size-4 stroke-[1.5] text-[#79576D]" />
+                          </span>
+                          <span>{mainBranch.phone}</span>
+                        </a>
+                      )}
+                      {mainBranch.email && (
+                        <a
+                          href={`mailto:${mainBranch.email}`}
+                          className="inline-flex items-center gap-3 font-medium text-[#30262D] transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#513449]"
+                        >
+                          <span className="flex size-9 items-center justify-center rounded-[8px] bg-[#EFE4DF]">
+                            <Mail className="size-4 stroke-[1.5] text-[#79576D]" />
+                          </span>
+                          <span>{mainBranch.email}</span>
+                        </a>
+                      )}
+                    </div>
                   )}
-                  {mainBranch.email && (
-                    <a
-                      href={`mailto:${mainBranch.email}`}
-                      className="inline-flex items-center gap-3 font-medium text-[#30262D] transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#513449]"
-                    >
-                      <span className="flex size-9 items-center justify-center rounded-[8px] bg-[#EFE4DF]">
-                        <Mail className="size-4 stroke-[1.5] text-[#79576D]" />
-                      </span>
-                      <span>{mainBranch.email}</span>
-                    </a>
-                  )}
-                </div>
 
-                <Separator className="bg-[#513449]/8" />
+                  {(mainBranch.phone || mainBranch.email) &&
+                    (chrome.reserveHref || whatsappUrl) && (
+                      <Separator className="bg-[#513449]/8" />
+                    )}
 
-                <div className="flex flex-wrap gap-3">
-                  {chrome.reserveHref && (
-                    <Button
-                      asChild
-                      className="h-10 rounded-[8px] bg-[#513449] px-4 text-base font-medium text-[#FCF9F7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#79576D]"
-                    >
-                      <Link
-                        href={chrome.reserveHref}
-                        className="inline-flex items-center gap-2"
-                      >
-                        <Calendar className="size-4 stroke-[1.5]" />
-                        <span>{chrome.reserveLabel}</span>
-                      </Link>
-                    </Button>
+                  {(chrome.reserveHref || whatsappUrl) && (
+                    <div className="flex flex-wrap gap-3">
+                      {chrome.reserveHref && (
+                        <Button
+                          asChild
+                          className="h-10 rounded-[8px] bg-[#513449] px-4 text-base font-medium text-[#FCF9F7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#79576D]"
+                        >
+                          <Link
+                            href={chrome.reserveHref}
+                            className="inline-flex items-center gap-2"
+                          >
+                            <Calendar className="size-4 stroke-[1.5]" />
+                            <span>{chrome.reserveLabel}</span>
+                          </Link>
+                        </Button>
+                      )}
+                      {whatsappUrl && (
+                        <Button
+                          asChild
+                          variant="outline"
+                          className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-4 text-base font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
+                        >
+                          <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2"
+                          >
+                            <MessageCircle className="size-4 stroke-[1.5] text-[#79576D]" />
+                            <span>WhatsApp</span>
+                          </a>
+                        </Button>
+                      )}
+                    </div>
                   )}
-                  {whatsappUrl && (
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-4 text-base font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
-                    >
-                      <a
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2"
-                      >
-                        <MessageCircle className="size-4 stroke-[1.5] text-[#79576D]" />
-                        <span>WhatsApp</span>
-                      </a>
-                    </Button>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
         </section>
 
         {/* Locations & Opening Hours */}
@@ -454,60 +474,64 @@ export function Template2ContactPage({
                       </div>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-2 border-t border-[#30262D]/8 pt-3 text-sm text-[#79576D]">
-                      {branch.booking.enabled ? (
-                        <>
-                          <span className="inline-flex items-center gap-1.5 font-medium text-[#30262D] tabular-nums">
-                            <Users className="size-4 stroke-[1.5] text-[#79576D]" />
-                            {branch.booking.minPartySize ?? 1}–
-                            {branch.booking.maxPartySize ?? 10} guests
-                          </span>
-                          {branch.booking.waitlist && (
-                            <span className="rounded-[4px] border border-[#30262D]/10 bg-[#F7F0ED] px-2 py-0.5 text-sm text-[#79576D]">
-                              Waitlist available
+                    {chrome.reserveHref && (
+                      <div className="flex flex-wrap items-center gap-2 border-t border-[#30262D]/8 pt-3 text-sm text-[#79576D]">
+                        {branch.booking.enabled ? (
+                          <>
+                            <span className="inline-flex items-center gap-1.5 font-medium text-[#30262D] tabular-nums">
+                              <Users className="size-4 stroke-[1.5] text-[#79576D]" />
+                              {branch.booking.minPartySize ?? 1}–
+                              {branch.booking.maxPartySize ?? 10} guests
                             </span>
-                          )}
-                        </>
-                      ) : (
-                        <span className="rounded-[4px] border border-[#30262D]/10 bg-[#F7F0ED] px-2 py-0.5 text-sm text-[#79576D]">
-                          Walk-in only
-                        </span>
-                      )}
-                    </div>
+                            {branch.booking.waitlist && (
+                              <span className="rounded-[4px] border border-[#30262D]/10 bg-[#F7F0ED] px-2 py-0.5 text-sm text-[#79576D]">
+                                Waitlist available
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          <span className="rounded-[4px] border border-[#30262D]/10 bg-[#F7F0ED] px-2 py-0.5 text-sm text-[#79576D]">
+                            Walk-in only
+                          </span>
+                        )}
+                      </div>
+                    )}
 
-                    <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
-                      {mapsUrl && (
-                        <Button
-                          asChild
-                          variant="outline"
-                          size="sm"
-                          className="h-9 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-3.5 text-sm font-medium text-[#30262D] shadow-none hover:bg-[#EFE4DF]"
-                        >
-                          <a
-                            href={mapsUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5"
+                    {(mapsUrl || (chrome.reserveHref && branch.booking.enabled)) && (
+                      <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
+                        {mapsUrl && (
+                          <Button
+                            asChild
+                            variant="outline"
+                            size="sm"
+                            className="h-9 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-3.5 text-sm font-medium text-[#30262D] shadow-none hover:bg-[#EFE4DF]"
                           >
-                            <span>Open in Maps</span>
-                            <ExternalLink className="size-3.5 stroke-[1.5] text-[#79576D]" />
-                          </a>
-                        </Button>
-                      )}
-                      {branch.booking.enabled && (
-                        <Button
-                          asChild
-                          size="sm"
-                          className="h-9 rounded-[8px] bg-[#513449] px-4 text-sm font-medium text-[#FCF9F7] shadow-none hover:bg-[#79576D]"
-                        >
-                          <Link
-                            href={`${chrome.homeHref}/reserve?branch=${branch.slug}`}
+                            <a
+                              href={mapsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5"
+                            >
+                              <span>Open in Maps</span>
+                              <ExternalLink className="size-3.5 stroke-[1.5] text-[#79576D]" />
+                            </a>
+                          </Button>
+                        )}
+                        {chrome.reserveHref && branch.booking.enabled && (
+                          <Button
+                            asChild
+                            size="sm"
+                            className="h-9 rounded-[8px] bg-[#513449] px-4 text-sm font-medium text-[#FCF9F7] shadow-none hover:bg-[#79576D]"
                           >
-                            Book table
-                          </Link>
-                        </Button>
-                      )}
-                    </div>
+                            <Link
+                              href={`${chrome.reserveHref}?branch=${branch.slug}`}
+                            >
+                              Book table
+                            </Link>
+                          </Button>
+                        )}
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               );
@@ -543,6 +567,7 @@ export function Template2ContactPage({
 
               {mappable.map((branch) => {
                 const embedUrl = getEmbedUrl(branch);
+                if (!embedUrl) return null;
                 const googleMapsUrl = branch.location
                   ? `https://www.google.com/maps?q=${branch.location.latitude},${branch.location.longitude}`
                   : null;

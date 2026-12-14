@@ -43,15 +43,17 @@ export function Template3FeaturedDishes({
             className="group rounded-2xl border border-[#183D32]/12 bg-[#FAF5EC] py-0 shadow-[0_12px_36px_rgba(24,61,50,0.06)] ring-0 transition-shadow duration-300 hover:shadow-[0_20px_48px_rgba(24,61,50,0.1)]"
           >
             <CardContent className="flex h-full flex-col items-center px-7 py-10 text-center">
-              <div className="relative size-48 overflow-hidden rounded-full border-2 border-[#C6A15B]/35 bg-[#EDE2CF] sm:size-52">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={dish.imageUrl}
-                  alt={dish.imageAlt}
-                  loading="lazy"
-                  className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
-                />
-              </div>
+              {dish.imageUrl && (
+                <div className="relative size-48 overflow-hidden rounded-full border-2 border-[#C6A15B]/35 bg-[#EDE2CF] sm:size-52">
+
+                  <img
+                    src={dish.imageUrl}
+                    alt={dish.imageAlt}
+                    loading="lazy"
+                    className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                  />
+                </div>
+              )}
 
               <div className="mt-7 flex items-center gap-2">
                 <span className="text-xs font-medium tracking-wide text-[#285C46] uppercase">
@@ -89,18 +91,20 @@ export function Template3FeaturedDishes({
                 {dish.description}
               </p>
 
-              <div className="mt-auto pt-7">
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-10 rounded-full border-[#285C46]/30 bg-transparent px-6 text-xs font-medium tracking-wide text-[#183D32] transition-colors hover:border-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#183D32]"
-                >
-                  <Link href={dish.href} className="inline-flex items-center gap-2">
-                    <span>Explore Menu</span>
-                    <ArrowRight className="size-3.5 stroke-[1.75]" />
-                  </Link>
-                </Button>
-              </div>
+              {dish.href && (
+                <div className="mt-auto pt-7">
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="h-10 rounded-full border-[#285C46]/30 bg-transparent px-6 text-xs font-medium tracking-wide text-[#183D32] transition-colors hover:border-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#183D32]"
+                  >
+                    <Link href={dish.href} className="inline-flex items-center gap-2">
+                      <span>Explore Menu</span>
+                      <ArrowRight className="size-3.5 stroke-[1.75]" />
+                    </Link>
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
         ))}

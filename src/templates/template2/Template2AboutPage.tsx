@@ -18,6 +18,15 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
   const cleanPolicyHtml = sanitizeRichHtml(
     data.houseInfo.cancellationPolicyHtml
   );
+  const cuisineTags = [
+    ...data.houseInfo.cuisines,
+    ...data.houseInfo.dietaryOptions,
+  ];
+  const hasHouseTags =
+    cuisineTags.length > 0 ||
+    data.houseInfo.facilities.length > 0 ||
+    data.houseInfo.paymentMethods.length > 0;
+  const hasHouseInfo = Boolean(cleanPolicyHtml) || hasHouseTags;
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-[#F7F0ED] text-[#30262D]">
@@ -35,24 +44,29 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
           className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16"
         >
           {/* Left framed portrait */}
-          <div className="lg:col-span-6">
-            <figure className="mx-auto max-w-md rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.05)]">
-              <div className="overflow-hidden rounded-[8px] bg-[#EFE4DF]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={data.image.src}
-                  alt={data.image.alt}
-                  className="block aspect-[4/5] w-full object-cover"
-                />
-              </div>
-              <figcaption className="flex items-center justify-between px-2 pt-3 pb-1 text-sm text-[#79576D] tabular-nums">
-                <span className="font-medium text-[#30262D]">
-                  {data.experience.value} {data.experience.label.toLowerCase()}
-                </span>
-                <span className="text-[#79576D]">{data.eyebrow}</span>
-              </figcaption>
-            </figure>
-          </div>
+          {data.image && (
+            <div className="lg:col-span-6">
+              <figure className="mx-auto max-w-md rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.05)]">
+                <div className="overflow-hidden rounded-[8px] bg-[#EFE4DF]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={data.image.src}
+                    alt={data.image.alt}
+                    className="block aspect-[4/5] w-full object-cover"
+                  />
+                </div>
+                {data.experience && (
+                  <figcaption className="flex items-center justify-between px-2 pt-3 pb-1 text-sm text-[#79576D] tabular-nums">
+                    <span className="font-medium text-[#30262D]">
+                      {data.experience.value}{" "}
+                      {data.experience.label.toLowerCase()}
+                    </span>
+                    <span className="text-[#79576D]">{data.eyebrow}</span>
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+          )}
 
           {/* Right copy */}
           <div className="flex flex-col items-start lg:col-span-6">
@@ -73,36 +87,40 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
               />
             )}
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button
-                asChild
-                className="h-11 rounded-[8px] bg-[#513449] px-5 text-base font-medium text-[#FCF9F7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#79576D]"
-              >
-                <Link
-                  href={`${data.chrome.homeHref}/menu`}
-                  className="inline-flex items-center gap-2"
-                >
-                  <UtensilsCrossed className="size-4 stroke-[1.5]" />
-                  <span>Explore menu</span>
-                </Link>
-              </Button>
-
-              {data.chrome.reserveHref && (
+            {(data.chrome.menuHref || data.chrome.reserveHref) && (
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+              {data.chrome.menuHref && (
                 <Button
                   asChild
-                  variant="outline"
-                  className="h-11 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-5 text-base font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
+                  className="h-11 rounded-[8px] bg-[#513449] px-5 text-base font-medium text-[#FCF9F7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#79576D]"
                 >
                   <Link
-                    href={data.chrome.reserveHref}
+                    href={data.chrome.menuHref}
                     className="inline-flex items-center gap-2"
                   >
-                    <Calendar className="size-4 stroke-[1.5] text-[#79576D]" />
-                    <span>{data.chrome.reserveLabel}</span>
+                    <UtensilsCrossed className="size-4 stroke-[1.5]" />
+                    <span>Explore menu</span>
                   </Link>
                 </Button>
               )}
-            </div>
+
+                {data.chrome.reserveHref && (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="h-11 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-5 text-base font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
+                  >
+                    <Link
+                      href={data.chrome.reserveHref}
+                      className="inline-flex items-center gap-2"
+                    >
+                      <Calendar className="size-4 stroke-[1.5] text-[#79576D]" />
+                      <span>{data.chrome.reserveLabel}</span>
+                    </Link>
+                  </Button>
+                )}
+              </div>
+            )}
           </div>
         </section>
 
@@ -188,10 +206,11 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
         )}
 
         {/* House info & policies */}
-        <section
-          aria-label="Booking and house policies"
-          className="mt-20"
-        >
+        {hasHouseInfo && (
+          <section
+            aria-label="Booking and house policies"
+            className="mt-20"
+          >
           <Card className="gap-0 rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-0 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0">
             <CardHeader className="border-b border-[#30262D]/8 bg-[#EFE4DF]/45 px-6 py-5">
               <span className="text-sm font-medium text-[#79576D]">
@@ -210,63 +229,71 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
                 />
               )}
 
-              <Separator className="bg-[#513449]/8" />
+              {cleanPolicyHtml && hasHouseTags && (
+                <Separator className="bg-[#513449]/8" />
+              )}
 
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                <div>
-                  <h3 className="mb-3 text-sm font-medium text-[#79576D]">
-                    Cuisines & dietary
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      ...data.houseInfo.cuisines,
-                      ...data.houseInfo.dietaryOptions,
-                    ].map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-[6px] border border-[#30262D]/10 bg-[#F7F0ED] px-3 py-1 text-sm font-normal text-[#30262D]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+              {hasHouseTags && (
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                  {cuisineTags.length > 0 && (
+                    <div>
+                      <h3 className="mb-3 text-sm font-medium text-[#79576D]">
+                        Cuisines & dietary
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {cuisineTags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-[6px] border border-[#30262D]/10 bg-[#F7F0ED] px-3 py-1 text-sm font-normal text-[#30262D]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
-                <div>
-                  <h3 className="mb-3 text-sm font-medium text-[#79576D]">
-                    Facilities
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {data.houseInfo.facilities.map((facility) => (
-                      <span
-                        key={facility}
-                        className="rounded-[6px] border border-[#30262D]/10 bg-[#F7F0ED] px-3 py-1 text-sm font-normal text-[#30262D]"
-                      >
-                        {facility}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                  {data.houseInfo.facilities.length > 0 && (
+                    <div>
+                      <h3 className="mb-3 text-sm font-medium text-[#79576D]">
+                        Facilities
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {data.houseInfo.facilities.map((facility) => (
+                          <span
+                            key={facility}
+                            className="rounded-[6px] border border-[#30262D]/10 bg-[#F7F0ED] px-3 py-1 text-sm font-normal text-[#30262D]"
+                          >
+                            {facility}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
-                <div>
-                  <h3 className="mb-3 text-sm font-medium text-[#79576D]">
-                    Payment methods
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {data.houseInfo.paymentMethods.map((method) => (
-                      <span
-                        key={method}
-                        className="rounded-[6px] border border-[#30262D]/10 bg-[#F7F0ED] px-3 py-1 text-sm font-normal text-[#30262D]"
-                      >
-                        {method}
-                      </span>
-                    ))}
-                  </div>
+                  {data.houseInfo.paymentMethods.length > 0 && (
+                    <div>
+                      <h3 className="mb-3 text-sm font-medium text-[#79576D]">
+                        Payment methods
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {data.houseInfo.paymentMethods.map((method) => (
+                          <span
+                            key={method}
+                            className="rounded-[6px] border border-[#30262D]/10 bg-[#F7F0ED] px-3 py-1 text-sm font-normal text-[#30262D]"
+                          >
+                            {method}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
+              )}
             </CardContent>
           </Card>
-        </section>
+          </section>
+        )}
       </main>
 
       <Template2Footer data={data.chrome} />

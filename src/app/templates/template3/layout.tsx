@@ -1,23 +1,19 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond } from "next/font/google";
+import { demoContext } from "@/shared/site-context";
+import { TEMPLATE3_BASE_PATH } from "@/templates/template3/data";
+import { template3Serif } from "@/templates/template3/fonts";
+import { getTemplate3Metadata } from "@/templates/template3/umarella-data";
 
-const cormorantGaramond = Cormorant_Garamond({
-  variable: "--font-template3-serif",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-export const metadata: Metadata = {
-  title: "Casa Demo · Charcoal grill in Lisbon",
-  description: "Meat, fish and vegetables over oak charcoal. Book online.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getTemplate3Metadata([], demoContext(TEMPLATE3_BASE_PATH));
+}
 
 export default function Template3Layout({
   children,
 }: LayoutProps<"/templates/template3">) {
   return (
     <div
-      className={`${cormorantGaramond.variable} w-full bg-[#F4EBDD] text-[#183D32]`}
+      className={`${template3Serif.variable} w-full bg-[#F4EBDD] text-[#183D32]`}
     >
       {children}
     </div>

@@ -26,6 +26,7 @@ export interface UmarellaRequestContext {
   host: string;
   scenario: string;
   basePath?: string;
+  slug?: string;
 }
 
 export function contextFromSiteContext(
@@ -33,8 +34,13 @@ export function contextFromSiteContext(
 ): UmarellaRequestContext {
   return {
     host: siteCtx.host,
-    scenario: API_URL ? "live" : siteCtx.slug,
+    scenario: siteCtx.apiOrigin
+      ? siteCtx.apiOrigin
+      : siteCtx.live || API_URL
+        ? "live"
+        : siteCtx.slug,
     basePath: siteCtx.basePath,
+    ...(siteCtx.live ? { slug: siteCtx.slug } : {}),
   };
 }
 
@@ -64,17 +70,74 @@ export async function getUmarellaRequestContext(): Promise<UmarellaRequestContex
   };
 }
 
+function buildFallbackSiteFromRestaurant(
+  restaurant: UmarellaRestaurant
+): UmarellaSiteResponse {
+  const hasBooking = (restaurant.branches ?? []).some(
+    (b) => b.onWebsite !== false && b.booking?.enabled
+  );
+  const entrySlugs = new Set((restaurant.entryPages ?? []).map((p) => p.slug));
+  return {
+    preview: true,
+    restaurant: { slug: restaurant.slug, name: restaurant.name },
+    website: {
+      subdomain: restaurant.slug,
+      publishedAt: null,
+      template: { key: "template1", version: 1 },
+      theme: { logoUrl: restaurant.logoUrl },
+      sections: [
+        { id: "hero", type: "hero", enabled: true, content: {} },
+        { id: "about", type: "about", enabled: true, content: {} },
+        { id: "menu", type: "menu", enabled: true, content: {} },
+        { id: "features", type: "features", enabled: true, content: {} },
+        { id: "gallery", type: "gallery", enabled: true, content: {} },
+        { id: "contact", type: "contact", enabled: true, content: {} },
+      ],
+      pages: {
+        standard: {
+          home: true,
+          about: entrySlugs.has("about"),
+          menu: true,
+          gallery: true,
+          reservations: hasBooking,
+          contact: true,
+          events: entrySlugs.has("private-events") || entrySlugs.has("events"),
+          privacy: entrySlugs.has("privacy"),
+          terms: false,
+        },
+        homePage: null,
+      },
+      navigation: {
+        header: { mode: "AUTO" },
+        ctas: { book: hasBooking, menu: true, contact: true, directions: true },
+        footer: { mode: "AUTO", showSocials: true },
+      },
+      display: { showPrices: true },
+    },
+  };
+}
+
 export async function fetchUmarellaSite(
   ctx: UmarellaRequestContext
 ): Promise<UmarellaSiteResponse> {
   "use cache";
   cacheLife("hours");
   cacheTag("umarella", "website", `scenario:${ctx.scenario}`, `host:${ctx.host}`);
-  return umarella<UmarellaSiteResponse>(
-    `/v1/public/sites/resolve?host=${encodeURIComponent(ctx.host)}`,
-    {},
-    ctx.scenario
-  );
+  try {
+    return await umarella<UmarellaSiteResponse>(
+      `/v1/public/sites/resolve?host=${encodeURIComponent(ctx.host)}`,
+      {},
+      ctx.scenario
+    );
+  } catch (err) {
+    if (!ctx.slug) throw err;
+    const restaurant = await umarella<UmarellaRestaurant>(
+      `/v1/public/restaurants/${encodeURIComponent(ctx.slug)}`,
+      {},
+      ctx.scenario
+    );
+    return buildFallbackSiteFromRestaurant(restaurant);
+  }
 }
 
 export async function fetchUmarellaRestaurant(
@@ -231,6 +294,7 @@ export async function fetchUmarellaBundle(
   ctx?: UmarellaRequestContext
 ): Promise<UmarellaSiteBundle> {
   const resolvedCtx = ctx ?? (await getUmarellaRequestContext());
+
   const [site, restaurant, menus, posts, aboutPage, privateEventsPage, altEventsPage, privacyPage] =
     await Promise.all([
       fetchUmarellaSite(resolvedCtx),

@@ -8,10 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import {
-  TEMPLATE3_BASE_PATH,
-  type Template3BlogIndexData,
-} from "./data";
+import type { Template3BlogIndexData } from "./data";
 import { Template3BlogSidebar } from "./Template3BlogSidebar";
 import { Template3Footer } from "./Template3Footer";
 import { Template3Header } from "./Template3Header";
@@ -37,6 +34,7 @@ function formatBadgeParts(iso: string): { day: string; month: string } {
 }
 
 export function Template3BlogPage({ data }: Template3BlogPageProps) {
+  const basePath = data.chrome.basePath;
   const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(
     () => searchParams.get("q") ?? ""
@@ -172,7 +170,7 @@ export function Template3BlogPage({ data }: Template3BlogPageProps) {
               <div className="flex flex-col gap-10">
                 {pagedPosts.map((post) => {
                   const { day, month } = formatBadgeParts(post.publishedAt);
-                  const postHref = `${TEMPLATE3_BASE_PATH}/blog/${post.slug}`;
+                  const postHref = `${basePath}/blog/${post.slug}`;
 
                   return (
                     <article key={post.slug}>
@@ -183,7 +181,7 @@ export function Template3BlogPage({ data }: Template3BlogPageProps) {
                               href={postHref}
                               className="block overflow-hidden bg-[#EDE2CF]"
                             >
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
+
                               <img
                                 src={post.coverUrl}
                                 alt={post.title}
@@ -322,6 +320,7 @@ export function Template3BlogPage({ data }: Template3BlogPageProps) {
           <div className="lg:col-span-4">
             <Template3BlogSidebar
               sidebar={data.sidebar}
+              basePath={basePath}
               searchQuery={searchQuery}
               activeCategory={activeCategory}
               activeTag={activeTag}

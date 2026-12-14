@@ -28,6 +28,7 @@ import {
   pick,
   siteHref,
   stripHtml,
+  summarizeText,
 } from "@/shared/umarella-helpers";
 import type {
   UmarellaAvailabilityResponse,
@@ -318,7 +319,13 @@ export function buildTemplate3Chrome(
   bundle: UmarellaSiteBundle,
   basePath: string
 ): Template3ChromeData {
-  const { site: siteData, restaurant: restaurantData, capabilities } = bundle;
+  const { site: siteData, restaurant: restaurantData } = bundle;
+  // Template3 ships no privacy route, so never advertise or fetch one — a backend
+  // privacy page must not produce a 404 link in the footer.
+  const capabilities: SiteCapabilities = {
+    ...bundle.capabilities,
+    hasPrivacyPage: false,
+  };
   const optionalMainBranch = getOptionalMainBranch(restaurantData);
   const lang = optionalMainBranch?.defaultLocale || "en";
   const homeHref = joinBase(basePath, "/");
@@ -475,6 +482,7 @@ export function buildTemplate3Chrome(
     reserveLabel: "Reserve",
     hasContactPage: capabilities.hasContactPage,
     hasMenuPage: capabilities.hasMenuPage,
+    showPrices: capabilities.showPrices,
     navItems,
     footer: {
       tagline:
@@ -1115,7 +1123,8 @@ export async function getTemplate3HomeData(
       title:
         pick(heroSection?.content.title, lang, "en") ?? restaurantData.name,
       subtitle:
-        pick(heroSection?.content.subtitle, lang, "en") ?? rawDescription,
+        pick(heroSection?.content.subtitle, lang, "en") ??
+        summarizeText(restaurantData.description, 180),
       imageUrl: heroImageUrl,
       imageAlt: heroImageAlt,
       primaryCta,

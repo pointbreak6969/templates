@@ -1,6 +1,10 @@
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { demoContext } from "@/shared/site-context";
 import { TEMPLATE3_BASE_PATH } from "@/templates/template3/data";
+import { getTemplate3EventsData } from "@/templates/template3/umarella-data";
 
-export default function Template3EventsRedirectPage() {
+export default async function Template3EventsRedirectPage() {
+  const data = await getTemplate3EventsData(demoContext(TEMPLATE3_BASE_PATH));
+  if (!data) notFound();
   redirect(`${TEMPLATE3_BASE_PATH}/private-events`);
 }

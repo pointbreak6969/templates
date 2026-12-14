@@ -35,7 +35,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { formatBranchHours, getMainBranch } from "@/shared/umarella-helpers";
 import type { UmarellaBranch, UmarellaRestaurant } from "@/shared/umarella-types";
-import { TEMPLATE3_BASE_PATH, type Template3ChromeData } from "./data";
+import type { Template3ChromeData } from "./data";
 import { Template3Footer } from "./Template3Footer";
 import { Template3Header } from "./Template3Header";
 import { Template3PageBanner } from "./Template3PageBanner";
@@ -621,7 +621,7 @@ export function Template3ContactPage({
                           className="h-9 rounded-full border-0 bg-[#183D32] px-4 text-xs font-medium text-[#F4EBDD] shadow-none hover:bg-[#285C46]"
                         >
                           <Link
-                            href={`${TEMPLATE3_BASE_PATH}/reserve?branch=${branch.slug}`}
+                            href={`${chrome.basePath}/reserve?branch=${branch.slug}`}
                           >
                             Book table
                           </Link>

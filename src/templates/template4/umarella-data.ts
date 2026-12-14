@@ -29,6 +29,7 @@ import {
   pick,
   siteHref,
   stripHtml,
+  summarizeText,
 } from "@/shared/umarella-helpers";
 import type {
   UmarellaAvailabilityResponse,
@@ -686,7 +687,7 @@ export async function getTemplate4HomeData(
       .join(" · "),
     subtitle:
       pick(heroSection?.content.subtitle, lang, "en") ??
-      stripHtml(restaurant.description),
+      summarizeText(restaurant.description, 180),
     imageUrl: slide1ImageUrl,
     imageAlt: distinctGallery[0]?.alt ?? restaurant.name,
   };
@@ -719,7 +720,7 @@ export async function getTemplate4HomeData(
       imageAlt: secondDistinctImage?.alt ?? restaurant.name,
     });
   } else if (secondDistinctImage) {
-    const descText = stripHtml(restaurant.description);
+    const descText = summarizeText(restaurant.description, 180);
     heroSlides.push({
       id: "slide-2",
       eyebrow: [restaurant.name, citiesLabel].filter(Boolean).join(" · "),

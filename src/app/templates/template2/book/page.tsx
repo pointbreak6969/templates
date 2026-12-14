@@ -1,5 +1,14 @@
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { demoContext } from "@/shared/site-context";
+import {
+  getTemplate2HomeData,
+  TEMPLATE2_BASE_PATH,
+} from "@/templates/template2/umarella-data";
 
-export default function Template2BookAliasPage() {
-  redirect("/templates/template2/reserve");
+const ctx = demoContext(TEMPLATE2_BASE_PATH);
+
+export default async function Template2BookAliasPage() {
+  const { chrome } = await getTemplate2HomeData(ctx);
+  if (!chrome.reserveHref) notFound();
+  redirect(chrome.reserveHref);
 }

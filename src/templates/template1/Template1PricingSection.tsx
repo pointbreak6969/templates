@@ -38,6 +38,7 @@ export interface Template1PricingPlan {
 interface Template1PricingSectionProps {
   plans: Template1PricingPlan[];
   currency: string;
+  showPrices?: boolean;
 }
 
 interface EventInquiryDraft {
@@ -53,6 +54,7 @@ interface EventInquiryDraft {
 export function Template1PricingSection({
   plans,
   currency,
+  showPrices = true,
 }: Template1PricingSectionProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [submittedInquiry, setSubmittedInquiry] =
@@ -88,10 +90,12 @@ export function Template1PricingSection({
     setSubmittedInquiry(draft);
   };
 
-  const formatPlanPrice = (plan: Template1PricingPlan) =>
-    typeof plan.price === "number"
-      ? formatMoney({ amountMinor: plan.price, currency })
+  const formatPlanPrice = (plan: Template1PricingPlan) => {
+    if (!showPrices) return "";
+    return typeof plan.price === "number"
+      ? formatMoney({ amountMinor: plan.price, currency }, "en-GB", showPrices)
       : "Custom";
+  };
 
   return (
     <>
@@ -120,19 +124,21 @@ export function Template1PricingSection({
                   </span>
                 )}
               </div>
-              <div className="pt-2">
-                <span
-                  style={{ fontFamily: "var(--font-template1-serif)" }}
-                  className="text-4xl font-medium tabular-nums text-neutral-900"
-                >
-                  {formatPlanPrice(plan)}
-                </span>
-                {plan.period && (
-                  <span className="ml-2 text-xs text-neutral-500">
-                    {plan.period}
+              {showPrices && (
+                <div className="pt-2">
+                  <span
+                    style={{ fontFamily: "var(--font-template1-serif)" }}
+                    className="text-4xl font-medium tabular-nums text-neutral-900"
+                  >
+                    {formatPlanPrice(plan)}
                   </span>
-                )}
-              </div>
+                  {plan.period && (
+                    <span className="ml-2 text-xs text-neutral-500">
+                      {plan.period}
+                    </span>
+                  )}
+                </div>
+              )}
             </CardHeader>
 
             <CardContent className="flex flex-1 flex-col gap-6 pt-0">
@@ -184,7 +190,7 @@ export function Template1PricingSection({
             </DialogTitle>
             <DialogDescription className="text-sm text-neutral-600">
               {submittedInquiry
-                ? "Your inquiry is with the Casa Demo events team"
+                ? "Your inquiry is with our events team"
                 : "Share your preferred date and party size and our events coordinator will reply with room availability and a menu proposal."}
             </DialogDescription>
           </DialogHeader>
@@ -275,10 +281,12 @@ export function Template1PricingSection({
                   <SelectContent>
                     {plans.map((plan, idx) => {
                       const title = plan.title ?? `Package ${idx + 1}`;
+                      const priceText = formatPlanPrice(plan);
                       return (
                         <SelectItem key={title} value={title}>
-                          {title} ({formatPlanPrice(plan)}
-                          {plan.period ? ` ${plan.period}` : ""})
+                          {priceText
+                            ? `${title} (${priceText}${plan.period ? ` ${plan.period}` : ""})`
+                            : title}
                         </SelectItem>
                       );
                     })}

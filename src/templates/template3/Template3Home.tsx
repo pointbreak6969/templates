@@ -21,25 +21,33 @@ export function Template3Home({ data }: Template3HomeProps) {
       <main className="flex w-full flex-col">
         <Template3Hero data={data.hero} />
 
-        <Template3FeaturedDishes
-          eyebrow={data.featuredDishes.eyebrow}
-          title={data.featuredDishes.title}
-          items={data.featuredDishes.items}
-        />
+        {data.featuredDishes && (
+          <Template3FeaturedDishes
+            eyebrow={data.featuredDishes.eyebrow}
+            title={data.featuredDishes.title}
+            items={data.featuredDishes.items}
+          />
+        )}
 
-        <Template3VideoStory data={data.videoStory} />
+        {data.videoStory && <Template3VideoStory data={data.videoStory} />}
 
-        <Template3Experiences
-          eyebrow={data.experiences.eyebrow}
-          title={data.experiences.title}
-          items={data.experiences.items}
-        />
+        {data.experiences && (
+          <Template3Experiences
+            eyebrow={data.experiences.eyebrow}
+            title={data.experiences.title}
+            items={data.experiences.items}
+          />
+        )}
 
-        <Template3MenuBanner data={data.menuBanner} />
+        {data.menuBanner && <Template3MenuBanner data={data.menuBanner} />}
 
-        <Template3Testimonials data={data.testimonials} />
+        {data.testimonials && (
+          <Template3Testimonials data={data.testimonials} />
+        )}
 
-        <Template3ReserveShowcase data={data.reserveShowcase} />
+        {data.reserveShowcase && (
+          <Template3ReserveShowcase data={data.reserveShowcase} />
+        )}
       </main>
 
       <Template3Footer data={data.chrome} />

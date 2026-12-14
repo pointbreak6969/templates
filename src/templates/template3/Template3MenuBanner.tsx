@@ -16,7 +16,7 @@ export function Template3MenuBanner({ data }: Template3MenuBannerProps) {
     >
       {data.backgroundImageUrl && (
         <>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+
           <img
             src={data.backgroundImageUrl}
             alt=""

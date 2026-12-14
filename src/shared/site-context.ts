@@ -12,14 +12,33 @@ export interface SiteContext {
   slug: string;
   host: string;
   basePath: string;
+  /** When true, data is fetched from the live Umarella API instead of the local mock layer. */
+  live?: boolean;
+  /** Optional custom API origin when the user supplies a non-default endpoint. */
+  apiOrigin?: string;
 }
 
 export function demoContext(basePath: string): SiteContext {
   return { slug: "demo", host: "demo.localhost", basePath };
 }
 
-export function tenantContext(slug: string): SiteContext {
-  return { slug, host: `${slug}.localhost`, basePath: "" };
+/** Context for the template preview routes that render live API data for a given slug. */
+export function liveContext(
+  slug: string,
+  basePath: string,
+  apiOrigin?: string
+): SiteContext {
+  return {
+    slug,
+    host: `${slug}.umarella.cloud`,
+    basePath,
+    live: true,
+    ...(apiOrigin ? { apiOrigin } : {}),
+  };
+}
+
+export function tenantContext(slug: string, basePath = ""): SiteContext {
+  return { slug, host: `${slug}.localhost`, basePath };
 }
 
 /** Joins a base path and a site path: ("", "/menu") → "/menu", ("/templates/template1", "/") → "/templates/template1". */

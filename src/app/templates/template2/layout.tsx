@@ -1,30 +1,24 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Newsreader } from "next/font/google";
+import { demoContext } from "@/shared/site-context";
+import { template2FontClassName } from "@/templates/template2/fonts";
 import "@/templates/template2/theme.css";
+import {
+  getTemplate2Metadata,
+  TEMPLATE2_BASE_PATH,
+} from "@/templates/template2/umarella-data";
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-template2-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
+const ctx = demoContext(TEMPLATE2_BASE_PATH);
 
-const newsreader = Newsreader({
-  variable: "--font-template2-display",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-export const metadata: Metadata = {
-  title: "Casa Demo · Charcoal grill in Lisbon",
-  description: "Meat, fish and vegetables over oak charcoal. Book online.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getTemplate2Metadata([], ctx);
+}
 
 export default function Template2Layout({
   children,
 }: LayoutProps<"/templates/template2">) {
   return (
     <div
-      className={`${instrumentSans.className} ${instrumentSans.variable} ${newsreader.variable} template2-root w-full bg-[#F7F0ED] text-[#30262D] antialiased`}
+      className={`${template2FontClassName} template2-root w-full bg-[#F7F0ED] text-[#30262D] antialiased`}
     >
       {children}
     </div>

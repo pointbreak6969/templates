@@ -1,14 +1,13 @@
+import { notFound } from "next/navigation";
+import { demoContext } from "@/shared/site-context";
 import { Template1BlogPage } from "@/templates/template1/Template1BlogPage";
-import {
-  getTemplate1ChromeData,
-  getUmarellaPosts,
-} from "@/templates/template1/umarella-data";
+import { getTemplate1BlogIndexData } from "@/templates/template1/umarella-data";
+
+const SITE_CTX = demoContext("/templates/template1");
 
 export default async function Template1BlogRoutePage() {
-  const [chrome, postsData] = await Promise.all([
-    getTemplate1ChromeData(),
-    getUmarellaPosts(),
-  ]);
+  const data = await getTemplate1BlogIndexData(SITE_CTX);
+  if (!data) notFound();
 
-  return <Template1BlogPage chrome={chrome} posts={postsData.data} />;
+  return <Template1BlogPage chrome={data.chrome} posts={data.posts} />;
 }

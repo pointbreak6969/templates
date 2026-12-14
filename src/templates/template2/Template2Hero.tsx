@@ -26,18 +26,20 @@ export function Template2Hero({ data }: Template2HeroProps) {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button
-              asChild
-              className="h-12 rounded-[8px] bg-[#513449] px-6 text-base font-medium text-[#FCF9F7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#79576D]"
-            >
-              <Link
-                href={data.primaryCta.href}
-                className="inline-flex items-center gap-2"
+            {data.primaryCta && (
+              <Button
+                asChild
+                className="h-12 rounded-[8px] bg-[#513449] px-6 text-base font-medium text-[#FCF9F7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#79576D]"
               >
-                <UtensilsCrossed className="size-4 stroke-[1.5]" />
-                <span>{data.primaryCta.label}</span>
-              </Link>
-            </Button>
+                <Link
+                  href={data.primaryCta.href}
+                  className="inline-flex items-center gap-2"
+                >
+                  <UtensilsCrossed className="size-4 stroke-[1.5]" />
+                  <span>{data.primaryCta.label}</span>
+                </Link>
+              </Button>
+            )}
 
             {data.chrome.reserveHref && (
               <Button
@@ -70,6 +72,7 @@ export function Template2Hero({ data }: Template2HeroProps) {
           <Template2HeroCollage
             heroImage={data.heroImage}
             dishes={data.dishes}
+            menuHref={data.chrome.menuHref}
           />
         </div>
       </div>

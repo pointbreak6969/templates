@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cacheLife, cacheTag } from "next/cache";
@@ -29,7 +28,11 @@ async function loadTenant(tenant: string) {
   const template =
     site && TEMPLATE_SITES[site.website.template.key as TemplateKey];
   if (!site || !template) return null;
-  return { template, ctx: tenantContext(site.restaurant.slug) };
+  const fakeEntry = FAKE_TENANTS[tenant];
+  return {
+    template,
+    ctx: tenantContext(site.restaurant.slug, fakeEntry?.previewBasePath ?? ""),
+  };
 }
 
 // Prerender each known restaurant's home page; other paths render on demand.
@@ -58,12 +61,8 @@ async function TenantPage({
   return <template.Shell>{page}</template.Shell>;
 }
 
-export default function TenantSiteRoute(
+export default async function TenantSiteRoute(
   props: PageProps<"/sites/[tenant]/[[...path]]">
 ) {
-  return (
-    <Suspense fallback={<div className="min-h-screen" />}>
-      <TenantPage {...props} />
-    </Suspense>
-  );
+  return <TenantPage {...props} />;
 }

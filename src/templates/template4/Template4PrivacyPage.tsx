@@ -53,7 +53,9 @@ export function Template4PrivacyPage({
 
         <Card className="mt-8 rounded-[2px] border border-[#e5e5e5] bg-[#fafafa] p-6 shadow-none ring-0 sm:p-10">
           <CardContent className="flex flex-col gap-4 p-0">
-            <p className="text-lg font-semibold text-black">{excerpt}</p>
+            {excerpt && (
+              <p className="text-lg font-semibold text-black">{excerpt}</p>
+            )}
             <div
               className="flex flex-col gap-3 text-[15px] leading-[1.85] text-[#666666] [&_h2]:mt-4 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-black"
               dangerouslySetInnerHTML={{ __html: cleanHtml }}

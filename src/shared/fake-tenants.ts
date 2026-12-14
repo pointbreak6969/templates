@@ -25,6 +25,8 @@ export interface FakeTenant {
   /** Show menu item prices. */
   showPrices: boolean;
   theme?: { primaryColor?: string; backgroundColor?: string };
+  /** Base path used when previewing a scenario under `/templates/templateN`. */
+  previewBasePath?: string;
   /** Optional dynamic-data overrides for testing missing sections & sparse payloads. */
   disabledSections?: string[];
   disabledPages?: string[];
@@ -121,6 +123,92 @@ export const FAKE_TENANTS: Record<string, FakeTenant> = {
 
 export const ACTIVE_TENANT_SLUG =
   process.env.NEXT_PUBLIC_UMARELLA_DEMO_TENANT ?? "demo";
+
+/**
+ * Full test matrix: every template against every data scenario, reachable at
+ * `/sites/<template>-<scenario>` (e.g. `/sites/t3-minimal`). This is how missing
+ * sections, empty menus, and disabled reservations get exercised per design.
+ */
+export const SCENARIO_OVERRIDES: Record<
+  string,
+  { labelName: string } & Omit<FakeTenant, "slug" | "name" | "template">
+> = {
+  full: {
+    labelName: "Casa Demo",
+    reservations: true,
+    showPrices: true,
+  },
+  "no-reservations": {
+    labelName: "Bistro Walk-In",
+    reservations: false,
+    showPrices: true,
+  },
+  minimal: {
+    labelName: "Corner Noodle Bar",
+    reservations: false,
+    showPrices: true,
+    disabledSections: [
+      "about",
+      "features",
+      "gallery",
+      "custom-sunday",
+      "custom-vouchers",
+      "testimonials",
+      "video",
+    ],
+    disabledPages: ["about", "private-events", "events", "privacy"],
+    hasPosts: false,
+    stripDishImages: true,
+    emptyGallery: true,
+    singleBranchOnly: true,
+    stripBranchContacts: true,
+    stripSocials: true,
+    stripRichBlocks: true,
+  },
+  "sparse-media": {
+    labelName: "Atelier Blanc",
+    reservations: true,
+    showPrices: false,
+    disabledSections: ["gallery", "features", "testimonials", "video"],
+    disabledPages: ["private-events", "events", "privacy"],
+    hasPosts: false,
+    emptyMenus: true,
+    emptyGallery: true,
+    singleBranchOnly: true,
+    stripRichBlocks: true,
+  },
+  sakura: {
+    labelName: "Sakura Kitchen",
+    reservations: false,
+    showPrices: true,
+  },
+  olive: {
+    labelName: "Olive & Thyme",
+    reservations: true,
+    showPrices: false,
+  },
+  ember: {
+    labelName: "Ember Grill House",
+    reservations: false,
+    showPrices: false,
+  },
+};
+
+for (const templateKey of ["template1", "template2", "template3", "template4"] as const) {
+  const short = templateKey.replace("template", "t");
+  for (const [scenarioKey, { labelName, ...overrides }] of Object.entries(
+    SCENARIO_OVERRIDES
+  )) {
+    const slug = `${short}-${scenarioKey}`;
+    FAKE_TENANTS[slug] = {
+      slug,
+      name: labelName,
+      template: templateKey,
+      previewBasePath: `/templates/${templateKey}`,
+      ...overrides,
+    };
+  }
+}
 
 /** Extracts subdomain slug from `{slug}.localhost(:port)` or `{slug}.lvh.me(:port)`. */
 export function slugFromHost(host: string | null | undefined): string | null {

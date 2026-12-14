@@ -54,8 +54,10 @@ interface EventInquiryDraft {
 export function Template3EventsPage({ data }: Template3EventsPageProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [submitted, setSubmitted] = useState<EventInquiryDraft | null>(null);
+  const pricingPlans = data.pricing?.plans ?? [];
+  const faq = data.faq;
   const [draft, setDraft] = useState<EventInquiryDraft>({
-    packageTitle: data.pricing.plans[0]?.title ?? "Dinner",
+    packageTitle: pricingPlans[0]?.title ?? "Dinner",
     date: "2026-12-18",
     guests: "20",
     name: "",
@@ -64,8 +66,12 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
     notes: "",
   });
 
-  const cleanRoomHtml = sanitizeRichHtml(data.room.bodyHtml);
-  const cleanFoodHtml = sanitizeRichHtml(data.foodToShare.bodyHtml);
+  const cleanRoomHtml = data.room
+    ? sanitizeRichHtml(data.room.bodyHtml)
+    : "";
+  const cleanFoodHtml = data.foodToShare
+    ? sanitizeRichHtml(data.foodToShare.bodyHtml)
+    : "";
 
   const formatPlanPrice = (plan: Template3EventPricingPlan) =>
     typeof plan.priceMinor === "number"
@@ -90,7 +96,9 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
       <Template3Header data={data.chrome} />
 
       <Template3PageBanner
-        eyebrow={`${data.banner.eyebrow} · ${data.banner.note}`}
+        eyebrow={[data.banner.eyebrow, data.banner.note]
+          .filter(Boolean)
+          .join(" · ")}
         title={data.banner.title}
         subtitle={data.banner.subtitle}
         imageUrl={data.banner.imageUrl}
@@ -143,101 +151,125 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
         )}
 
         {/* The Room */}
-        <section
-          aria-label={data.room.title}
-          className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12"
-        >
-          <div className="flex flex-col items-start lg:col-span-6 lg:pr-8">
-            <p className="text-xs font-medium tracking-wider text-[#285C46] uppercase">
-              Upstairs Space
-            </p>
-            <h2
-              style={{ fontFamily: "var(--font-template3-serif)" }}
-              className="mt-3 text-4xl font-medium tracking-[-0.02em] text-[#183D32] sm:text-5xl"
-            >
-              {data.room.title}
-            </h2>
+        {data.room && (
+          <section
+            aria-label={data.room.title}
+            className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12"
+          >
             <div
-              className="mt-5 flex flex-col gap-3 text-base leading-relaxed text-[#183D32]/80 [&_li]:ml-5 [&_li]:list-disc"
-              dangerouslySetInnerHTML={{ __html: cleanRoomHtml }}
-            />
-            <div className="mt-8">
-              <Button
-                type="button"
-                onClick={() => openInquiry()}
-                className="h-11 rounded-full border-0 bg-[#183D32] px-7 text-sm font-medium text-[#F4EBDD] shadow-none hover:bg-[#285C46]"
+              className={`flex flex-col items-start ${
+                data.room.imageUrl ? "lg:col-span-6 lg:pr-8" : "lg:col-span-12"
+              }`}
+            >
+              <p className="text-xs font-medium tracking-wider text-[#285C46] uppercase">
+                Upstairs Space
+              </p>
+              <h2
+                style={{ fontFamily: "var(--font-template3-serif)" }}
+                className="mt-3 text-4xl font-medium tracking-[-0.02em] text-[#183D32] sm:text-5xl"
               >
-                Ask about dates
-              </Button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-2xl border border-[#183D32]/12 bg-[#EDE2CF] shadow-[0_20px_44px_rgba(24,61,50,0.12)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={data.room.imageUrl}
-                alt={data.room.imageAlt}
-                loading="lazy"
-                className="block aspect-[4/3] w-full object-cover"
-              />
-              {data.room.caption && (
-                <Badge className="absolute bottom-4 left-4 rounded-full bg-[#FAF5EC]/95 px-3.5 py-1 text-xs font-medium text-[#183D32] shadow-sm backdrop-blur-sm hover:bg-[#FAF5EC]">
-                  {data.room.caption}
-                </Badge>
+                {data.room.title}
+              </h2>
+              {cleanRoomHtml && (
+                <div
+                  className="mt-5 flex flex-col gap-3 text-base leading-relaxed text-[#183D32]/80 [&_li]:ml-5 [&_li]:list-disc"
+                  dangerouslySetInnerHTML={{ __html: cleanRoomHtml }}
+                />
               )}
+              <div className="mt-8">
+                <Button
+                  type="button"
+                  onClick={() => openInquiry()}
+                  className="h-11 rounded-full border-0 bg-[#183D32] px-7 text-sm font-medium text-[#F4EBDD] shadow-none hover:bg-[#285C46]"
+                >
+                  Ask about dates
+                </Button>
+              </div>
             </div>
-          </div>
-        </section>
+
+            {data.room.imageUrl && (
+              <div className="lg:col-span-6">
+                <div className="relative overflow-hidden rounded-2xl border border-[#183D32]/12 bg-[#EDE2CF] shadow-[0_20px_44px_rgba(24,61,50,0.12)]">
+
+                  <img
+                    src={data.room.imageUrl}
+                    alt={data.room.imageAlt}
+                    loading="lazy"
+                    className="block aspect-[4/3] w-full object-cover"
+                  />
+                  {data.room.caption && (
+                    <Badge className="absolute bottom-4 left-4 rounded-full bg-[#FAF5EC]/95 px-3.5 py-1 text-xs font-medium text-[#183D32] shadow-sm backdrop-blur-sm hover:bg-[#FAF5EC]">
+                      {data.room.caption}
+                    </Badge>
+                  )}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* Food made to share */}
-        <section
-          aria-label={data.foodToShare.title}
-          className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12"
-        >
-          <div className="order-2 lg:order-1 lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#183D32]/12 bg-[#EDE2CF] shadow-[0_20px_44px_rgba(24,61,50,0.12)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={data.foodToShare.imageUrl}
-                alt={data.foodToShare.title}
-                loading="lazy"
-                className="block aspect-[4/3] w-full object-cover"
-              />
-            </div>
-          </div>
+        {data.foodToShare && (
+          <section
+            aria-label={data.foodToShare.title}
+            className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12"
+          >
+            {data.foodToShare.imageUrl && (
+              <div className="order-2 lg:order-1 lg:col-span-6">
+                <div className="overflow-hidden rounded-2xl border border-[#183D32]/12 bg-[#EDE2CF] shadow-[0_20px_44px_rgba(24,61,50,0.12)]">
 
-          <div className="order-1 flex flex-col items-start lg:order-2 lg:col-span-6 lg:pl-8">
-            <p className="text-xs font-medium tracking-wider text-[#285C46] uppercase">
-              Family-Style Kitchen
-            </p>
-            <h2
-              style={{ fontFamily: "var(--font-template3-serif)" }}
-              className="mt-3 text-4xl font-medium tracking-[-0.02em] text-[#183D32] sm:text-5xl"
-            >
-              {data.foodToShare.title}
-            </h2>
+                  <img
+                    src={data.foodToShare.imageUrl}
+                    alt={data.foodToShare.title}
+                    loading="lazy"
+                    className="block aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+              </div>
+            )}
+
             <div
-              className="mt-5 flex flex-col gap-3 text-base leading-relaxed text-[#183D32]/80"
-              dangerouslySetInnerHTML={{ __html: cleanFoodHtml }}
-            />
-            <div className="mt-8">
-              <Button
-                asChild
-                variant="outline"
-                className="h-11 rounded-full border-[#285C46]/30 bg-transparent px-7 text-sm font-medium text-[#183D32] hover:border-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#183D32]"
+              className={`order-1 flex flex-col items-start lg:order-2 ${
+                data.foodToShare.imageUrl
+                  ? "lg:col-span-6 lg:pl-8"
+                  : "lg:col-span-12"
+              }`}
+            >
+              <p className="text-xs font-medium tracking-wider text-[#285C46] uppercase">
+                Family-Style Kitchen
+              </p>
+              <h2
+                style={{ fontFamily: "var(--font-template3-serif)" }}
+                className="mt-3 text-4xl font-medium tracking-[-0.02em] text-[#183D32] sm:text-5xl"
               >
-                <Link
-                  href={data.foodToShare.ctaHref}
-                  className="inline-flex items-center gap-2"
-                >
-                  <span>{data.foodToShare.ctaLabel}</span>
-                  <ArrowRight className="size-4 stroke-[1.75]" />
-                </Link>
-              </Button>
+                {data.foodToShare.title}
+              </h2>
+              {cleanFoodHtml && (
+                <div
+                  className="mt-5 flex flex-col gap-3 text-base leading-relaxed text-[#183D32]/80"
+                  dangerouslySetInnerHTML={{ __html: cleanFoodHtml }}
+                />
+              )}
+              {data.foodToShare.cta && (
+                <div className="mt-8">
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="h-11 rounded-full border-[#285C46]/30 bg-transparent px-7 text-sm font-medium text-[#183D32] hover:border-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#183D32]"
+                  >
+                    <Link
+                      href={data.foodToShare.cta.href}
+                      className="inline-flex items-center gap-2"
+                    >
+                      <span>{data.foodToShare.cta.label}</span>
+                      <ArrowRight className="size-4 stroke-[1.75]" />
+                    </Link>
+                  </Button>
+                </div>
+              )}
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Occasions & Gallery */}
         {(data.occasions.length > 0 || data.gallery.length > 0) && (
@@ -274,7 +306,7 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
                     key={idx}
                     className="overflow-hidden rounded-2xl border border-[#183D32]/12 bg-[#EDE2CF]"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+  
                     <img
                       src={img.imageUrl}
                       alt={img.alt}
@@ -289,7 +321,7 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
         )}
 
         {/* Pricing Packages */}
-        {data.pricing.plans.length > 0 && (
+        {data.pricing && data.pricing.plans.length > 0 && (
           <section id="packages" aria-label={data.pricing.title}>
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-medium tracking-wider text-[#285C46] uppercase">
@@ -375,10 +407,11 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
         )}
 
         {/* Food / Drinks / Music Tabs & FAQ */}
-        <section
-          aria-label="Event details and frequently asked questions"
-          className="grid grid-cols-1 gap-12 lg:grid-cols-12"
-        >
+        {(data.tabs.length > 0 || (faq && faq.items.length > 0)) && (
+          <section
+            aria-label="Event details and frequently asked questions"
+            className="grid grid-cols-1 gap-12 lg:grid-cols-12"
+          >
           {data.tabs.length > 0 && (
             <div className="lg:col-span-5">
               <p className="text-xs font-medium tracking-wider text-[#285C46] uppercase">
@@ -420,7 +453,7 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
             </div>
           )}
 
-          {data.faq.items.length > 0 && (
+          {faq && faq.items.length > 0 && (
             <div className="lg:col-span-7">
               <p className="text-xs font-medium tracking-wider text-[#285C46] uppercase">
                 FAQ
@@ -429,7 +462,7 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
                 style={{ fontFamily: "var(--font-template3-serif)" }}
                 className="mt-2 text-3xl font-medium text-[#183D32] sm:text-4xl"
               >
-                {data.faq.title}
+                {faq.title}
               </h2>
 
               <Accordion
@@ -437,7 +470,7 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
                 collapsible
                 className="mt-6 w-full rounded-2xl border border-[#183D32]/12 bg-[#FAF5EC] px-6"
               >
-                {data.faq.items.map((item, idx) => (
+                {faq.items.map((item, idx) => (
                   <AccordionItem
                     key={idx}
                     value={`faq-${idx}`}
@@ -454,7 +487,8 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
               </Accordion>
             </div>
           )}
-        </section>
+          </section>
+        )}
 
         {/* Bottom Booking Banner */}
         <Card className="rounded-2xl border border-[#183D32]/15 bg-[#183D32] py-0 text-[#F4EBDD] shadow-none ring-0">
@@ -478,19 +512,21 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
               >
                 Send an inquiry
               </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="h-11 rounded-full border-[#F4EBDD]/30 bg-transparent px-7 text-sm font-medium text-[#F4EBDD] hover:bg-[#285C46] hover:text-[#F4EBDD]"
-              >
-                <Link
-                  href={data.bookingBanner.buttonHref}
-                  className="inline-flex items-center gap-2"
+              {data.bookingBanner.reserveCta && (
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-11 rounded-full border-[#F4EBDD]/30 bg-transparent px-7 text-sm font-medium text-[#F4EBDD] hover:bg-[#285C46] hover:text-[#F4EBDD]"
                 >
-                  <Calendar className="size-4 stroke-[1.75] text-[#C6A15B]" />
-                  <span>{data.bookingBanner.buttonLabel}</span>
-                </Link>
-              </Button>
+                  <Link
+                    href={data.bookingBanner.reserveCta.href}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <Calendar className="size-4 stroke-[1.75] text-[#C6A15B]" />
+                    <span>{data.bookingBanner.reserveCta.label}</span>
+                  </Link>
+                </Button>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -593,7 +629,7 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-2 flex flex-col gap-4">
-              {data.pricing.plans.length > 0 && (
+              {pricingPlans.length > 0 && (
                 <div className="flex flex-col gap-2">
                   <Label htmlFor="t3-event-package">Selected package</Label>
                   <Select
@@ -609,7 +645,7 @@ export function Template3EventsPage({ data }: Template3EventsPageProps) {
                       <SelectValue placeholder="Choose package" />
                     </SelectTrigger>
                     <SelectContent>
-                      {data.pricing.plans.map((plan) => (
+                      {pricingPlans.map((plan) => (
                         <SelectItem key={plan.title} value={plan.title}>
                           {plan.title} ({formatPlanPrice(plan)}
                           {plan.period ? ` ${plan.period}` : ""})

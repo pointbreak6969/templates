@@ -99,14 +99,18 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
               {data.room.heading}
             </h2>
 
-            <p className="mt-4 text-lg font-medium text-[#30262D]">
-              {data.subtitle}
-            </p>
+            {data.subtitle && (
+              <p className="mt-4 text-lg font-medium text-[#30262D]">
+                {data.subtitle}
+              </p>
+            )}
 
-            <div
-              className="mt-4 flex flex-col gap-3 text-base leading-[1.65] text-[#79576D] sm:text-lg [&_li]:ml-5 [&_li]:list-disc"
-              dangerouslySetInnerHTML={{ __html: safeRoomHtml }}
-            />
+            {safeRoomHtml && (
+              <div
+                className="mt-4 flex flex-col gap-3 text-base leading-[1.65] text-[#79576D] sm:text-lg [&_li]:ml-5 [&_li]:list-disc"
+                dangerouslySetInnerHTML={{ __html: safeRoomHtml }}
+              />
+            )}
 
             <div className="mt-8">
               <Button
@@ -120,18 +124,20 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.05)]">
-              <div className="overflow-hidden rounded-[8px] bg-[#EFE4DF]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={data.room.imageUrl}
-                  alt={data.room.imageAlt}
-                  className="block aspect-[4/3] w-full object-cover"
-                />
+          {data.room.imageUrl && (
+            <div className="lg:col-span-6">
+              <div className="rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.05)]">
+                <div className="overflow-hidden rounded-[8px] bg-[#EFE4DF]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={data.room.imageUrl}
+                    alt={data.room.imageAlt}
+                    className="block aspect-[4/3] w-full object-cover"
+                  />
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </section>
 
         {/* Stats strip */}
@@ -197,7 +203,7 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                         </h3>
                       </div>
                       <span className="shrink-0 text-lg font-medium text-[#30262D] tabular-nums">
-                        {pkg.price ?? "Custom"}
+                        {pkg.price}
                       </span>
                     </div>
 
@@ -256,15 +262,17 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                   key={space.title}
                   className="gap-0 overflow-hidden rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[#EFE4DF]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={space.imageUrl}
-                      alt={space.title}
-                      loading="lazy"
-                      className="block size-full object-cover"
-                    />
-                  </div>
+                  {space.imageUrl && (
+                    <div className="aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[#EFE4DF]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={space.imageUrl}
+                        alt={space.title}
+                        loading="lazy"
+                        className="block size-full object-cover"
+                      />
+                    </div>
+                  )}
                   <div className="px-3 pt-4 pb-3">
                     <h3 className="text-lg font-medium text-[#30262D]">
                       {space.title}

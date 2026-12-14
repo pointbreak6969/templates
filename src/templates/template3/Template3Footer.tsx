@@ -9,6 +9,11 @@ interface Template3FooterProps {
 
 export function Template3Footer({ data }: Template3FooterProps) {
   const { brandName, footer, reserveHref, reserveLabel } = data;
+  const location = footer.location;
+  const cityLine = footer.branches
+    .map((branch) => branch.city)
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <footer
@@ -42,68 +47,71 @@ export function Template3Footer({ data }: Template3FooterProps) {
             )}
           </div>
 
-          <div className="flex flex-col gap-4 lg:col-span-3">
-            <h3 className="text-xs font-medium tracking-wider text-[#C6A15B] uppercase">
-              Hours · {footer.location.branchName}
-            </h3>
-            <dl className="flex flex-col gap-3 text-sm">
-              {footer.hours.map((entry) => (
-                <div key={entry.label} className="flex flex-col gap-1">
-                  <dt className="font-medium text-[#F4EBDD]">{entry.label}</dt>
-                  <dd className="tabular-nums text-[#F4EBDD]/75">
-                    {entry.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="flex flex-col gap-4 lg:col-span-3">
-            <h3 className="text-xs font-medium tracking-wider text-[#C6A15B] uppercase">
-              Location & contact
-            </h3>
-            <address className="flex flex-col gap-2 text-sm not-italic text-[#F4EBDD]/78">
-              <span>{footer.location.addressLine1}</span>
-              {footer.location.addressLine2 && (
-                <span>{footer.location.addressLine2}</span>
-              )}
-              <span>{footer.location.cityLine}</span>
-              {footer.location.phone && (
-                <a
-                  href={`tel:${footer.location.phone}`}
-                  className="pt-1 tabular-nums text-[#F4EBDD] hover:text-[#C6A15B] hover:underline"
-                >
-                  {footer.location.phone}
-                </a>
-              )}
-              {footer.location.email && (
-                <a
-                  href={`mailto:${footer.location.email}`}
-                  className="hover:text-[#C6A15B] hover:underline"
-                >
-                  {footer.location.email}
-                </a>
-              )}
-            </address>
-
-            {footer.socials.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-4">
-                {footer.socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-medium text-[#C6A15B] transition-colors hover:text-[#F4EBDD]"
-                  >
-                    {social.label}
-                  </a>
+          {location && footer.hours.length > 0 && (
+            <div className="flex flex-col gap-4 lg:col-span-3">
+              <h3 className="text-xs font-medium tracking-wider text-[#C6A15B] uppercase">
+                Hours · {location.branchName}
+              </h3>
+              <dl className="flex flex-col gap-3 text-sm">
+                {footer.hours.map((entry) => (
+                  <div key={entry.label} className="flex flex-col gap-1">
+                    <dt className="font-medium text-[#F4EBDD]">{entry.label}</dt>
+                    <dd className="tabular-nums text-[#F4EBDD]/75">
+                      {entry.value}
+                    </dd>
+                  </div>
                 ))}
-              </div>
-            )}
-          </div>
+              </dl>
+            </div>
+          )}
 
-          <div className="flex flex-col gap-6 lg:col-span-2">
+          {location && (
+            <div className="flex flex-col gap-4 lg:col-span-3">
+              <h3 className="text-xs font-medium tracking-wider text-[#C6A15B] uppercase">
+                Location & contact
+              </h3>
+              <address className="flex flex-col gap-2 text-sm not-italic text-[#F4EBDD]/78">
+                {location.addressLine1 && <span>{location.addressLine1}</span>}
+                {location.addressLine2 && <span>{location.addressLine2}</span>}
+                {location.cityLine && <span>{location.cityLine}</span>}
+                {location.phone && (
+                  <a
+                    href={`tel:${location.phone}`}
+                    className="pt-1 tabular-nums text-[#F4EBDD] hover:text-[#C6A15B] hover:underline"
+                  >
+                    {location.phone}
+                  </a>
+                )}
+                {location.email && (
+                  <a
+                    href={`mailto:${location.email}`}
+                    className="hover:text-[#C6A15B] hover:underline"
+                  >
+                    {location.email}
+                  </a>
+                )}
+              </address>
+
+              {footer.socials.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-4">
+                  {footer.socials.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-medium text-[#C6A15B] transition-colors hover:text-[#F4EBDD]"
+                    >
+                      {social.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {footer.columns.length > 0 && (
+            <div className="flex flex-col gap-6 lg:col-span-2">
             {footer.columns.map((column) => (
               <div key={column.title} className="flex flex-col gap-3">
                 <h3 className="text-xs font-medium tracking-wider text-[#C6A15B] uppercase">
@@ -125,12 +133,13 @@ export function Template3Footer({ data }: Template3FooterProps) {
                 </nav>
               </div>
             ))}
-          </div>
+            </div>
+          )}
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#F4EBDD]/15 pt-6 text-xs text-[#F4EBDD]/65 sm:flex-row sm:items-center">
           <p>{footer.copyright}</p>
-          <p>Lisboa · Porto · Mercado da Ribeira</p>
+          {cityLine && <p>{cityLine}</p>}
         </div>
       </div>
     </footer>

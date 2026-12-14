@@ -20,6 +20,23 @@ export function Template1Home({ data }: Template1HomeProps) {
       ? `${data.heroTitle} — ${data.heroSubtitle}`
       : data.heroSubtitle;
 
+  const headlineWords = headline.split(/\s+/).filter(Boolean);
+  const isLongHeadline = headline.length > 22 || headlineWords.length > 3;
+  const headlineTokens = headlineWords.map((word, wordIndex) => {
+    const start =
+      3 +
+      headlineWords
+        .slice(0, wordIndex)
+        .reduce((total, previousWord) => total + previousWord.length + 1, 0);
+    const hasTrailingSpace = wordIndex < headlineWords.length - 1;
+    return {
+      word,
+      start,
+      hasTrailingSpace,
+      spaceIndex: start + word.length,
+    };
+  });
+
   return (
     <div id="top" className="min-h-screen bg-white text-neutral-900">
       <Template1Header data={data.chrome} />
@@ -37,7 +54,11 @@ export function Template1Home({ data }: Template1HomeProps) {
           </span>
           <h1 className="sr-only">{headline}</h1>
           <div
-            className="fx-fade mt-3 flex-wrap justify-center text-center text-6xl leading-[0.98] font-medium tracking-[-0.02em] sm:text-8xl lg:text-[120px]"
+            className={`fx-fade mt-3 flex-wrap justify-center text-center leading-[1.02] font-medium tracking-[-0.02em] ${
+              isLongHeadline
+                ? "text-5xl sm:text-7xl lg:text-[88px]"
+                : "text-6xl sm:text-8xl lg:text-[120px]"
+            }`}
             role="img"
             aria-label={headline}
             style={
@@ -47,14 +68,28 @@ export function Template1Home({ data }: Template1HomeProps) {
               } as CSSProperties
             }
           >
-            {Array.from(headline).map((char, index) => (
-              <b
-                key={index}
+            {headlineTokens.map((token) => (
+              <span
+                key={`${token.word}-${token.start}`}
+                className="inline-flex whitespace-nowrap"
                 aria-hidden="true"
-                style={{ "--i": index + 3 } as CSSProperties}
               >
-                {char === " " ? "\u00A0" : char}
-              </b>
+                {Array.from(token.word).map((char, charIndex) => (
+                  <b
+                    key={charIndex}
+                    style={
+                      { "--i": token.start + charIndex } as CSSProperties
+                    }
+                  >
+                    {char}
+                  </b>
+                ))}
+                {token.hasTrailingSpace && (
+                  <b style={{ "--i": token.spaceIndex } as CSSProperties}>
+                    {"\u00A0"}
+                  </b>
+                )}
+              </span>
             ))}
           </div>
           <p
@@ -65,44 +100,61 @@ export function Template1Home({ data }: Template1HomeProps) {
           </p>
         </section>
 
-        <div
-          style={{ "--i": 10 } as CSSProperties}
-          className="fx-fade-item mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12"
-        >
-          <div className="overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={data.heroImage.src}
-              alt={data.heroImage.alt}
-              className="block aspect-[16/9] w-full object-cover"
-            />
+        {data.heroImage && (
+          <div
+            style={{ "--i": 10 } as CSSProperties}
+            className="fx-fade-item mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12"
+          >
+            <div className="overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={data.heroImage.src}
+                alt={data.heroImage.alt}
+                className="block aspect-[16/9] w-full object-cover"
+              />
+            </div>
           </div>
-        </div>
+        )}
 
-        <Template1MenuShowcase
-          categories={data.menuCategories}
-          viewMenuLabel={data.viewMenuButtonLabel}
-          menuHref={data.menuHref}
-        />
+        {data.menuCategories.length > 0 && (
+          <Template1MenuShowcase
+            categories={data.menuCategories}
+            viewMenuLabel={data.viewMenuButtonLabel}
+            menuHref={data.menuHref}
+          />
+        )}
 
-        <Template1Carousel items={data.carouselItems} />
+        {data.carouselItems.length > 0 && (
+          <Template1Carousel items={data.carouselItems} />
+        )}
 
-        <Template1SplitSection
-          data={data.privateEvents}
-          imagePosition="left"
-        />
+        {data.privateEvents && (
+          <Template1SplitSection
+            data={data.privateEvents}
+            imagePosition="left"
+          />
+        )}
 
-        <Template1SplitSection
-          data={data.reserveNow}
-          imagePosition="right"
-        />
+        {data.reserveNow && (
+          <Template1SplitSection data={data.reserveNow} imagePosition="right" />
+        )}
 
-        <Template1Gallery
-          eyebrow={data.gallery.eyebrow}
-          title={data.gallery.title}
-          description={data.gallery.description}
-          items={data.gallery.items}
-        />
+        {data.customSections.map((section, idx) => (
+          <Template1SplitSection
+            key={section.id}
+            data={section}
+            imagePosition={idx % 2 === 0 ? "left" : "right"}
+          />
+        ))}
+
+        {data.gallery && (
+          <Template1Gallery
+            eyebrow={data.gallery.eyebrow}
+            title={data.gallery.title}
+            description={data.gallery.description}
+            items={data.gallery.items}
+          />
+        )}
       </main>
 
       <Template1Footer data={data.chrome} />

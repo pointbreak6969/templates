@@ -81,19 +81,21 @@ export function Template2PopularDishesSection({
           <div className="flex flex-wrap items-center gap-3">
             <PopularDishesNavButtons />
 
-            <Button
-              asChild
-              variant="outline"
-              className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-4 text-base font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
-            >
-              <Link
-                href={data.ctaHref}
-                className="inline-flex items-center gap-2"
+            {data.ctaHref && (
+              <Button
+                asChild
+                variant="outline"
+                className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-4 text-base font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
               >
-                <UtensilsCrossed className="size-4 stroke-[1.5] text-[#79576D]" />
-                <span>{data.ctaLabel}</span>
-              </Link>
-            </Button>
+                <Link
+                  href={data.ctaHref}
+                  className="inline-flex items-center gap-2"
+                >
+                  <UtensilsCrossed className="size-4 stroke-[1.5] text-[#79576D]" />
+                  <span>{data.ctaLabel}</span>
+                </Link>
+              </Button>
+            )}
           </div>
         </div>
 

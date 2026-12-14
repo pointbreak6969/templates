@@ -111,6 +111,26 @@ export function stripHtml(html: string | null | undefined): string {
     .trim();
 }
 
+/** Plain-text excerpt that ends on a sentence when possible. */
+export function summarizeText(
+  html: string | null | undefined,
+  maxLength = 180
+): string {
+  const text = stripHtml(html);
+  if (text.length <= maxLength) return text;
+  const cut = text.slice(0, maxLength);
+  const sentenceEnd = Math.max(
+    cut.lastIndexOf(". "),
+    cut.lastIndexOf("! "),
+    cut.lastIndexOf("? ")
+  );
+  if (sentenceEnd >= Math.floor(maxLength * 0.55)) {
+    return cut.slice(0, sentenceEnd + 1).trim();
+  }
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 0 ? lastSpace : maxLength).trimEnd()}\u2026`;
+}
+
 const ALLOWED_TAGS = new Set([
   "p",
   "br",

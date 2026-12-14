@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Flame } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -31,14 +32,22 @@ interface Template1MenuPageProps {
 
 type FilterKey = "all" | "featured" | "offers" | `dietary:${string}`;
 
-function formatOfferLabel(item: UmarellaMenuItem): string | null {
+function formatOfferLabel(
+  item: UmarellaMenuItem,
+  showPrices: boolean
+): string | null {
   if (!item.offer) return null;
   if (item.offer.label) return item.offer.label;
   if (item.offer.kind === "PERCENT") return `${item.offer.value}% Off`;
-  return `Save ${formatMoney({
-    amountMinor: item.offer.value,
-    currency: item.price.currency,
-  })}`;
+  if (!showPrices) return "Special offer";
+  return `Save ${formatMoney(
+    {
+      amountMinor: item.offer.value,
+      currency: item.price.currency,
+    },
+    "en-GB",
+    showPrices
+  )}`;
 }
 
 export function Template1MenuPage({
@@ -46,14 +55,20 @@ export function Template1MenuPage({
   restaurant,
   menus,
 }: Template1MenuPageProps) {
+  const showPrices = chrome.showPrices;
+  const visibleBranches = useMemo(() => {
+    const onSite = restaurant.branches.filter((b) => b.onWebsite !== false);
+    return onSite.length > 0 ? onSite : restaurant.branches;
+  }, [restaurant.branches]);
   const mainBranch = getMainBranch(restaurant);
   const [selectedBranchId, setSelectedBranchId] = useState(mainBranch.id);
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
 
-  const branchDishes = useMemo(
-    () => menus.filter((item) => item.branchId === selectedBranchId),
-    [menus, selectedBranchId]
-  );
+  const branchDishes = useMemo(() => {
+    const exact = menus.filter((item) => item.branchId === selectedBranchId);
+    if (exact.length > 0 || visibleBranches.length > 1) return exact;
+    return menus;
+  }, [menus, selectedBranchId, visibleBranches.length]);
 
   const availableDietary = useMemo(() => {
     const set = new Set<string>();
@@ -126,6 +141,41 @@ export function Template1MenuPage({
           </div>
         </section>
 
+        {menus.length === 0 ? (
+          <Card className="w-full max-w-2xl rounded-2xl border border-neutral-900/8 bg-neutral-50/60 p-10 text-center shadow-none ring-0 sm:p-14">
+            <CardHeader className="p-0">
+              <CardTitle
+                style={{ fontFamily: "var(--font-template1-serif)" }}
+                className="text-3xl font-medium text-neutral-900 sm:text-4xl"
+              >
+                Our menu is being updated
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="mt-3 flex flex-col items-center gap-6 p-0">
+              <p className="max-w-md text-base leading-relaxed text-neutral-600">
+                Seasonal dishes are currently being prepared for {restaurant.name}.
+                Please check back shortly or reach out to our team directly.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {chrome.contactHref && (
+                  <Button
+                    asChild
+                    className="h-11 rounded-full bg-[#4b6a88] px-7 text-sm font-medium text-white hover:bg-[#3f5973]"
+                  >
+                    <Link href={chrome.contactHref}>Contact us</Link>
+                  </Button>
+                )}
+                {chrome.reserveHref && (
+                  <Template1ReserveButton
+                    href={chrome.reserveHref}
+                    label={chrome.reserveButtonLabel}
+                    className="h-11 px-7 text-sm"
+                  />
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
         <Tabs
           value={selectedBranchId}
           onValueChange={(value) => {
@@ -134,26 +184,28 @@ export function Template1MenuPage({
           }}
           className="w-full"
         >
-          <div className="flex w-full justify-center">
-            <TabsList
-              variant="line"
-              aria-label="Restaurant branches"
-              className="flex h-auto w-full flex-wrap items-center justify-center gap-6 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:gap-12"
-            >
-              {restaurant.branches.map((branch) => (
-                <TabsTrigger
-                  key={branch.id}
-                  value={branch.id}
-                  style={{ fontFamily: "var(--font-template1-serif)" }}
-                  className="relative h-auto flex-none rounded-none border-0 bg-transparent px-2 pt-2 pb-3 text-2xl font-normal text-neutral-400 shadow-none transition-colors duration-200 ease-[var(--ease-out)] after:bg-[#3f5973] group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-[2px] data-active:bg-transparent data-active:text-neutral-900 data-active:shadow-none sm:text-3xl md:text-4xl [@media(hover:hover)_and_(pointer:fine)]:hover:text-neutral-700"
-                >
-                  {branch.name.replace(`${restaurant.name} `, "")}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </div>
+          {visibleBranches.length > 1 && (
+            <div className="flex w-full justify-center">
+              <TabsList
+                variant="line"
+                aria-label="Restaurant branches"
+                className="flex h-auto w-full flex-wrap items-center justify-center gap-6 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:gap-12"
+              >
+                {visibleBranches.map((branch) => (
+                  <TabsTrigger
+                    key={branch.id}
+                    value={branch.id}
+                    style={{ fontFamily: "var(--font-template1-serif)" }}
+                    className="relative h-auto flex-none rounded-none border-0 bg-transparent px-2 pt-2 pb-3 text-2xl font-normal text-neutral-400 shadow-none transition-colors duration-200 ease-[var(--ease-out)] after:bg-[#3f5973] group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-[2px] data-active:bg-transparent data-active:text-neutral-900 data-active:shadow-none sm:text-3xl md:text-4xl [@media(hover:hover)_and_(pointer:fine)]:hover:text-neutral-700"
+                  >
+                    {branch.name.replace(`${restaurant.name} `, "")}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </div>
+          )}
 
-          {restaurant.branches.map((branch) => {
+          {visibleBranches.map((branch) => {
             const branchHours = formatBranchHours(branch);
             return (
               <TabsContent
@@ -167,8 +219,14 @@ export function Template1MenuPage({
                       {branch.name}
                     </span>
                     <span className="text-xs tabular-nums text-neutral-600">
-                      {branch.address.line1}, {branch.address.postalCode}{" "}
-                      {branch.address.city}
+                      {[
+                        branch.address.line1,
+                        [branch.address.postalCode, branch.address.city]
+                          .filter(Boolean)
+                          .join(" "),
+                      ]
+                        .filter(Boolean)
+                        .join(", ")}
                       {branchHours[0]
                         ? ` · ${branchHours[0].label}: ${branchHours[0].value}`
                         : ""}
@@ -181,14 +239,14 @@ export function Template1MenuPage({
                       label="Book this branch"
                       className="h-10 px-5 text-xs"
                     />
-                  ) : (
+                  ) : chrome.reserveHref ? (
                     <Badge
                       variant="outline"
                       className="border-neutral-300 text-xs text-neutral-600"
                     >
-                      Walk-in counter service
+                      Walk-in service
                     </Badge>
-                  )}
+                  ) : null}
                 </div>
 
                 {/* Dietary & collection filters */}
@@ -296,8 +354,23 @@ export function Template1MenuPage({
 
                         <ul className="grid grid-cols-1 gap-x-12 gap-y-8 pt-8 md:grid-cols-2">
                           {section.items.map((item) => {
-                            const offerLabel = formatOfferLabel(item);
+                            const offerLabel = formatOfferLabel(item, showPrices);
                             const isSetMenu = item.categories.length > 0;
+                            const basePriceText = formatMoney(
+                              item.price,
+                              "en-GB",
+                              showPrices
+                            );
+                            const salePriceText = item.offer
+                              ? formatMoney(
+                                  {
+                                    amountMinor: item.offer.salePriceMinor,
+                                    currency: item.price.currency,
+                                  },
+                                  "en-GB",
+                                  showPrices
+                                )
+                              : "";
 
                             if (isSetMenu) {
                               return (
@@ -330,24 +403,28 @@ export function Template1MenuPage({
                                             </p>
                                           )}
                                         </div>
-                                        <div className="text-right">
-                                          <span className="text-lg font-medium tabular-nums text-neutral-900">
-                                            {formatMoney(item.price)}
-                                          </span>
-                                          {item.validFrom && item.validTo && (
-                                            <p className="mt-1 text-xs tabular-nums text-neutral-500">
-                                              {formatDateInZone(
-                                                item.validFrom,
-                                                branch.timezone
-                                              )}{" "}
-                                              –{" "}
-                                              {formatDateInZone(
-                                                item.validTo,
-                                                branch.timezone
-                                              )}
-                                            </p>
-                                          )}
-                                        </div>
+                                        {(basePriceText || (item.validFrom && item.validTo)) && (
+                                          <div className="text-right">
+                                            {basePriceText && (
+                                              <span className="text-lg font-medium tabular-nums text-neutral-900">
+                                                {basePriceText}
+                                              </span>
+                                            )}
+                                            {item.validFrom && item.validTo && (
+                                              <p className="mt-1 text-xs tabular-nums text-neutral-500">
+                                                {formatDateInZone(
+                                                  item.validFrom,
+                                                  branch.timezone
+                                                )}{" "}
+                                                –{" "}
+                                                {formatDateInZone(
+                                                  item.validTo,
+                                                  branch.timezone
+                                                )}
+                                              </p>
+                                            )}
+                                          </div>
+                                        )}
                                       </div>
                                     </CardHeader>
                                     <CardContent className="grid grid-cols-1 gap-6 pt-6 sm:grid-cols-3">
@@ -440,26 +517,26 @@ export function Template1MenuPage({
                                     )}
                                   </div>
 
-                                  <div className="flex shrink-0 items-baseline gap-2 tabular-nums">
-                                    {item.offer ? (
-                                      <>
-                                        <span className="text-xs text-neutral-400 line-through">
-                                          {formatMoney(item.price)}
-                                        </span>
+                                  {showPrices && (
+                                    <div className="flex shrink-0 items-baseline gap-2 tabular-nums">
+                                      {item.offer && salePriceText ? (
+                                        <>
+                                          {basePriceText && (
+                                            <span className="text-xs text-neutral-400 line-through">
+                                              {basePriceText}
+                                            </span>
+                                          )}
+                                          <span className="text-base font-medium text-neutral-900">
+                                            {salePriceText}
+                                          </span>
+                                        </>
+                                      ) : basePriceText ? (
                                         <span className="text-base font-medium text-neutral-900">
-                                          {formatMoney({
-                                            amountMinor:
-                                              item.offer.salePriceMinor,
-                                            currency: item.price.currency,
-                                          })}
+                                          {basePriceText}
                                         </span>
-                                      </>
-                                    ) : (
-                                      <span className="text-base font-medium text-neutral-900">
-                                        {formatMoney(item.price)}
-                                      </span>
-                                    )}
-                                  </div>
+                                      ) : null}
+                                    </div>
+                                  )}
                                 </div>
 
                                 {item.description && (
@@ -499,16 +576,24 @@ export function Template1MenuPage({
                                         </span>
                                         <span className="tabular-nums">
                                           {opt.choices
-                                            .map((choice) =>
-                                              choice.priceDeltaMinor > 0
-                                                ? `${choice.name} (+${formatMoney({
-                                                    amountMinor:
-                                                      choice.priceDeltaMinor,
-                                                    currency:
-                                                      item.price.currency,
-                                                  })})`
-                                                : choice.name
-                                            )
+                                            .map((choice) => {
+                                              const delta =
+                                                choice.priceDeltaMinor > 0
+                                                  ? formatMoney(
+                                                      {
+                                                        amountMinor:
+                                                          choice.priceDeltaMinor,
+                                                        currency:
+                                                          item.price.currency,
+                                                      },
+                                                      "en-GB",
+                                                      showPrices
+                                                    )
+                                                  : "";
+                                              return delta
+                                                ? `${choice.name} (+${delta})`
+                                                : choice.name;
+                                            })
                                             .join(" · ")}
                                         </span>
                                       </div>
@@ -527,6 +612,7 @@ export function Template1MenuPage({
             );
           })}
         </Tabs>
+        )}
       </main>
 
       <Template1Footer data={chrome} />

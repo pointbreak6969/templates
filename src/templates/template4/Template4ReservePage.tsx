@@ -284,6 +284,10 @@ export function Template4ReservePage({
   const policyHtml = sanitizeRichHtml(
     selectedBranch.booking.policy ?? restaurant.cancellationPolicy
   );
+  const bannerSubtitle =
+    bookableBranchNames.length > 0
+      ? `Book your table online at ${bookableBranchNames.join(" or ")}, join a waitlist, or manage an existing booking.`
+      : "Book your table online, join a waitlist, or manage an existing booking.";
 
   return (
     <div
@@ -294,7 +298,7 @@ export function Template4ReservePage({
 
       <Template4PageBanner
         title="Reservation"
-        subtitle="Book your table online at Lisboa or Porto, join a waitlist, or manage an existing booking."
+        subtitle={bannerSubtitle}
         imageUrl={bannerImage}
         homeHref={chrome.homeHref}
       />

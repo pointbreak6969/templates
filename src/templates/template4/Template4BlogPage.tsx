@@ -6,7 +6,6 @@ import { MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
-  TEMPLATE4_BASE_PATH,
   type Template4BlogIndexData,
 } from "./data";
 import { Template4Footer } from "./Template4Footer";
@@ -85,7 +84,7 @@ export function Template4BlogPage({ data }: Template4BlogPageProps) {
                   className="group relative bg-white pb-1.5"
                 >
                   <Link
-                    href={`${TEMPLATE4_BASE_PATH}/blog/${post.slug}`}
+                    href={`${data.chrome.basePath}/blog/${post.slug}`}
                     className="block h-[230px] overflow-hidden bg-[#eeeeee]"
                   >
                     {post.coverUrl && (
@@ -108,7 +107,7 @@ export function Template4BlogPage({ data }: Template4BlogPageProps) {
 
                     <h2 className="mt-2.5 text-xl leading-snug font-semibold text-black">
                       <Link
-                        href={`${TEMPLATE4_BASE_PATH}/blog/${post.slug}`}
+                        href={`${data.chrome.basePath}/blog/${post.slug}`}
                         className="transition-colors hover:text-[#e52b34]"
                       >
                         {post.title}
@@ -125,7 +124,7 @@ export function Template4BlogPage({ data }: Template4BlogPageProps) {
                         size="sm"
                         className="h-9 rounded-[2px] border border-[#e52b34] bg-[#e52b34] px-4 text-xs font-medium text-white shadow-none hover:bg-transparent hover:text-[#e52b34]"
                       >
-                        <Link href={`${TEMPLATE4_BASE_PATH}/blog/${post.slug}`}>
+                        <Link href={`${data.chrome.basePath}/blog/${post.slug}`}>
                           Read more
                         </Link>
                       </Button>
@@ -190,7 +189,7 @@ export function Template4BlogPage({ data }: Template4BlogPageProps) {
                   {data.sidebar.recentPosts.map((recent) => (
                     <Link
                       key={recent.slug}
-                      href={`${TEMPLATE4_BASE_PATH}/blog/${recent.slug}`}
+                      href={`${data.chrome.basePath}/blog/${recent.slug}`}
                       className="group flex items-start gap-3"
                     >
                       <div className="size-16 shrink-0 overflow-hidden bg-[#eeeeee]">

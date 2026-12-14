@@ -152,15 +152,17 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
                               item.soldOut && "opacity-70"
                             )}
                           >
-                            <div className="aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[#EFE4DF]">
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img
-                                src={item.imageUrl}
-                                alt={item.name}
-                                loading="lazy"
-                                className="block size-full object-cover"
-                              />
-                            </div>
+                            {item.imageUrl && (
+                              <div className="aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[#EFE4DF]">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={item.imageUrl}
+                                  alt={item.name}
+                                  loading="lazy"
+                                  className="block size-full object-cover"
+                                />
+                              </div>
+                            )}
 
                             <div className="flex flex-1 flex-col gap-2 px-3 pt-4 pb-3">
                               <div className="flex items-baseline justify-between gap-3">
@@ -173,9 +175,11 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
                                       {item.originalPrice}
                                     </span>
                                   )}
-                                  <span className="font-medium text-[#30262D]">
-                                    {item.price}
-                                  </span>
+                                  {item.price && (
+                                    <span className="font-medium text-[#30262D]">
+                                      {item.price}
+                                    </span>
+                                  )}
                                 </div>
                               </div>
 

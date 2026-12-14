@@ -6,8 +6,9 @@ interface Template2HeroCollageProps {
   heroImage?: {
     src: string;
     alt: string;
-  };
+  } | null;
   dishes: Template2HeroDish[];
+  menuHref?: string | null;
   callouts?: {
     top: string;
     bottom: string;
@@ -21,6 +22,7 @@ interface Template2HeroCollageProps {
 export function Template2HeroCollage({
   heroImage,
   dishes,
+  menuHref,
 }: Template2HeroCollageProps) {
   const leadImage = heroImage?.src
     ? heroImage
@@ -57,12 +59,14 @@ export function Template2HeroCollage({
                 Tonight from the grill
               </span>
             </div>
-            <Link
-              href="/templates/template2/menu"
-              className="text-sm font-medium text-[#513449] transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#79576D]"
-            >
-              See all dishes
-            </Link>
+            {menuHref && (
+              <Link
+                href={menuHref}
+                className="text-sm font-medium text-[#513449] transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#79576D]"
+              >
+                See all dishes
+              </Link>
+            )}
           </div>
 
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -83,9 +87,11 @@ export function Template2HeroCollage({
                   <p className="truncate text-base font-medium text-[#30262D]">
                     {dish.name}
                   </p>
-                  <p className="mt-0.5 text-sm text-[#79576D] tabular-nums">
-                    {dish.price}
-                  </p>
+                  {dish.price && (
+                    <p className="mt-0.5 text-sm text-[#79576D] tabular-nums">
+                      {dish.price}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}

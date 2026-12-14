@@ -44,10 +44,10 @@ import type {
   UmarellaRestaurant,
   UmarellaWaitlistResponse,
 } from "@/shared/umarella-types";
-import type { Template1Testimonial } from "./umarella-data";
 import type {
   Template1ChromeData,
   Template1DishOfDayData,
+  Template1Testimonial,
 } from "./data";
 import { Template1Footer } from "./Template1Footer";
 import { Template1Header } from "./Template1Header";

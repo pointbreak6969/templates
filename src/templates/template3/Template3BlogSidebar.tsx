@@ -17,6 +17,7 @@ import {
 
 interface Template3BlogSidebarProps {
   sidebar: Template3BlogSidebarData;
+  basePath?: string;
   searchQuery?: string;
   activeCategory?: string | null;
   activeTag?: string | null;
@@ -27,6 +28,7 @@ interface Template3BlogSidebarProps {
 
 export function Template3BlogSidebar({
   sidebar,
+  basePath = TEMPLATE3_BASE_PATH,
   searchQuery = "",
   activeCategory = null,
   activeTag = null,
@@ -48,7 +50,7 @@ export function Template3BlogSidebar({
     if (trimmed) params.set("q", trimmed);
     const qs = params.toString();
     router.push(
-      qs ? `${TEMPLATE3_BASE_PATH}/blog?${qs}` : `${TEMPLATE3_BASE_PATH}/blog`
+      qs ? `${basePath}/blog?${qs}` : `${basePath}/blog`
     );
   };
 
@@ -124,7 +126,7 @@ export function Template3BlogSidebar({
                     </button>
                   ) : (
                     <Link
-                      href={`${TEMPLATE3_BASE_PATH}/blog?category=${encodeURIComponent(cat.name)}`}
+                      href={`${basePath}/blog?category=${encodeURIComponent(cat.name)}`}
                       className="flex w-full items-center justify-between py-3 text-[#183D32]/75 transition-colors hover:text-[#183D32]"
                     >
                       {content}
@@ -150,12 +152,12 @@ export function Template3BlogSidebar({
             {sidebar.recentPosts.map((recent) => (
               <Link
                 key={recent.slug}
-                href={`${TEMPLATE3_BASE_PATH}/blog/${recent.slug}`}
+                href={`${basePath}/blog/${recent.slug}`}
                 className="group flex items-center gap-3.5"
               >
                 {recent.coverUrl && (
                   <div className="size-16 shrink-0 overflow-hidden rounded-xl border border-[#183D32]/12 bg-[#EDE2CF]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+
                     <img
                       src={recent.coverUrl}
                       alt={recent.title}
@@ -220,7 +222,7 @@ export function Template3BlogSidebar({
                 return (
                   <Link
                     key={tag}
-                    href={`${TEMPLATE3_BASE_PATH}/blog?tag=${encodeURIComponent(tag)}`}
+                    href={`${basePath}/blog?tag=${encodeURIComponent(tag)}`}
                   >
                     <Badge
                       variant="outline"

@@ -50,7 +50,7 @@ interface Template3ReservePageProps {
   chrome: Template3ChromeData;
   restaurant: UmarellaRestaurant;
   initialAvailability: UmarellaAvailabilityResponse;
-  bannerImage: string;
+  bannerImage: string | null;
   initialBranchSlug?: string;
 }
 

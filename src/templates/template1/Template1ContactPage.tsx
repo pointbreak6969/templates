@@ -25,12 +25,11 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { formatBranchHours } from "@/shared/umarella-helpers";
 import type { UmarellaRestaurant } from "@/shared/umarella-types";
-import type { Template1ChromeData } from "./data";
+import type { Template1ChromeData, Template1FaqData } from "./data";
 import { Template1BranchMap } from "./Template1BranchMap";
 import { Template1Footer } from "./Template1Footer";
 import { Template1Header } from "./Template1Header";
 import { Template1ReserveButton } from "./Template1ReserveButton";
-import { TEMPLATE1_BASE_PATH, type Template1FaqData } from "./umarella-data";
 
 interface Template1ContactPageProps {
   chrome: Template1ChromeData;
@@ -45,7 +44,9 @@ export function Template1ContactPage({
   whatsapp,
   faq,
 }: Template1ContactPageProps) {
-  const visibleBranches = restaurant.branches.filter((b) => b.onWebsite);
+  const visibleBranches = restaurant.branches.filter(
+    (b) => b.onWebsite !== false
+  );
   const whatsappUrl = whatsapp
     ? `https://wa.me/${whatsapp.phone.replace(/[^\d]/g, "")}${
         whatsapp.message
@@ -272,14 +273,14 @@ export function Template1ContactPage({
                           </a>
                         </Button>
                       )}
-                      {branch.booking.enabled && (
+                      {chrome.reserveHref && branch.booking.enabled && (
                         <Button
                           asChild
                           size="sm"
                           className="h-9 rounded-full bg-[#4b6a88] px-4 text-xs text-white hover:bg-[#3f5973]"
                         >
                           <Link
-                            href={`${TEMPLATE1_BASE_PATH}/reserve?branch=${branch.slug}`}
+                            href={`${chrome.reserveHref}?branch=${branch.slug}`}
                           >
                             Book table
                           </Link>

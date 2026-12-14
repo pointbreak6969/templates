@@ -57,7 +57,7 @@ export function Template4EventsPage({ data }: Template4EventsPageProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [submitted, setSubmitted] = useState<EventInquiryDraft | null>(null);
   const [draft, setDraft] = useState<EventInquiryDraft>({
-    packageTitle: data.pricing.plans[0]?.title ?? "Dinner",
+    packageTitle: data.pricing.plans[0]?.title ?? "",
     date: "2026-12-18",
     guests: "20",
     name: "",
@@ -66,8 +66,15 @@ export function Template4EventsPage({ data }: Template4EventsPageProps) {
     notes: "",
   });
 
-  const cleanRoomHtml = sanitizeRichHtml(data.room.bodyHtml);
-  const cleanFoodHtml = sanitizeRichHtml(data.foodToShare.bodyHtml);
+  const room = data.room;
+  const foodToShare = data.foodToShare;
+  const bookingBanner = data.bookingBanner;
+  const hasHelpSection = data.tabs.length > 0 || data.faq.items.length > 0;
+
+  const cleanRoomHtml = room ? sanitizeRichHtml(room.bodyHtml) : "";
+  const cleanFoodHtml = foodToShare
+    ? sanitizeRichHtml(foodToShare.bodyHtml)
+    : "";
 
   const formatPlanPrice = (plan: Template4EventPricingPlan) =>
     typeof plan.priceMinor === "number"
@@ -137,85 +144,101 @@ export function Template4EventsPage({ data }: Template4EventsPageProps) {
         )}
 
         {/* Upstairs Room */}
-        <section className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-20 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <Template4SectionHeading
-              eyebrow={data.room.eyebrow}
-              title={data.room.title}
-              align="left"
-            />
-            <div
-              className="mt-6 space-y-3 text-[15px] leading-[1.85] text-[#666666]"
-              dangerouslySetInnerHTML={{ __html: cleanRoomHtml }}
-            />
-            <Button
-              type="button"
-              onClick={() => openInquiry()}
-              className="mt-7 h-11 rounded-[2px] border border-[#e52b34] bg-[#e52b34] px-6 text-sm font-medium text-white shadow-none hover:bg-transparent hover:text-[#e52b34]"
-            >
-              <Calendar className="mr-2 size-4" />
-              Request private dining
-            </Button>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="aspect-[4/3] overflow-hidden bg-[#fafafa]">
-              {data.room.imageUrl && (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={data.room.imageUrl}
-                  alt={data.room.title}
-                  loading="lazy"
-                  className="size-full object-cover"
+        {room && (
+          <section className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-20 lg:grid-cols-12">
+            <div className={room.imageUrl ? "lg:col-span-6" : "lg:col-span-12"}>
+              <Template4SectionHeading
+                eyebrow={room.eyebrow}
+                title={room.title}
+                align="left"
+              />
+              {cleanRoomHtml && (
+                <div
+                  className="mt-6 space-y-3 text-[15px] leading-[1.85] text-[#666666]"
+                  dangerouslySetInnerHTML={{ __html: cleanRoomHtml }}
                 />
               )}
+              <Button
+                type="button"
+                onClick={() => openInquiry()}
+                className="mt-7 h-11 rounded-[2px] border border-[#e52b34] bg-[#e52b34] px-6 text-sm font-medium text-white shadow-none hover:bg-transparent hover:text-[#e52b34]"
+              >
+                <Calendar className="mr-2 size-4" />
+                Request private dining
+              </Button>
             </div>
-          </div>
-        </section>
 
-        {/* Food to Share */}
-        <section className="w-full bg-[#fafafa] px-6 py-20">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="order-2 lg:order-1 lg:col-span-6">
-              <div className="aspect-[4/3] overflow-hidden bg-[#eeeeee]">
-                {data.foodToShare.imageUrl && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
+            {room.imageUrl && (
+              <div className="lg:col-span-6">
+                <div className="aspect-[4/3] overflow-hidden bg-[#fafafa]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={data.foodToShare.imageUrl}
-                    alt={data.foodToShare.title}
+                    src={room.imageUrl}
+                    alt={room.title}
                     loading="lazy"
                     className="size-full object-cover"
                   />
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* Food to Share */}
+        {foodToShare && (
+          <section className="w-full bg-[#fafafa] px-6 py-20">
+            <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+              {foodToShare.imageUrl && (
+                <div className="order-2 lg:order-1 lg:col-span-6">
+                  <div className="aspect-[4/3] overflow-hidden bg-[#eeeeee]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={foodToShare.imageUrl}
+                      alt={foodToShare.title}
+                      loading="lazy"
+                      className="size-full object-cover"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div
+                className={`order-1 lg:order-2 ${
+                  foodToShare.imageUrl
+                    ? "lg:col-span-6 lg:pl-4"
+                    : "lg:col-span-12"
+                }`}
+              >
+                <Template4SectionHeading
+                  eyebrow={foodToShare.eyebrow}
+                  title={foodToShare.title}
+                  align="left"
+                />
+                {cleanFoodHtml && (
+                  <div
+                    className="mt-6 space-y-3 text-[15px] leading-[1.85] text-[#666666]"
+                    dangerouslySetInnerHTML={{ __html: cleanFoodHtml }}
+                  />
+                )}
+                {foodToShare.cta && (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="mt-7 h-11 rounded-[2px] border-black/20 bg-white px-6 text-sm font-medium text-black shadow-none hover:border-[#e52b34] hover:text-[#e52b34]"
+                  >
+                    <Link
+                      href={foodToShare.cta.href}
+                      className="inline-flex items-center gap-2"
+                    >
+                      <span>{foodToShare.cta.label}</span>
+                      <ArrowRight className="size-4" />
+                    </Link>
+                  </Button>
                 )}
               </div>
             </div>
-
-            <div className="order-1 lg:order-2 lg:col-span-6 lg:pl-4">
-              <Template4SectionHeading
-                eyebrow={data.foodToShare.eyebrow}
-                title={data.foodToShare.title}
-                align="left"
-              />
-              <div
-                className="mt-6 space-y-3 text-[15px] leading-[1.85] text-[#666666]"
-                dangerouslySetInnerHTML={{ __html: cleanFoodHtml }}
-              />
-              <Button
-                asChild
-                variant="outline"
-                className="mt-7 h-11 rounded-[2px] border-black/20 bg-white px-6 text-sm font-medium text-black shadow-none hover:border-[#e52b34] hover:text-[#e52b34]"
-              >
-                <Link
-                  href={data.foodToShare.ctaHref}
-                  className="inline-flex items-center gap-2"
-                >
-                  <span>{data.foodToShare.ctaLabel}</span>
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Occasions */}
         {data.occasions.length > 0 && (
@@ -346,9 +369,14 @@ export function Template4EventsPage({ data }: Template4EventsPageProps) {
         )}
 
         {/* Good to know Tabs & FAQ */}
-        <section className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-6 py-20 lg:grid-cols-12">
-          {data.tabs.length > 0 && (
-            <div className="lg:col-span-5">
+        {hasHelpSection && (
+          <section className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-6 py-20 lg:grid-cols-12">
+            {data.tabs.length > 0 && (
+              <div
+                className={
+                  data.faq.items.length > 0 ? "lg:col-span-5" : "lg:col-span-12"
+                }
+              >
               <Template4SectionHeading
                 eyebrow="How it works"
                 title="Good to know"
@@ -379,7 +407,11 @@ export function Template4EventsPage({ data }: Template4EventsPageProps) {
           )}
 
           {data.faq.items.length > 0 && (
-            <div className="lg:col-span-7">
+            <div
+              className={
+                data.tabs.length > 0 ? "lg:col-span-7" : "lg:col-span-12"
+              }
+            >
               <Template4SectionHeading
                 eyebrow="FAQ"
                 title={data.faq.title}
@@ -407,13 +439,16 @@ export function Template4EventsPage({ data }: Template4EventsPageProps) {
               </Accordion>
             </div>
           )}
-        </section>
+          </section>
+        )}
 
-        <Template4CtaBanner
-          title={data.bookingBanner.title}
-          buttonLabel={data.bookingBanner.buttonLabel}
-          buttonHref={data.bookingBanner.buttonHref}
-        />
+        {bookingBanner && (
+          <Template4CtaBanner
+            title={bookingBanner.title}
+            buttonLabel={bookingBanner.buttonLabel}
+            buttonHref={bookingBanner.buttonHref}
+          />
+        )}
       </main>
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>

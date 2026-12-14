@@ -31,7 +31,11 @@ export function Template4Footer({ data }: Template4FooterProps) {
             <h2 className="mb-6 text-lg font-bold tracking-wider text-white uppercase">
               {data.brandName}
             </h2>
-            <p className="leading-relaxed text-white/70">{data.footer.tagline}</p>
+            {data.footer.tagline && (
+              <p className="leading-relaxed text-white/70">
+                {data.footer.tagline}
+              </p>
+            )}
 
             {data.footer.socials.length > 0 && (
               <ul className="mt-6 flex flex-wrap gap-2.5">
@@ -54,50 +58,54 @@ export function Template4Footer({ data }: Template4FooterProps) {
           </div>
 
           {/* Column 2: Open Hours */}
-          <div>
-            <h2 className="mb-6 text-lg font-bold tracking-wider text-white uppercase">
-              Open Hours
-            </h2>
-            <ul className="space-y-2.5">
-              {data.footer.hours.map((entry) => (
-                <li
-                  key={entry.label}
-                  className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-2 text-sm last:border-b-0"
-                >
-                  <span className="font-semibold text-white/85">
-                    {entry.label}
-                  </span>
-                  <span className="text-white/65 tabular-nums">
-                    {entry.value}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {data.footer.hours.length > 0 && (
+            <div>
+              <h2 className="mb-6 text-lg font-bold tracking-wider text-white uppercase">
+                Open Hours
+              </h2>
+              <ul className="space-y-2.5">
+                {data.footer.hours.map((entry) => (
+                  <li
+                    key={entry.label}
+                    className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-2 text-sm last:border-b-0"
+                  >
+                    <span className="font-semibold text-white/85">
+                      {entry.label}
+                    </span>
+                    <span className="text-white/65 tabular-nums">
+                      {entry.value}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Column 3: Gallery / Instagram strip */}
-          <div>
-            <h2 className="mb-6 text-lg font-bold tracking-wider text-white uppercase">
-              Gallery
-            </h2>
-            <div className="grid grid-cols-3 gap-1">
-              {data.footer.galleryImages.slice(0, 6).map((img, idx) => (
-                <Link
-                  key={idx}
-                  href={`${data.homeHref}/menu`}
-                  className="group block aspect-square overflow-hidden bg-black/40"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </Link>
-              ))}
+          {data.footer.galleryImages.length > 0 && (
+            <div>
+              <h2 className="mb-6 text-lg font-bold tracking-wider text-white uppercase">
+                Gallery
+              </h2>
+              <div className="grid grid-cols-3 gap-1">
+                {data.footer.galleryImages.slice(0, 6).map((img, idx) => (
+                  <Link
+                    key={idx}
+                    href={data.menuHref ?? data.homeHref}
+                    className="group block aspect-square overflow-hidden bg-black/40"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      loading="lazy"
+                      className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Column 4: Newsletter & Location */}
           <div>
@@ -105,8 +113,10 @@ export function Template4Footer({ data }: Template4FooterProps) {
               Newsletter
             </h2>
             <p className="leading-relaxed text-white/70">
-              Seasonal menu drops, wine dinners, and special Sunday tables from{" "}
-              {data.footer.location.branchName}.
+              Seasonal menu drops, wine dinners, and special Sunday tables
+              {data.footer.location.branchName
+                ? ` from ${data.footer.location.branchName}.`
+                : "."}
             </p>
 
             {subscribed ? (
@@ -142,18 +152,22 @@ export function Template4Footer({ data }: Template4FooterProps) {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 sm:flex-row">
           <p>{data.footer.copyright}</p>
           <div className="flex items-center gap-4">
-            <Link
-              href={data.footer.privacyHref}
-              className="underline-offset-4 hover:underline"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href={`${data.homeHref}/contact`}
-              className="underline-offset-4 hover:underline"
-            >
-              Contact
-            </Link>
+            {data.footer.privacyHref && (
+              <Link
+                href={data.footer.privacyHref}
+                className="underline-offset-4 hover:underline"
+              >
+                Privacy Policy
+              </Link>
+            )}
+            {data.footer.contactHref && (
+              <Link
+                href={data.footer.contactHref}
+                className="underline-offset-4 hover:underline"
+              >
+                Contact
+              </Link>
+            )}
           </div>
         </div>
       </div>

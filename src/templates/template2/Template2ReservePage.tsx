@@ -510,7 +510,7 @@ export function Template2ReservePage({
                             </p>
                             <p className="mt-1">
                               Online table reservations are available at our
-                              Lisboa and Porto dining rooms.
+                              bookable locations.
                             </p>
                           </div>
                         ) : (
@@ -870,13 +870,17 @@ export function Template2ReservePage({
                     <h3 className="truncate text-lg font-medium text-[#30262D]">
                       {featuredDish.name}
                     </h3>
-                    <span className="shrink-0 text-base font-medium text-[#30262D] tabular-nums">
-                      {featuredDish.price}
-                    </span>
+                    {featuredDish.price && (
+                      <span className="shrink-0 text-base font-medium text-[#30262D] tabular-nums">
+                        {featuredDish.price}
+                      </span>
+                    )}
                   </div>
-                  <p className="text-base leading-[1.55] text-[#79576D]">
-                    {featuredDish.description}
-                  </p>
+                  {featuredDish.description && (
+                    <p className="text-base leading-[1.55] text-[#79576D]">
+                      {featuredDish.description}
+                    </p>
+                  )}
                 </div>
               </Card>
             )}

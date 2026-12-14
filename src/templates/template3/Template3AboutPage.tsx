@@ -73,10 +73,10 @@ export function Template3AboutPage({ data }: Template3AboutPageProps) {
         </section>
 
         {/* Video story & overlapping collage */}
-        <Template3VideoStory data={data.videoStory} />
+        {data.videoStory && <Template3VideoStory data={data.videoStory} />}
 
         {/* Our strength */}
-        {data.strengths.items.length > 0 && (
+        {data.strengths && data.strengths.items.length > 0 && (
           <section
             aria-label={data.strengths.title}
             className="border-y border-[#183D32]/12 bg-[#EDE2CF]/70 py-20 sm:py-24"
@@ -103,7 +103,7 @@ export function Template3AboutPage({ data }: Template3AboutPageProps) {
                     <CardContent className="flex flex-col items-center px-6 py-8 text-center">
                       {item.imageUrl && (
                         <div className="flex size-14 items-center justify-center rounded-full bg-[#183D32] p-3">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
+
                           <img
                             src={item.imageUrl}
                             alt=""
@@ -131,7 +131,7 @@ export function Template3AboutPage({ data }: Template3AboutPageProps) {
         )}
 
         {/* Team */}
-        {data.team.members.length > 0 && (
+        {data.team && data.team.members.length > 0 && (
           <section
             aria-label={data.team.title}
             className="mx-auto w-full max-w-7xl px-6 pt-20 pb-8 sm:px-10 sm:pt-28 lg:px-12"
@@ -157,7 +157,7 @@ export function Template3AboutPage({ data }: Template3AboutPageProps) {
                   <CardContent className="flex flex-col items-center px-6 py-9 text-center">
                     <div className="flex size-28 items-center justify-center overflow-hidden rounded-full border-2 border-[#C6A15B]/45 bg-[#183D32]">
                       {member.imageUrl ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
+
                         <img
                           src={member.imageUrl}
                           alt={member.name}
@@ -190,7 +190,7 @@ export function Template3AboutPage({ data }: Template3AboutPageProps) {
         )}
 
         {/* Guest feedback carousel */}
-        <Template3Testimonials data={data.testimonials} />
+        {data.testimonials && <Template3Testimonials data={data.testimonials} />}
       </main>
 
       <Template3Footer data={data.chrome} />

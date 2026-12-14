@@ -23,6 +23,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
+import { joinBase } from "@/shared/site-context";
 import {
   formatBranchHours,
   formatDateInZone,
@@ -55,59 +56,82 @@ type FilterKey =
   | `section:${string}`
   | `dietary:${string}`;
 
-function formatOfferLabel(item: UmarellaMenuItem): string | null {
+function formatOfferLabel(
+  item: UmarellaMenuItem,
+  showPrices: boolean
+): string | null {
   if (!item.offer) return null;
   if (item.offer.label) return item.offer.label;
   if (item.offer.kind === "PERCENT") return `${item.offer.value}% Off`;
-  return `Save ${formatMoney({
-    amountMinor: item.offer.value,
-    currency: item.price.currency,
-  })}`;
-}
-
-function getActivePrice(item: UmarellaMenuItem): string {
-  if (item.offer) {
-    return formatMoney({
-      amountMinor: item.offer.salePriceMinor,
+  if (!showPrices) return "Special offer";
+  return `Save ${formatMoney(
+    {
+      amountMinor: item.offer.value,
       currency: item.price.currency,
-    });
-  }
-  return formatMoney(item.price);
+    },
+    "en-GB",
+    showPrices
+  )}`;
 }
 
-function BranchInfoStrip({ branch }: { branch: UmarellaBranch }) {
+function getActivePrice(item: UmarellaMenuItem, showPrices: boolean): string {
+  if (!showPrices) return "";
+  if (item.offer) {
+    return formatMoney(
+      {
+        amountMinor: item.offer.salePriceMinor,
+        currency: item.price.currency,
+      },
+      "en-GB",
+      showPrices
+    );
+  }
+  return formatMoney(item.price, "en-GB", showPrices);
+}
+
+function BranchInfoStrip({
+  branch,
+  hasGlobalReservations,
+}: {
+  branch: UmarellaBranch;
+  hasGlobalReservations: boolean;
+}) {
   const hours = formatBranchHours(branch);
   const firstHours = hours[0]
     ? `${hours[0].label}: ${hours[0].value}`
     : "Open daily";
+  const addressSummary = [branch.address.line1, branch.address.city]
+    .filter(Boolean)
+    .join(", ");
 
   return (
     <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[#285C46] sm:text-sm">
-      <span className="inline-flex items-center gap-1.5">
-        <MapPin className="size-3.5 text-[#C6A15B]" />
-        <span>
-          {branch.address.line1}, {branch.address.city}
+      {addressSummary && (
+        <span className="inline-flex items-center gap-1.5">
+          <MapPin className="size-3.5 text-[#C6A15B]" />
+          <span>{addressSummary}</span>
         </span>
-      </span>
+      )}
       <span className="inline-flex items-center gap-1.5 tabular-nums">
         <Clock className="size-3.5 text-[#C6A15B]" />
         <span>{firstHours}</span>
       </span>
-      {branch.booking.enabled ? (
-        <Badge
-          variant="secondary"
-          className="rounded-full bg-[#C6A15B]/25 px-3 py-0.5 text-xs font-medium text-[#183D32]"
-        >
-          Bookings open
-        </Badge>
-      ) : (
-        <Badge
-          variant="outline"
-          className="rounded-full border-[#183D32]/20 px-3 py-0.5 text-xs font-medium text-[#285C46]"
-        >
-          Walk-in counter
-        </Badge>
-      )}
+      {hasGlobalReservations &&
+        (branch.booking.enabled ? (
+          <Badge
+            variant="secondary"
+            className="rounded-full bg-[#C6A15B]/25 px-3 py-0.5 text-xs font-medium text-[#183D32]"
+          >
+            Bookings open
+          </Badge>
+        ) : (
+          <Badge
+            variant="outline"
+            className="rounded-full border-[#183D32]/20 px-3 py-0.5 text-xs font-medium text-[#285C46]"
+          >
+            Walk-in service
+          </Badge>
+        ))}
     </div>
   );
 }
@@ -117,6 +141,11 @@ export function Template3MenuPage({
   restaurant,
   menus,
 }: Template3MenuPageProps) {
+  const showPrices = chrome.showPrices;
+  const visibleBranches = useMemo(() => {
+    const onSite = restaurant.branches.filter((b) => b.onWebsite !== false);
+    return onSite.length > 0 ? onSite : restaurant.branches;
+  }, [restaurant.branches]);
   const mainBranch = getMainBranch(restaurant);
   const [selectedBranchId, setSelectedBranchId] = useState(mainBranch.id);
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
@@ -126,14 +155,15 @@ export function Template3MenuPage({
 
   const selectedBranch = useMemo(
     () =>
-      restaurant.branches.find((b) => b.id === selectedBranchId) ?? mainBranch,
-    [restaurant.branches, selectedBranchId, mainBranch]
+      visibleBranches.find((b) => b.id === selectedBranchId) ?? mainBranch,
+    [visibleBranches, selectedBranchId, mainBranch]
   );
 
-  const branchDishes = useMemo(
-    () => menus.filter((item) => item.branchId === selectedBranchId),
-    [menus, selectedBranchId]
-  );
+  const branchDishes = useMemo(() => {
+    const exact = menus.filter((item) => item.branchId === selectedBranchId);
+    if (exact.length > 0 || visibleBranches.length > 1) return exact;
+    return menus;
+  }, [menus, selectedBranchId, visibleBranches.length]);
 
   const branchSections = useMemo(
     () => groupMenuItems(branchDishes),
@@ -184,39 +214,85 @@ export function Template3MenuPage({
       <Template3Header data={chrome} />
 
       <Template3PageBanner
-        eyebrow={`${restaurant.name} · ${restaurant.priceRange ?? "€€"}`}
+        eyebrow={[restaurant.name, showPrices ? restaurant.priceRange : null]
+          .filter(Boolean)
+          .join(" · ")}
         title="Our Menu"
         subtitle={
           stripHtml(restaurant.description) ||
-          "Meat, fish, and vegetables cooked over oak charcoal."
+          "Seasonal dishes prepared fresh in our kitchen."
         }
         imageUrl={bannerImage}
       />
 
       <main className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-24 lg:px-12">
+        {menus.length === 0 ? (
+          <Card className="mx-auto max-w-2xl rounded-2xl border border-[#183D32]/12 bg-[#FAF5EC] px-6 py-14 text-center shadow-none ring-0 sm:px-12">
+            <CardContent className="flex flex-col items-center gap-5 p-0">
+              <h2
+                style={{ fontFamily: "var(--font-template3-serif)" }}
+                className="text-3xl font-medium text-[#183D32] sm:text-4xl"
+              >
+                Our menu is being updated
+              </h2>
+              <p className="max-w-md text-sm leading-relaxed text-[#183D32]/75 sm:text-base">
+                New seasonal dishes for {restaurant.name} are being prepared.
+                Check back soon or get in touch with our team.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                {chrome.hasContactPage && (
+                  <Button
+                    asChild
+                    className="h-11 rounded-full border-0 bg-[#183D32] px-6 text-xs font-semibold text-[#F4EBDD] hover:bg-[#285C46]"
+                  >
+                    <Link href={joinBase(chrome.basePath, "/contact")}>
+                      Contact us
+                    </Link>
+                  </Button>
+                )}
+                {chrome.reserveHref && (
+                  <Button
+                    asChild
+                    className="h-11 rounded-full border-0 bg-[#C6A15B] px-6 text-xs font-semibold text-[#183D32] hover:bg-[#b58f48]"
+                  >
+                    <Link href={chrome.reserveHref}>
+                      {chrome.reserveLabel}
+                    </Link>
+                  </Button>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+        <>
         <div className="flex flex-col items-center">
-          <Tabs
-            value={selectedBranchId}
-            onValueChange={(value) => {
-              setSelectedBranchId(value);
-              setActiveFilter("all");
-            }}
-            className="w-full max-w-2xl items-center"
-          >
-            <TabsList className="flex h-auto w-full flex-wrap justify-center gap-1 rounded-full bg-[#E9DEC9] p-1.5 group-data-horizontal/tabs:h-auto">
-              {restaurant.branches.map((branch) => (
-                <TabsTrigger
-                  key={branch.id}
-                  value={branch.id}
-                  className="h-auto rounded-full px-5 py-2 text-xs font-medium text-[#285C46] data-active:bg-[#183D32] data-active:text-[#F4EBDD] data-active:shadow-sm sm:text-sm"
-                >
-                  {branch.name}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+          {visibleBranches.length > 1 && (
+            <Tabs
+              value={selectedBranchId}
+              onValueChange={(value) => {
+                setSelectedBranchId(value);
+                setActiveFilter("all");
+              }}
+              className="w-full max-w-2xl items-center"
+            >
+              <TabsList className="flex h-auto w-full flex-wrap justify-center gap-1 rounded-full bg-[#E9DEC9] p-1.5 group-data-horizontal/tabs:h-auto">
+                {visibleBranches.map((branch) => (
+                  <TabsTrigger
+                    key={branch.id}
+                    value={branch.id}
+                    className="h-auto rounded-full px-5 py-2 text-xs font-medium text-[#285C46] data-active:bg-[#183D32] data-active:text-[#F4EBDD] data-active:shadow-sm sm:text-sm"
+                  >
+                    {branch.name}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          )}
 
-          <BranchInfoStrip branch={selectedBranch} />
+          <BranchInfoStrip
+            branch={selectedBranch}
+            hasGlobalReservations={Boolean(chrome.reserveHref)}
+          />
 
           <div
             aria-label="Filter dishes"
@@ -300,8 +376,9 @@ export function Template3MenuPage({
 
                 <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                   {section.items.map((dish) => {
-                    const offerLabel = formatOfferLabel(dish);
-                    const activePrice = getActivePrice(dish);
+                    const offerLabel = formatOfferLabel(dish, showPrices);
+                    const activePrice = getActivePrice(dish, showPrices);
+                    const basePrice = formatMoney(dish.price, "en-GB", showPrices);
                     const categoryLabel =
                       dish.group?.name ??
                       section.title ??
@@ -318,7 +395,7 @@ export function Template3MenuPage({
                         <CardContent className="flex h-full flex-col items-center px-7 py-9 text-center">
                           <div className="relative flex size-44 items-center justify-center overflow-hidden rounded-full border-2 border-[#C6A15B]/35 bg-[#EDE2CF]">
                             {dish.imageUrl ? (
-                              /* eslint-disable-next-line @next/next/no-img-element */
+
                               <img
                                 src={dish.imageUrl}
                                 alt={dish.name}
@@ -367,21 +444,24 @@ export function Template3MenuPage({
                             {dish.name}
                           </h3>
 
-                          <div className="mt-1.5 flex items-baseline gap-2 tabular-nums">
-                            <span className="text-sm font-semibold text-[#183D32]">
-                              {activePrice}
-                            </span>
-                            {dish.offer && (
-                              <span className="text-xs text-[#183D32]/45 line-through">
-                                {formatMoney(dish.price)}
+                          {showPrices && activePrice && (
+                            <div className="mt-1.5 flex items-baseline gap-2 tabular-nums">
+                              <span className="text-sm font-semibold text-[#183D32]">
+                                {activePrice}
                               </span>
-                            )}
-                          </div>
+                              {dish.offer && basePrice && (
+                                <span className="text-xs text-[#183D32]/45 line-through">
+                                  {basePrice}
+                                </span>
+                              )}
+                            </div>
+                          )}
 
-                          <p className="mt-3 line-clamp-2 max-w-xs text-sm leading-relaxed text-[#183D32]/75">
-                            {dish.description ??
-                              "Prepared fresh over oak charcoal to order."}
-                          </p>
+                          {dish.description && (
+                            <p className="mt-3 line-clamp-2 max-w-xs text-sm leading-relaxed text-[#183D32]/75">
+                              {dish.description}
+                            </p>
+                          )}
 
                           <div className="mt-auto pt-7">
                             <Button
@@ -403,6 +483,8 @@ export function Template3MenuPage({
             ))}
           </div>
         )}
+        </>
+        )}
       </main>
 
       <Dialog
@@ -416,7 +498,7 @@ export function Template3MenuPage({
             <div className="grid grid-cols-1 md:grid-cols-12">
               <div className="relative flex min-h-[260px] items-center justify-center bg-[#EDE2CF] md:col-span-5">
                 {selectedDish.imageUrl ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
+
                   <img
                     src={selectedDish.imageUrl}
                     alt={selectedDish.name}
@@ -445,9 +527,9 @@ export function Template3MenuPage({
                         Dish of the day
                       </Badge>
                     )}
-                    {formatOfferLabel(selectedDish) && (
+                    {formatOfferLabel(selectedDish, showPrices) && (
                       <Badge className="rounded-full bg-[#C6A15B]/30 text-[#183D32] hover:bg-[#C6A15B]/30">
-                        {formatOfferLabel(selectedDish)}
+                        {formatOfferLabel(selectedDish, showPrices)}
                       </Badge>
                     )}
                   </div>
@@ -459,25 +541,31 @@ export function Template3MenuPage({
                     {selectedDish.name}
                   </DialogTitle>
 
-                  <div className="flex items-baseline gap-2.5 pt-1 tabular-nums">
-                    <span className="text-lg font-semibold text-[#183D32]">
-                      {getActivePrice(selectedDish)}
-                    </span>
-                    {selectedDish.offer && (
-                      <span className="text-sm text-[#183D32]/45 line-through">
-                        {formatMoney(selectedDish.price)}
-                      </span>
-                    )}
-                    {selectedDish.soldOut && (
-                      <span className="text-xs font-medium text-[#285C46]">
-                        · Currently sold out
-                      </span>
-                    )}
-                  </div>
+                  {(showPrices || selectedDish.soldOut) && (
+                    <div className="flex items-baseline gap-2.5 pt-1 tabular-nums">
+                      {showPrices && (
+                        <>
+                          <span className="text-lg font-semibold text-[#183D32]">
+                            {getActivePrice(selectedDish, showPrices)}
+                          </span>
+                          {selectedDish.offer && (
+                            <span className="text-sm text-[#183D32]/45 line-through">
+                              {formatMoney(selectedDish.price, "en-GB", showPrices)}
+                            </span>
+                          )}
+                        </>
+                      )}
+                      {selectedDish.soldOut && (
+                        <span className="text-xs font-medium text-[#285C46]">
+                          Currently sold out
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   <DialogDescription className="pt-2 text-sm leading-relaxed text-[#183D32]/80">
                     {selectedDish.description ??
-                      "Prepared fresh over oak charcoal to order in our kitchen."}
+                      `Prepared fresh to order at ${restaurant.name}.`}
                   </DialogDescription>
                 </DialogHeader>
 
@@ -572,13 +660,17 @@ export function Template3MenuPage({
                                 className="rounded-full border-[#183D32]/15 bg-[#FAF5EC] text-xs font-normal text-[#183D32]"
                               >
                                 {choice.name}
-                                {choice.priceDeltaMinor > 0 && (
+                                {choice.priceDeltaMinor > 0 && showPrices && (
                                   <span className="ml-1 tabular-nums text-[#285C46]">
                                     +
-                                    {formatMoney({
-                                      amountMinor: choice.priceDeltaMinor,
-                                      currency: selectedDish.price.currency,
-                                    })}
+                                    {formatMoney(
+                                      {
+                                        amountMinor: choice.priceDeltaMinor,
+                                        currency: selectedDish.price.currency,
+                                      },
+                                      "en-GB",
+                                      showPrices
+                                    )}
                                   </span>
                                 )}
                               </Badge>

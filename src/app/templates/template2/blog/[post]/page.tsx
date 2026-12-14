@@ -1,14 +1,17 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { demoContext } from "@/shared/site-context";
 import { Template2PostPage } from "@/templates/template2/Template2BlogPage";
 import {
-  getTemplate2ChromeData,
-  getTemplate2Post,
+  getTemplate2BlogPostData,
   getTemplate2Posts,
+  TEMPLATE2_BASE_PATH,
 } from "@/templates/template2/umarella-data";
 
+const ctx = demoContext(TEMPLATE2_BASE_PATH);
+
 export async function generateStaticParams() {
-  const postsData = await getTemplate2Posts();
+  const postsData = await getTemplate2Posts(ctx);
   return postsData.data.map((entry) => ({ post: entry.slug }));
 }
 
@@ -18,13 +21,10 @@ async function PostContent({
   params: Promise<{ post: string }>;
 }) {
   const { post: slug } = await params;
-  const [chrome, post] = await Promise.all([
-    getTemplate2ChromeData(),
-    getTemplate2Post(slug),
-  ]);
+  const data = await getTemplate2BlogPostData(slug, ctx);
 
-  if (!post) notFound();
-  return <Template2PostPage chrome={chrome} post={post} />;
+  if (!data) notFound();
+  return <Template2PostPage chrome={data.chrome} post={data.post} />;
 }
 
 export default function Template2PostRoute({

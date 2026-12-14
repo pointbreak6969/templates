@@ -32,6 +32,7 @@ export interface Template3ChromeData {
   reserveLabel: string;
   hasContactPage: boolean;
   hasMenuPage: boolean;
+  showPrices: boolean;
   navItems: Template3NavItem[];
   footer: {
     tagline: string;

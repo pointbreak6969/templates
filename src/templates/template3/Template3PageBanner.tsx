@@ -6,7 +6,7 @@ interface Template3PageBannerProps {
   eyebrow?: string;
   title: string;
   subtitle?: string;
-  imageUrl: string;
+  imageUrl?: string | null;
   backHref?: string;
   backLabel?: string;
 }
@@ -25,7 +25,7 @@ export function Template3PageBanner({
       className="relative isolate flex w-full items-center justify-center overflow-hidden bg-[#183D32] px-6 py-20 text-center sm:px-10 sm:py-28 lg:px-12"
     >
       {imageUrl && (
-        /* eslint-disable-next-line @next/next/no-img-element */
+
         <img
           src={imageUrl}
           alt=""

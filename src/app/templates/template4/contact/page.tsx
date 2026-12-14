@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Template4ContactPage } from "@/templates/template4/Template4ContactPage";
-import { getTemplate4ContactData } from "@/templates/template4/umarella-data";
+import {
+  getTemplate4ContactData,
+  getTemplate4Metadata,
+} from "@/templates/template4/umarella-data";
+import { TEMPLATE4_BASE_PATH } from "@/templates/template4/data";
+import { demoContext } from "@/shared/site-context";
 
-export const metadata: Metadata = {
-  title: "Contact · Casa Demo",
-  description: "Locations, opening hours, interactive maps, and contact form.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getTemplate4Metadata(["contact"], demoContext(TEMPLATE4_BASE_PATH));
+}
 
 export default async function Template4ContactRoute() {
-  const { chrome, restaurant, whatsapp, faq } =
-    await getTemplate4ContactData();
+  const data = await getTemplate4ContactData(demoContext(TEMPLATE4_BASE_PATH));
+  if (!data) notFound();
 
   return (
     <Template4ContactPage
-      chrome={chrome}
-      restaurant={restaurant}
-      whatsapp={whatsapp}
-      faq={faq}
+      chrome={data.chrome}
+      restaurant={data.restaurant}
+      whatsapp={data.whatsapp}
+      faq={data.faq}
     />
   );
 }

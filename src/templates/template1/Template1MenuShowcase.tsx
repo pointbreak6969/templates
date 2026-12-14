@@ -121,7 +121,7 @@ function CategoryTrigger({
 interface Template1MenuShowcaseProps {
   categories: Template1MenuCategory[];
   viewMenuLabel: string;
-  menuHref: string;
+  menuHref?: string | null;
 }
 
 export function Template1MenuShowcase({
@@ -323,6 +323,43 @@ export function Template1MenuShowcase({
   }, [scheduleSync, syncActiveIndexFromScroll]);
 
   if (categoryCount === 0) return null;
+  const hasAnyImages = categories.some((c) => Boolean(c.image?.src));
+
+  if (!hasAnyImages) {
+    return (
+      <section
+        id="menu"
+        aria-label="Dining categories"
+        className="mx-auto mt-16 w-full max-w-5xl px-6 pb-20 sm:mt-20 sm:px-10 lg:px-12"
+      >
+        <div className="grid grid-cols-1 gap-8 rounded-2xl border border-neutral-900/8 bg-neutral-50/60 p-8 sm:grid-cols-2 sm:p-12">
+          {categories.map((category) => (
+            <div
+              key={category.id}
+              className="flex flex-col gap-2 border-b border-neutral-900/8 pb-6 last:border-b-0 sm:last:border-b"
+            >
+              <h2
+                style={{ fontFamily: "var(--font-template1-serif)" }}
+                className="text-3xl font-medium text-neutral-900 sm:text-4xl"
+              >
+                {category.title}
+              </h2>
+              {category.description && (
+                <p className="text-base leading-relaxed text-neutral-600">
+                  {category.description}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+        {menuHref && (
+          <div className="mt-8 flex justify-center">
+            <ViewMenuButton label={viewMenuLabel} href={menuHref} />
+          </div>
+        )}
+      </section>
+    );
+  }
 
   const scrollToCategory = (index: number) => {
     scrollLockCleanupRef.current?.();
@@ -515,9 +552,11 @@ export function Template1MenuShowcase({
                 </ol>
               </div>
 
-              <div className="mt-8 pl-6">
-                <ViewMenuButton label={viewMenuLabel} href={menuHref} />
-              </div>
+              {menuHref && (
+                <div className="mt-8 pl-6">
+                  <ViewMenuButton label={viewMenuLabel} href={menuHref} />
+                </div>
+              )}
             </div>
 
             <div className="relative col-span-7 aspect-square w-full overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
@@ -534,12 +573,23 @@ export function Template1MenuShowcase({
                         : "pointer-events-none z-0 opacity-0"
                     )}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={category.image.src}
-                      alt={category.image.alt}
-                      className="block h-full w-full object-cover"
-                    />
+                    {category.image?.src ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={category.image.src}
+                        alt={category.image.alt}
+                        className="block h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-neutral-100 p-8 text-center">
+                        <span
+                          style={{ fontFamily: "var(--font-template1-serif)" }}
+                          className="text-4xl font-medium text-neutral-500"
+                        >
+                          {category.title}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -569,24 +619,28 @@ export function Template1MenuShowcase({
                 centered
               />
 
-              <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={category.image.src}
-                  alt={category.image.alt}
-                  className={cn(
-                    "block h-full w-full object-cover transition-opacity duration-300 ease-[var(--ease-out)] motion-reduce:transition-none",
-                    isActive ? "opacity-100" : "opacity-85"
-                  )}
-                />
-              </div>
+              {category.image?.src && (
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={category.image.src}
+                    alt={category.image.alt}
+                    className={cn(
+                      "block h-full w-full object-cover transition-opacity duration-300 ease-[var(--ease-out)] motion-reduce:transition-none",
+                      isActive ? "opacity-100" : "opacity-85"
+                    )}
+                  />
+                </div>
+              )}
             </article>
           );
         })}
 
-        <div className="flex justify-center">
-          <ViewMenuButton label={viewMenuLabel} href={menuHref} />
-        </div>
+        {menuHref && (
+          <div className="flex justify-center">
+            <ViewMenuButton label={viewMenuLabel} href={menuHref} />
+          </div>
+        )}
       </div>
     </section>
   );

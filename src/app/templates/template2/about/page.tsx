@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { demoContext } from "@/shared/site-context";
 import { Template2AboutPage } from "@/templates/template2/Template2AboutPage";
-import { getTemplate2AboutPageData } from "@/templates/template2/umarella-data";
+import {
+  getTemplate2AboutPageData,
+  getTemplate2Metadata,
+  TEMPLATE2_BASE_PATH,
+} from "@/templates/template2/umarella-data";
 
-export const metadata: Metadata = {
-  title: "About Us · Casa Demo",
-  description:
-    "Our story since 2009, kitchen team, and oak charcoal philosophy at Casa Demo.",
-};
+const ctx = demoContext(TEMPLATE2_BASE_PATH);
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getTemplate2Metadata(["about"], ctx);
+}
 
 export default async function Template2AboutRoute() {
-  const data = await getTemplate2AboutPageData();
+  const data = await getTemplate2AboutPageData(ctx);
+  if (!data) notFound();
   return <Template2AboutPage data={data} />;
 }

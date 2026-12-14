@@ -28,7 +28,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { formatBranchHours, getMainBranch } from "@/shared/umarella-helpers";
 import type { UmarellaBranch, UmarellaRestaurant } from "@/shared/umarella-types";
-import { TEMPLATE4_BASE_PATH, type Template4ChromeData } from "./data";
+import type { Template4ChromeData } from "./data";
 import { Template4Footer } from "./Template4Footer";
 import { Template4Header } from "./Template4Header";
 import { Template4PageBanner } from "./Template4PageBanner";
@@ -62,7 +62,9 @@ export function Template4ContactPage({
   whatsapp,
   faq,
 }: Template4ContactPageProps) {
-  const visibleBranches = restaurant.branches.filter((b) => b.onWebsite);
+  const visibleBranches = restaurant.branches.filter(
+    (b) => b.onWebsite !== false
+  );
   const mappableBranches = visibleBranches.filter(
     (b) => b.mapEmbedUrl || b.location
   );
@@ -93,13 +95,25 @@ export function Template4ContactPage({
   const bannerImage =
     restaurant.images[0]?.url ?? restaurant.coverUrl ?? "";
 
+  const cities = Array.from(
+    new Set(
+      visibleBranches
+        .map((branch) => branch.address.city?.trim())
+        .filter((city): city is string => Boolean(city))
+    )
+  );
+  const bannerSubtitle =
+    cities.length > 0
+      ? `Visit our ${cities.join(" or ")} dining rooms, send us a message, or browse common questions.`
+      : "Send us a message or browse common questions.";
+
   return (
     <div id="top" className="min-h-screen w-full bg-white text-[#666666]">
       <Template4Header data={chrome} />
 
       <Template4PageBanner
         title="Contact Us"
-        subtitle="Visit our Lisbon or Porto dining rooms, send us a message, or browse common questions."
+        subtitle={bannerSubtitle}
         imageUrl={bannerImage}
         homeHref={chrome.homeHref}
       />
@@ -107,18 +121,28 @@ export function Template4ContactPage({
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-6 py-16 sm:py-24">
         {/* Contact Info Strip */}
         <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="border border-[#e5e5e5] bg-[#fafafa] p-6">
-            <span className="flex size-10 items-center justify-center rounded-full bg-[#e52b34] text-white">
-              <MapPin className="size-4" />
-            </span>
-            <h2 className="mt-4 text-sm font-bold tracking-wider text-black uppercase">
-              Address
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#666666]">
-              {mainBranch.address.line1}, {mainBranch.address.postalCode}{" "}
-              {mainBranch.address.city}
-            </p>
-          </div>
+          {(mainBranch.address.line1 ||
+            mainBranch.address.city ||
+            mainBranch.address.postalCode) && (
+            <div className="border border-[#e5e5e5] bg-[#fafafa] p-6">
+              <span className="flex size-10 items-center justify-center rounded-full bg-[#e52b34] text-white">
+                <MapPin className="size-4" />
+              </span>
+              <h2 className="mt-4 text-sm font-bold tracking-wider text-black uppercase">
+                Address
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#666666]">
+                {[
+                  mainBranch.address.line1,
+                  [mainBranch.address.postalCode, mainBranch.address.city]
+                    .filter(Boolean)
+                    .join(" "),
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
+              </p>
+            </div>
+          )}
 
           {mainBranch.phone && (
             <div className="border border-[#e5e5e5] bg-[#fafafa] p-6">
@@ -154,19 +178,19 @@ export function Template4ContactPage({
             </div>
           )}
 
-          <div className="border border-[#e5e5e5] bg-[#fafafa] p-6">
-            <span className="flex size-10 items-center justify-center rounded-full bg-[#e52b34] text-white">
-              <Clock className="size-4" />
-            </span>
-            <h2 className="mt-4 text-sm font-bold tracking-wider text-black uppercase">
-              Hours
-            </h2>
-            {mainHours[0] && (
+          {mainHours.length > 0 && (
+            <div className="border border-[#e5e5e5] bg-[#fafafa] p-6">
+              <span className="flex size-10 items-center justify-center rounded-full bg-[#e52b34] text-white">
+                <Clock className="size-4" />
+              </span>
+              <h2 className="mt-4 text-sm font-bold tracking-wider text-black uppercase">
+                Hours
+              </h2>
               <p className="mt-1.5 text-sm text-[#666666] tabular-nums">
                 {mainHours[0].label}: {mainHours[0].value}
               </p>
-            )}
-          </div>
+            </div>
+          )}
         </section>
 
         {/* Map + Form Split */}
@@ -371,12 +395,13 @@ export function Template4ContactPage({
         </section>
 
         {/* All Branches */}
-        <section>
-          <Template4SectionHeading
-            eyebrow="Locations"
-            title="Our Dining Rooms"
-            className="mb-12"
-          />
+        {visibleBranches.length > 0 && (
+          <section>
+            <Template4SectionHeading
+              eyebrow="Locations"
+              title="Our Dining Rooms"
+              className="mb-12"
+            />
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {visibleBranches.map((branch) => {
@@ -436,17 +461,19 @@ export function Template4ContactPage({
                       </dl>
                     </div>
 
-                    {branch.booking.enabled ? (
+                    {branch.booking.enabled && chrome.reserveHref ? (
                       <Button
                         asChild
                         className="h-10 w-full rounded-[2px] border border-[#e52b34] bg-[#e52b34] text-xs font-semibold tracking-wider text-white uppercase shadow-none hover:bg-transparent hover:text-[#e52b34]"
                       >
                         <Link
-                          href={`${TEMPLATE4_BASE_PATH}/reserve?branch=${branch.slug}`}
+                          href={`${chrome.basePath}/reserve?branch=${branch.slug}`}
                           className="inline-flex items-center justify-center gap-2"
                         >
                           <Calendar className="size-3.5" />
-                          <span>Book {branch.address.city}</span>
+                          <span>
+                            Book {branch.address.city || branch.name}
+                          </span>
                         </Link>
                       </Button>
                     ) : (
@@ -460,6 +487,7 @@ export function Template4ContactPage({
             })}
           </div>
         </section>
+        )}
 
         {/* FAQ */}
         {faq && faq.items.length > 0 && (

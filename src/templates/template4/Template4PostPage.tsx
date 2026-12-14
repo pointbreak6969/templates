@@ -5,7 +5,6 @@ import { Separator } from "@/components/ui/separator";
 import { sanitizeRichHtml } from "@/shared/umarella-helpers";
 import type { UmarellaPostDetail } from "@/shared/umarella-types";
 import {
-  TEMPLATE4_BASE_PATH,
   type Template4BlogPostCard,
   type Template4BlogSidebarData,
   type Template4ChromeData,
@@ -53,7 +52,7 @@ export function Template4PostPage({
         subtitle={`${formatDateLabel(post.publishedAt)} · ${post.author ?? "The kitchen"}`}
         imageUrl={bannerImageUrl}
         homeHref={chrome.homeHref}
-        parentCrumb={{ label: "Blog", href: `${TEMPLATE4_BASE_PATH}/blog` }}
+        parentCrumb={{ label: "Blog", href: `${chrome.basePath}/blog` }}
       />
 
       <main className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-24">
@@ -115,7 +114,7 @@ export function Template4PostPage({
               <div>
                 {prevPost && (
                   <Link
-                    href={`${TEMPLATE4_BASE_PATH}/blog/${prevPost.slug}`}
+                    href={`${chrome.basePath}/blog/${prevPost.slug}`}
                     className="group inline-flex flex-col gap-1 text-left"
                   >
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#e52b34] uppercase">
@@ -132,7 +131,7 @@ export function Template4PostPage({
               <div className="sm:text-right">
                 {nextPost && (
                   <Link
-                    href={`${TEMPLATE4_BASE_PATH}/blog/${nextPost.slug}`}
+                    href={`${chrome.basePath}/blog/${nextPost.slug}`}
                     className="group inline-flex flex-col gap-1 sm:items-end"
                   >
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#e52b34] uppercase">
@@ -158,7 +157,7 @@ export function Template4PostPage({
                   {sidebar.recentPosts.map((recent) => (
                     <Link
                       key={recent.slug}
-                      href={`${TEMPLATE4_BASE_PATH}/blog/${recent.slug}`}
+                      href={`${chrome.basePath}/blog/${recent.slug}`}
                       className="group flex items-start gap-3"
                     >
                       <div className="size-16 shrink-0 overflow-hidden bg-[#eeeeee]">
@@ -188,7 +187,7 @@ export function Template4PostPage({
 
             <div className="border border-[#e5e5e5] bg-white p-6">
               <Link
-                href={`${TEMPLATE4_BASE_PATH}/blog`}
+                href={`${chrome.basePath}/blog`}
                 className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-[#e52b34] uppercase hover:underline"
               >
                 <ArrowLeft className="size-3.5" />

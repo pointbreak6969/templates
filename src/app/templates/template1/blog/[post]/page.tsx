@@ -1,15 +1,17 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { demoContext } from "@/shared/site-context";
 import { Template1PostPage } from "@/templates/template1/Template1BlogPage";
 import {
-  getTemplate1ChromeData,
-  getUmarellaPost,
-  getUmarellaPosts,
+  getTemplate1BlogPostData,
+  getTemplate1PostSlugs,
 } from "@/templates/template1/umarella-data";
 
+const SITE_CTX = demoContext("/templates/template1");
+
 export async function generateStaticParams() {
-  const postsData = await getUmarellaPosts();
-  return postsData.data.map((entry) => ({ post: entry.slug }));
+  const slugs = await getTemplate1PostSlugs(SITE_CTX);
+  return slugs.map((post) => ({ post }));
 }
 
 async function PostContent({
@@ -18,13 +20,10 @@ async function PostContent({
   params: Promise<{ post: string }>;
 }) {
   const { post: slug } = await params;
-  const [chrome, post] = await Promise.all([
-    getTemplate1ChromeData(),
-    getUmarellaPost(slug),
-  ]);
+  const data = await getTemplate1BlogPostData(slug, SITE_CTX);
 
-  if (!post) notFound();
-  return <Template1PostPage chrome={chrome} post={post} />;
+  if (!data) notFound();
+  return <Template1PostPage chrome={data.chrome} post={data.post} />;
 }
 
 export default function Template1PostRoutePage({

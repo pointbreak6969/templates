@@ -29,11 +29,13 @@ import { TEMPLATE4_BASE_PATH } from "./data";
 interface Template4QuickBookCardProps {
   restaurant: UmarellaRestaurant;
   initialAvailability: UmarellaAvailabilityResponse;
+  reserveHref?: string;
 }
 
 export function Template4QuickBookCard({
   restaurant,
   initialAvailability,
+  reserveHref = `${TEMPLATE4_BASE_PATH}/reserve`,
 }: Template4QuickBookCardProps) {
   const bookableBranches = useMemo(
     () => restaurant.branches.filter((b) => b.onWebsite && b.booking.enabled),
@@ -149,7 +151,7 @@ export function Template4QuickBookCard({
             asChild
             className="h-12 w-full rounded-[2px] border border-white bg-white text-sm font-medium text-black shadow-none hover:bg-white/90 hover:text-[#e52b34]"
           >
-            <Link href={`${TEMPLATE4_BASE_PATH}/reserve`}>
+            <Link href={reserveHref}>
               Manage or view all times
             </Link>
           </Button>
@@ -285,7 +287,7 @@ export function Template4QuickBookCard({
         </Button>
 
         <Link
-          href={`${TEMPLATE4_BASE_PATH}/reserve?branch=${selectedBranch.slug}`}
+          href={`${reserveHref}?branch=${selectedBranch.slug}`}
           className="text-center text-xs font-medium text-white/85 underline-offset-4 hover:text-white hover:underline"
         >
           Need waitlist or manage an existing booking?

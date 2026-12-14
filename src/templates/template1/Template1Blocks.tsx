@@ -25,23 +25,38 @@ import {
   getMainBranch,
   sanitizeRichHtml,
 } from "@/shared/umarella-helpers";
-import type {
-  UmarellaBlock,
-  UmarellaMenuItem,
-  UmarellaPostSummary,
-  UmarellaRestaurant,
-} from "@/shared/umarella-types";
-import { resolveTemplate1Href, TEMPLATE1_BASE_PATH } from "./umarella-data";
+import type { UmarellaBlock } from "@/shared/umarella-types";
+import { resolveSafeCta } from "@/shared/umarella-capabilities";
+import { joinBase } from "@/shared/site-context";
+import type { Template1BlocksContext } from "./data";
+import { TEMPLATE1_PATH_ALIASES } from "./umarella-data";
 import {
   Template1PricingSection,
   type Template1PricingPlan,
 } from "./Template1PricingSection";
 import { Template1ReserveButton } from "./Template1ReserveButton";
 
-export interface Template1BlocksContext {
-  restaurant: UmarellaRestaurant;
-  dishes: UmarellaMenuItem[];
-  posts: UmarellaPostSummary[];
+export type { Template1BlocksContext };
+
+/**
+ * Resolves a block-authored link against the active site, returning `null`
+ * when it points at a route the restaurant has disabled.
+ */
+function resolveBlockHref(
+  context: Template1BlocksContext,
+  href: string | undefined | null
+): string | null {
+  if (!href) return null;
+  if (href.startsWith("#")) return href;
+  const safe = resolveSafeCta(
+    context.basePath,
+    href,
+    undefined,
+    context.capabilities,
+    TEMPLATE1_PATH_ALIASES,
+    null
+  );
+  return safe?.href ?? null;
 }
 
 interface Template1BlocksProps {
@@ -114,9 +129,7 @@ export function Template1Blocks({
   topLevel = false,
 }: Template1BlocksProps) {
   const mainBranch = getMainBranch(context.restaurant);
-  const isBookable = context.restaurant.branches.some(
-    (b) => b.booking.enabled
-  );
+  const isBookable = context.capabilities.hasReservations;
 
   return (
     <>
@@ -268,14 +281,14 @@ function renderBlock(
     case "Announcement": {
       const text = asString(p.text);
       const buttonLabel = asString(p.buttonLabel);
-      const buttonHref = asString(p.buttonHref);
+      const buttonHref = resolveBlockHref(context, asString(p.buttonHref));
       if (!text) return null;
       return (
         <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl bg-[#4b6a88] px-4 py-3 text-center text-xs font-medium text-white">
           <span>{text}</span>
           {buttonLabel && buttonHref && (
             <Link
-              href={resolveTemplate1Href(buttonHref)}
+              href={buttonHref}
               className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-85"
             >
               <span>{buttonLabel}</span>
@@ -411,7 +424,7 @@ function renderBlock(
       const title = asString(p.title);
       const body = sanitizeRichHtml(asString(p.body));
       const buttonLabel = asString(p.buttonLabel);
-      const buttonHref = asString(p.buttonHref);
+      const buttonHref = resolveBlockHref(context, asString(p.buttonHref));
       const imageRight = p.side === "right";
 
       return (
@@ -458,7 +471,7 @@ function renderBlock(
                 variant="outline"
                 className="h-10 rounded-full border-neutral-300 px-6 text-sm"
               >
-                <Link href={resolveTemplate1Href(buttonHref)}>
+                <Link href={buttonHref}>
                   {buttonLabel}
                 </Link>
               </Button>
@@ -475,7 +488,11 @@ function renderBlock(
       if (plans.length === 0) return null;
 
       return (
-        <Template1PricingSection plans={plans} currency={mainBranch.currency} />
+        <Template1PricingSection
+          plans={plans}
+          currency={mainBranch.currency}
+          showPrices={context.capabilities.showPrices}
+        />
       );
     }
 
@@ -499,46 +516,49 @@ function renderBlock(
             GRID_COLS[cols] ?? GRID_COLS["3"]
           )}
         >
-          {items.map((item, idx) => (
-            <Card
-              key={idx}
-              className="flex flex-col overflow-hidden rounded-2xl border border-neutral-900/8 bg-white pt-0 shadow-none ring-0"
-            >
-              {item.imageUrl && (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={item.imageUrl}
-                  alt={item.title ?? ""}
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              )}
-              <CardContent className="flex flex-1 flex-col gap-3 p-6">
-                {item.title && (
-                  <h3
-                    style={{ fontFamily: "var(--font-template1-serif)" }}
-                    className="text-2xl font-medium text-neutral-900"
-                  >
-                    {item.title}
-                  </h3>
+          {items.map((item, idx) => {
+            const itemHref = resolveBlockHref(context, item.buttonHref);
+            return (
+              <Card
+                key={idx}
+                className="flex flex-col overflow-hidden rounded-2xl border border-neutral-900/8 bg-white pt-0 shadow-none ring-0"
+              >
+                {item.imageUrl && (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={item.imageUrl}
+                    alt={item.title ?? ""}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
                 )}
-                {item.text && (
-                  <p className="text-sm leading-relaxed text-neutral-600">
-                    {item.text}
-                  </p>
-                )}
-                {item.buttonLabel && item.buttonHref && (
-                  <Link
-                    href={resolveTemplate1Href(item.buttonHref)}
-                    className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-[#3f5973] hover:underline"
-                  >
-                    <span>{item.buttonLabel}</span>
-                    <ArrowRight className="size-4 stroke-[1.5]" />
-                  </Link>
-                )}
-              </CardContent>
-            </Card>
-          ))}
+                <CardContent className="flex flex-1 flex-col gap-3 p-6">
+                  {item.title && (
+                    <h3
+                      style={{ fontFamily: "var(--font-template1-serif)" }}
+                      className="text-2xl font-medium text-neutral-900"
+                    >
+                      {item.title}
+                    </h3>
+                  )}
+                  {item.text && (
+                    <p className="text-sm leading-relaxed text-neutral-600">
+                      {item.text}
+                    </p>
+                  )}
+                  {item.buttonLabel && itemHref && (
+                    <Link
+                      href={itemHref}
+                      className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-[#3f5973] hover:underline"
+                    >
+                      <span>{item.buttonLabel}</span>
+                      <ArrowRight className="size-4 stroke-[1.5]" />
+                    </Link>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       );
     }
@@ -830,12 +850,14 @@ function renderBlock(
             >
               {title}
             </h3>
-            <Link
-              href={`${TEMPLATE1_BASE_PATH}/menu`}
-              className="text-sm font-medium text-[#3f5973] hover:underline"
-            >
-              Full menu
-            </Link>
+            {context.capabilities.hasMenuPage && (
+              <Link
+                href={joinBase(context.basePath, "/menu")}
+                className="text-sm font-medium text-[#3f5973] hover:underline"
+              >
+                Full menu
+              </Link>
+            )}
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {items.map((dish) => (
@@ -857,7 +879,11 @@ function renderBlock(
                   )}
                 </div>
                 <span className="shrink-0 text-sm font-medium tabular-nums text-neutral-900">
-                  {formatMoney(dish.price)}
+                  {formatMoney(
+                    dish.price,
+                    "en-GB",
+                    context.capabilities.showPrices
+                  )}
                 </span>
               </div>
             ))}
@@ -880,18 +906,20 @@ function renderBlock(
             >
               {title}
             </h3>
-            <Link
-              href={`${TEMPLATE1_BASE_PATH}/blog`}
-              className="text-sm font-medium text-[#3f5973] hover:underline"
-            >
-              All stories
-            </Link>
+            {context.capabilities.hasBlog && (
+              <Link
+                href={joinBase(context.basePath, "/blog")}
+                className="text-sm font-medium text-[#3f5973] hover:underline"
+              >
+                All stories
+              </Link>
+            )}
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {items.map((post) => (
               <Link
                 key={post.slug}
-                href={`${TEMPLATE1_BASE_PATH}/blog/${post.slug}`}
+                href={joinBase(context.basePath, `/blog/${post.slug}`)}
                 className="group flex flex-col gap-3 rounded-2xl border border-neutral-900/8 bg-white p-5 transition-colors duration-150 hover:border-neutral-900/20"
               >
                 {post.coverUrl && (
@@ -997,7 +1025,7 @@ function renderBlock(
       const title = asString(p.title);
       const text = asString(p.text);
       const buttonLabel = asString(p.buttonLabel);
-      const buttonHref = asString(p.buttonHref);
+      const buttonHref = resolveBlockHref(context, asString(p.buttonHref));
       const bg = asString(p.background, "brand");
       if (!title && !text) return null;
       return (
@@ -1024,7 +1052,7 @@ function renderBlock(
               variant="secondary"
               className="h-10 rounded-full px-6 text-sm font-medium"
             >
-              <Link href={resolveTemplate1Href(buttonHref)}>
+              <Link href={buttonHref}>
                 {buttonLabel}
               </Link>
             </Button>
@@ -1051,7 +1079,7 @@ function renderBlock(
               {body && <p className="mt-1 text-sm text-neutral-600">{body}</p>}
             </div>
             <Template1ReserveButton
-              href={`${TEMPLATE1_BASE_PATH}/reserve`}
+              href={joinBase(context.basePath, "/reserve")}
               label={buttonLabel}
               className="h-11 px-8 text-sm"
             />
@@ -1062,7 +1090,7 @@ function renderBlock(
 
     case "Button": {
       const label = asString(p.label);
-      const href = asString(p.href);
+      const href = resolveBlockHref(context, asString(p.href));
       if (!label || !href) return null;
       const align = asString(p.align, "center");
       return (
@@ -1085,7 +1113,7 @@ function renderBlock(
               "bg-[#4b6a88] text-white hover:bg-[#3f5973]"
             )}
           >
-            <Link href={resolveTemplate1Href(href)}>{label}</Link>
+            <Link href={href}>{label}</Link>
           </Button>
         </div>
       );

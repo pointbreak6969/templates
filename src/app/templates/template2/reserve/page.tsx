@@ -1,29 +1,33 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { demoContext, type SiteSearchParams } from "@/shared/site-context";
 import { Template2ReservePage } from "@/templates/template2/Template2ReservePage";
-import { getTemplate2ReservePageData } from "@/templates/template2/umarella-data";
+import {
+  getTemplate2ReservePageData,
+  TEMPLATE2_BASE_PATH,
+} from "@/templates/template2/umarella-data";
 
-export const metadata: Metadata = {
-  title: "Reservations · Casa Demo",
-  description: "Book a table online at Casa Demo Lisboa or Porto.",
-};
+const ctx = demoContext(TEMPLATE2_BASE_PATH);
 
 async function ReserveContent({
   searchParams,
 }: {
-  searchParams?: Promise<{ branch?: string }>;
+  searchParams: Promise<SiteSearchParams>;
 }) {
-  const resolvedSearch = searchParams ? await searchParams : undefined;
-  const { chrome, restaurant, initialAvailability, featuredDish } =
-    await getTemplate2ReservePageData();
+  const data = await getTemplate2ReservePageData(ctx);
+  if (!data) notFound();
+
+  const resolvedSearch = await searchParams;
+  const rawBranch = resolvedSearch.branch;
+  const initialBranchSlug = Array.isArray(rawBranch) ? rawBranch[0] : rawBranch;
 
   return (
     <Template2ReservePage
-      chrome={chrome}
-      restaurant={restaurant}
-      initialAvailability={initialAvailability}
-      featuredDish={featuredDish}
-      initialBranchSlug={resolvedSearch?.branch}
+      chrome={data.chrome}
+      restaurant={data.restaurant}
+      initialAvailability={data.initialAvailability}
+      featuredDish={data.featuredDish}
+      initialBranchSlug={initialBranchSlug}
     />
   );
 }

@@ -1,23 +1,30 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Template4PrivacyPage } from "@/templates/template4/Template4PrivacyPage";
-import { getTemplate4PrivacyPageData } from "@/templates/template4/umarella-data";
+import {
+  getTemplate4Metadata,
+  getTemplate4PrivacyPageData,
+} from "@/templates/template4/umarella-data";
+import { TEMPLATE4_BASE_PATH } from "@/templates/template4/data";
+import { demoContext } from "@/shared/site-context";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy · Casa Demo",
-  description: "Privacy and booking data policy at Casa Demo.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getTemplate4Metadata(["privacy"], demoContext(TEMPLATE4_BASE_PATH));
+}
 
 export default async function Template4PrivacyRoute() {
-  const { chrome, title, excerpt, contentHtml, bannerImage } =
-    await getTemplate4PrivacyPageData();
+  const data = await getTemplate4PrivacyPageData(
+    demoContext(TEMPLATE4_BASE_PATH)
+  );
+  if (!data) notFound();
 
   return (
     <Template4PrivacyPage
-      chrome={chrome}
-      title={title}
-      excerpt={excerpt}
-      contentHtml={contentHtml}
-      bannerImage={bannerImage}
+      chrome={data.chrome}
+      title={data.title}
+      excerpt={data.excerpt}
+      contentHtml={data.contentHtml}
+      bannerImage={data.bannerImage}
     />
   );
 }

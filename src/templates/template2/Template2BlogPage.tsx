@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import { joinBase } from "@/shared/site-context";
 import { formatDateInZone, sanitizeRichHtml } from "@/shared/umarella-helpers";
 import type {
   UmarellaPostDetail,
@@ -108,7 +109,7 @@ export function Template2BlogPage({
           {filteredPosts.map((post) => (
             <Link
               key={post.slug}
-              href={`${chrome.homeHref}/blog/${post.slug}`}
+              href={joinBase(chrome.basePath, `/blog/${post.slug}`)}
               className="group flex rounded-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A6A8]/70"
             >
               <Card className="flex w-full flex-col gap-0 overflow-hidden rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0 transition-colors duration-150 ease-[var(--t2-ease)] group-hover:border-[#30262D]/16">
@@ -177,7 +178,10 @@ export function Template2PostPage({
         title={post.title}
         homeHref={chrome.homeHref}
         breadcrumbLabel={post.category ?? "Story"}
-        parentCrumb={{ label: "Journal", href: `${chrome.homeHref}/blog` }}
+        parentCrumb={{
+          label: "Journal",
+          href: joinBase(chrome.basePath, "/blog"),
+        }}
       />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:px-8 sm:py-16">
@@ -188,7 +192,7 @@ export function Template2PostPage({
             className="h-10 rounded-[8px] border-[#30262D]/12 bg-[#FCF9F7] px-4 text-sm font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
           >
             <Link
-              href={`${chrome.homeHref}/blog`}
+              href={joinBase(chrome.basePath, "/blog")}
               className="inline-flex items-center gap-2"
             >
               <ArrowLeft className="size-4 stroke-[1.5] text-[#79576D]" />
@@ -252,7 +256,7 @@ export function Template2PostPage({
                     Join us at {chrome.brandName}
                   </h2>
                   <p className="mt-1 text-base text-[#79576D]">
-                    Book a table online for lunch or dinner over oak charcoal
+                    Reserve a table online for your next visit.
                   </p>
                 </div>
                 <Button

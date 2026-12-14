@@ -5,7 +5,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { formatDateInZone, sanitizeRichHtml } from "@/shared/umarella-helpers";
 import type { UmarellaPostDetail } from "@/shared/umarella-types";
 import {
-  TEMPLATE3_BASE_PATH,
   type Template3BlogPostCard,
   type Template3BlogSidebarData,
   type Template3ChromeData,
@@ -17,7 +16,7 @@ import { Template3PageBanner } from "./Template3PageBanner";
 
 interface Template3PostPageProps {
   chrome: Template3ChromeData;
-  bannerImageUrl: string;
+  bannerImageUrl: string | null;
   post: UmarellaPostDetail;
   prevPost: Template3BlogPostCard | null;
   nextPost: Template3BlogPostCard | null;
@@ -43,7 +42,7 @@ export function Template3PostPage({
         title={post.title}
         subtitle={post.excerpt}
         imageUrl={bannerImageUrl}
-        backHref={`${TEMPLATE3_BASE_PATH}/blog`}
+        backHref={`${chrome.basePath}/blog`}
         backLabel="Back to journal"
       />
 
@@ -52,7 +51,7 @@ export function Template3PostPage({
           <article className="flex flex-col gap-8 lg:col-span-8">
             {post.coverUrl && (
               <div className="overflow-hidden rounded-2xl border border-[#183D32]/12 bg-[#EDE2CF]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+
                 <img
                   src={post.coverUrl}
                   alt={post.title}
@@ -95,7 +94,7 @@ export function Template3PostPage({
                 {post.tags.map((tag) => (
                   <Link
                     key={tag}
-                    href={`${TEMPLATE3_BASE_PATH}/blog?tag=${encodeURIComponent(tag)}`}
+                    href={`${chrome.basePath}/blog?tag=${encodeURIComponent(tag)}`}
                   >
                     <Badge
                       variant="outline"
@@ -114,12 +113,12 @@ export function Template3PostPage({
                 <div>
                   {prevPost && (
                     <Link
-                      href={`${TEMPLATE3_BASE_PATH}/blog/${prevPost.slug}`}
+                      href={`${chrome.basePath}/blog/${prevPost.slug}`}
                       className="group flex items-center gap-4 rounded-2xl border border-[#183D32]/12 bg-[#FAF5EC] p-4 transition-colors hover:border-[#C6A15B]"
                     >
                       {prevPost.coverUrl && (
                         <div className="size-14 shrink-0 overflow-hidden rounded-xl bg-[#EDE2CF]">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
+          
                           <img
                             src={prevPost.coverUrl}
                             alt={prevPost.title}
@@ -146,7 +145,7 @@ export function Template3PostPage({
                 <div>
                   {nextPost && (
                     <Link
-                      href={`${TEMPLATE3_BASE_PATH}/blog/${nextPost.slug}`}
+                      href={`${chrome.basePath}/blog/${nextPost.slug}`}
                       className="group flex items-center justify-end gap-4 rounded-2xl border border-[#183D32]/12 bg-[#FAF5EC] p-4 text-right transition-colors hover:border-[#C6A15B]"
                     >
                       <div className="min-w-0">
@@ -163,7 +162,7 @@ export function Template3PostPage({
                       </div>
                       {nextPost.coverUrl && (
                         <div className="size-14 shrink-0 overflow-hidden rounded-xl bg-[#EDE2CF]">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
+          
                           <img
                             src={nextPost.coverUrl}
                             alt={nextPost.title}
@@ -207,7 +206,10 @@ export function Template3PostPage({
           </article>
 
           <div className="lg:col-span-4">
-            <Template3BlogSidebar sidebar={sidebar} />
+            <Template3BlogSidebar
+              sidebar={sidebar}
+              basePath={chrome.basePath}
+            />
           </div>
         </div>
       </main>

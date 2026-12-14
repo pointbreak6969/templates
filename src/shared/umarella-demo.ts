@@ -34,6 +34,13 @@ export const API_URL =
     : "";
 
 /**
+ * The live public API. Used by explicitly live contexts (the template preview
+ * routes) even when no API URL env var is configured, so previews show real
+ * restaurant data instead of the mock sample.
+ */
+export const LIVE_API_URL = "https://api.umarella.cloud";
+
+/**
  * Where the sample pictures come from: the photos of Grilli by codewithsadee (MIT), straight from GitHub.
  * To work offline, copy them into your project and change this one line. The real API sends full addresses too.
  */
@@ -1327,10 +1334,21 @@ export async function umarella<T = unknown>(
   init: RequestInit = {},
   tenantOverride?: string | null
 ): Promise<T> {
-  if (API_URL) {
-    const response = await fetch(API_URL + path, init);
-    const body = await response.json();
-    if (!response.ok) throw body.error;
+  const customOrigin =
+    tenantOverride && /^https?:\/\//i.test(tenantOverride)
+      ? tenantOverride.replace(/\/+$/, "")
+      : "";
+  const liveBase =
+    customOrigin || API_URL || (tenantOverride === "live" ? LIVE_API_URL : "");
+  if (liveBase) {
+    const response = await fetch(liveBase + path, init);
+    const body = await response.json().catch(() => null);
+    if (!response.ok) {
+      throw body?.error ?? {
+        code: `HTTP_${response.status}`,
+        message: response.statusText || "Request failed",
+      };
+    }
     return body as T;
   }
   const { pathname, searchParams } = new URL(path, "http://demo");

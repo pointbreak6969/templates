@@ -1,12 +1,10 @@
 import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { demoContext } from "@/shared/site-context";
 import { Template1ReservePage } from "@/templates/template1/Template1ReservePage";
-import {
-  getTemplate1ChromeData,
-  getTemplate1DishesOfDay,
-  getTemplate1Testimonials,
-  getUmarellaInitialAvailability,
-  getUmarellaRestaurant,
-} from "@/templates/template1/umarella-data";
+import { getTemplate1ReservePageData } from "@/templates/template1/umarella-data";
+
+const SITE_CTX = demoContext("/templates/template1");
 
 async function ReserveContent({
   searchParams,
@@ -14,23 +12,21 @@ async function ReserveContent({
   searchParams?: Promise<{ branch?: string }>;
 }) {
   const resolvedSearch = searchParams ? await searchParams : undefined;
-  const [chrome, restaurant, initialAvailability, dishesOfDay, testimonials] =
-    await Promise.all([
-      getTemplate1ChromeData(),
-      getUmarellaRestaurant(),
-      getUmarellaInitialAvailability(),
-      getTemplate1DishesOfDay(),
-      getTemplate1Testimonials(),
-    ]);
+  const branch =
+    typeof resolvedSearch?.branch === "string"
+      ? resolvedSearch.branch
+      : undefined;
+  const data = await getTemplate1ReservePageData(SITE_CTX, branch);
+  if (!data) notFound();
 
   return (
     <Template1ReservePage
-      chrome={chrome}
-      restaurant={restaurant}
-      initialAvailability={initialAvailability}
-      dishesOfDay={dishesOfDay}
-      testimonials={testimonials}
-      initialBranchSlug={resolvedSearch?.branch}
+      chrome={data.chrome}
+      restaurant={data.restaurant}
+      initialAvailability={data.initialAvailability}
+      dishesOfDay={data.dishesOfDay}
+      testimonials={data.testimonials}
+      initialBranchSlug={data.initialBranchSlug}
     />
   );
 }

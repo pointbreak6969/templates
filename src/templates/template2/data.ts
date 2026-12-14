@@ -28,6 +28,10 @@ export interface Template2FooterData {
   copyright: string;
 }
 
+/**
+ * Header/footer view model. Every optional href is `null` when the matching
+ * route is disabled for the current restaurant, so components can skip the link.
+ */
 export interface Template2ChromeData {
   basePath: string;
   brandName: string;
@@ -41,6 +45,7 @@ export interface Template2ChromeData {
   privacyHref: string | null;
   reserveHref: string | null;
   reserveLabel: string;
+  showPrices: boolean;
   navItems: Template2NavItem[];
   doormatFooter: DoormatFooterData;
   footer: Template2FooterData;
@@ -51,7 +56,7 @@ export interface Template2HeroDish {
   name: string;
   price: string;
   badgeText: string;
-  imageUrl: string | null;
+  imageUrl: string;
   alt: string;
 }
 
@@ -81,7 +86,7 @@ export interface Template2PopularDish {
   name: string;
   description: string;
   price: string;
-  imageUrl: string | null;
+  imageUrl: string;
   tag: {
     label: string;
     tone: "vegan" | "hot";
@@ -239,8 +244,31 @@ export interface Template2AboutPageData {
   };
 }
 
+export interface Template2ReservePageData {
+  chrome: Template2ChromeData;
+  restaurant: import("@/shared/umarella-types").UmarellaRestaurant;
+  initialAvailability: import("@/shared/umarella-types").UmarellaAvailabilityResponse;
+  featuredDish: {
+    name: string;
+    description: string;
+    price: string;
+    imageUrl: string;
+  } | null;
+}
+
+export interface Template2BlogPageData {
+  chrome: Template2ChromeData;
+  posts: import("@/shared/umarella-types").UmarellaPostSummary[];
+}
+
+export interface Template2BlogPostPageData {
+  chrome: Template2ChromeData;
+  post: import("@/shared/umarella-types").UmarellaPostDetail;
+}
+
 export interface Template2HomeData {
   chrome: Template2ChromeData;
+  hasReservations: boolean;
   eyebrow: string;
   headline: string;
   subtitle: string;

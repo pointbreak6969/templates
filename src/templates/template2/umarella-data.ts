@@ -1,7 +1,24 @@
-import { cacheLife, cacheTag } from "next/cache";
-import { umarella } from "@/shared/umarella-demo";
+import type { Metadata } from "next";
+import { demoContext, joinBase, type SiteContext } from "@/shared/site-context";
+import {
+  isHomeSectionEnabled,
+  isInternalHrefAllowed,
+  pickDistinctImages,
+  resolveSafeCta,
+  type SiteCapabilities,
+} from "@/shared/umarella-capabilities";
+import {
+  contextFromSiteContext,
+  fetchUmarellaAvailability,
+  fetchUmarellaBundle,
+  fetchUmarellaPost,
+  fetchUmarellaPosts,
+  fetchUmarellaRestaurant,
+  type UmarellaSiteBundle,
+} from "@/shared/umarella-client";
 import {
   buildDoormatFooterData,
+  collectAllBlocks,
   formatBranchHours,
   formatMoney,
   formatTagLabel,
@@ -11,9 +28,9 @@ import {
   stripHtml,
 } from "@/shared/umarella-helpers";
 import type {
-  UmarellaAvailabilityResponse,
   UmarellaBlock,
-  UmarellaMenusResponse,
+  UmarellaMenuItem,
+  UmarellaNavItem,
   UmarellaPageDetail,
   UmarellaPostDetail,
   UmarellaPostsResponse,
@@ -22,10 +39,16 @@ import type {
 } from "@/shared/umarella-types";
 import type {
   Template2AboutPageData,
+  Template2AboutSectionData,
+  Template2BlogPageData,
+  Template2BlogPostPageData,
   Template2ChromeData,
+  Template2CustomSectionItem,
   Template2EventPackage,
   Template2EventsPageData,
   Template2EventSpaceCard,
+  Template2GalleryData,
+  Template2GalleryItem,
   Template2HeroDish,
   Template2HomeData,
   Template2MenuBranch,
@@ -34,6 +57,9 @@ import type {
   Template2MenuCategorySection,
   Template2MenuPageData,
   Template2NavItem,
+  Template2PopularDish,
+  Template2PopularDishesData,
+  Template2ReservePageData,
 } from "./data";
 
 export const TEMPLATE2_BASE_PATH = "/templates/template2";
@@ -41,181 +67,137 @@ export const TEMPLATE2_PATH_ALIASES: Record<string, string> = {
   "/book": "/reserve",
 };
 
-export function resolveTemplate2Href(href: string | undefined | null): string {
-  return (
-    siteHref(TEMPLATE2_BASE_PATH, href, TEMPLATE2_PATH_ALIASES) ??
-    TEMPLATE2_BASE_PATH
-  );
+function resolveBasePath(siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)): string {
+  return siteCtx?.basePath ?? TEMPLATE2_BASE_PATH;
 }
 
-const SLUG = "demo";
-const HOST = "demo.localhost";
-
-async function getUmarellaSite(): Promise<UmarellaSiteResponse> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("umarella-demo", "website");
-  return umarella<UmarellaSiteResponse>(
-    `/v1/public/sites/resolve?host=${HOST}`
-  );
+async function resolveBundle(
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<UmarellaSiteBundle> {
+  return fetchUmarellaBundle(contextFromSiteContext(siteCtx));
 }
 
-async function getUmarellaRestaurant(): Promise<UmarellaRestaurant> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("umarella-demo", "restaurant");
-  return umarella<UmarellaRestaurant>(`/v1/public/restaurants/${SLUG}`);
+export function resolveTemplate2Href(
+  href: string | undefined | null,
+  basePath = TEMPLATE2_BASE_PATH
+): string {
+  return siteHref(basePath, href, TEMPLATE2_PATH_ALIASES) ?? joinBase(basePath, "/");
 }
 
-async function getUmarellaMenus(): Promise<UmarellaMenusResponse> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("umarella-demo", "menus");
-  return umarella<UmarellaMenusResponse>(`/v1/public/restaurants/${SLUG}/menus`);
-}
+/* ------------------------------------------------------------------ chrome */
 
-export async function getTemplate2Posts(): Promise<UmarellaPostsResponse> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("umarella-demo", "posts");
-  return umarella<UmarellaPostsResponse>(`/v1/public/restaurants/${SLUG}/posts`);
-}
-
-export async function getTemplate2Post(
-  slug: string
-): Promise<UmarellaPostDetail | null> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("umarella-demo", "posts", `post:${slug}`);
-  try {
-    return await umarella<UmarellaPostDetail>(
-      `/v1/public/restaurants/${SLUG}/posts/${slug}`
-    );
-  } catch {
-    return null;
-  }
-}
-
-async function getUmarellaPage(slug: string): Promise<UmarellaPageDetail | null> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("umarella-demo", "pages", `raw-page:${slug}`);
-  try {
-    return await umarella<UmarellaPageDetail>(
-      `/v1/public/restaurants/${SLUG}/pages/${slug}`
-    );
-  } catch {
-    return null;
-  }
-}
-
-export async function getTemplate2ChromeData(): Promise<Template2ChromeData> {
-  const [siteData, restaurantData, postsData] = await Promise.all([
-    getUmarellaSite(),
-    getUmarellaRestaurant(),
-    getTemplate2Posts(),
-  ]);
-
-  const mainBranch = getMainBranch(restaurantData);
-  const lang = mainBranch.defaultLocale || "en";
-  const hasBookableBranch = restaurantData.branches.some(
-    (branch) => branch.booking.enabled
-  );
-
-  const headerNav = siteData.website.navigation.header;
-  const rawNavItems =
-    headerNav?.mode === "MANUAL" && headerNav.items?.length
-      ? headerNav.items
-      : [
-          { label: { en: "Home" }, href: "/" },
-          { label: { en: "Menu" }, href: "/menu" },
-          ...restaurantData.entryPages
-            .filter((page) => page.showInNav)
-            .map((page) => ({
-              label: { en: page.title },
-              href: `/${page.slug}`,
-            })),
-          ...(restaurantData.hasPosts
-            ? [{ label: { en: "Journal" }, href: "/blog" }]
-            : []),
-        ];
-
+function buildNavItems(
+  basePath: string,
+  siteData: UmarellaSiteResponse,
+  capabilities: SiteCapabilities,
+  lang: string
+): Template2NavItem[] {
+  const seen = new Set<string>();
   const navItems: Template2NavItem[] = [];
-  const seenHrefs = new Set<string>();
 
-  const pushNavItem = (id: string, label: string, href: string) => {
-    if (seenHrefs.has(href)) return;
-    seenHrefs.add(href);
-    navItems.push({ id, label, href });
+  const push = (
+    id: string,
+    label: string | undefined,
+    href: string | undefined
+  ) => {
+    if (!href || !label) return;
+    if (!isInternalHrefAllowed(href, capabilities, basePath)) return;
+    const resolved = siteHref(basePath, href, TEMPLATE2_PATH_ALIASES);
+    if (!resolved || seen.has(resolved)) return;
+    seen.add(resolved);
+    navItems.push({ id, label, href: resolved });
   };
 
-  for (const [idx, item] of rawNavItems.entries()) {
-    const resolvedParentHref = resolveTemplate2Href(item.href);
-    const parentLabel =
-      item.href === "/about"
-        ? "About Us"
-        : (pick(item.label, lang, lang) ?? "Link");
-    pushNavItem(`nav-${idx}`, parentLabel, resolvedParentHref);
+  const headerConfig = siteData.website.navigation?.header;
+  const manualItems =
+    headerConfig?.mode === "MANUAL" && Array.isArray(headerConfig.items)
+      ? headerConfig.items
+      : null;
 
-    for (const [childIdx, child] of (item.children ?? []).entries()) {
-      const resolvedChildHref = resolveTemplate2Href(child.href);
-      const childLabel =
-        child.href === "/about"
+  if (manualItems && manualItems.length > 0) {
+    const visit = (item: UmarellaNavItem) => {
+      const label =
+        item.href === "/about"
           ? "About Us"
-          : (pick(child.label, lang, lang) ?? "Page");
-      pushNavItem(`nav-${idx}-${childIdx}`, childLabel, resolvedChildHref);
+          : pick(item.label, lang, "en")?.trim();
+      push(`nav-${navItems.length}`, label, item.href);
+      for (const child of item.children ?? []) {
+        const childLabel =
+          child.href === "/about"
+            ? "About Us"
+            : pick(child.label, lang, "en")?.trim();
+        push(`nav-${navItems.length}`, childLabel, child.href);
+      }
+    };
+    for (const item of manualItems) visit(item);
+  }
+
+  if (navItems.length === 0) {
+    push("nav-home", "Home", "/");
+    if (capabilities.hasMenuPage) push("nav-menu", "Menu", "/menu");
+    if (capabilities.hasAboutPage) push("nav-about", "About Us", "/about");
+    if (capabilities.hasEventsPage) {
+      push("nav-events", "Private Events", "/private-events");
     }
+    if (capabilities.hasBlog) push("nav-blog", "Journal", "/blog");
+    if (capabilities.hasContactPage) push("nav-contact", "Contact", "/contact");
   }
 
-  if (restaurantData.entryPages.some((p) => p.slug === "about")) {
-    pushNavItem("nav-about", "About Us", resolveTemplate2Href("/about"));
+  if (
+    capabilities.hasReservations &&
+    siteData.website.navigation?.ctas?.book !== false
+  ) {
+    push("nav-reservations", "Reservations", "/reserve");
   }
 
-  if (hasBookableBranch && siteData.website.navigation.ctas?.book !== false) {
-    pushNavItem(
-      "nav-reservations",
-      "Reservations",
-      `${TEMPLATE2_BASE_PATH}/reserve`
-    );
+  if (
+    capabilities.hasContactPage &&
+    siteData.website.navigation?.ctas?.contact !== false
+  ) {
+    push("nav-contact", "Contact", "/contact");
   }
 
-  pushNavItem("nav-contact", "Contact", `${TEMPLATE2_BASE_PATH}/contact`);
+  return navItems;
+}
 
-  const footerConfig = siteData.website.navigation.footer;
+function buildChromeFromBundle(
+  bundle: UmarellaSiteBundle,
+  basePath: string
+): Template2ChromeData {
+  const { site: siteData, restaurant, posts, capabilities } = bundle;
+  const mainBranch = getMainBranch(restaurant);
+  const lang = mainBranch.defaultLocale || "en";
+  const homeHref = joinBase(basePath, "/");
+
+  const footerConfig = siteData.website.navigation?.footer;
   const columns =
-    footerConfig?.columns?.map((col) => ({
-      title: pick(col.title, lang, lang) ?? "Links",
-      links: col.links
-        .map((link) => {
-          const resolved = siteHref(
-            TEMPLATE2_BASE_PATH,
-            link.href,
-            TEMPLATE2_PATH_ALIASES
-          );
-          if (!resolved) return null;
-          return {
-            label:
-              link.href === "/about"
-                ? "About Us"
-                : (pick(link.label, lang, lang) ?? link.href),
-            href: resolved,
-          };
-        })
-        .filter((link): link is { label: string; href: string } =>
-          Boolean(link)
-        ),
-    })) ?? [];
-
-  if (restaurantData.hasPosts) {
-    columns.push({
-      title: "Explore",
-      links: [
-        { label: "Journal", href: `${TEMPLATE2_BASE_PATH}/blog` },
-        { label: "Private Events", href: `${TEMPLATE2_BASE_PATH}/private-events` },
-        { label: "Contact", href: `${TEMPLATE2_BASE_PATH}/contact` },
-      ],
-    });
-  }
+    footerConfig?.columns
+      ?.map((col) => ({
+        title: pick(col.title, lang, "en")?.trim() || "Links",
+        links: (col.links ?? [])
+          .map((link) => {
+            if (!isInternalHrefAllowed(link.href, capabilities, basePath)) {
+              return null;
+            }
+            const resolved = siteHref(
+              basePath,
+              link.href,
+              TEMPLATE2_PATH_ALIASES
+            );
+            if (!resolved) return null;
+            return {
+              label:
+                link.href === "/about"
+                  ? "About Us"
+                  : (pick(link.label, lang, "en")?.trim() ?? link.href),
+              href: resolved,
+            };
+          })
+          .filter(
+            (link): link is { label: string; href: string } => Boolean(link)
+          ),
+      }))
+      .filter((col) => col.links.length > 0) ?? [];
 
   const socialLabels: Record<string, string> = {
     instagram: "Instagram",
@@ -226,286 +208,469 @@ export async function getTemplate2ChromeData(): Promise<Template2ChromeData> {
   const socials =
     footerConfig?.showSocials === false
       ? []
-      : Object.entries(restaurantData.socials)
-          .filter(([, url]) => Boolean(url && /^https:/.test(url)))
+      : Object.entries(restaurant.socials ?? {})
+          .filter(([, url]) => Boolean(url && /^https:/i.test(url)))
           .map(([key, url]) => ({
             label: socialLabels[key] ?? key,
             href: url as string,
           }));
 
   return {
-    brandName: restaurantData.name,
-    homeHref: TEMPLATE2_BASE_PATH,
-    reserveHref: hasBookableBranch ? `${TEMPLATE2_BASE_PATH}/reserve` : null,
+    basePath,
+    brandName: restaurant.name,
+    logoUrl:
+      siteData.website.theme?.logoUrl?.trim() ||
+      restaurant.logoUrl?.trim() ||
+      null,
+    homeHref,
+    menuHref: capabilities.hasMenuPage ? joinBase(basePath, "/menu") : null,
+    aboutHref: capabilities.hasAboutPage ? joinBase(basePath, "/about") : null,
+    eventsHref: capabilities.hasEventsPage
+      ? joinBase(basePath, "/private-events")
+      : null,
+    blogHref: capabilities.hasBlog ? joinBase(basePath, "/blog") : null,
+    contactHref: capabilities.hasContactPage
+      ? joinBase(basePath, "/contact")
+      : null,
+    privacyHref: capabilities.hasPrivacyPage
+      ? joinBase(basePath, "/privacy")
+      : null,
+    reserveHref: capabilities.hasReservations
+      ? joinBase(basePath, "/reserve")
+      : null,
     reserveLabel: "Book a table",
-    navItems,
+    showPrices: capabilities.showPrices,
+    navItems: buildNavItems(basePath, siteData, capabilities, lang),
     doormatFooter: buildDoormatFooterData(
-      TEMPLATE2_BASE_PATH,
+      basePath,
       siteData,
-      restaurantData,
-      postsData.data
+      restaurant,
+      posts.data,
+      {
+        hasReservations: capabilities.hasReservations,
+        hasMenuPage: capabilities.hasMenuPage,
+        hasAboutPage: capabilities.hasAboutPage,
+        hasEventsPage: capabilities.hasEventsPage,
+        hasPrivacyPage: capabilities.hasPrivacyPage,
+        hasContactPage: capabilities.hasContactPage,
+        hasBlog: capabilities.hasBlog,
+        hasGallerySection:
+          isHomeSectionEnabled(capabilities, "gallery") &&
+          capabilities.hasGalleryImages,
+      }
     ),
     footer: {
       tagline:
-        pick(footerConfig?.text, lang, lang) ??
-        stripHtml(restaurantData.description),
+        pick(footerConfig?.text, lang, "en")?.trim() ||
+        stripHtml(restaurant.description),
       hours: formatBranchHours(mainBranch),
-      location: {
-        branchName: mainBranch.name,
-        addressLine1: mainBranch.address.line1,
-        addressLine2: mainBranch.address.line2,
-        cityLine: `${mainBranch.address.postalCode} ${mainBranch.address.city}`,
-        phone: mainBranch.phone,
-        email: mainBranch.email,
-      },
+      location: mainBranch
+        ? {
+            branchName: mainBranch.name || restaurant.name,
+            addressLine1: mainBranch.address.line1,
+            addressLine2: mainBranch.address.line2,
+            cityLine: [mainBranch.address.postalCode, mainBranch.address.city]
+              .filter(Boolean)
+              .join(" "),
+            phone: mainBranch.phone,
+            email: mainBranch.email,
+          }
+        : null,
       columns,
       socials,
-      cuisines: restaurantData.cuisines.map(formatTagLabel),
-      copyright: `© ${siteData.website.publishedAt?.slice(0, 4) ?? "2026"} ${restaurantData.name}. All rights reserved.`,
+      cuisines: (restaurant.cuisines ?? []).map(formatTagLabel),
+      copyright: `© ${
+        siteData.website.publishedAt?.slice(0, 4) ?? "2026"
+      } ${restaurant.name}. All rights reserved.`,
     },
   };
 }
 
-export async function getTemplate2HomeData(): Promise<Template2HomeData> {
-  const [chrome, siteData, restaurantData, menusData, aboutPage, eventsPage] =
-    await Promise.all([
-      getTemplate2ChromeData(),
-      getUmarellaSite(),
-      getUmarellaRestaurant(),
-      getUmarellaMenus(),
-      getUmarellaPage("about"),
-      getUmarellaPage("private-events"),
-    ]);
+function sectionEyebrow(
+  restaurant: UmarellaRestaurant,
+  city: string | undefined
+): string {
+  const cuisines = (restaurant.cuisines ?? [])
+    .slice(0, 2)
+    .map(formatTagLabel)
+    .join(" · ");
+  return [city?.trim(), cuisines].filter(Boolean).join(" · ") || restaurant.name;
+}
 
-  const mainBranch = getMainBranch(restaurantData);
-  const lang = mainBranch.defaultLocale || "en";
-  const sections = siteData.website.sections.filter((s) => s.enabled);
-  const gallerySection = sections.find(
-    (s) => s.id === "gallery" || s.type === "gallery"
+function findStatsItem(
+  eventsPage: UmarellaPageDetail | null,
+  matcher: (label: string) => boolean
+): { value: string; label: string } | null {
+  if (!eventsPage) return null;
+  const block = collectAllBlocks(eventsPage.blocks ?? []).find(
+    (b) => b.type === "Stats"
   );
-  const menuSection = sections.find(
-    (s) => s.id === "menu" || s.type === "menu"
+  const items = Array.isArray(block?.props.items)
+    ? (block.props.items as { value?: string; label?: string }[])
+    : [];
+  const match = items.find(
+    (item) =>
+      typeof item.label === "string" &&
+      typeof item.value === "string" &&
+      matcher(item.label.toLowerCase()) &&
+      item.value.trim()
   );
-  const heroSection = sections.find(
-    (s) => s.id === "hero" || s.type === "hero"
-  );
-  const aboutSection = sections.find(
-    (s) => s.id === "about" || s.type === "about"
-  );
+  if (!match?.value || !match.label) return null;
+  return { value: match.value, label: match.label };
+}
 
-  const mainBranchDishes = menusData.menus.filter(
-    (item) => item.branchId === mainBranch.id && !item.soldOut && item.imageUrl
-  );
-
-  const seenImages = new Set<string>();
-  const pickedDishes: Template2HeroDish[] = [];
-  const prioritized = [
-    ...mainBranchDishes.filter((d) => d.featured),
-    ...mainBranchDishes.filter((d) => !d.featured),
-  ];
-
-  for (const item of prioritized) {
-    if (!item.imageUrl || seenImages.has(item.imageUrl)) continue;
-    seenImages.add(item.imageUrl);
-    const activePrice = item.offer
-      ? formatMoney({
+function formatItemPrice(
+  item: UmarellaMenuItem,
+  showPrices: boolean
+): { active: string; original: string | null } {
+  const active = item.offer
+    ? formatMoney(
+        {
           amountMinor: item.offer.salePriceMinor,
           currency: item.price.currency,
-        })
-      : formatMoney(item.price);
+        },
+        "en-GB",
+        showPrices
+      )
+    : formatMoney(item.price, "en-GB", showPrices);
+  const original =
+    item.offer && showPrices
+      ? formatMoney(item.price, "en-GB", showPrices)
+      : null;
+  return { active, original };
+}
 
-    pickedDishes.push({
+function itemBadge(
+  item: UmarellaMenuItem
+): Template2MenuCardItem["badge"] {
+  if (item.soldOut) return { label: "Sold out", tone: "soldOut" };
+  if (item.offer) return { label: item.offer.label ?? "Offer", tone: "offer" };
+  if (item.spiceLevel >= 2) return { label: "Hot", tone: "hot" };
+  if ((item.dietary ?? []).includes("vegan")) {
+    return { label: "Vegan", tone: "vegan" };
+  }
+  if ((item.dietary ?? []).includes("vegetarian")) {
+    return { label: "Vegetarian", tone: "vegan" };
+  }
+  return null;
+}
+
+/* -------------------------------------------------------------------- home */
+
+export async function getTemplate2HomeData(
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<Template2HomeData> {
+  const basePath = resolveBasePath(siteCtx);
+  const bundle = await resolveBundle(siteCtx);
+  const {
+    site: siteData,
+    restaurant,
+    menus: menusData,
+    aboutPage,
+    eventsPage,
+    capabilities,
+  } = bundle;
+
+  const chrome = buildChromeFromBundle(bundle, basePath);
+  const mainBranch = getMainBranch(restaurant);
+  const lang = mainBranch.defaultLocale || "en";
+  const eyebrow = sectionEyebrow(restaurant, mainBranch.address.city);
+  const description = stripHtml(restaurant.description);
+
+  const enabledSections = (siteData.website.sections ?? []).filter(
+    (s) => s.enabled !== false
+  );
+  const findSection = (idOrType: string) =>
+    enabledSections.find((s) => s.id === idOrType || s.type === idOrType);
+
+  const heroSection = findSection("hero");
+  const aboutSection = findSection("about");
+  const menuSection = findSection("menu");
+  const gallerySection = findSection("gallery");
+
+  const mainBranchMenu = menusData.menus.filter(
+    (item) => item.branchId === mainBranch.id
+  );
+  const menuPool = mainBranchMenu.length > 0 ? mainBranchMenu : menusData.menus;
+  const availablePool = menuPool.filter((item) => !item.soldOut);
+
+  /* Hero dish collage: distinct photographed dishes, featured first. */
+  const photographed = availablePool.filter((item) =>
+    Boolean(item.imageUrl?.trim())
+  );
+  const prioritized = [
+    ...photographed.filter((item) => item.featured),
+    ...photographed.filter((item) => !item.featured),
+  ];
+
+  const dishes: Template2HeroDish[] = [];
+  const seenImages = new Set<string>();
+  for (const item of prioritized) {
+    const imageUrl = item.imageUrl?.trim();
+    if (!imageUrl || seenImages.has(imageUrl)) continue;
+    seenImages.add(imageUrl);
+    const { active } = formatItemPrice(item, capabilities.showPrices);
+    dishes.push({
       id: item.id,
       name: item.name,
-      price: activePrice,
+      price: active,
       badgeText:
-        item.offer?.label ?? (item.dishOfDay ? "Dish of the day" : activePrice),
-      imageUrl: item.imageUrl,
+        item.offer?.label ??
+        (item.dishOfDay ? "Dish of the day" : active),
+      imageUrl,
       alt: item.name,
     });
-    if (pickedDishes.length === 3) break;
+    if (dishes.length === 3) break;
   }
 
-  const rawDescription = stripHtml(restaurantData.description);
-  const heroSubtitle =
-    pick(heroSection?.content.subtitle, lang, lang) ?? rawDescription;
-
-  const statsBlock = eventsPage?.blocks.find((b) => b.type === "Stats");
-  const statsItems = Array.isArray(statsBlock?.props.items)
-    ? (statsBlock.props.items as { value?: string; label?: string }[])
-    : [];
-  const yearsStat = statsItems.find((item) =>
-    item.label?.toLowerCase().includes("year")
-  );
-
-  const aboutSectionBody =
-    pick(aboutSection?.content.body, lang, lang)?.replace(/\n/g, " ") ?? "";
-  const aboutPageText = stripHtml(aboutPage?.content);
-  const aboutParagraphs = [
-    aboutSectionBody || rawDescription,
-    aboutPage?.excerpt && aboutPageText
-      ? `${aboutPage.excerpt} ${aboutPageText}`
-      : aboutPageText || rawDescription,
-  ].filter(Boolean);
-
-  const aboutImageUrl =
-    aboutPage?.coverUrl ??
-    restaurantData.images.find((img) => img.url.includes("about"))?.url ??
-    restaurantData.images[1]?.url ??
-    restaurantData.coverUrl ??
+  const heroSrc =
+    heroSection?.content.imageUrl?.trim() ||
+    restaurant.coverUrl?.trim() ||
+    dishes[0]?.imageUrl ||
     "";
+  const heroAlt =
+    restaurant.images?.find((img) => img.url === heroSrc)?.alt ||
+    `${restaurant.name} dining room`;
 
-  const aboutImageAlt =
-    restaurantData.images.find((img) => img.url === aboutImageUrl)?.alt ??
-    `${restaurantData.name} dining counter`;
+  const heroCtaHref = heroSection?.content.buttonHref;
+  const heroCta = heroCtaHref
+    ? resolveSafeCta(
+        basePath,
+        heroCtaHref,
+        pick(heroSection?.content.buttonLabel, lang, "en") ??
+          (capabilities.hasMenuPage ? "See the menu" : undefined),
+        capabilities,
+        TEMPLATE2_PATH_ALIASES
+      )
+    : null;
+  const primaryCta =
+    heroCta ??
+    (capabilities.hasMenuPage
+      ? { label: "See the menu", href: joinBase(basePath, "/menu") }
+      : capabilities.hasContactPage
+        ? { label: "Contact us", href: joinBase(basePath, "/contact") }
+        : null);
 
-  const popularLimit = menuSection?.content.limit ?? 8;
-  const popularSource = prioritized.slice(0, popularLimit);
-  const popularItems = popularSource.map((item) => {
-    const activePrice = formatMoney(
-      item.offer
-        ? {
-            amountMinor: item.offer.salePriceMinor,
-            currency: item.price.currency,
-          }
-        : item.price
-    );
+  /* About section */
+  let about: Template2AboutSectionData | null = null;
+  if (isHomeSectionEnabled(capabilities, "about")) {
+    const sectionBody =
+      pick(aboutSection?.content.body, lang, "en")
+        ?.replace(/\n/g, " ")
+        .trim() ?? "";
+    const aboutPageText = stripHtml(aboutPage?.content);
+    const aboutExcerpt = aboutPage?.excerpt?.trim() ?? "";
+    const paragraphs = [
+      sectionBody || description,
+      aboutExcerpt && aboutPageText
+        ? `${aboutExcerpt} ${aboutPageText}`.trim()
+        : aboutPageText || description,
+    ].filter((paragraph) => Boolean(paragraph?.trim()));
 
-    const tag =
-      item.spiceLevel >= 2
-        ? ({ label: "Hot", tone: "hot" } as const)
-        : item.dietary.includes("vegan")
-          ? ({ label: "Vegan", tone: "vegan" } as const)
-          : item.dietary.includes("vegetarian")
-            ? ({ label: "Vegetarian", tone: "vegan" } as const)
-            : null;
+    if (paragraphs.length > 0) {
+      const imageSrc =
+        aboutPage?.coverUrl?.trim() ||
+        aboutSection?.content.imageUrl?.trim() ||
+        restaurant.images?.find((img) => img.url.includes("about"))?.url ||
+        restaurant.images?.[1]?.url ||
+        restaurant.coverUrl?.trim() ||
+        "";
+      const imageAlt =
+        restaurant.images?.find((img) => img.url === imageSrc)?.alt ||
+        `${restaurant.name} dining counter`;
+      const years = findStatsItem(eventsPage, (label) =>
+        label.includes("year")
+      );
 
-    return {
-      id: item.id,
-      name: item.name,
-      description:
-        item.description ?? "Prepared fresh daily over oak charcoal",
-      price: activePrice,
-      imageUrl: item.imageUrl ?? "",
-      tag,
+      about = {
+        heading:
+          pick(aboutSection?.content.title, lang, "en")?.trim() ||
+          restaurant.name,
+        paragraphs,
+        image: imageSrc ? { src: imageSrc, alt: imageAlt } : null,
+        experience: years
+          ? { value: years.value, label: years.label }
+          : null,
+        locationLabel: eyebrow,
+        signOff: restaurant.name,
+        cta: capabilities.hasMenuPage
+          ? { label: "Explore menu", href: joinBase(basePath, "/menu") }
+          : null,
+      };
+    }
+  }
+
+  /* Popular dishes carousel */
+  let popularDishes: Template2PopularDishesData | null = null;
+  if (
+    isHomeSectionEnabled(capabilities, "menu") &&
+    capabilities.hasMenuItems
+  ) {
+    const categoryFallback: Record<Template2MenuCategoryKey, string | null> = {
+      appetizers:
+        restaurant.images?.find((i) => i.alt?.toLowerCase().includes("appetiser"))
+          ?.url ?? restaurant.coverUrl ?? null,
+      "main-course":
+        restaurant.images?.find((i) => i.alt?.toLowerCase().includes("special"))
+          ?.url ?? restaurant.coverUrl ?? null,
+      desserts:
+        restaurant.images?.find((i) => i.alt?.toLowerCase().includes("dessert"))
+          ?.url ?? restaurant.coverUrl ?? null,
+      drinks:
+        restaurant.images?.find((i) => i.alt?.toLowerCase().includes("drink"))
+          ?.url ?? restaurant.coverUrl ?? null,
     };
-  });
 
-  const galleryLimit = gallerySection?.content.limit ?? 12;
-  const aspectPattern: ("portrait" | "landscape" | "square" | "tall")[] = [
-    "tall",
-    "landscape",
-    "square",
-    "portrait",
-    "square",
-    "tall",
-    "landscape",
-    "portrait",
-    "square",
-  ];
-  const galleryPhotos = restaurantData.images.slice(0, galleryLimit);
-  const galleryItems = galleryPhotos.map((photo, index) => ({
-    id: `gallery-${index}`,
-    src: photo.url,
-    alt: photo.alt,
-    aspect: aspectPattern[index % aspectPattern.length],
-  }));
+    const limit = menuSection?.content.limit ?? 8;
+    const candidates = [
+      ...availablePool.filter((item) => Boolean(item.imageUrl?.trim())),
+      ...availablePool.filter((item) => !item.imageUrl?.trim()),
+    ].slice(0, limit);
 
-  const heroImageUrl =
-    heroSection?.content.imageUrl ??
-    restaurantData.coverUrl ??
-    pickedDishes[0]?.imageUrl ??
-    "";
-  const heroImageAlt =
-    restaurantData.images.find((img) => img.url === heroImageUrl)?.alt ??
-    `${restaurantData.name} dining room`;
+    const items: Template2PopularDish[] = candidates
+      .map((item) => {
+        const key = classifyMenuCategory(item.kind, item.group?.name);
+        const imageUrl =
+          item.imageUrl?.trim() ||
+          item.group?.imageUrl?.trim() ||
+          categoryFallback[key]?.trim() ||
+          "";
+        if (!imageUrl) return null;
+
+        const { active } = formatItemPrice(item, capabilities.showPrices);
+        const tag: Template2PopularDish["tag"] =
+          item.spiceLevel >= 2
+            ? { label: "Hot", tone: "hot" }
+            : (item.dietary ?? []).includes("vegan")
+              ? { label: "Vegan", tone: "vegan" }
+              : (item.dietary ?? []).includes("vegetarian")
+                ? { label: "Vegetarian", tone: "vegan" }
+                : null;
+
+        return {
+          id: item.id,
+          name: item.name,
+          description: item.description?.trim() ?? "",
+          price: active,
+          imageUrl,
+          tag,
+        };
+      })
+      .filter((item): item is Template2PopularDish => item !== null);
+
+    if (items.length > 0) {
+      popularDishes = {
+        heading:
+          pick(menuSection?.content.title, lang, "en")?.trim() || "Our menu",
+        subtitle:
+          pick(menuSection?.content.subtitle, lang, "en")?.trim() ||
+          description,
+        ctaLabel: "Full menu",
+        ctaHref: capabilities.hasMenuPage
+          ? joinBase(basePath, "/menu")
+          : null,
+        items,
+      };
+    }
+  }
+
+  /* Gallery */
+  let gallery: Template2GalleryData | null = null;
+  if (
+    isHomeSectionEnabled(capabilities, "gallery") &&
+    capabilities.hasGalleryImages
+  ) {
+    const aspectPattern: Template2GalleryItem["aspect"][] = [
+      "tall",
+      "landscape",
+      "square",
+      "portrait",
+      "square",
+      "tall",
+      "landscape",
+      "portrait",
+      "square",
+    ];
+    const limit = gallerySection?.content.limit ?? 12;
+    const photos = pickDistinctImages(
+      (restaurant.images ?? []).map((img) => ({
+        url: img.url,
+        alt: img.alt,
+      })),
+      limit,
+      restaurant.name
+    );
+    const items: Template2GalleryItem[] = photos.map((photo, index) => ({
+      id: `gallery-${index}`,
+      src: photo.src,
+      alt: photo.alt,
+      aspect: aspectPattern[index % aspectPattern.length],
+    }));
+
+    if (items.length > 0) {
+      gallery = {
+        eyebrow,
+        heading:
+          pick(gallerySection?.content.title, lang, "en")?.trim() ||
+          "A look around",
+        subtitle:
+          pick(gallerySection?.content.subtitle, lang, "en")?.trim() ||
+          description,
+        ctaLabel: chrome.reserveLabel,
+        ctaHref: chrome.reserveHref,
+        items,
+      };
+    }
+  }
+
+  /* Additional custom CMS sections (not rendered by the default home layout). */
+  const customSections: Template2CustomSectionItem[] = enabledSections
+    .filter((section) => section.type === "custom")
+    .map((section) => {
+      const title = pick(section.content.title, lang, "en")?.trim() ?? "";
+      const body = pick(section.content.body, lang, "en")?.trim() ?? "";
+      const ctaHref = section.content.buttonHref;
+      return {
+        id: section.id,
+        eyebrow: pick(section.content.subtitle, lang, "en")?.trim() || null,
+        title,
+        body,
+        imageUrl: section.content.imageUrl?.trim() || null,
+        imageAlt: title || restaurant.name,
+        cta: ctaHref
+          ? resolveSafeCta(
+              basePath,
+              ctaHref,
+              pick(section.content.buttonLabel, lang, "en"),
+              capabilities,
+              TEMPLATE2_PATH_ALIASES
+            )
+          : null,
+      };
+    })
+    .filter((section) => Boolean(section.title || section.body));
 
   return {
     chrome,
-    eyebrow: `${mainBranch.address.line1}, ${mainBranch.address.city} · Open since 2009`,
+    hasReservations: capabilities.hasReservations,
+    eyebrow,
     headline:
-      pick(heroSection?.content.title, lang, lang) ?? restaurantData.name,
-    subtitle: heroSubtitle,
-    heroImage: {
-      src: heroImageUrl,
-      alt: heroImageAlt,
-    },
-    primaryCta: {
-      label: pick(heroSection?.content.buttonLabel, lang, lang) ?? "See the menu",
-      href: resolveTemplate2Href(heroSection?.content.buttonHref ?? "/menu"),
-    },
-    dishes: pickedDishes,
-    callouts: {
-      top: pickedDishes[1]
-        ? `${pickedDishes[1].name} · ${pickedDishes[1].price}`
-        : "Fresh from the grill",
-      bottom: pickedDishes[2]
-        ? `${pickedDishes[2].name} · ${pickedDishes[2].badgeText}`
-        : "Oak charcoal daily",
-    },
-    about: {
-      heading:
-        pick(aboutSection?.content.title, lang, lang) ??
-        "Every flavour tells a story",
-      paragraphs: aboutParagraphs,
-      image: {
-        src: aboutImageUrl,
-        alt: aboutImageAlt,
-      },
-      experience: {
-        value: yearsStat?.value ?? "17",
-        label: "Years open",
-      },
-      signOff: `${restaurantData.name}, since 2009`,
-    },
-    popularDishes: {
-      heading:
-        pick(menuSection?.content.title, lang, lang) ?? "From the grill",
-      subtitle:
-        pick(menuSection?.content.subtitle, lang, lang) ??
-        "Meat, fish and vegetables cooked over oak charcoal",
-      ctaLabel: "Full menu",
-      ctaHref: resolveTemplate2Href("/menu"),
-      items: popularItems,
-    },
-    gallery: {
-      eyebrow: `${mainBranch.address.city} dining room`,
-      heading: pick(gallerySection?.content.title, lang, lang) ?? "A look around",
-      subtitle:
-        "Inside the dining room, the counter by the grill, and evenings upstairs",
-      ctaLabel: chrome.reserveLabel,
-      ctaHref: chrome.reserveHref,
-      items: galleryItems,
-    },
+      pick(heroSection?.content.title, lang, "en")?.trim() || restaurant.name,
+    subtitle:
+      pick(heroSection?.content.subtitle, lang, "en")?.trim() || description,
+    heroImage: heroSrc ? { src: heroSrc, alt: heroAlt } : null,
+    primaryCta,
+    previewHeading:
+      pick(menuSection?.content.title, lang, "en")?.trim() || "Our menu",
+    dishes,
+    about,
+    popularDishes,
+    customSections,
+    gallery,
   };
 }
 
-const MENU_CATEGORY_META: {
-  key: Template2MenuCategoryKey;
-  title: string;
-  subtitle: string;
-}[] = [
-  {
-    key: "appetizers",
-    title: "Appetizers",
-    subtitle: "Small plates and starters to share at the table",
-  },
-  {
-    key: "main-course",
-    title: "Main course",
-    subtitle: "Oak charcoal grill, seafood from the coast, and sides",
-  },
-  {
-    key: "desserts",
-    title: "Desserts",
-    subtitle: "Traditional Portuguese sweets and chocolate finishes",
-  },
-  {
-    key: "drinks",
-    title: "Drinks",
-    subtitle: "House wines, cold draught beer, and fresh refreshments",
-  },
-];
+/* -------------------------------------------------------------------- menu */
 
 function classifyMenuCategory(
   kind: string,
@@ -522,84 +687,184 @@ function classifyMenuCategory(
   return "main-course";
 }
 
-async function getUmarellaInitialAvailability(
-  date = "2026-12-18",
-  partySize = 2
-): Promise<UmarellaAvailabilityResponse> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("umarella-demo", "availability");
-  return umarella<UmarellaAvailabilityResponse>(
-    `/v1/public/restaurants/${SLUG}/availability?date=${date}&partySize=${partySize}`
-  );
-}
+const MENU_CATEGORY_META: {
+  key: Template2MenuCategoryKey;
+  title: string;
+  subtitle: string;
+}[] = [
+  {
+    key: "appetizers",
+    title: "Appetizers",
+    subtitle: "Small plates and starters to share at the table",
+  },
+  {
+    key: "main-course",
+    title: "Main course",
+    subtitle: "Signature mains, seasonal dishes, and sides",
+  },
+  {
+    key: "desserts",
+    title: "Desserts",
+    subtitle: "House-made sweets and after-dinner finishes",
+  },
+  {
+    key: "drinks",
+    title: "Drinks",
+    subtitle: "Wines, cold draughts, and fresh refreshments",
+  },
+];
 
-export async function getTemplate2ReservePageData(): Promise<{
-  chrome: Template2ChromeData;
-  restaurant: UmarellaRestaurant;
-  initialAvailability: UmarellaAvailabilityResponse;
-  featuredDish: {
-    name: string;
-    description: string;
-    price: string;
-    imageUrl: string;
-  } | null;
-}> {
-  const [chrome, restaurant, menusData, initialAvailability] = await Promise.all([
-    getTemplate2ChromeData(),
-    getUmarellaRestaurant(),
-    getUmarellaMenus(),
-    getUmarellaInitialAvailability(),
-  ]);
+const CATEGORY_FALLBACK_DESCRIPTION: Record<Template2MenuCategoryKey, string> =
+  {
+    appetizers: "Prepared fresh to start your meal",
+    "main-course": "Prepared fresh to order in our kitchen",
+    desserts: "Baked and plated fresh each day",
+    drinks: "Served chilled from the bar and cellar",
+  };
 
-  const dishOfDay = menusData.menus.find((m) => m.dishOfDay && !m.soldOut);
-  const featuredDish = dishOfDay
-    ? {
-        name: dishOfDay.name,
-        description:
-          dishOfDay.description ?? "Today's featured cut from the hearth.",
-        price: formatMoney(dishOfDay.price),
-        imageUrl: dishOfDay.imageUrl ?? restaurant.coverUrl ?? "",
+export async function getTemplate2MenuPageData(
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<Template2MenuPageData | null> {
+  const basePath = resolveBasePath(siteCtx);
+  const bundle = await resolveBundle(siteCtx);
+  const { restaurant, menus: menusData, capabilities } = bundle;
+
+  if (!capabilities.hasMenuPage) return null;
+
+  const chrome = buildChromeFromBundle(bundle, basePath);
+
+  const fallbackFor = (needle: string): string | null =>
+    restaurant.images
+      ?.find((img) => img.alt?.toLowerCase().includes(needle))
+      ?.url?.trim() ||
+    restaurant.coverUrl?.trim() ||
+    null;
+
+  const categoryFallbackImage: Record<Template2MenuCategoryKey, string | null> =
+    {
+      appetizers: fallbackFor("appetiser"),
+      "main-course": fallbackFor("special"),
+      desserts: fallbackFor("dessert"),
+      drinks: fallbackFor("drink"),
+    };
+
+  const branches: Template2MenuBranch[] = capabilities.visibleBranches
+    .map((branch) => {
+      const branchItems = menusData.menus.filter(
+        (item) => item.branchId === branch.id
+      );
+
+      const grouped = new Map<Template2MenuCategoryKey, Template2MenuCardItem[]>(
+        MENU_CATEGORY_META.map((meta) => [meta.key, []])
+      );
+
+      for (const item of branchItems) {
+        const key = classifyMenuCategory(item.kind, item.group?.name);
+        const { active, original } = formatItemPrice(
+          item,
+          capabilities.showPrices
+        );
+
+        const fallbackParts: string[] = [];
+        if (item.group?.name) fallbackParts.push(item.group.name);
+        if (item.options.length > 0) {
+          fallbackParts.push(
+            item.options
+              .map(
+                (option) =>
+                  `${option.name}: ${option.choices
+                    .map((choice) => choice.name)
+                    .join(", ")}`
+              )
+              .join(" · ")
+          );
+        }
+
+        grouped.get(key)?.push({
+          id: item.id,
+          name: item.name,
+          description:
+            item.description?.trim() ||
+            fallbackParts.join(" — ") ||
+            CATEGORY_FALLBACK_DESCRIPTION[key],
+          price: active,
+          originalPrice: original,
+          imageUrl:
+            item.imageUrl?.trim() ||
+            item.group?.imageUrl?.trim() ||
+            categoryFallbackImage[key],
+          soldOut: item.soldOut,
+          badge: itemBadge(item),
+          dietary: (item.dietary ?? []).map(formatTagLabel),
+        });
       }
-    : null;
+
+      const categories: Template2MenuCategorySection[] = MENU_CATEGORY_META.map(
+        (meta) => ({
+          ...meta,
+          items: grouped.get(meta.key) ?? [],
+        })
+      ).filter((category) => category.items.length > 0);
+
+      return {
+        id: branch.id,
+        slug: branch.slug,
+        name: branch.name,
+        city: branch.address.city,
+        addressLine: [
+          branch.address.line1,
+          [branch.address.postalCode, branch.address.city]
+            .filter(Boolean)
+            .join(" "),
+        ]
+          .filter(Boolean)
+          .join(", "),
+        bookingEnabled: Boolean(
+          capabilities.hasReservations && branch.booking?.enabled
+        ),
+        categories,
+      };
+    })
+    .filter((branch) => branch.categories.length > 0);
+
+  const cuisinesSubtitle = (restaurant.cuisines ?? [])
+    .map(formatTagLabel)
+    .join(", ");
 
   return {
     chrome,
-    restaurant,
-    initialAvailability,
-    featuredDish,
+    hasMenuPage: true,
+    hasMenuItems: branches.length > 0,
+    title: "Menu",
+    subtitle: stripHtml(restaurant.description) || cuisinesSubtitle,
+    branches,
   };
 }
 
-export async function getTemplate2EventsPageData(): Promise<Template2EventsPageData> {
-  const [chrome, restaurant, eventsPage] = await Promise.all([
-    getTemplate2ChromeData(),
-    getUmarellaRestaurant(),
-    getUmarellaPage("private-events"),
-  ]);
+/* ------------------------------------------------------------------ events */
 
+export async function getTemplate2EventsPageData(
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<Template2EventsPageData | null> {
+  const basePath = resolveBasePath(siteCtx);
+  const bundle = await resolveBundle(siteCtx);
+  const { restaurant, eventsPage, capabilities } = bundle;
+
+  if (!capabilities.hasEventsPage || !eventsPage) return null;
+
+  const chrome = buildChromeFromBundle(bundle, basePath);
   const mainBranch = getMainBranch(restaurant);
-  const blocks = eventsPage?.blocks ?? [];
+  const blocks = collectAllBlocks(eventsPage.blocks ?? []);
+  const findBlock = (type: string) =>
+    blocks.find((block) => block.type === type);
 
-  const announcementBlock = blocks.find((b) => b.type === "Announcement");
-  const statsBlock = blocks.find((b) => b.type === "Stats");
-  const columnsBlock = blocks.find((b) => b.type === "Columns");
-  const pricingBlock = blocks.find((b) => b.type === "Pricing");
-  const cardsBlock = blocks.find((b) => b.type === "Cards");
-  const faqBlock = blocks.find((b) => b.type === "Faq");
-
-  let testimonials: { quote: string; name: string }[] = [];
-  for (const block of blocks) {
-    if (block.type === "Section" && Array.isArray(block.props.content)) {
-      const nested = (block.props.content as UmarellaBlock[]).find(
-        (b) => b.type === "Testimonials"
-      );
-      if (nested && Array.isArray(nested.props.items)) {
-        testimonials = nested.props.items as { quote: string; name: string }[];
-        break;
-      }
-    }
-  }
+  const announcementBlock = findBlock("Announcement");
+  const statsBlock = findBlock("Stats");
+  const columnsBlock = findBlock("Columns");
+  const pricingBlock = findBlock("Pricing");
+  const cardsBlock = findBlock("Cards");
+  const faqBlock = findBlock("Faq");
+  const testimonialsBlock = findBlock("Testimonials");
 
   const firstCol = Array.isArray(columnsBlock?.props.first)
     ? (columnsBlock.props.first as UmarellaBlock[])
@@ -607,7 +872,6 @@ export async function getTemplate2EventsPageData(): Promise<Template2EventsPageD
   const secondCol = Array.isArray(columnsBlock?.props.second)
     ? (columnsBlock.props.second as UmarellaBlock[])
     : [];
-
   const roomHeadingBlock = firstCol.find((b) => b.type === "Heading");
   const roomTextBlock = firstCol.find((b) => b.type === "Text");
   const roomImageBlock = secondCol.find((b) => b.type === "Image");
@@ -622,22 +886,27 @@ export async function getTemplate2EventsPageData(): Promise<Template2EventsPageD
       }[])
     : [];
 
-  const packages: Template2EventPackage[] = rawPlans.map((plan) => ({
-    title: plan.title ?? "Event Package",
-    price:
-      typeof plan.price === "number"
-        ? formatMoney({
-            amountMinor: plan.price,
-            currency: mainBranch.currency,
-          })
-        : null,
-    period: plan.period ?? "",
-    features: (plan.features ?? "")
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean),
-    featured: Boolean(plan.featured),
-  }));
+  const packages: Template2EventPackage[] = rawPlans
+    .filter((plan) => Boolean(plan.title?.trim()))
+    .map((plan) => ({
+      title: plan.title?.trim() ?? "",
+      price:
+        typeof plan.price === "number" && capabilities.showPrices
+          ? formatMoney(
+              { amountMinor: plan.price, currency: mainBranch.currency },
+              "en-GB",
+              capabilities.showPrices
+            )
+          : capabilities.showPrices
+            ? "Custom"
+            : null,
+      period: plan.period?.trim() ?? "",
+      features: (plan.features ?? "")
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean),
+      featured: Boolean(plan.featured),
+    }));
 
   const rawSpaces = Array.isArray(cardsBlock?.props.items)
     ? (cardsBlock.props.items as {
@@ -647,57 +916,74 @@ export async function getTemplate2EventsPageData(): Promise<Template2EventsPageD
       }[])
     : [];
 
-  const spaces: Template2EventSpaceCard[] = rawSpaces.map((item) => ({
-    title: item.title ?? "",
-    text: item.text ?? "",
-    imageUrl: item.imageUrl ?? restaurant.coverUrl ?? "",
-  }));
+  const spaces: Template2EventSpaceCard[] = rawSpaces
+    .filter((item) => Boolean(item.title?.trim() || item.text?.trim()))
+    .map((item) => ({
+      title: item.title?.trim() ?? "",
+      text: item.text?.trim() ?? "",
+      imageUrl: item.imageUrl?.trim() || restaurant.coverUrl?.trim() || null,
+    }));
 
   const stats = Array.isArray(statsBlock?.props.items)
-    ? (statsBlock.props.items as { value?: string; label?: string }[]).map(
-        (s) => ({
-          value: s.value ?? "",
-          label: s.label ?? "",
-        })
-      )
+    ? (statsBlock.props.items as { value?: string; label?: string }[])
+        .map((stat) => ({
+          value: stat.value?.trim() ?? "",
+          label: stat.label?.trim() ?? "",
+        }))
+        .filter((stat) => Boolean(stat.value && stat.label))
     : [];
 
   const faq = Array.isArray(faqBlock?.props.items)
-    ? (faqBlock.props.items as { question?: string; answer?: string }[]).map(
-        (f) => ({
-          question: f.question ?? "",
-          answer: f.answer ?? "",
-        })
-      )
+    ? (faqBlock.props.items as { question?: string; answer?: string }[])
+        .map((item) => ({
+          question: item.question?.trim() ?? "",
+          answer: item.answer?.trim() ?? "",
+        }))
+        .filter((item) => Boolean(item.question && item.answer))
+    : [];
+
+  const testimonials = Array.isArray(testimonialsBlock?.props.items)
+    ? (testimonialsBlock.props.items as { quote?: string; name?: string }[])
+        .map((item) => ({
+          quote: item.quote?.trim() ?? "",
+          name: item.name?.trim() || "Guest",
+        }))
+        .filter((item) => Boolean(item.quote))
     : [];
 
   return {
     chrome,
-    title: eventsPage?.title ?? "Private events",
-    subtitle:
-      eventsPage?.excerpt ?? "A room of your own for up to 40 guests.",
+    hasEventsPage: true,
+    title: eventsPage.title?.trim() || "Private events",
+    subtitle: eventsPage.excerpt?.trim() ?? "",
     announcement:
-      typeof announcementBlock?.props.text === "string"
-        ? announcementBlock.props.text
+      typeof announcementBlock?.props.text === "string" &&
+      announcementBlock.props.text.trim()
+        ? announcementBlock.props.text.trim()
         : null,
     stats,
     room: {
       heading:
-        typeof roomHeadingBlock?.props.text === "string"
-          ? roomHeadingBlock.props.text
-          : "The room",
+        (typeof roomHeadingBlock?.props.text === "string" &&
+          roomHeadingBlock.props.text.trim()) ||
+        eventsPage.title ||
+        "Private events",
       bodyHtml:
-        typeof roomTextBlock?.props.body === "string"
-          ? roomTextBlock.props.body
-          : "<p>Upstairs, with its own bar and windows onto the street.</p>",
+        (typeof roomTextBlock?.props.body === "string" &&
+          roomTextBlock.props.body.trim()) ||
+        eventsPage.content?.trim() ||
+        "",
       imageUrl:
-        typeof roomImageBlock?.props.imageUrl === "string"
-          ? roomImageBlock.props.imageUrl
-          : (restaurant.coverUrl ?? ""),
+        (typeof roomImageBlock?.props.imageUrl === "string" &&
+          roomImageBlock.props.imageUrl.trim()) ||
+        eventsPage.coverUrl?.trim() ||
+        restaurant.coverUrl?.trim() ||
+        null,
       imageAlt:
-        typeof roomImageBlock?.props.alt === "string"
-          ? roomImageBlock.props.alt
-          : "The private dining room",
+        (typeof roomImageBlock?.props.alt === "string" &&
+          roomImageBlock.props.alt.trim()) ||
+        eventsPage.title ||
+        restaurant.name,
     },
     packages,
     spaces,
@@ -706,157 +992,102 @@ export async function getTemplate2EventsPageData(): Promise<Template2EventsPageD
   };
 }
 
-export async function getTemplate2PrivacyPageData(): Promise<{
-  chrome: Template2ChromeData;
-  title: string;
-  excerpt: string;
-  contentHtml: string;
-}> {
-  const [chrome, page] = await Promise.all([
-    getTemplate2ChromeData(),
-    getUmarellaPage("privacy"),
-  ]);
+/* ------------------------------------------------------------------- about */
 
-  return {
-    chrome,
-    title: page?.title ?? "Privacy policy",
-    excerpt: page?.excerpt ?? "What we keep, and why.",
-    contentHtml: page?.content ?? "",
-  };
-}
-
-export async function getTemplate2ContactData(): Promise<{
-  chrome: Template2ChromeData;
-  restaurant: UmarellaRestaurant;
-  whatsapp: { phone: string; message?: string } | null;
-  faq: { title: string; items: { question: string; answer: string }[] } | null;
-}> {
-  const [chrome, siteData, restaurant, eventsPage] = await Promise.all([
-    getTemplate2ChromeData(),
-    getUmarellaSite(),
-    getUmarellaRestaurant(),
-    getUmarellaPage("private-events"),
-  ]);
-
-  const faqBlock = eventsPage?.blocks.find((b) => b.type === "Faq");
-  const faqItems = Array.isArray(faqBlock?.props.items)
-    ? (faqBlock.props.items as { question?: string; answer?: string }[]).map(
-        (f) => ({
-          question: f.question ?? "",
-          answer: f.answer ?? "",
-        })
-      )
-    : [];
-
-  return {
-    chrome,
+export async function getTemplate2AboutPageData(
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<Template2AboutPageData | null> {
+  const basePath = resolveBasePath(siteCtx);
+  const bundle = await resolveBundle(siteCtx);
+  const {
+    site: siteData,
     restaurant,
-    whatsapp: siteData.website.integrations?.whatsapp ?? null,
-    faq:
-      faqItems.length > 0
-        ? {
-            title:
-              typeof faqBlock?.props.title === "string"
-                ? faqBlock.props.title
-                : "Questions",
-            items: faqItems,
-          }
-        : null,
-  };
-}
+    aboutPage,
+    eventsPage,
+    capabilities,
+  } = bundle;
 
-export async function getTemplate2AboutPageData(): Promise<Template2AboutPageData> {
-  const [chrome, siteData, restaurant, aboutPage, eventsPage] =
-    await Promise.all([
-      getTemplate2ChromeData(),
-      getUmarellaSite(),
-      getUmarellaRestaurant(),
-      getUmarellaPage("about"),
-      getUmarellaPage("private-events"),
-    ]);
+  if (!capabilities.hasAboutPage || !aboutPage) return null;
 
+  const chrome = buildChromeFromBundle(bundle, basePath);
   const mainBranch = getMainBranch(restaurant);
   const lang = mainBranch.defaultLocale || "en";
-  const sections = siteData.website.sections.filter((s) => s.enabled);
-  const aboutSection = sections.find(
-    (s) => s.id === "about" || s.type === "about"
+  const enabledSections = (siteData.website.sections ?? []).filter(
+    (section) => section.enabled !== false
   );
-  const featuresSectionRaw = sections.find(
-    (s) => s.id === "features" || s.type === "features"
+  const aboutSection = enabledSections.find(
+    (section) => section.id === "about" || section.type === "about"
+  );
+  const featuresSection = enabledSections.find(
+    (section) => section.id === "features" || section.type === "features"
   );
 
-  const statsBlock = eventsPage?.blocks.find((b) => b.type === "Stats");
-  const statsItems = Array.isArray(statsBlock?.props.items)
-    ? (statsBlock.props.items as { value?: string; label?: string }[])
+  const years = findStatsItem(eventsPage, (label) => label.includes("year"));
+
+  const featureItems = isHomeSectionEnabled(capabilities, "features")
+    ? (featuresSection?.content.items ?? [])
+        .map((item) => ({
+          title: pick(item.title, lang, "en")?.trim() ?? "",
+          text: pick(item.text, lang, "en")?.trim() ?? "",
+          imageUrl: item.imageUrl?.trim() || null,
+        }))
+        .filter((item) => Boolean(item.title || item.text))
     : [];
-  const yearsStat = statsItems.find((item) =>
-    item.label?.toLowerCase().includes("year")
-  );
 
-  const featureItems =
-    featuresSectionRaw?.content.items
-      ?.map((item) => ({
-        title: pick(item.title, lang, lang) ?? "",
-        text: pick(item.text, lang, lang) ?? "",
-        imageUrl: item.imageUrl ?? null,
-      }))
-      .filter((item) => item.title || item.text) ?? [];
-
-  const teamBlock = eventsPage?.blocks.find((b) => b.type === "Team");
+  const teamBlock = collectAllBlocks(aboutPage.blocks ?? [])
+    .concat(collectAllBlocks(eventsPage?.blocks ?? []))
+    .find((block) => block.type === "Team");
   const teamMembers = Array.isArray(teamBlock?.props.members)
-    ? (
-        teamBlock.props.members as {
-          imageUrl?: string | null;
-          name?: string;
-          role?: string;
-        }[]
-      ).map((member) => ({
-        name: member.name ?? "Team Member",
-        role: member.role ?? "",
-        imageUrl: member.imageUrl ?? null,
-      }))
+    ? (teamBlock.props.members as {
+        imageUrl?: string | null;
+        name?: string;
+        role?: string;
+      }[])
+        .map((member) => ({
+          name: member.name?.trim() || "Team Member",
+          role: member.role?.trim() ?? "",
+          imageUrl: member.imageUrl?.trim() || null,
+        }))
+        .filter((member) => Boolean(member.name))
     : [];
 
-  const aboutImageUrl =
-    aboutPage?.coverUrl ??
-    restaurant.images.find((img) => img.url.includes("about"))?.url ??
-    restaurant.coverUrl ??
+  const imageSrc =
+    aboutPage.coverUrl?.trim() ||
+    aboutSection?.content.imageUrl?.trim() ||
+    restaurant.images?.find((img) => img.url.includes("about"))?.url ||
+    restaurant.coverUrl?.trim() ||
     "";
-
-  const aboutImageAlt =
-    restaurant.images.find((img) => img.url === aboutImageUrl)?.alt ??
+  const imageAlt =
+    restaurant.images?.find((img) => img.url === imageSrc)?.alt ||
     `${restaurant.name} kitchen`;
+
+  const sectionBody =
+    pick(aboutSection?.content.body, lang, "en")
+      ?.replace(/\n/g, " ")
+      .trim() ?? "";
 
   return {
     chrome,
-    title: "About Us",
-    eyebrow: `${mainBranch.address.city} · Since 2009`,
+    hasAboutPage: true,
+    title: aboutPage.title?.trim() || "About Us",
+    eyebrow: sectionEyebrow(restaurant, mainBranch.address.city),
     heading:
-      pick(aboutSection?.content.title, lang, lang) ??
-      aboutPage?.title ??
-      "Our story",
-    excerpt:
-      aboutPage?.excerpt ??
-      pick(aboutSection?.content.body, lang, lang)?.replace(/\n/g, " ") ??
-      "",
-    contentHtml: aboutPage?.content ?? "",
-    image: {
-      src: aboutImageUrl,
-      alt: aboutImageAlt,
-    },
-    experience: {
-      value: yearsStat?.value ?? "17",
-      label: "Years open",
-    },
+      pick(aboutSection?.content.title, lang, "en")?.trim() ||
+      aboutPage.title?.trim() ||
+      restaurant.name,
+    excerpt: aboutPage.excerpt?.trim() || sectionBody,
+    contentHtml: aboutPage.content ?? "",
+    image: imageSrc ? { src: imageSrc, alt: imageAlt } : null,
+    experience: years ? { value: years.value, label: years.label } : null,
     features:
       featureItems.length > 0
         ? {
             eyebrow:
-              pick(featuresSectionRaw?.content.subtitle, lang, lang) ??
-              "Why choose us",
+              pick(featuresSection?.content.subtitle, lang, "en")?.trim() ||
+              restaurant.name,
             title:
-              pick(featuresSectionRaw?.content.title, lang, lang) ??
-              "Our strength",
+              pick(featuresSection?.content.title, lang, "en")?.trim() ||
+              restaurant.name,
             items: featureItems,
           }
         : null,
@@ -864,141 +1095,308 @@ export async function getTemplate2AboutPageData(): Promise<Template2AboutPageDat
       teamMembers.length > 0
         ? {
             title:
-              typeof teamBlock?.props.title === "string"
-                ? teamBlock.props.title
-                : "Who will look after you",
+              (typeof teamBlock?.props.title === "string" &&
+                teamBlock.props.title.trim()) ||
+              "Our team",
             members: teamMembers,
           }
         : null,
     houseInfo: {
       cancellationPolicyHtml: restaurant.cancellationPolicy ?? "",
-      cuisines: restaurant.cuisines.map(formatTagLabel),
-      dietaryOptions: restaurant.dietaryOptions.map(formatTagLabel),
-      facilities: restaurant.facilities.map(formatTagLabel),
-      paymentMethods: restaurant.paymentMethods.map(formatTagLabel),
+      cuisines: (restaurant.cuisines ?? []).map(formatTagLabel),
+      dietaryOptions: (restaurant.dietaryOptions ?? []).map(formatTagLabel),
+      facilities: (restaurant.facilities ?? []).map(formatTagLabel),
+      paymentMethods: (restaurant.paymentMethods ?? []).map(formatTagLabel),
     },
   };
 }
 
-export async function getTemplate2MenuPageData(): Promise<Template2MenuPageData> {
-  const [chrome, restaurantData, menusData] = await Promise.all([
-    getTemplate2ChromeData(),
-    getUmarellaRestaurant(),
-    getUmarellaMenus(),
-  ]);
+/* ----------------------------------------------------------------- privacy */
 
-  const drinksFallback =
-    restaurantData.images.find((i) => i.alt.toLowerCase().includes("drink"))
-      ?.url ?? restaurantData.coverUrl ?? "";
-  const dessertFallback =
-    restaurantData.images.find((i) => i.alt.toLowerCase().includes("dessert"))
-      ?.url ?? restaurantData.coverUrl ?? "";
-  const starterFallback =
-    restaurantData.images.find((i) =>
-      i.alt.toLowerCase().includes("appetiser")
-    )?.url ?? restaurantData.coverUrl ?? "";
-  const mainFallback =
-    restaurantData.images.find((i) => i.alt.toLowerCase().includes("special"))
-      ?.url ?? restaurantData.coverUrl ?? "";
+export async function getTemplate2PrivacyPageData(
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<{
+  chrome: Template2ChromeData;
+  title: string;
+  excerpt: string;
+  contentHtml: string;
+} | null> {
+  const basePath = resolveBasePath(siteCtx);
+  const bundle = await resolveBundle(siteCtx);
+  const { privacyPage, capabilities } = bundle;
 
-  const categoryFallbackImage: Record<Template2MenuCategoryKey, string> = {
-    appetizers: starterFallback,
-    "main-course": mainFallback,
-    desserts: dessertFallback,
-    drinks: drinksFallback,
-  };
-
-  const categoryFallbackDescription: Record<Template2MenuCategoryKey, string> = {
-    appetizers: "Prepared fresh to start your meal",
-    "main-course": "Cooked to order over oak charcoal",
-    desserts: "Baked and plated fresh each day",
-    drinks: "Served chilled from the bar and cellar",
-  };
-
-  const branches: Template2MenuBranch[] = restaurantData.branches.map(
-    (branch) => {
-      const branchItems = menusData.menus.filter(
-        (item) => item.branchId === branch.id
-      );
-
-      const grouped = new Map<
-        Template2MenuCategoryKey,
-        Template2MenuCardItem[]
-      >(MENU_CATEGORY_META.map((meta) => [meta.key, []]));
-
-      for (const item of branchItems) {
-        const key = classifyMenuCategory(item.kind, item.group?.name);
-        const activePrice = formatMoney(
-          item.offer
-            ? {
-                amountMinor: item.offer.salePriceMinor,
-                currency: item.price.currency,
-              }
-            : item.price
-        );
-        const originalPrice = item.offer ? formatMoney(item.price) : null;
-
-        const badge: Template2MenuCardItem["badge"] = item.soldOut
-          ? { label: "Sold out", tone: "soldOut" }
-          : item.offer
-            ? { label: item.offer.label ?? "Offer", tone: "offer" }
-            : item.spiceLevel >= 2
-              ? { label: "Hot", tone: "hot" }
-              : item.dietary.includes("vegan")
-                ? { label: "Vegan", tone: "vegan" }
-                : item.dietary.includes("vegetarian")
-                  ? { label: "Vegetarian", tone: "vegan" }
-                  : null;
-
-        const fallbackParts: string[] = [];
-        if (item.group?.name) fallbackParts.push(item.group.name);
-        if (item.options.length > 0) {
-          fallbackParts.push(
-            item.options.map((o) => `${o.name}: ${o.choices.map((c) => c.name).join(", ")}`).join(" · ")
-          );
-        }
-
-        grouped.get(key)?.push({
-          id: item.id,
-          name: item.name,
-          description:
-            item.description ??
-            (fallbackParts.join(" — ") || categoryFallbackDescription[key]),
-          price: activePrice,
-          originalPrice,
-          imageUrl:
-            item.imageUrl ??
-            item.group?.imageUrl ??
-            categoryFallbackImage[key],
-          soldOut: item.soldOut,
-          badge,
-          dietary: item.dietary.map(formatTagLabel),
-        });
-      }
-
-      const categories: Template2MenuCategorySection[] = MENU_CATEGORY_META
-        .map((meta) => ({
-          ...meta,
-          items: grouped.get(meta.key) ?? [],
-        }))
-        .filter((cat) => cat.items.length > 0);
-
-      return {
-        id: branch.id,
-        slug: branch.slug,
-        name: branch.name,
-        city: branch.address.city,
-        addressLine: `${branch.address.line1}, ${branch.address.postalCode} ${branch.address.city}`,
-        bookingEnabled: branch.booking.enabled,
-        categories,
-      };
-    }
-  );
+  if (!capabilities.hasPrivacyPage || !privacyPage) return null;
 
   return {
-    chrome,
-    title: "Menu",
-    subtitle: stripHtml(restaurantData.description),
-    branches,
+    chrome: buildChromeFromBundle(bundle, basePath),
+    title: privacyPage.title?.trim() || "Privacy policy",
+    excerpt: privacyPage.excerpt?.trim() ?? "",
+    contentHtml: privacyPage.content ?? "",
   };
+}
+
+/* ----------------------------------------------------------------- contact */
+
+export async function getTemplate2ContactData(siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)): Promise<{
+  chrome: Template2ChromeData;
+  restaurant: UmarellaRestaurant;
+  whatsapp: { phone: string; message?: string } | null;
+  faq: { title: string; items: { question: string; answer: string }[] } | null;
+} | null> {
+  const basePath = resolveBasePath(siteCtx);
+  const bundle = await resolveBundle(siteCtx);
+
+  if (!bundle.capabilities.hasContactPage) return null;
+
+  const faqBlock = collectAllBlocks([
+    ...(bundle.aboutPage?.blocks ?? []),
+    ...(bundle.eventsPage?.blocks ?? []),
+  ]).find((block) => block.type === "Faq");
+
+  const faqItems = Array.isArray(faqBlock?.props.items)
+    ? (faqBlock.props.items as { question?: string; answer?: string }[])
+        .map((item) => ({
+          question: item.question?.trim() ?? "",
+          answer: item.answer?.trim() ?? "",
+        }))
+        .filter((item) => Boolean(item.question && item.answer))
+    : [];
+
+  return {
+    chrome: buildChromeFromBundle(bundle, basePath),
+    restaurant: bundle.restaurant,
+    whatsapp: bundle.site.website.integrations?.whatsapp ?? null,
+    faq:
+      faqItems.length > 0
+        ? {
+            title:
+              (typeof faqBlock?.props.title === "string" &&
+                faqBlock.props.title.trim()) ||
+              "Questions",
+            items: faqItems,
+          }
+        : null,
+  };
+}
+
+/* ----------------------------------------------------------------- reserve */
+
+export async function getTemplate2ReservePageData(
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<Template2ReservePageData | null> {
+  const basePath = resolveBasePath(siteCtx);
+  const bundle = await resolveBundle(siteCtx);
+
+  if (!bundle.capabilities.hasReservations) return null;
+
+  const initialAvailability = await fetchUmarellaAvailability(bundle.ctx);
+  if (!initialAvailability) return null;
+
+  const { restaurant, menus } = bundle;
+  const dishOfDay = menus.menus.find(
+    (item) => item.dishOfDay && !item.soldOut
+  );
+  const featuredImage =
+    dishOfDay?.imageUrl?.trim() || restaurant.coverUrl?.trim() || "";
+
+  return {
+    chrome: buildChromeFromBundle(bundle, basePath),
+    restaurant,
+    initialAvailability,
+    featuredDish:
+      dishOfDay && featuredImage
+        ? {
+            name: dishOfDay.name,
+            description: dishOfDay.description?.trim() ?? "",
+            price: formatMoney(
+              dishOfDay.price,
+              "en-GB",
+              bundle.capabilities.showPrices
+            ),
+            imageUrl: featuredImage,
+          }
+        : null,
+  };
+}
+
+/* -------------------------------------------------------------------- blog */
+
+export async function getTemplate2Posts(
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<UmarellaPostsResponse> {
+  /* Build-safe request context: no request headers/cookies are read, so this
+     remains safe inside generateStaticParams. */
+  const ctx = siteCtx ?? demoContext(TEMPLATE2_BASE_PATH);
+  const reqCtx = contextFromSiteContext(ctx);
+  const restaurant = await fetchUmarellaRestaurant(reqCtx);
+  if (!restaurant.hasPosts) return { data: [] };
+  return fetchUmarellaPosts(reqCtx);
+}
+
+export async function getTemplate2Post(
+  slug: string,
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<UmarellaPostDetail | null> {
+  const bundle = await resolveBundle(siteCtx);
+  if (!bundle.capabilities.hasBlog) return null;
+  return fetchUmarellaPost(bundle.ctx, slug);
+}
+
+export async function getTemplate2BlogPageData(
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<Template2BlogPageData | null> {
+  const basePath = resolveBasePath(siteCtx);
+  const bundle = await resolveBundle(siteCtx);
+
+  if (!bundle.capabilities.hasBlog) return null;
+
+  return {
+    chrome: buildChromeFromBundle(bundle, basePath),
+    posts: bundle.posts.data,
+  };
+}
+
+export async function getTemplate2BlogPostData(
+  slug: string,
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<Template2BlogPostPageData | null> {
+  const basePath = resolveBasePath(siteCtx);
+  const bundle = await resolveBundle(siteCtx);
+
+  if (!bundle.capabilities.hasBlog) return null;
+
+  const post = await fetchUmarellaPost(bundle.ctx, slug);
+  if (!post) return null;
+
+  return {
+    chrome: buildChromeFromBundle(bundle, basePath),
+    post,
+  };
+}
+
+/* --------------------------------------------------------------- metadata */
+
+export async function getTemplate2Metadata(
+  path: string[],
+  siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
+): Promise<Metadata> {
+  const bundle = await resolveBundle(siteCtx);
+  const {
+    site: siteData,
+    restaurant,
+    aboutPage,
+    eventsPage,
+    privacyPage,
+    capabilities,
+  } = bundle;
+
+  const mainBranch = getMainBranch(restaurant);
+  const lang = mainBranch.defaultLocale || "en";
+  const seoTitle = pick(siteData.website.seo?.title, lang, "en")?.trim();
+  const seoDescription = pick(
+    siteData.website.seo?.description,
+    lang,
+    "en"
+  )?.trim();
+  const defaultDescription =
+    seoDescription ||
+    stripHtml(restaurant.description) ||
+    [
+      (restaurant.cuisines ?? []).slice(0, 2).map(formatTagLabel).join(", "),
+      mainBranch.address.city,
+    ]
+      .filter(Boolean)
+      .join(" · ") ||
+    restaurant.name;
+
+  const titleFor = (section: string) => `${section} · ${restaurant.name}`;
+  const [first, second] = path;
+
+  if (!first) {
+    return {
+      title:
+        seoTitle && seoTitle.includes(restaurant.name)
+          ? seoTitle
+          : titleFor(
+              [mainBranch.address.city].filter(Boolean).join(" · ") ||
+                restaurant.name
+            ),
+      description: defaultDescription,
+    };
+  }
+
+  if (first === "menu" && path.length === 1) {
+    if (!capabilities.hasMenuPage) return {};
+    return { title: titleFor("Menu"), description: defaultDescription };
+  }
+
+  if (first === "about" && path.length === 1) {
+    if (!capabilities.hasAboutPage || !aboutPage) return {};
+    return {
+      title: titleFor(aboutPage.seo?.title || aboutPage.title || "About Us"),
+      description:
+        aboutPage.seo?.description ||
+        aboutPage.excerpt?.trim() ||
+        defaultDescription,
+    };
+  }
+
+  if ((first === "private-events" || first === "events") && path.length === 1) {
+    if (!capabilities.hasEventsPage || !eventsPage) return {};
+    return {
+      title: titleFor(
+        eventsPage.seo?.title || eventsPage.title || "Private Events"
+      ),
+      description:
+        eventsPage.seo?.description ||
+        eventsPage.excerpt?.trim() ||
+        defaultDescription,
+    };
+  }
+
+  if (first === "privacy" && path.length === 1) {
+    if (!capabilities.hasPrivacyPage || !privacyPage) return {};
+    return {
+      title: titleFor(
+        privacyPage.seo?.title || privacyPage.title || "Privacy Policy"
+      ),
+      description:
+        privacyPage.seo?.description ||
+        privacyPage.excerpt?.trim() ||
+        defaultDescription,
+    };
+  }
+
+  if (first === "contact" && path.length === 1) {
+    if (!capabilities.hasContactPage) return {};
+    return { title: titleFor("Contact"), description: defaultDescription };
+  }
+
+  if ((first === "reserve" || first === "book") && path.length === 1) {
+    if (!capabilities.hasReservations) return {};
+    return {
+      title: titleFor("Reservations"),
+      description: defaultDescription,
+    };
+  }
+
+  if (first === "blog" && path.length === 1) {
+    if (!capabilities.hasBlog) return {};
+    return { title: titleFor("Journal"), description: defaultDescription };
+  }
+
+  if (first === "blog" && second && path.length === 2) {
+    if (!capabilities.hasBlog) return {};
+    const post = await fetchUmarellaPost(bundle.ctx, second);
+    if (!post) return {};
+    return {
+      title: titleFor(post.seo?.title || post.title),
+      description:
+        post.seo?.description ||
+        post.excerpt?.trim() ||
+        defaultDescription,
+    };
+  }
+
+  return {};
 }
