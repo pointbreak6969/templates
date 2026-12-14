@@ -12,7 +12,8 @@ export type TemplateKey =
   | "template1"
   | "template2"
   | "template3"
-  | "template4";
+  | "template4"
+  | "template5";
 
 export const SCENARIO_COOKIE_NAME = "umarella-scenario";
 
@@ -194,7 +195,7 @@ export const SCENARIO_OVERRIDES: Record<
   },
 };
 
-for (const templateKey of ["template1", "template2", "template3", "template4"] as const) {
+for (const templateKey of ["template1", "template2", "template3", "template4", "template5"] as const) {
   const short = templateKey.replace("template", "t");
   for (const [scenarioKey, { labelName, ...overrides }] of Object.entries(
     SCENARIO_OVERRIDES

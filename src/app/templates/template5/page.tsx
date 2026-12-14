@@ -1,10 +1,9 @@
-export default function Template5Page() {
-  return (
-    <main className="p-6">
-      <h1 className="text-2xl font-bold">Template 5</h1>
-      <p className="mt-2 text-muted-foreground">
-        Placeholder route for restaurant template 5.
-      </p>
-    </main>
-  );
+import { demoContext } from "@/shared/site-context";
+import { Template5Home } from "@/templates/template5/Template5Home";
+import { TEMPLATE5_BASE_PATH } from "@/templates/template5/data";
+import { getTemplate5HomeData } from "@/templates/template5/umarella-data";
+
+export default async function Template5HomePage() {
+  const data = await getTemplate5HomeData(demoContext(TEMPLATE5_BASE_PATH));
+  return <Template5Home data={data} />;
 }

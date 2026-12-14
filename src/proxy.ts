@@ -53,7 +53,7 @@ export function proxy(request: NextRequest) {
     "blog",
   ]);
   const activeScenario = request.cookies.get(SCENARIO_COOKIE_NAME)?.value;
-  const templateMatch = pathname.match(/^\/templates\/(template[1-4])(\/.*)?$/);
+  const templateMatch = pathname.match(/^\/templates\/(template[1-5])(\/.*)?$/);
   const templateSubPath = templateMatch?.[2] ?? "";
   const firstSubSegment = templateSubPath.replace(/^\/+/, "").split("/")[0] ?? "";
   if (

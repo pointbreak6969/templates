@@ -1,0 +1,95 @@
+/* Scoped visual tokens & motion accents inspired by allfood-master */
+
+.t5-root {
+  --t5-accent: #ff5600;
+  --t5-accent-hover: #e74d00;
+  --t5-accent-soft: #f27420;
+  --t5-ink: #212025;
+  --t5-nav: #091a23;
+  --t5-muted: #7e7e7e;
+  --t5-surface-soft: #f7f7fd;
+  --t5-surface-input: #f9f9f9;
+  --t5-footer-bg: #16161a;
+  --t5-footer-surface: #303030;
+  color: var(--t5-ink);
+  font-family: var(--font-template5-body), sans-serif;
+}
+
+.t5-heading {
+  font-family: var(--font-template5-heading), sans-serif;
+}
+
+/* Signature allfood-master tab pointer diamond */
+.t5-tab-trigger[data-state="active"] {
+  background-color: var(--t5-accent);
+  color: #ffffff;
+}
+
+.t5-tab-trigger {
+  position: relative;
+}
+
+.t5-tab-trigger[data-state="active"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--t5-accent);
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Signature service card elevation */
+.t5-service-card {
+  transition:
+    box-shadow 300ms ease,
+    transform 300ms ease,
+    border-color 300ms ease;
+}
+
+.t5-service-card:hover,
+.t5-service-card-active {
+  box-shadow: 0px 10px 30px 0px rgba(133, 66, 189, 0.1);
+}
+
+/* Booking bar elevation from _booking.scss */
+.t5-booking-card {
+  box-shadow: 0px 8px 79px 0px rgba(0, 0, 0, 0.08);
+}
+
+/* Mosaic dish hover caption */
+.t5-mosaic-card .t5-mosaic-overlay {
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.t5-mosaic-card .t5-mosaic-caption {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 320ms ease,
+    transform 320ms ease;
+}
+
+.t5-mosaic-card:hover .t5-mosaic-overlay,
+.t5-mosaic-card:focus-within .t5-mosaic-overlay {
+  opacity: 1;
+}
+
+.t5-mosaic-card:hover .t5-mosaic-caption,
+.t5-mosaic-card:focus-within .t5-mosaic-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: none) {
+  .t5-mosaic-card .t5-mosaic-overlay {
+    opacity: 0.72;
+  }
+  .t5-mosaic-card .t5-mosaic-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

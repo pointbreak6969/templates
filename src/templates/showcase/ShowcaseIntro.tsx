@@ -63,11 +63,11 @@ export function ShowcaseIntro({ data }: { data: RestaurantShowcaseData }) {
           >
             <h1 className="max-w-3xl text-4xl leading-[1.02] font-semibold tracking-[-0.035em] text-balance sm:text-5xl lg:text-6xl">
               {data.name},{" "}
-              <span className="text-white/40">four design languages.</span>
+              <span className="text-white/40">five design languages.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/55 sm:text-lg">
               {data.shortDescription ||
-                `Live data for ${data.name} from ${data.sourceHost}, rendered through four distinct template themes.`}
+                `Live data for ${data.name} from ${data.sourceHost}, rendered through five distinct template themes.`}
             </p>
           </div>
 

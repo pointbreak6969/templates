@@ -25,6 +25,7 @@ const DEMO_SWATCHES: Record<string, string[]> = {
   template2: ["#F7F0ED", "#513449", "#C9A6A8"],
   template3: ["#F4EBDD", "#183D32", "#C6A15B"],
   template4: ["#ffffff", "#c82028", "#1a1a1a"],
+  template5: ["#ffffff", "#ff5600", "#16161a"],
 };
 
 interface HomeShowcaseBuilderProps {
@@ -103,12 +104,12 @@ export function HomeShowcaseBuilder({
           </h1>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
             Explore the built-in template demos below, or paste a live
-            restaurant link underneath to generate all four previews from its
+            restaurant link underneath to generate all five previews from its
             data.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {SHOWCASE_THEMES.map((theme) => {
             const swatches = DEMO_SWATCHES[theme.key] ?? [];
             return (
@@ -159,28 +160,6 @@ export function HomeShowcaseBuilder({
           })}
         </div>
 
-        <div className="mt-5">
-          <Card size="sm" className="border-dashed">
-            <CardHeader className="flex-row items-center justify-between gap-4 space-y-0">
-              <div>
-                <div className="flex items-center gap-2">
-                  <CardTitle className="text-base">Template 5</CardTitle>
-                  <Badge variant="secondary">Placeholder</Badge>
-                </div>
-                <CardDescription className="mt-0.5 font-mono text-xs">
-                  /templates/template5
-                </CardDescription>
-              </div>
-              <Button asChild size="sm" variant="outline">
-                <Link href="/templates/template5">
-                  View route
-                  <ArrowUpRight className="size-3.5" />
-                </Link>
-              </Button>
-            </CardHeader>
-          </Card>
-        </div>
-
         <Separator className="my-12" />
 
         <Card className="bg-muted/30">
@@ -193,7 +172,7 @@ export function HomeShowcaseBuilder({
             </div>
             <CardDescription>
               Share a restaurant API URL or website link. We&apos;ll fetch the
-              response and render all four template previews below with live
+              response and render all five template previews below with live
               preview links.
             </CardDescription>
           </CardHeader>

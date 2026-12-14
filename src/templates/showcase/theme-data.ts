@@ -1,6 +1,6 @@
 export interface ShowcaseThemeMeta {
   id: string;
-  key: "template1" | "template2" | "template3" | "template4";
+  key: "template1" | "template2" | "template3" | "template4" | "template5";
   index: string;
   name: string;
   summary: string;
@@ -39,5 +39,13 @@ export const SHOWCASE_THEMES: ShowcaseThemeMeta[] = [
     name: "Vivid",
     summary: "High-contrast crimson blocks, bold display type, and sharp grids.",
     demoPath: "/templates/template4",
+  },
+  {
+    id: "theme-allfood",
+    key: "template5",
+    index: "05",
+    name: "Bistro",
+    summary: "Burnt-orange accents, Josefin Sans headings, mosaic menus, and dark charcoal footer.",
+    demoPath: "/templates/template5",
   },
 ];

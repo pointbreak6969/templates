@@ -7,7 +7,7 @@ import { fetchRestaurantShowcase } from "@/templates/showcase/restaurant-showcas
 export const metadata: Metadata = {
   title: "Restaurant Templates · Demo & Live Preview Builder",
   description:
-    "Browse the built-in restaurant template demos or paste a live restaurant link to preview all four template themes.",
+    "Browse the built-in restaurant template demos or paste a live restaurant link to preview all five template themes.",
 };
 
 async function HomeContent({
