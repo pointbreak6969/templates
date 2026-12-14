@@ -386,48 +386,6 @@
   background: var(--t7-light);
 }
 
-.t7-marquee {
-  display: flex;
-  width: max-content;
-  gap: 1.5rem;
-  animation: t7-marquee-left 38s linear infinite;
-}
-
-.t7-marquee-reverse {
-  animation-name: t7-marquee-right;
-}
-
-.t7-marquee-wrap:hover .t7-marquee {
-  animation-play-state: paused;
-}
-
-@keyframes t7-marquee-left {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes t7-marquee-right {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .t7-marquee {
-    animation: none;
-    flex-wrap: wrap;
-    width: 100%;
-    justify-content: center;
-  }
-}
-
 /* -------------------------------------------------------------- menu list */
 
 .t7-menu-divider {

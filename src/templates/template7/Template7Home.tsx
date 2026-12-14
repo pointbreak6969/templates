@@ -332,12 +332,12 @@ export function Template7Home({ data }: Template7HomeProps) {
               </Template7Reveal>
 
               <Tabs defaultValue="all" className="w-full">
-                <TabsList className="mx-auto mb-10 flex h-auto flex-wrap justify-center gap-2 bg-transparent p-0">
+                <TabsList className="mx-auto mb-10 flex h-auto w-full flex-wrap justify-center gap-2 bg-transparent p-0 group-data-horizontal/tabs:h-auto">
                   {data.events.categories.map((category) => (
                     <TabsTrigger
                       key={category}
                       value={category === "All Events" ? "all" : category}
-                      className="rounded-full border border-[#d4a762] bg-white px-5 py-2 text-xs font-bold tracking-wider text-[#050709] uppercase shadow-none data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
+                      className="h-auto flex-none rounded-full border border-[#d4a762] bg-white px-5 py-2 text-xs font-bold tracking-wider text-[#050709] uppercase shadow-none data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
                     >
                       {category}
                     </TabsTrigger>
@@ -407,12 +407,12 @@ export function Template7Home({ data }: Template7HomeProps) {
                 defaultValue={data.menu.categories[0]?.id}
                 className="w-full"
               >
-                <TabsList className="mx-auto mb-10 flex h-auto flex-wrap justify-center gap-2 bg-transparent p-0">
+                <TabsList className="mx-auto mb-10 flex h-auto w-full flex-wrap justify-center gap-2 bg-transparent p-0 group-data-horizontal/tabs:h-auto">
                   {data.menu.categories.map((category) => (
                     <TabsTrigger
                       key={category.id}
                       value={category.id}
-                      className="rounded-full border border-[#d4a762] bg-white px-5 py-2 text-xs font-bold tracking-wider text-[#050709] uppercase shadow-none data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
+                      className="h-auto flex-none rounded-full border border-[#d4a762] bg-white px-5 py-2 text-xs font-bold tracking-wider text-[#050709] uppercase shadow-none data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
                     >
                       {category.title}
                     </TabsTrigger>
@@ -610,19 +610,16 @@ export function Template7Home({ data }: Template7HomeProps) {
               </Template7Reveal>
             </div>
 
-            <div className="t7-marquee-wrap space-y-6 overflow-hidden">
+            <div className="space-y-6">
               {testimonialRows.map((row, rowIdx) => (
                 <div
                   key={`row-${rowIdx}`}
-                  className={cn(
-                    "t7-marquee",
-                    rowIdx === 1 && "t7-marquee-reverse"
-                  )}
+                  className="mx-auto flex max-w-7xl snap-x snap-mandatory gap-6 overflow-x-auto scroll-pl-6 px-6 pb-2 sm:scroll-pl-10 sm:px-10 lg:scroll-pl-12 lg:px-12"
                 >
-                  {[...row, ...row].map((item, idx) => (
+                  {row.map((item, idx) => (
                     <article
                       key={`${item.id}-${idx}`}
-                      className="t7-testimonial w-[340px] shrink-0 p-5 sm:w-[380px]"
+                      className="t7-testimonial w-[290px] shrink-0 snap-start p-5 sm:w-[380px]"
                     >
                       <div className="flex items-center gap-3">
                         <div className="size-16 shrink-0 overflow-hidden rounded-full border border-[#d4a762] bg-white">

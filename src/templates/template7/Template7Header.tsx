@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import type { Template7ChromeData } from "./data";
+import { template7FontClassName, template7RootStyle } from "./fonts";
 
 interface Template7HeaderProps {
   data: Template7ChromeData;
@@ -56,20 +57,12 @@ export function Template7Header({ data }: Template7HeaderProps) {
         scrolled && "shadow-[0_2px_16px_rgba(0,0,0,0.08)]"
       )}
     >
-      <div className="mx-auto flex h-[76px] w-full max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-12">
+      <div className="mx-auto flex h-[76px] w-full max-w-7xl items-center justify-between gap-3 px-6 sm:px-10 lg:px-12">
         <Link
           href={data.homeHref}
-          className="flex shrink-0 items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a762]"
+          className="flex min-w-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a762]"
         >
-          {data.logoUrl && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={data.logoUrl}
-              alt={data.brandName}
-              className="h-9 w-auto max-w-[120px] object-contain"
-            />
-          )}
-          <span className="t7-script text-3xl leading-none font-bold">
+          <span className="t7-script block truncate text-3xl leading-none font-bold">
             <span className="text-[#d4a762]">{firstWord}</span>
             {restWords && (
               <span className="text-[#050709]"> {restWords}</span>
@@ -103,14 +96,16 @@ export function Template7Header({ data }: Template7HeaderProps) {
           </NavigationMenuList>
         </NavigationMenu>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {data.reserveHref && (
-            <Button
-              asChild
-              className="t7-btn hidden h-11 px-6 text-[13px] shadow-none sm:inline-flex"
-            >
-              <Link href={data.reserveHref}>{data.reserveLabel}</Link>
-            </Button>
+            <div className="hidden lg:block">
+              <Button
+                asChild
+                className="t7-btn h-11 px-6 text-[13px] shadow-none"
+              >
+                <Link href={data.reserveHref}>{data.reserveLabel}</Link>
+              </Button>
+            </div>
           )}
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -127,7 +122,11 @@ export function Template7Header({ data }: Template7HeaderProps) {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-80 overflow-y-auto border-l border-[#e9e2d6] bg-[#FFFCF8] px-8 py-10 text-[#050709]"
+              style={template7RootStyle}
+              className={cn(
+                template7FontClassName,
+                "t7-root w-80 overflow-y-auto border-l border-[#e9e2d6] bg-[#FFFCF8] px-8 py-10 text-[#050709]"
+              )}
             >
               <SheetHeader className="text-left">
                 <SheetTitle className="t7-script text-3xl font-bold">
@@ -136,7 +135,7 @@ export function Template7Header({ data }: Template7HeaderProps) {
                 </SheetTitle>
               </SheetHeader>
 
-              <nav className="mt-8 flex flex-col gap-1">
+              <nav className="mt-8 flex flex-col gap-1 pb-6">
                 {data.navItems.map((item) => {
                   const active = isActive(item.href);
                   return (
@@ -159,7 +158,10 @@ export function Template7Header({ data }: Template7HeaderProps) {
 
                 {data.reserveHref && (
                   <SheetClose asChild>
-                    <Button asChild className="t7-btn mt-4 h-12 w-full text-sm">
+                    <Button
+                      asChild
+                      className="t7-btn mt-4 h-12 w-full rounded-full bg-[#d4a762] text-sm font-semibold text-white shadow-none hover:bg-[#050709] hover:text-[#d4a762]"
+                    >
                       <Link href={data.reserveHref}>{data.reserveLabel}</Link>
                     </Button>
                   </SheetClose>
@@ -167,7 +169,7 @@ export function Template7Header({ data }: Template7HeaderProps) {
               </nav>
 
               {data.footer.location && (
-                <div className="mt-10 border-t border-[#e9e2d6] pt-6 text-sm text-[#7d7468]">
+                <div className="mt-auto border-t border-[#e9e2d6] pt-6 text-sm text-[#7d7468]">
                   <p className="font-semibold text-[#050709]">
                     {data.footer.location.branchName}
                   </p>

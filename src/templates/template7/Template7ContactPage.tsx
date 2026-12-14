@@ -108,12 +108,12 @@ export function Template7ContactPage({
             <Template7Reveal variant="up" className="mb-16">
               <Tabs defaultValue={mappableBranches[0]?.id} className="w-full">
                 {mappableBranches.length > 1 && (
-                  <TabsList className="mb-5 h-auto flex-wrap gap-2 bg-[#FFFCF8] p-1.5">
+                  <TabsList className="mb-5 h-auto w-full flex-wrap justify-start gap-2 bg-[#FFFCF8] p-1.5 group-data-horizontal/tabs:h-auto sm:w-fit">
                     {mappableBranches.map((branch) => (
                       <TabsTrigger
                         key={branch.id}
                         value={branch.id}
-                        className="rounded-full px-4 py-2 text-xs tracking-wider uppercase data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
+                        className="h-auto flex-none rounded-full px-4 py-2 text-xs tracking-wider uppercase data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
                       >
                         {branch.name}
                       </TabsTrigger>

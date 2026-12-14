@@ -258,16 +258,16 @@ export function Template7AboutPage({ data }: Template7AboutPageProps) {
               </Template7Reveal>
             </div>
 
-            <div className="space-y-6 overflow-hidden">
+            <div className="space-y-6">
               {testimonialRows.map((row, rowIdx) => (
                 <div
                   key={`about-row-${rowIdx}`}
-                  className={`t7-marquee ${rowIdx === 1 ? "t7-marquee-reverse" : ""}`}
+                  className="mx-auto flex max-w-7xl snap-x snap-mandatory gap-6 overflow-x-auto scroll-pl-6 px-6 pb-2 sm:scroll-pl-10 sm:px-10 lg:scroll-pl-12 lg:px-12"
                 >
-                  {[...row, ...row].map((item, idx) => (
+                  {row.map((item, idx) => (
                     <article
                       key={`${item.id}-${idx}`}
-                      className="t7-testimonial w-[340px] shrink-0 p-5 sm:w-[380px]"
+                      className="t7-testimonial w-[290px] shrink-0 snap-start p-5 sm:w-[380px]"
                     >
                       <div className="flex items-center gap-3">
                         <div className="size-16 shrink-0 overflow-hidden rounded-full border border-[#d4a762] bg-[#FFFCF8]">

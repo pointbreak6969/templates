@@ -98,12 +98,12 @@ export function Template7MenuPage({
             </div>
           ) : (
             <Tabs defaultValue={categories[0].id} className="w-full">
-              <TabsList className="mx-auto mb-12 flex h-auto flex-wrap justify-center gap-2 bg-transparent p-0">
+              <TabsList className="mx-auto mb-12 flex h-auto w-full flex-wrap justify-center gap-2 bg-transparent p-0 group-data-horizontal/tabs:h-auto">
                 {categories.map((category) => (
                   <TabsTrigger
                     key={category.id}
                     value={category.id}
-                    className="rounded-full border border-[#d4a762] bg-white px-5 py-2 text-xs font-bold tracking-wider text-[#050709] uppercase shadow-none data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
+                    className="h-auto flex-none rounded-full border border-[#d4a762] bg-white px-5 py-2 text-xs font-bold tracking-wider text-[#050709] uppercase shadow-none data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
                   >
                     {category.title}
                   </TabsTrigger>

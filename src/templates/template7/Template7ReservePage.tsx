@@ -243,16 +243,16 @@ export function Template7ReservePage({
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <Tabs defaultValue="book" className="w-full">
-                <TabsList className="mb-8 h-auto gap-2 bg-[#FFFCF8] p-1.5">
+                <TabsList className="mb-8 h-auto flex-wrap gap-2 bg-[#FFFCF8] p-1.5 group-data-horizontal/tabs:h-auto">
                   <TabsTrigger
                     value="book"
-                    className="rounded-full px-5 py-2.5 text-xs tracking-wider uppercase data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
+                    className="h-auto flex-none rounded-full px-5 py-2.5 text-xs tracking-wider uppercase data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
                   >
                     Reserve Table
                   </TabsTrigger>
                   <TabsTrigger
                     value="manage"
-                    className="rounded-full px-5 py-2.5 text-xs tracking-wider uppercase data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
+                    className="h-auto flex-none rounded-full px-5 py-2.5 text-xs tracking-wider uppercase data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
                   >
                     Manage Booking
                   </TabsTrigger>

@@ -228,12 +228,12 @@ export function Template7EventsPage({ data }: Template7EventsPageProps) {
               </Template7Reveal>
 
               <Tabs defaultValue="All" className="w-full">
-                <TabsList className="mx-auto mb-10 flex h-auto flex-wrap justify-center gap-2 bg-transparent p-0">
+                <TabsList className="mx-auto mb-10 flex h-auto w-full flex-wrap justify-center gap-2 bg-transparent p-0 group-data-horizontal/tabs:h-auto">
                   {galleryCategories.map((category) => (
                     <TabsTrigger
                       key={category}
                       value={category}
-                      className="rounded-full border border-[#d4a762] bg-white px-5 py-2 text-xs font-bold tracking-wider text-[#050709] uppercase shadow-none data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
+                      className="h-auto flex-none rounded-full border border-[#d4a762] bg-white px-5 py-2 text-xs font-bold tracking-wider text-[#050709] uppercase shadow-none data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
                     >
                       {category}
                     </TabsTrigger>
@@ -384,12 +384,12 @@ export function Template7EventsPage({ data }: Template7EventsPageProps) {
                     />
                   </Template7Reveal>
                   <Tabs defaultValue={data.tabs[0]?.title} className="w-full">
-                    <TabsList className="h-auto flex-wrap gap-2 bg-[#FFFCF8] p-1.5">
+                    <TabsList className="h-auto w-full flex-wrap justify-start gap-2 bg-[#FFFCF8] p-1.5 group-data-horizontal/tabs:h-auto">
                       {data.tabs.map((tab) => (
                         <TabsTrigger
                           key={tab.title}
                           value={tab.title}
-                          className="rounded-full px-4 py-2 text-xs tracking-wider uppercase data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
+                          className="h-auto flex-none rounded-full px-4 py-2 text-xs tracking-wider uppercase data-[state=active]:bg-[#d4a762] data-[state=active]:text-white"
                         >
                           {tab.title}
                         </TabsTrigger>

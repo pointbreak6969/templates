@@ -1,0 +1,525 @@
+- generic:
+  - generic:
+    - generic:
+      - banner:
+        - generic:
+          - link:
+            - /url: /templates/template7
+            - generic:
+              - text: Casa
+              - generic: Demo
+          - generic:
+            - link:
+              - /url: /templates/template7/reserve
+              - text: Book Now
+            - button [expanded]
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - generic: Welcome to Casa Demo
+              - generic:
+                - heading [level=1]:
+                  - text: Fire, smoke and good company
+                  - generic: Casa Demo
+              - generic:
+                - paragraph: A charcoal grill in the old town, open since 2009.
+              - generic:
+                - generic:
+                  - link:
+                    - /url: /templates/template7/reserve
+                    - text: Book Now
+                  - link:
+                    - /url: /templates/template7/about
+                    - text: Know More
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: About Us
+                - heading [level=2]: Every flavour tells a story
+              - paragraph: We cook over oak charcoal and buy from the market each morning. What is good today is what we serve.
+              - list:
+                - listitem:
+                  - generic: Hygienic food
+                - listitem:
+                  - generic: Fresh produce
+                - listitem:
+                  - generic: Skilled chefs
+                - listitem:
+                  - generic: Events and parties
+              - link:
+                - /url: /templates/template7/about
+                - generic: About Us
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic: "0"
+                  - paragraph: Seats
+              - generic:
+                - generic:
+                  - generic: 0+
+                  - paragraph: Parties hosted
+              - generic:
+                - generic:
+                  - generic: "0"
+                  - paragraph: Years open
+            - generic:
+              - generic:
+                - button
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Our Services
+                - heading [level=2]: What We Offer
+            - generic:
+              - generic:
+                - article:
+                  - generic:
+                    - heading [level=3]: Hygienic food
+                    - paragraph: A kitchen you can see into, inspected and spotless.
+                    - generic: Read More
+              - generic:
+                - article:
+                  - generic:
+                    - heading [level=3]: Fresh produce
+                    - paragraph: Fish, meat and vegetables from the market each morning.
+                    - generic: Read More
+              - generic:
+                - article:
+                  - generic:
+                    - heading [level=3]: Skilled chefs
+                    - paragraph: Twenty years at the grill between the two of them.
+                    - generic: Read More
+              - generic:
+                - article:
+                  - generic:
+                    - heading [level=3]: Events and parties
+                    - paragraph: A private room upstairs for up to 40 guests.
+                    - generic: Read More
+              - generic:
+                - article:
+                  - generic:
+                    - heading [level=3]: Wedding Services
+                    - paragraph: Elegant menus and full-service coordination for your wedding day.
+                    - generic: Read More
+              - generic:
+                - article:
+                  - generic:
+                    - heading [level=3]: Corporate Catering
+                    - paragraph: Working lunches, launches and conferences delivered on schedule.
+                    - generic: Read More
+              - generic:
+                - article:
+                  - generic:
+                    - heading [level=3]: Cocktail Reception
+                    - paragraph: Canapés, bar service and a team that keeps the room moving.
+                    - generic: Read More
+              - generic:
+                - article:
+                  - generic:
+                    - heading [level=3]: Bento Catering
+                    - paragraph: Neat individual boxes for off-site teams and celebrations.
+                    - generic: Read More
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Latest Events
+                - heading [level=2]: Our Social & Professional Events Gallery
+            - generic:
+              - tablist:
+                - tab [selected]: All Events
+                - tab: Wedding
+                - tab: Corporate
+                - tab: Cocktail
+                - tab: Buffet
+              - tabpanel:
+                - generic:
+                  - generic:
+                    - button:
+                      - generic: Wedding
+                  - generic:
+                    - button:
+                      - generic: Corporate
+                  - generic:
+                    - button:
+                      - generic: Cocktail
+                  - generic:
+                    - button:
+                      - generic: Buffet
+                  - generic:
+                    - button:
+                      - generic: Wedding
+                  - generic:
+                    - button:
+                      - generic: Corporate
+                  - generic:
+                    - button:
+                      - generic: Cocktail
+                  - generic:
+                    - button:
+                      - generic: Buffet
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Our Menu
+                - heading [level=2]: Most Popular Food in the World
+            - generic:
+              - tablist:
+                - tab [selected]: To share
+                - tab: Main Courses
+                - tab: From the sea
+                - tab: Sides
+                - tab: Sweet things
+                - tab: Drinks
+                - tab: Set Menus & Offers
+              - tabpanel:
+                - generic:
+                  - button:
+                    - generic:
+                      - generic:
+                        - generic: Greek salad
+                        - generic: €8.50
+                      - generic: Tomatoes, green peppers, cucumber, onion, olives and feta.
+                  - button:
+                    - generic:
+                      - generic:
+                        - generic: Charred octopus
+                        - generic: €12.50
+                      - generic: With smoked paprika, potato and olive oil.
+                  - button:
+                    - generic:
+                      - generic:
+                        - generic: Padrón peppers
+                        - generic: €6.00
+                      - generic: Blistered on the grill with sea salt. One in ten is hot.
+                  - button:
+                    - generic:
+                      - generic:
+                        - generic: Chorizo flambé
+                        - generic: €7.50
+                      - generic: Flamed at your table.
+                  - button:
+                    - generic:
+                      - generic:
+                        - generic: Bread, butter and olives
+                        - generic: €3.50
+                - generic:
+                  - link:
+                    - /url: /templates/template7/menu
+                    - text: View Full Menu
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: Book Us
+                    - heading [level=2]: Where you want Our Services
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: Select Location
+                      - combobox:
+                        - generic: Casa Demo Lisboa — Lisboa
+                      - combobox
+                    - generic:
+                      - generic: Event Type
+                      - combobox:
+                        - generic: Wedding
+                      - combobox
+                    - generic:
+                      - generic: No. Of Guests
+                      - combobox:
+                        - generic: 100-200
+                      - combobox
+                    - generic:
+                      - generic: Select Date
+                      - textbox
+                    - generic:
+                      - generic: Contact No.
+                      - textbox:
+                        - /placeholder: Your contact number
+                    - generic:
+                      - generic: Email
+                      - textbox:
+                        - /placeholder: Enter your email
+                    - generic:
+                      - button: Submit Now
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Our Team
+                - heading [level=2]: Who will look after you
+            - generic:
+              - generic:
+                - article:
+                  - generic:
+                    - heading [level=3]: Ana Costa
+                    - paragraph: Events
+                  - generic:
+                    - generic: F
+                    - generic: T
+                    - generic: I
+              - generic:
+                - article:
+                  - generic:
+                    - heading [level=3]: Miguel Reis
+                    - paragraph: Head chef
+                  - generic:
+                    - generic: F
+                    - generic: T
+                    - generic: I
+              - generic:
+                - article:
+                  - generic:
+                    - heading [level=3]: Joana Lima
+                    - paragraph: Bar
+                  - generic:
+                    - generic: F
+                    - generic: T
+                    - generic: I
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Testimonial
+                - heading [level=2]: What Our Customers Says!
+          - generic:
+            - generic:
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Sam L.
+                    - paragraph: Lisboa Guest
+                - paragraph: The best night we have had in Lisbon.
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Inês M.
+                    - paragraph: Dining Guest
+                - paragraph: They thought of everything.
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Rui P.
+                    - paragraph: Dining Guest
+                - paragraph: We are booking again.
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Sam L.
+                    - paragraph: Lisboa Guest
+                - paragraph: The best night we have had in Lisbon.
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Inês M.
+                    - paragraph: Dining Guest
+                - paragraph: They thought of everything.
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Rui P.
+                    - paragraph: Dining Guest
+                - paragraph: We are booking again.
+            - generic:
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Rui P.
+                    - paragraph: Dining Guest
+                - paragraph: We are booking again.
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Inês M.
+                    - paragraph: Dining Guest
+                - paragraph: They thought of everything.
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Sam L.
+                    - paragraph: Lisboa Guest
+                - paragraph: The best night we have had in Lisbon.
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Rui P.
+                    - paragraph: Dining Guest
+                - paragraph: We are booking again.
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Inês M.
+                    - paragraph: Dining Guest
+                - paragraph: They thought of everything.
+              - article:
+                - generic:
+                  - generic:
+                    - heading [level=4]: Sam L.
+                    - paragraph: Lisboa Guest
+                - paragraph: The best night we have had in Lisbon.
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Our Blog
+                - heading [level=2]: Be First Who Read News
+            - generic:
+              - generic:
+                - article:
+                  - link:
+                    - /url: /templates/template7/blog/new-winter-menu
+                  - generic:
+                    - generic:
+                      - generic: "02"
+                      - generic: Dec
+                    - link:
+                      - /url: /templates/template7/blog/new-winter-menu
+                      - text: Our new winter menu
+              - generic:
+                - article:
+                  - link:
+                    - /url: /templates/template7/blog/meet-the-butcher
+                  - generic:
+                    - generic:
+                      - generic: "18"
+                      - generic: Nov
+                    - link:
+                      - /url: /templates/template7/blog/meet-the-butcher
+                      - text: Meet our butcher
+              - generic:
+                - article:
+                  - link:
+                    - /url: /templates/template7/blog/wine-evenings
+                  - generic:
+                    - generic:
+                      - generic: "05"
+                      - generic: Nov
+                    - link:
+                      - /url: /templates/template7/blog/wine-evenings
+                      - text: Wine evenings start in January
+      - contentinfo:
+        - generic:
+          - generic:
+            - generic:
+              - link:
+                - /url: /templates/template7
+                - text: Casa
+                - generic: Demo
+              - paragraph: Charcoal grill in the heart of the old town.
+              - generic:
+                - link:
+                  - /url: https://instagram.com/example
+                  - text: IN
+                - link:
+                  - /url: https://facebook.com/example
+                  - text: FA
+                - link:
+                  - /url: https://tiktok.com/@example
+                  - text: TI
+                - link:
+                  - /url: https://tripadvisor.com/example
+                  - text: TR
+            - generic:
+              - heading [level=3]: Menu & Dining
+              - list:
+                - listitem:
+                  - link:
+                    - /url: /templates/template7/menu
+                    - text: Full Menu
+                - listitem:
+                  - link:
+                    - /url: /templates/template7/reserve
+                    - text: Book a Table
+                - listitem:
+                  - link:
+                    - /url: /templates/template7#gallery
+                    - text: Gallery
+            - generic:
+              - heading [level=3]: Locations
+              - list:
+                - listitem:
+                  - link:
+                    - /url: /templates/template7/reserve?branch=lisboa
+                    - text: Casa Demo Lisboa
+                - listitem:
+                  - link:
+                    - /url: /templates/template7/reserve?branch=porto
+                    - text: Casa Demo Porto
+                - listitem:
+                  - link:
+                    - /url: /templates/template7/contact
+                    - text: Casa Demo Market Stall
+                - listitem:
+                  - link:
+                    - /url: /templates/template7/contact
+                    - text: Directions & Hours
+            - generic:
+              - heading [level=3]: Contact Us
+              - list:
+                - listitem:
+                  - generic: Rua Augusta 100, 1100-053 Lisboa
+                - listitem:
+                  - link:
+                    - /url: tel:+351211234567
+                    - text: "+351211234567"
+                - listitem:
+                  - link:
+                    - /url: mailto:hello@example.com
+                    - text: hello@example.com
+                - listitem: "Mon: Closed"
+              - generic:
+                - heading [level=4]: Social Gallery
+        - generic:
+          - generic:
+            - paragraph: © 2026 Casa Demo. All rights reserved.
+            - generic:
+              - link:
+                - /url: https://instagram.com/example
+                - generic: Instagram
+              - link:
+                - /url: https://facebook.com/example
+                - generic: Facebook
+              - link:
+                - /url: https://tiktok.com/@example
+                - generic: TikTok
+              - link:
+                - /url: https://tripadvisor.com/example
+                - generic: Tripadvisor
+  - generic [ref=e806]:
+    - generic [ref=e807]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=e810]
+  - alert
+  - dialog [ref=e827]:
+    - heading "Casa Demo" [level=2] [ref=e829]:
+      - text: Casa
+      - generic [ref=e830]: Demo
+    - navigation [ref=e831]:
+      - link "Home" [ref=e832] [cursor=pointer]:
+        - /url: /templates/template7
+      - link "Menu" [ref=e833] [cursor=pointer]:
+        - /url: /templates/template7/menu
+      - link "Events" [ref=e834] [cursor=pointer]:
+        - /url: /templates/template7/private-events
+      - link "Our story" [ref=e835] [cursor=pointer]:
+        - /url: /templates/template7/about
+      - link "Journal" [ref=e836] [cursor=pointer]:
+        - /url: /templates/template7/blog
+      - link "Contact" [ref=e837] [cursor=pointer]:
+        - /url: /templates/template7/contact
+      - link "Book Now" [ref=e838] [cursor=pointer]:
+        - /url: /templates/template7/reserve
+    - generic [ref=e839]:
+      - paragraph [ref=e840]: Casa Demo Lisboa
+      - paragraph [ref=e841]: Rua Augusta 100, 1100-053 Lisboa
+      - link "+351211234567" [ref=e842] [cursor=pointer]:
+        - /url: tel:+351211234567
+    - button "Close" [active] [ref=e843] [cursor=pointer]

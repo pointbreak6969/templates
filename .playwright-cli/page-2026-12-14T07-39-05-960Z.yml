@@ -1,0 +1,465 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - banner [ref=f1e4]:
+      - generic [ref=f1e5]:
+        - link "Casa Demo Casa Demo" [ref=f1e6] [cursor=pointer]:
+          - /url: /templates/template7
+          - img "Casa Demo" [ref=f1e7]
+          - generic [ref=f1e8]:
+            - text: Casa
+            - generic [ref=f1e9]: Demo
+        - button "Open navigation menu" [ref=f1e11] [cursor=pointer]
+    - main [ref=f1e12]:
+      - generic [ref=f1e14]:
+        - generic [ref=f1e15]:
+          - generic [ref=f1e16]: Welcome to Casa Demo
+          - heading "Fire, smoke and good company Casa Demo" [level=1] [ref=f1e19]:
+            - text: Fire, smoke and good company
+            - generic [ref=f1e20]: Casa Demo
+          - paragraph [ref=f1e22]: A charcoal grill in the old town, open since 2009.
+          - generic [ref=f1e24]:
+            - link "Book Now" [ref=f1e25] [cursor=pointer]:
+              - /url: /templates/template7/reserve
+            - link "Know More" [ref=f1e26] [cursor=pointer]:
+              - /url: /templates/template7/about
+        - img "Casa Demo" [ref=f1e29]
+      - generic [ref=f1e31]:
+        - img "Every flavour tells a story" [ref=f1e34]
+        - generic [ref=f1e35]:
+          - generic [ref=f1e36]:
+            - generic [ref=f1e37]: About Us
+            - heading "Every flavour tells a story" [level=2] [ref=f1e38]
+          - paragraph [ref=f1e39]: We cook over oak charcoal and buy from the market each morning. What is good today is what we serve.
+          - list [ref=f1e40]:
+            - listitem [ref=f1e41]:
+              - generic [ref=f1e44]: Hygienic food
+            - listitem [ref=f1e45]:
+              - generic [ref=f1e48]: Fresh produce
+            - listitem [ref=f1e49]:
+              - generic [ref=f1e52]: Skilled chefs
+            - listitem [ref=f1e53]:
+              - generic [ref=f1e56]: Events and parties
+          - link "About Us" [ref=f1e57] [cursor=pointer]:
+            - /url: /templates/template7/about
+      - generic [ref=f1e60]:
+        - generic [ref=f1e61]:
+          - generic [ref=f1e63]:
+            - generic [ref=f1e69]: "0"
+            - paragraph [ref=f1e70]: Seats
+          - generic [ref=f1e72]:
+            - generic [ref=f1e75]: 0+
+            - paragraph [ref=f1e76]: Parties hosted
+          - generic [ref=f1e78]:
+            - generic [ref=f1e82]: "0"
+            - paragraph [ref=f1e83]: Years open
+        - button "Play An evening upstairs" [ref=f1e87] [cursor=pointer]
+      - generic [ref=f1e91]:
+        - generic [ref=f1e93]:
+          - generic [ref=f1e94]: Our Services
+          - heading "What We Offer" [level=2] [ref=f1e95]
+        - generic [ref=f1e96]:
+          - article [ref=f1e98]:
+            - generic [ref=f1e99]:
+              - heading "Hygienic food" [level=3] [ref=f1e102]
+              - paragraph [ref=f1e103]: A kitchen you can see into, inspected and spotless.
+              - generic [ref=f1e104]: Read More
+          - article [ref=f1e106]:
+            - generic [ref=f1e107]:
+              - heading "Fresh produce" [level=3] [ref=f1e113]
+              - paragraph [ref=f1e114]: Fish, meat and vegetables from the market each morning.
+              - generic [ref=f1e115]: Read More
+          - article [ref=f1e117]:
+            - generic [ref=f1e118]:
+              - heading "Skilled chefs" [level=3] [ref=f1e121]
+              - paragraph [ref=f1e122]: Twenty years at the grill between the two of them.
+              - generic [ref=f1e123]: Read More
+          - article [ref=f1e125]:
+            - generic [ref=f1e126]:
+              - heading "Events and parties" [level=3] [ref=f1e134]
+              - paragraph [ref=f1e135]: A private room upstairs for up to 40 guests.
+              - generic [ref=f1e136]: Read More
+          - article [ref=f1e138]:
+            - generic [ref=f1e139]:
+              - heading "Wedding Services" [level=3] [ref=f1e142]
+              - paragraph [ref=f1e143]: Elegant menus and full-service coordination for your wedding day.
+              - generic [ref=f1e144]: Read More
+          - article [ref=f1e146]:
+            - generic [ref=f1e147]:
+              - heading "Corporate Catering" [level=3] [ref=f1e153]
+              - paragraph [ref=f1e154]: Working lunches, launches and conferences delivered on schedule.
+              - generic [ref=f1e155]: Read More
+          - article [ref=f1e157]:
+            - generic [ref=f1e158]:
+              - heading "Cocktail Reception" [level=3] [ref=f1e161]
+              - paragraph [ref=f1e162]: Canapés, bar service and a team that keeps the room moving.
+              - generic [ref=f1e163]: Read More
+          - article [ref=f1e165]:
+            - generic [ref=f1e166]:
+              - heading "Bento Catering" [level=3] [ref=f1e173]
+              - paragraph [ref=f1e174]: Neat individual boxes for off-site teams and celebrations.
+              - generic [ref=f1e175]: Read More
+      - generic [ref=f1e177]:
+        - generic [ref=f1e179]:
+          - generic [ref=f1e180]: Latest Events
+          - heading "Our Social & Professional Events Gallery" [level=2] [ref=f1e181]
+        - generic [ref=f1e182]:
+          - tablist [ref=f1e183]:
+            - tab "All Events" [selected] [ref=f1e184] [cursor=pointer]
+            - tab "Wedding" [ref=f1e185] [cursor=pointer]
+            - tab "Corporate" [ref=f1e186] [cursor=pointer]
+            - tab "Cocktail" [ref=f1e187] [cursor=pointer]
+            - tab "Buffet" [ref=f1e188] [cursor=pointer]
+          - tabpanel "All Events" [ref=f1e189]:
+            - generic [ref=f1e190]:
+              - generic [ref=f1e191]:
+                - img "Wedding" [ref=f1e192]
+                - button "View Wedding" [ref=f1e193] [cursor=pointer]:
+                  - generic [ref=f1e194]: Wedding
+              - generic [ref=f1e199]:
+                - img "Corporate" [ref=f1e200]
+                - button "View Corporate" [ref=f1e201] [cursor=pointer]:
+                  - generic [ref=f1e202]: Corporate
+              - generic [ref=f1e207]:
+                - img "Cocktail" [ref=f1e208]
+                - button "View Cocktail" [ref=f1e209] [cursor=pointer]:
+                  - generic [ref=f1e210]: Cocktail
+              - generic [ref=f1e215]:
+                - img "Buffet" [ref=f1e216]
+                - button "View Buffet" [ref=f1e217] [cursor=pointer]:
+                  - generic [ref=f1e218]: Buffet
+              - generic [ref=f1e223]:
+                - img "Wedding" [ref=f1e224]
+                - button "View Wedding" [ref=f1e225] [cursor=pointer]:
+                  - generic [ref=f1e226]: Wedding
+              - generic [ref=f1e231]:
+                - img "Corporate" [ref=f1e232]
+                - button "View Corporate" [ref=f1e233] [cursor=pointer]:
+                  - generic [ref=f1e234]: Corporate
+              - generic [ref=f1e239]:
+                - img "Cocktail" [ref=f1e240]
+                - button "View Cocktail" [ref=f1e241] [cursor=pointer]:
+                  - generic [ref=f1e242]: Cocktail
+              - generic [ref=f1e247]:
+                - img "Buffet" [ref=f1e248]
+                - button "View Buffet" [ref=f1e249] [cursor=pointer]:
+                  - generic [ref=f1e250]: Buffet
+      - generic [ref=f1e256]:
+        - generic [ref=f1e258]:
+          - generic [ref=f1e259]: Our Menu
+          - heading "Most Popular Food in the World" [level=2] [ref=f1e260]
+        - generic [ref=f1e261]:
+          - tablist [ref=f1e262]:
+            - tab "To share" [selected] [ref=f1e263] [cursor=pointer]
+            - tab "Main Courses" [ref=f1e264] [cursor=pointer]
+            - tab "From the sea" [ref=f1e265] [cursor=pointer]
+            - tab "Sides" [ref=f1e266] [cursor=pointer]
+            - tab "Sweet things" [ref=f1e267] [cursor=pointer]
+            - tab "Drinks" [ref=f1e268] [cursor=pointer]
+            - tab "Set Menus & Offers" [ref=f1e269] [cursor=pointer]
+          - tabpanel "To share" [ref=f1e270]:
+            - generic [ref=f1e271]:
+              - button "Greek salad Greek salad €8.50 Tomatoes, green peppers, cucumber, onion, olives and feta." [ref=f1e272] [cursor=pointer]:
+                - img "Greek salad" [ref=f1e274]
+                - generic [ref=f1e275]:
+                  - generic [ref=f1e276]:
+                    - generic [ref=f1e277]: Greek salad
+                    - generic [ref=f1e278]: €8.50
+                  - generic [ref=f1e279]: Tomatoes, green peppers, cucumber, onion, olives and feta.
+              - button "Charred octopus Charred octopus €12.50 With smoked paprika, potato and olive oil." [ref=f1e280] [cursor=pointer]:
+                - img "Charred octopus" [ref=f1e282]
+                - generic [ref=f1e283]:
+                  - generic [ref=f1e284]:
+                    - generic [ref=f1e285]: Charred octopus
+                    - generic [ref=f1e286]: €12.50
+                  - generic [ref=f1e287]: With smoked paprika, potato and olive oil.
+              - button "Padrón peppers Padrón peppers €6.00 Blistered on the grill with sea salt. One in ten is hot." [ref=f1e288] [cursor=pointer]:
+                - img "Padrón peppers" [ref=f1e290]
+                - generic [ref=f1e291]:
+                  - generic [ref=f1e292]:
+                    - generic [ref=f1e293]: Padrón peppers
+                    - generic [ref=f1e294]: €6.00
+                  - generic [ref=f1e295]: Blistered on the grill with sea salt. One in ten is hot.
+              - button "Chorizo flambé Chorizo flambé €7.50 Flamed at your table." [ref=f1e296] [cursor=pointer]:
+                - img "Chorizo flambé" [ref=f1e298]
+                - generic [ref=f1e299]:
+                  - generic [ref=f1e300]:
+                    - generic [ref=f1e301]: Chorizo flambé
+                    - generic [ref=f1e302]: €7.50
+                  - generic [ref=f1e303]: Flamed at your table.
+              - button "Bread, butter and olives Bread, butter and olives €3.50" [ref=f1e304] [cursor=pointer]:
+                - img "Bread, butter and olives" [ref=f1e306]
+                - generic [ref=f1e308]:
+                  - generic [ref=f1e309]: Bread, butter and olives
+                  - generic [ref=f1e310]: €3.50
+            - link "View Full Menu" [ref=f1e312] [cursor=pointer]:
+              - /url: /templates/template7/menu
+      - generic [ref=f1e316]:
+        - generic [ref=f1e318]:
+          - generic [ref=f1e319]: Book Us
+          - heading "Where you want Our Services" [level=2] [ref=f1e320]
+        - generic [ref=f1e322]:
+          - generic [ref=f1e323]:
+            - generic [ref=f1e324]: Select Location
+            - combobox [ref=f1e325] [cursor=pointer]
+            - combobox [ref=f1e326]
+          - generic [ref=f1e327]:
+            - generic [ref=f1e328]: Event Type
+            - combobox [ref=f1e329] [cursor=pointer]
+            - combobox [ref=f1e330]
+          - generic [ref=f1e331]:
+            - generic [ref=f1e332]: No. Of Guests
+            - combobox [ref=f1e333] [cursor=pointer]
+            - combobox [ref=f1e334]
+          - generic [ref=f1e335]:
+            - generic [ref=f1e336]: Select Date
+            - textbox "Select Date" [ref=f1e337]
+          - generic [ref=f1e338]:
+            - generic [ref=f1e339]: Contact No.
+            - textbox "Contact No." [ref=f1e340]:
+              - /placeholder: Your contact number
+          - generic [ref=f1e341]:
+            - generic [ref=f1e342]: Email
+            - textbox "Email" [ref=f1e343]:
+              - /placeholder: Enter your email
+          - button "Submit Now" [ref=f1e345] [cursor=pointer]
+      - generic [ref=f1e347]:
+        - generic [ref=f1e349]:
+          - generic [ref=f1e350]: Our Team
+          - heading "Who will look after you" [level=2] [ref=f1e351]
+        - generic [ref=f1e352]:
+          - article [ref=f1e354]:
+            - img "Ana Costa" [ref=f1e356]
+            - generic [ref=f1e357]:
+              - heading "Ana Costa" [level=3] [ref=f1e358]
+              - paragraph [ref=f1e359]: Events
+            - generic [ref=f1e360]:
+              - generic [ref=f1e368]: F
+              - generic [ref=f1e369]: T
+              - generic [ref=f1e370]: I
+          - article [ref=f1e372]:
+            - img "Miguel Reis" [ref=f1e374]
+            - generic [ref=f1e375]:
+              - heading "Miguel Reis" [level=3] [ref=f1e376]
+              - paragraph [ref=f1e377]: Head chef
+            - generic [ref=f1e378]:
+              - generic [ref=f1e386]: F
+              - generic [ref=f1e387]: T
+              - generic [ref=f1e388]: I
+          - article [ref=f1e390]:
+            - img "Joana Lima" [ref=f1e392]
+            - generic [ref=f1e393]:
+              - heading "Joana Lima" [level=3] [ref=f1e394]
+              - paragraph [ref=f1e395]: Bar
+            - generic [ref=f1e396]:
+              - generic [ref=f1e404]: F
+              - generic [ref=f1e405]: T
+              - generic [ref=f1e406]: I
+      - generic [ref=f1e407]:
+        - generic [ref=f1e410]:
+          - generic [ref=f1e411]: Testimonial
+          - heading "What Our Customers Says!" [level=2] [ref=f1e412]
+        - generic [ref=f1e413]:
+          - generic [ref=f1e414]:
+            - article [ref=f1e415]:
+              - generic [ref=f1e416]:
+                - img "Sam L." [ref=f1e418]
+                - generic [ref=f1e419]:
+                  - heading "Sam L." [level=4] [ref=f1e420]
+                  - paragraph [ref=f1e421]: Lisboa Guest
+              - paragraph [ref=f1e436]: The best night we have had in Lisbon.
+            - article [ref=f1e437]:
+              - generic [ref=f1e438]:
+                - img "Inês M." [ref=f1e440]
+                - generic [ref=f1e441]:
+                  - heading "Inês M." [level=4] [ref=f1e442]
+                  - paragraph [ref=f1e443]: Dining Guest
+              - paragraph [ref=f1e458]: They thought of everything.
+            - article [ref=f1e459]:
+              - generic [ref=f1e460]:
+                - img "Rui P." [ref=f1e462]
+                - generic [ref=f1e463]:
+                  - heading "Rui P." [level=4] [ref=f1e464]
+                  - paragraph [ref=f1e465]: Dining Guest
+              - paragraph [ref=f1e480]: We are booking again.
+            - article [ref=f1e481]:
+              - generic [ref=f1e482]:
+                - img "Sam L." [ref=f1e484]
+                - generic [ref=f1e485]:
+                  - heading "Sam L." [level=4] [ref=f1e486]
+                  - paragraph [ref=f1e487]: Lisboa Guest
+              - paragraph [ref=f1e502]: The best night we have had in Lisbon.
+            - article [ref=f1e503]:
+              - generic [ref=f1e504]:
+                - img "Inês M." [ref=f1e506]
+                - generic [ref=f1e507]:
+                  - heading "Inês M." [level=4] [ref=f1e508]
+                  - paragraph [ref=f1e509]: Dining Guest
+              - paragraph [ref=f1e524]: They thought of everything.
+            - article [ref=f1e525]:
+              - generic [ref=f1e526]:
+                - img "Rui P." [ref=f1e528]
+                - generic [ref=f1e529]:
+                  - heading "Rui P." [level=4] [ref=f1e530]
+                  - paragraph [ref=f1e531]: Dining Guest
+              - paragraph [ref=f1e546]: We are booking again.
+          - generic [ref=f1e547]:
+            - article [ref=f1e548]:
+              - generic [ref=f1e549]:
+                - img "Rui P." [ref=f1e551]
+                - generic [ref=f1e552]:
+                  - heading "Rui P." [level=4] [ref=f1e553]
+                  - paragraph [ref=f1e554]: Dining Guest
+              - paragraph [ref=f1e569]: We are booking again.
+            - article [ref=f1e570]:
+              - generic [ref=f1e571]:
+                - img "Inês M." [ref=f1e573]
+                - generic [ref=f1e574]:
+                  - heading "Inês M." [level=4] [ref=f1e575]
+                  - paragraph [ref=f1e576]: Dining Guest
+              - paragraph [ref=f1e591]: They thought of everything.
+            - article [ref=f1e592]:
+              - generic [ref=f1e593]:
+                - img "Sam L." [ref=f1e595]
+                - generic [ref=f1e596]:
+                  - heading "Sam L." [level=4] [ref=f1e597]
+                  - paragraph [ref=f1e598]: Lisboa Guest
+              - paragraph [ref=f1e613]: The best night we have had in Lisbon.
+            - article [ref=f1e614]:
+              - generic [ref=f1e615]:
+                - img "Rui P." [ref=f1e617]
+                - generic [ref=f1e618]:
+                  - heading "Rui P." [level=4] [ref=f1e619]
+                  - paragraph [ref=f1e620]: Dining Guest
+              - paragraph [ref=f1e635]: We are booking again.
+            - article [ref=f1e636]:
+              - generic [ref=f1e637]:
+                - img "Inês M." [ref=f1e639]
+                - generic [ref=f1e640]:
+                  - heading "Inês M." [level=4] [ref=f1e641]
+                  - paragraph [ref=f1e642]: Dining Guest
+              - paragraph [ref=f1e657]: They thought of everything.
+            - article [ref=f1e658]:
+              - generic [ref=f1e659]:
+                - img "Sam L." [ref=f1e661]
+                - generic [ref=f1e662]:
+                  - heading "Sam L." [level=4] [ref=f1e663]
+                  - paragraph [ref=f1e664]: Lisboa Guest
+              - paragraph [ref=f1e679]: The best night we have had in Lisbon.
+      - generic [ref=f1e681]:
+        - generic [ref=f1e683]:
+          - generic [ref=f1e684]: Our Blog
+          - heading "Be First Who Read News" [level=2] [ref=f1e685]
+        - generic [ref=f1e686]:
+          - article [ref=f1e688]:
+            - link [ref=f1e689] [cursor=pointer]:
+              - /url: /templates/template7/blog/new-winter-menu
+              - img "Our new winter menu" [ref=f1e690]
+            - generic [ref=f1e691]:
+              - generic [ref=f1e692]:
+                - generic [ref=f1e693]: "02"
+                - generic [ref=f1e694]: Dec
+              - link "Our new winter menu" [ref=f1e695] [cursor=pointer]:
+                - /url: /templates/template7/blog/new-winter-menu
+          - article [ref=f1e697]:
+            - link [ref=f1e698] [cursor=pointer]:
+              - /url: /templates/template7/blog/meet-the-butcher
+              - img "Meet our butcher" [ref=f1e699]
+            - generic [ref=f1e700]:
+              - generic [ref=f1e701]:
+                - generic [ref=f1e702]: "18"
+                - generic [ref=f1e703]: Nov
+              - link "Meet our butcher" [ref=f1e704] [cursor=pointer]:
+                - /url: /templates/template7/blog/meet-the-butcher
+          - article [ref=f1e706]:
+            - link [ref=f1e707] [cursor=pointer]:
+              - /url: /templates/template7/blog/wine-evenings
+              - img "Wine evenings start in January" [ref=f1e708]
+            - generic [ref=f1e709]:
+              - generic [ref=f1e710]:
+                - generic [ref=f1e711]: "05"
+                - generic [ref=f1e712]: Nov
+              - link "Wine evenings start in January" [ref=f1e713] [cursor=pointer]:
+                - /url: /templates/template7/blog/wine-evenings
+    - contentinfo [ref=f1e714]:
+      - generic [ref=f1e716]:
+        - generic [ref=f1e717]:
+          - link "Casa Demo" [ref=f1e718] [cursor=pointer]:
+            - /url: /templates/template7
+            - text: Casa
+            - generic [ref=f1e719]: Demo
+          - paragraph [ref=f1e720]: Charcoal grill in the heart of the old town.
+          - generic [ref=f1e721]:
+            - link "Instagram" [ref=f1e722] [cursor=pointer]:
+              - /url: https://instagram.com/example
+              - text: IN
+            - link "Facebook" [ref=f1e723] [cursor=pointer]:
+              - /url: https://facebook.com/example
+              - text: FA
+            - link "TikTok" [ref=f1e724] [cursor=pointer]:
+              - /url: https://tiktok.com/@example
+              - text: TI
+            - link "Tripadvisor" [ref=f1e725] [cursor=pointer]:
+              - /url: https://tripadvisor.com/example
+              - text: TR
+        - generic [ref=f1e726]:
+          - heading "Menu & Dining" [level=3] [ref=f1e727]
+          - list [ref=f1e728]:
+            - listitem [ref=f1e729]:
+              - link "Full Menu" [ref=f1e730] [cursor=pointer]:
+                - /url: /templates/template7/menu
+            - listitem [ref=f1e731]:
+              - link "Book a Table" [ref=f1e732] [cursor=pointer]:
+                - /url: /templates/template7/reserve
+            - listitem [ref=f1e733]:
+              - link "Gallery" [ref=f1e734] [cursor=pointer]:
+                - /url: /templates/template7#gallery
+        - generic [ref=f1e735]:
+          - heading "Locations" [level=3] [ref=f1e736]
+          - list [ref=f1e737]:
+            - listitem [ref=f1e738]:
+              - link "Casa Demo Lisboa" [ref=f1e739] [cursor=pointer]:
+                - /url: /templates/template7/reserve?branch=lisboa
+            - listitem [ref=f1e740]:
+              - link "Casa Demo Porto" [ref=f1e741] [cursor=pointer]:
+                - /url: /templates/template7/reserve?branch=porto
+            - listitem [ref=f1e742]:
+              - link "Casa Demo Market Stall" [ref=f1e743] [cursor=pointer]:
+                - /url: /templates/template7/contact
+            - listitem [ref=f1e744]:
+              - link "Directions & Hours" [ref=f1e745] [cursor=pointer]:
+                - /url: /templates/template7/contact
+        - generic [ref=f1e746]:
+          - heading "Contact Us" [level=3] [ref=f1e747]
+          - list [ref=f1e748]:
+            - listitem [ref=f1e749]:
+              - generic [ref=f1e753]: Rua Augusta 100, 1100-053 Lisboa
+            - listitem [ref=f1e754]:
+              - link "+351211234567" [ref=f1e757] [cursor=pointer]:
+                - /url: tel:+351211234567
+            - listitem [ref=f1e758]:
+              - link "hello@example.com" [ref=f1e762] [cursor=pointer]:
+                - /url: mailto:hello@example.com
+            - listitem [ref=f1e763]: "Mon: Closed"
+          - generic [ref=f1e764]:
+            - heading "Social Gallery" [level=4] [ref=f1e765]
+            - generic [ref=f1e766]:
+              - img "Casa Demo dish 1" [ref=f1e768]
+              - img "Casa Demo dish 2" [ref=f1e770]
+              - img "Casa Demo dish 3" [ref=f1e772]
+              - img "Casa Demo dish 4" [ref=f1e774]
+              - img "Casa Demo dish 5" [ref=f1e776]
+              - img "Casa Demo dish 6" [ref=f1e778]
+      - generic [ref=f1e780]:
+        - paragraph [ref=f1e781]: © 2026 Casa Demo. All rights reserved.
+        - generic [ref=f1e782]:
+          - link "Instagram" [ref=f1e783] [cursor=pointer]:
+            - /url: https://instagram.com/example
+          - link "Facebook" [ref=f1e788] [cursor=pointer]:
+            - /url: https://facebook.com/example
+          - link "TikTok" [ref=f1e793] [cursor=pointer]:
+            - /url: https://tiktok.com/@example
+          - link "Tripadvisor" [ref=f1e798] [cursor=pointer]:
+            - /url: https://tripadvisor.com/example
+  - generic [ref=f1e805]:
+    - generic [ref=f1e806]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f1e809]

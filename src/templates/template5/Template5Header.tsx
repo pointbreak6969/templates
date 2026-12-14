@@ -64,19 +64,8 @@ export function Template5Header({
       <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-12">
         <Link
           href={data.homeHref}
-          className="flex shrink-0 items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5600]"
+          className="flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5600]"
         >
-          {data.logoUrl ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={data.logoUrl}
-              alt={data.brandName}
-              className={cn(
-                "h-9 w-auto max-w-[140px] object-contain",
-                isOverlay && "rounded bg-white/90 px-2 py-1"
-              )}
-            />
-          ) : null}
           <span
             className={cn(
               "t5-heading text-2xl font-bold tracking-tight transition-colors",

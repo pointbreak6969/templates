@@ -57,16 +57,8 @@ export function Template6Header({ data }: Template6HeaderProps) {
       <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-12">
         <Link
           href={data.homeHref}
-          className="flex shrink-0 items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ec1d25]"
+          className="flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ec1d25]"
         >
-          {data.logoUrl && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={data.logoUrl}
-              alt={data.brandName}
-              className="h-9 w-auto max-w-[130px] rounded bg-white/90 object-contain px-2 py-1"
-            />
-          )}
           <span
             className={cn(
               "t6-display text-lg font-bold tracking-[0.14em] uppercase transition-colors sm:text-xl",
