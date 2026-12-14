@@ -18,6 +18,7 @@ const TEMPLATES = [
   { id: "template5", name: "Template 5" },
   { id: "template6", name: "Template 6" },
   { id: "template7", name: "Template 7" },
+  { id: "template8", name: "Template 8" },
 ];
 
 export default function Home() {

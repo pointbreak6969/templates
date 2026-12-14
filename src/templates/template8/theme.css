@@ -1,0 +1,147 @@
+/* Buri-scoped design tokens and signature accents. */
+
+.t8-root {
+  --t8-accent: #d6ad86;
+  --t8-accent-hover: #ffb830;
+  --t8-heading: #2c3033;
+  --t8-body: #555555;
+  --t8-muted: #7f7f7f;
+  --t8-surface: #f6f5f1;
+  --t8-border: #f3e6da;
+  --t8-quote-border: #f6ede4;
+  --t8-footer: #1c1a18;
+  color: var(--t8-body);
+  font-family: var(--font-template8-sans), "Montserrat", sans-serif;
+}
+
+.t8-serif {
+  font-family: var(--font-template8-serif), "Playfair Display", serif;
+}
+
+.t8-sans {
+  font-family: var(--font-template8-sans), "Montserrat", sans-serif;
+}
+
+/* Primary Buri button: sand gold rectangular CTA shifting to warm amber. */
+.t8-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0;
+  background: var(--t8-accent);
+  color: #ffffff;
+  font-family: var(--font-template8-sans), "Montserrat", sans-serif;
+  font-weight: 500;
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.t8-btn:hover,
+.t8-btn:focus-visible {
+  background: var(--t8-accent-hover);
+  color: #ffffff;
+}
+
+/* Dark Buri secondary button (e.g. Learn More in About card). */
+.t8-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0;
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-template8-sans), "Montserrat", sans-serif;
+  font-weight: 500;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.t8-btn-dark:hover,
+.t8-btn-dark:focus-visible {
+  background: var(--t8-accent);
+  color: #ffffff;
+}
+
+/* Intro video play button matching Buri's circular play trigger. */
+.t8-play {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 9999px;
+  background: var(--t8-accent);
+  color: #ffffff;
+  transition: background-color 0.35s ease, transform 0.3s ease;
+}
+
+.t8-play::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.t8-play:hover {
+  background: var(--t8-accent-hover);
+  transform: scale(1.05);
+}
+
+.t8-play:hover::before {
+  transform: scale(1.08);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* Speech-bubble testimonial card with bottom caret. */
+.t8-review-bubble {
+  position: relative;
+  border: 1px solid var(--t8-quote-border);
+  background: #ffffff;
+  transition: border-color 0.3s ease;
+}
+
+.t8-review-bubble::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  bottom: -15px;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 15px solid var(--t8-quote-border);
+}
+
+.t8-review-bubble::after {
+  content: "";
+  position: absolute;
+  left: 23px;
+  bottom: -13px;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 14px solid #ffffff;
+}
+
+.t8-review-card:hover .t8-review-bubble,
+.t8-review-card.is-featured .t8-review-bubble {
+  border-color: var(--t8-accent);
+}
+
+.t8-review-card:hover .t8-review-bubble::before,
+.t8-review-card.is-featured .t8-review-bubble::before {
+  border-top-color: var(--t8-accent);
+}
+
+/* Buri editorial zoom frame for blog and chef cards. */
+.t8-zoom-frame {
+  overflow: hidden;
+}
+
+.t8-zoom-frame img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t8-zoom-frame:hover img {
+  transform: scale(1.06);
+}
