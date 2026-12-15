@@ -6,10 +6,8 @@ import { sanitizeRichHtml } from "@/shared/umarella-helpers";
 import type { UmarellaPostDetail } from "@/shared/umarella-types";
 import type {
   Template6BlogPostCard,
-  Template6BlogSidebarData,
   Template6ChromeData,
 } from "./data";
-import { Template6BlogSidebar } from "./Template6BlogSidebar";
 import { Template6Footer } from "./Template6Footer";
 import { Template6Header } from "./Template6Header";
 import { Template6PageBanner } from "./Template6PageBanner";
@@ -20,7 +18,6 @@ interface Template6PostPageProps {
   post: UmarellaPostDetail;
   prevPost: Template6BlogPostCard | null;
   nextPost: Template6BlogPostCard | null;
-  sidebar: Template6BlogSidebarData;
 }
 
 function formatDateLabel(isoDate: string | null): string {
@@ -40,7 +37,6 @@ export function Template6PostPage({
   post,
   prevPost,
   nextPost,
-  sidebar,
 }: Template6PostPageProps) {
   const cleanHtml = sanitizeRichHtml(post.content);
 
@@ -57,9 +53,8 @@ export function Template6PostPage({
         parentCrumb={{ label: "Blog", href: `${chrome.basePath}/blog` }}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-20 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          <article className="lg:col-span-8">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-20 sm:px-10 lg:px-12">
+        <article>
             {post.coverUrl && (
               <div className="mb-8 overflow-hidden rounded-[10px] bg-neutral-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -137,14 +132,6 @@ export function Template6PostPage({
               )}
             </div>
           </article>
-
-          <div className="lg:col-span-4">
-            <Template6BlogSidebar
-              sidebar={sidebar}
-              basePath={chrome.basePath}
-            />
-          </div>
-        </div>
       </main>
 
       <Template6Footer data={chrome} />

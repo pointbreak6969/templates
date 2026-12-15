@@ -1,0 +1,90 @@
+/* Template 10 — Coastal Harbor Editorial design tokens and typography helpers. */
+
+.t10-root {
+  --t10-cream: #f2efe7;
+  --t10-cream-alt: #eae4d7;
+  --t10-ink: #1e1b18;
+  --t10-body: #4a433b;
+  --t10-muted: #7a7065;
+  --t10-espresso: #3b332c;
+  --t10-espresso-hover: #241f1b;
+  --t10-slate: #5c7382;
+  --t10-slate-hover: #495d6a;
+  --t10-terracotta: #9e4836;
+  --t10-border: #ddd6c8;
+  --t10-footer: #1f1b18;
+  background-color: var(--t10-cream);
+  color: var(--t10-body);
+  font-family: var(--font-template10-sans), system-ui, sans-serif;
+}
+
+.t10-serif {
+  font-family: var(--font-template10-serif), "Cormorant Garamond", Georgia, serif;
+}
+
+.t10-sans {
+  font-family: var(--font-template10-sans), system-ui, sans-serif;
+}
+
+.t10-eyebrow {
+  font-family: var(--font-template10-sans), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t10-muted);
+}
+
+.t10-btn-espresso {
+  border-radius: 2px;
+  background-color: var(--t10-espresso);
+  color: #f9f7f2;
+  font-family: var(--font-template10-sans), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.t10-btn-espresso:hover,
+.t10-btn-espresso:focus-visible {
+  background-color: var(--t10-espresso-hover);
+  color: #ffffff;
+}
+
+.t10-btn-slate {
+  border-radius: 2px;
+  background-color: var(--t10-slate);
+  color: #f9f7f2;
+  font-family: var(--font-template10-sans), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.t10-btn-slate:hover,
+.t10-btn-slate:focus-visible {
+  background-color: var(--t10-slate-hover);
+  color: #ffffff;
+}
+
+.t10-btn-light {
+  border-radius: 2px;
+  background-color: #f9f7f2;
+  color: var(--t10-ink);
+  font-family: var(--font-template10-sans), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.t10-btn-light:hover,
+.t10-btn-light:focus-visible {
+  background-color: #ffffff;
+  color: var(--t10-ink);
+}

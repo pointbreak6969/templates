@@ -32,7 +32,6 @@ async function PostContent({
       post={data.post}
       prevPost={data.prevPost}
       nextPost={data.nextPost}
-      sidebar={data.sidebar}
     />
   );
 }

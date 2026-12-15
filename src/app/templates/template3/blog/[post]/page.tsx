@@ -27,7 +27,6 @@ async function PostContent({ slug }: { slug: string }) {
       post={data.post}
       prevPost={data.prevPost}
       nextPost={data.nextPost}
-      sidebar={data.sidebar}
     />
   );
 }

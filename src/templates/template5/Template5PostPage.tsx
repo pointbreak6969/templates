@@ -6,10 +6,8 @@ import { sanitizeRichHtml } from "@/shared/umarella-helpers";
 import type { UmarellaPostDetail } from "@/shared/umarella-types";
 import type {
   Template5BlogPostCard,
-  Template5BlogSidebarData,
   Template5ChromeData,
 } from "./data";
-import { Template5BlogSidebar } from "./Template5BlogSidebar";
 import { Template5Footer } from "./Template5Footer";
 import { Template5Header } from "./Template5Header";
 import { Template5PageBanner } from "./Template5PageBanner";
@@ -20,7 +18,6 @@ interface Template5PostPageProps {
   post: UmarellaPostDetail;
   prevPost: Template5BlogPostCard | null;
   nextPost: Template5BlogPostCard | null;
-  sidebar: Template5BlogSidebarData;
 }
 
 function formatDateLabel(isoDate: string | null): string {
@@ -40,7 +37,6 @@ export function Template5PostPage({
   post,
   prevPost,
   nextPost,
-  sidebar,
 }: Template5PostPageProps) {
   const cleanHtml = sanitizeRichHtml(post.content);
 
@@ -57,9 +53,8 @@ export function Template5PostPage({
         parentCrumb={{ label: "Blog", href: `${chrome.basePath}/blog` }}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-16 sm:px-10 sm:py-20 lg:px-12">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          <article className="rounded-[8px] border border-neutral-200 bg-white p-6 sm:p-10 lg:col-span-8">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-16 sm:px-10 sm:py-20 lg:px-12">
+        <article className="rounded-[8px] border border-neutral-200 bg-white p-6 sm:p-10">
             {post.coverUrl && (
               <div className="mb-8 overflow-hidden rounded-[6px] bg-[#f7f7fd]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -137,14 +132,6 @@ export function Template5PostPage({
               )}
             </div>
           </article>
-
-          <div className="lg:col-span-4">
-            <Template5BlogSidebar
-              sidebar={sidebar}
-              basePath={chrome.basePath}
-            />
-          </div>
-        </div>
       </main>
 
       <Template5Footer data={chrome} />
