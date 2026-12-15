@@ -1,0 +1,240 @@
+/* Foodee-scoped design tokens, wood textures, directional arrows & scroll reveals. */
+
+.t9-root {
+  --t9-primary: #fb6e14;
+  --t9-primary-hover: #e05a05;
+  --t9-ink: #000000;
+  --t9-body: #5e493a;
+  --t9-muted: #a99c92;
+  --t9-wood-bg: #130d08;
+  --t9-special-card: #faebcd;
+  --t9-neutral-card: #f5f5f5;
+  --t9-border: #e6e6e6;
+  color: var(--t9-body);
+  font-family: var(--font-template9-body), Georgia, serif;
+}
+
+.t9-serif {
+  font-family: var(--font-template9-serif), "Playfair Display", Georgia, serif;
+}
+
+.t9-body {
+  font-family: var(--font-template9-body), Georgia, serif;
+}
+
+/* Dark wood texture band matching Foodee's #fh5co-about & #fh5co-featured. */
+.t9-wood {
+  background-color: var(--t9-wood-bg);
+  background-image: url("/template9/wood_1.png");
+  background-repeat: repeat;
+}
+
+/* Double hairline borders on the Foodee sticky navigation bar. */
+.t9-nav-bar {
+  background: #ffffff;
+}
+
+.t9-nav-bar::before,
+.t9-nav-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--t9-border);
+  pointer-events: none;
+}
+
+.t9-nav-bar::before {
+  top: 2px;
+}
+
+.t9-nav-bar::after {
+  bottom: 2px;
+}
+
+/* Section heading short orange underline. */
+.t9-heading-underline {
+  position: relative;
+  padding-bottom: 1.4rem;
+}
+
+.t9-heading-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 40px;
+  height: 2px;
+  margin-left: -20px;
+  background: var(--t9-primary);
+}
+
+.t9-heading-underline-left::after {
+  left: 0;
+  margin-left: 0;
+}
+
+/* Foodee editorial drop-cap first letter in About Us. */
+.t9-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-template9-serif), "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 72px;
+  line-height: 0.8;
+  padding-top: 4px;
+  padding-right: 12px;
+  padding-left: 2px;
+  color: #ffffff;
+}
+
+/* Foodee buttons: uppercase tracked serif micro-type with 2px orange border. */
+.t9-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  border: 2px solid var(--t9-primary);
+  background: var(--t9-primary);
+  color: #ffffff;
+  font-family: var(--font-template9-serif), "Playfair Display", Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.t9-btn:hover,
+.t9-btn:focus-visible {
+  background: var(--t9-primary-hover);
+  border-color: var(--t9-primary-hover);
+  color: #ffffff;
+}
+
+.t9-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  border: 2px solid var(--t9-primary);
+  background: transparent;
+  color: var(--t9-primary);
+  font-family: var(--font-template9-serif), "Playfair Display", Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.t9-btn-outline:hover,
+.t9-btn-outline:focus-visible {
+  background: var(--t9-primary);
+  border-color: var(--t9-primary);
+  color: #ffffff;
+}
+
+.t9-btn-outline-light {
+  color: #ffffff;
+}
+
+/* Featured Dishes checkerboard directional triangle arrows. */
+.t9-arrow-left,
+.t9-arrow-right {
+  position: relative;
+}
+
+.t9-arrow-left::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  top: 48px;
+  left: -15px;
+  width: 0;
+  height: 0;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-right: 15px solid var(--t9-card-bg, #f5f5f5);
+}
+
+.t9-arrow-right::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  top: 48px;
+  right: -15px;
+  width: 0;
+  height: 0;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-left: 15px solid var(--t9-card-bg, #f5f5f5);
+}
+
+@media (max-width: 639px) {
+  .t9-arrow-left::before,
+  .t9-arrow-right::before {
+    top: -15px;
+    left: 20px;
+    right: auto;
+    border-top: none;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 15px solid var(--t9-card-bg, #f5f5f5);
+  }
+}
+
+/* Featured dish price underline. */
+.t9-price-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+.t9-price-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 40px;
+  height: 2px;
+  margin-left: -20px;
+  background: var(--t9-primary);
+}
+
+/* Upcoming Events inset double-border white card. */
+.t9-event-card {
+  position: relative;
+  background: #ffffff;
+}
+
+.t9-event-card::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 2px solid var(--t9-border);
+  pointer-events: none;
+}
+
+/* Foodee scroll-triggered entrance reveal (mirrors animate.css fadeInUp). */
+.t9-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t9-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t9-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
