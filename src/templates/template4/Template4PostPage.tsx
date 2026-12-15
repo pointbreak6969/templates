@@ -6,7 +6,6 @@ import { sanitizeRichHtml } from "@/shared/umarella-helpers";
 import type { UmarellaPostDetail } from "@/shared/umarella-types";
 import {
   type Template4BlogPostCard,
-  type Template4BlogSidebarData,
   type Template4ChromeData,
 } from "./data";
 import { Template4Footer } from "./Template4Footer";
@@ -19,7 +18,6 @@ interface Template4PostPageProps {
   post: UmarellaPostDetail;
   prevPost: Template4BlogPostCard | null;
   nextPost: Template4BlogPostCard | null;
-  sidebar: Template4BlogSidebarData;
 }
 
 function formatDateLabel(isoDate: string | null): string {
@@ -39,7 +37,6 @@ export function Template4PostPage({
   post,
   prevPost,
   nextPost,
-  sidebar,
 }: Template4PostPageProps) {
   const cleanHtml = sanitizeRichHtml(post.content);
 
@@ -55,9 +52,8 @@ export function Template4PostPage({
         parentCrumb={{ label: "Blog", href: `${chrome.basePath}/blog` }}
       />
 
-      <main className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-24">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          <article className="border border-[#e5e5e5] bg-white p-6 sm:p-10 lg:col-span-8">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-16 sm:py-24">
+        <article className="border border-[#e5e5e5] bg-white p-6 sm:p-10">
             {post.coverUrl && (
               <div className="mb-8 aspect-[16/9] overflow-hidden bg-[#eeeeee]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -146,56 +142,6 @@ export function Template4PostPage({
               </div>
             </div>
           </article>
-
-          <aside className="flex flex-col gap-8 lg:col-span-4">
-            {sidebar.recentPosts.length > 0 && (
-              <div className="border border-[#e5e5e5] bg-white p-6">
-                <h3 className="mb-4 text-base font-bold tracking-wider text-black uppercase">
-                  Recent Stories
-                </h3>
-                <div className="flex flex-col gap-4">
-                  {sidebar.recentPosts.map((recent) => (
-                    <Link
-                      key={recent.slug}
-                      href={`${chrome.basePath}/blog/${recent.slug}`}
-                      className="group flex items-start gap-3"
-                    >
-                      <div className="size-16 shrink-0 overflow-hidden bg-[#eeeeee]">
-                        {recent.coverUrl && (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={recent.coverUrl}
-                            alt={recent.title}
-                            loading="lazy"
-                            className="size-full object-cover"
-                          />
-                        )}
-                      </div>
-                      <div>
-                        <p className="text-sm leading-snug font-semibold text-black transition-colors group-hover:text-[#e52b34]">
-                          {recent.title}
-                        </p>
-                        <span className="mt-1 block text-xs text-black/45">
-                          {formatDateLabel(recent.publishedAt)}
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="border border-[#e5e5e5] bg-white p-6">
-              <Link
-                href={`${chrome.basePath}/blog`}
-                className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-[#e52b34] uppercase hover:underline"
-              >
-                <ArrowLeft className="size-3.5" />
-                <span>Back to all stories</span>
-              </Link>
-            </div>
-          </aside>
-        </div>
       </main>
 
       <Template4Footer data={chrome} />

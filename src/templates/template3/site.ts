@@ -66,7 +66,6 @@ async function renderTemplate3(
           post: data.post,
           prevPost: data.prevPost,
           nextPost: data.nextPost,
-          sidebar: data.sidebar,
         });
       }
 
