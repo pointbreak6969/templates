@@ -153,10 +153,10 @@ export function Template9Home({ data }: Template9HomeProps) {
 
   return (
     <div id="top" className="t9-root flex min-h-screen w-full flex-col bg-white">
-      {/* 1. Full-Viewport Hero Slideshow */}
+      {/* 1. Full-Viewport Hero Slideshow (desktop only) */}
       <section
         aria-label={data.hero.brandName}
-        className="relative isolate flex h-screen h-dvh w-full items-center justify-center overflow-hidden bg-[#130d08]"
+        className="relative isolate hidden h-screen h-dvh w-full items-center justify-center overflow-hidden bg-[#130d08] lg:flex"
       >
         {slides.length > 0 && (
           <Carousel
