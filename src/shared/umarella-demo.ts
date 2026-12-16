@@ -69,17 +69,19 @@ const [LISBOA, PORTO, MARKET] = [id(1), id(2), id(3)];
 /** GET /v1/public/sites/resolve?host={host} */
 export const site: UmarellaSiteResponse = {
   preview: false,
+  domain: null,
   restaurant: { slug: "demo", name: "Casa Demo" },
   website: {
     subdomain: "demo",
     publishedAt: "2026-12-01T10:00:00.000Z",
     // "classic", "elegant", "cafe" or "grill".
     template: { key: "template1", version: 1 },
-    display: { showPrices: true },
     theme: {
       logoUrl: img("logo.svg"),
+      showName: true,
       primaryColor: "#e4c590",
       secondaryColor: "#0b0a09",
+      accentColor: "#c89d54",
       backgroundColor: "#0e0d0b",
       fontHeading: "cormorant-garamond",
       fontBody: "dm-sans",
@@ -292,9 +294,12 @@ export const site: UmarellaSiteResponse = {
       },
     },
     seo: {
-      title: { en: "Casa Demo · Charcoal grill in Lisbon" },
-      description: {
-        en: "Meat, fish and vegetables over oak charcoal. Book online.",
+      home: {
+        title: { en: "Casa Demo · Charcoal grill in Lisbon" },
+        description: {
+          en: "Meat, fish and vegetables over oak charcoal. Book online.",
+        },
+        noindex: false,
       },
     },
     integrations: {
@@ -375,6 +380,46 @@ export const restaurant: UmarellaRestaurant = {
     { slug: "privacy", title: "Privacy policy", showInNav: false },
   ],
   hasPosts: true,
+  reviews: {
+    rating: 4.8,
+    count: 3,
+    googleUrl: null,
+    items: [
+      {
+        id: id(901),
+        source: "WEBSITE",
+        author: "Mariana Costa",
+        authorUrl: null,
+        rating: 5,
+        text: "Charred octopus and ribeye over oak charcoal were unforgettable. Warm, unhurried service from start to finish.",
+        photoUrls: [],
+        reply: "Thank you, Mariana — we look forward to welcoming you back soon.",
+        createdAt: "2026-11-18T20:15:00.000Z",
+      },
+      {
+        id: id(902),
+        source: "GOOGLE",
+        author: "Thomas Vance",
+        authorUrl: null,
+        rating: 5,
+        text: "Simple seasonal menu executed with real craft. The cellar list pairs beautifully with the grill.",
+        photoUrls: [],
+        reply: null,
+        createdAt: "2026-10-29T19:40:00.000Z",
+      },
+      {
+        id: id(903),
+        source: "WEBSITE",
+        author: "Inês Almeida",
+        authorUrl: null,
+        rating: 4,
+        text: "Booked the upstairs room for an anniversary dinner — generous sharing plates and a lively atmosphere.",
+        photoUrls: [],
+        reply: null,
+        createdAt: "2026-10-12T21:10:00.000Z",
+      },
+    ],
+  },
   logoUrl: img("logo.svg"),
   coverUrl: hero[0],
   images: [
@@ -497,29 +542,57 @@ const dish = (
   price: number,
   description: string | null,
   extra: Partial<UmarellaMenuItem> = {}
-): UmarellaMenuItem => ({
-  id: id(next++),
-  branchId: LISBOA,
-  name,
-  description,
-  imageUrl: null,
-  featured: false,
-  dishOfDay: false,
-  price: eur(price),
-  offer: null,
-  kind: "MAIN",
-  group: null,
-  allergens: [],
-  dietary: [],
-  spiceLevel: 0,
-  options: [],
-  soldOut: false,
-  validFrom: null,
-  validTo: null,
-  files: [],
-  categories: [],
-  ...extra,
-});
+): UmarellaMenuItem => {
+  const kind = extra.kind ?? "MAIN";
+  const group = extra.group ?? null;
+  const groups =
+    extra.groups ??
+    (group
+      ? [
+          {
+            key: `group:${group.id}`,
+            kind,
+            id: group.id,
+            name: group.name,
+            imageUrl: group.imageUrl,
+          },
+        ]
+      : [
+          {
+            key: kind,
+            kind,
+            id: null,
+            name: null,
+            imageUrl: null,
+          },
+        ]);
+
+  return {
+    id: id(next++),
+    branchId: LISBOA,
+    name,
+    description,
+    imageUrl: null,
+    featured: false,
+    dishOfDay: false,
+    price: eur(price),
+    offer: null,
+    kind,
+    group,
+    groups,
+    dishCategories: [],
+    allergens: [],
+    dietary: [],
+    spiceLevel: 0,
+    options: [],
+    soldOut: false,
+    validFrom: null,
+    validTo: null,
+    files: [],
+    categories: [],
+    ...extra,
+  };
+};
 
 // Groups the restaurant made itself: the items' `kind` is OTHER and `group` has the name and picture.
 const fromTheSea = { id: id(50), name: "From the sea", imageUrl: food[1] };
@@ -567,6 +640,7 @@ const dessert = { kind: "OTHER", group: sweet };
 
 /** GET /v1/public/restaurants/{slug}/menus, in the order to show them. Money is in minor units: 1450 is €14.50. */
 export const menus: UmarellaMenusResponse = {
+  pdfs: [],
   menus: [
     dish(
       "Greek salad",
@@ -1304,28 +1378,26 @@ const routes: [
     `${R}/reservations/[^/]+/cancel$`,
     () => ({ ...reservation, status: "CANCELLED", canCancel: false }),
   ],
-  [
-    "POST",
-    `${R}/waitlist$`,
-    (_q, _path, init) => {
-      if (typeof init.body === "string") {
-        try {
-          const parsed = JSON.parse(init.body) as {
-            desiredStart?: string;
-            partySize?: number;
-          };
-          return {
-            ...waitlist,
-            desiredStart: parsed.desiredStart ?? waitlist.desiredStart,
-            partySize: parsed.partySize ?? waitlist.partySize,
-          };
-        } catch {
-          return waitlist;
-        }
+  ["POST", `${R}/waitlist$`, (_q, _path, init) => {
+    if (typeof init.body === "string") {
+      try {
+        const parsed = JSON.parse(init.body) as {
+          desiredStart?: string;
+          partySize?: number;
+        };
+        return {
+          ...waitlist,
+          desiredStart: parsed.desiredStart ?? waitlist.desiredStart,
+          partySize: parsed.partySize ?? waitlist.partySize,
+        };
+      } catch {
+        return waitlist;
       }
-      return waitlist;
-    },
-  ],
+    }
+    return waitlist;
+  }],
+  ["POST", `${R}/enquiries$`, () => ({ received: true })],
+  ["POST", `${R}/reviews$`, () => ({ received: true })],
 ];
 
 /**

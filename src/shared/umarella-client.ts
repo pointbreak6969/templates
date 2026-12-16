@@ -12,6 +12,7 @@ import type {
   UmarellaPostDetail,
   UmarellaPostsResponse,
   UmarellaRestaurant,
+  UmarellaSeoResponse,
   UmarellaSiteResponse,
 } from "./umarella-types";
 
@@ -71,6 +72,7 @@ function buildFallbackSiteFromRestaurant(
   const entrySlugs = new Set((restaurant.entryPages ?? []).map((p) => p.slug));
   return {
     preview: true,
+    domain: null,
     restaurant: { slug: restaurant.slug, name: restaurant.name },
     website: {
       subdomain: restaurant.slug,
@@ -104,7 +106,22 @@ function buildFallbackSiteFromRestaurant(
         ctas: { book: hasBooking, menu: true, contact: true, directions: true },
         footer: { mode: "AUTO", showSocials: true },
       },
-      display: { showPrices: true },
+    },
+  };
+}
+
+function normalizeSiteResponse(res: UmarellaSiteResponse): UmarellaSiteResponse {
+  return {
+    ...res,
+    domain: res.domain ?? null,
+    website: {
+      ...res.website,
+      sections: Array.isArray(res.website?.sections)
+        ? res.website.sections.map((section) => ({
+            ...section,
+            content: section.content ?? {},
+          }))
+        : [],
     },
   };
 }
@@ -116,13 +133,27 @@ export async function fetchUmarellaSite(
   cacheLife("hours");
   cacheTag("umarella", "website", `scenario:${ctx.scenario}`, `host:${ctx.host}`);
   try {
-    return await umarella<UmarellaSiteResponse>(
+    const res = await umarella<UmarellaSiteResponse>(
       `/v1/public/sites/resolve?host=${encodeURIComponent(ctx.host)}`,
       {},
       ctx.scenario
     );
+    return normalizeSiteResponse(res);
   } catch (err) {
     if (!ctx.slug) throw err;
+    const localHost = `${ctx.slug}.localhost`;
+    if (ctx.host !== localHost) {
+      try {
+        const localRes = await umarella<UmarellaSiteResponse>(
+          `/v1/public/sites/resolve?host=${encodeURIComponent(localHost)}`,
+          {},
+          ctx.scenario
+        );
+        return normalizeSiteResponse(localRes);
+      } catch {
+        // Fall through to restaurant-based fallback below
+      }
+    }
     const restaurant = await umarella<UmarellaRestaurant>(
       `/v1/public/restaurants/${encodeURIComponent(ctx.slug)}`,
       {},
@@ -161,9 +192,12 @@ export async function fetchUmarellaMenus(
       {},
       ctx.scenario
     );
-    return { menus: Array.isArray(res?.menus) ? res.menus : [] };
+    return {
+      menus: Array.isArray(res?.menus) ? res.menus : [],
+      pdfs: Array.isArray(res?.pdfs) ? res.pdfs : [],
+    };
   } catch {
-    return { menus: [] };
+    return { menus: [], pdfs: [] };
   }
 }
 
@@ -262,6 +296,37 @@ export async function fetchUmarellaAvailability(
   try {
     return await umarella<UmarellaAvailabilityResponse>(
       `/v1/public/restaurants/${slug}/availability?date=${encodeURIComponent(date)}&partySize=${partySize}`,
+      {},
+      ctx.scenario
+    );
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchUmarellaSeo(
+  ctx: UmarellaRequestContext,
+  page?: string,
+  branch?: string
+): Promise<UmarellaSeoResponse | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(
+    "umarella",
+    "seo",
+    `page:${page ?? "home"}`,
+    `scenario:${ctx.scenario}`,
+    `host:${ctx.host}`
+  );
+  const site = await fetchUmarellaSite(ctx);
+  const slug = encodeURIComponent(site.restaurant.slug);
+  const params = new URLSearchParams();
+  if (page) params.set("page", page);
+  if (branch) params.set("branch", branch);
+  const qs = params.toString();
+  try {
+    return await umarella<UmarellaSeoResponse>(
+      `/v1/public/restaurants/${slug}/seo${qs ? `?${qs}` : ""}`,
       {},
       ctx.scenario
     );

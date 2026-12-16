@@ -13,6 +13,7 @@ import {
   formatBranchHours,
   formatDateInZone,
   formatMoney,
+  formatPriceRange,
   formatTagLabel,
   getMainBranch,
   groupMenuItems,
@@ -130,12 +131,12 @@ export function Template1MenuPage({
                 {formatTagLabel(cuisine)}
               </Badge>
             ))}
-            {restaurant.priceRange && (
+            {formatPriceRange(restaurant.priceRange) && (
               <Badge
                 variant="secondary"
                 className="bg-neutral-100 text-xs font-medium text-neutral-800"
               >
-                {restaurant.priceRange}
+                {formatPriceRange(restaurant.priceRange)}
               </Badge>
             )}
           </div>

@@ -288,7 +288,7 @@ export function PerspectiveGallery({
       >
         {items.map((it, i) => (
           <div
-            key={it.title}
+            key={`${it.imageSrc ?? it.title}-${i}`}
             ref={(el) => {
               mobileCards.current[i] = el;
             }}
@@ -320,7 +320,7 @@ export function PerspectiveGallery({
       >
         {items.map((it, i) => (
           <div
-            key={it.title}
+            key={`${it.imageSrc ?? it.title}-${i}`}
             ref={(el) => {
               cards.current[i] = el;
             }}

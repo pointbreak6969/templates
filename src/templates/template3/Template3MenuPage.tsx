@@ -28,6 +28,7 @@ import {
   formatBranchHours,
   formatDateInZone,
   formatMoney,
+  formatPriceRange,
   formatTagLabel,
   getMainBranch,
   groupMenuItems,
@@ -214,7 +215,10 @@ export function Template3MenuPage({
       <Template3Header data={chrome} />
 
       <Template3PageBanner
-        eyebrow={[restaurant.name, showPrices ? restaurant.priceRange : null]
+        eyebrow={[
+          restaurant.name,
+          showPrices ? formatPriceRange(restaurant.priceRange) : null,
+        ]
           .filter(Boolean)
           .join(" · ")}
         title="Our Menu"

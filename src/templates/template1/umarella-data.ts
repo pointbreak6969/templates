@@ -19,11 +19,13 @@ import {
 } from "@/shared/umarella-client";
 import {
   buildDoormatFooterData,
+  collectTestimonials,
   formatMoney,
   formatTagLabel,
   getMainBranch,
   groupMenuItems,
   pick,
+  resolveWebsiteSeo,
   siteHref,
   stripHtml,
 } from "@/shared/umarella-helpers";
@@ -441,13 +443,10 @@ function readTestimonials(bundle: UmarellaSiteBundle): Template1Testimonial[] {
     [bundle.aboutPage, bundle.eventsPage],
     "Testimonials"
   );
-  if (!Array.isArray(block?.props.items)) return [];
-  return (block.props.items as { quote?: string; name?: string }[])
-    .filter((item) => Boolean(item.quote?.trim() && item.name?.trim()))
-    .map((item) => ({
-      quote: item.quote?.trim() ?? "",
-      name: item.name?.trim() ?? "",
-    }));
+  return collectTestimonials(bundle.restaurant, block).map((item) => ({
+    quote: item.quote,
+    name: item.name,
+  }));
 }
 
 function buildDishesOfDay(
@@ -494,7 +493,38 @@ function buildMenuCategories(
     (item) => item.branchId === mainBranch.id
   );
   const pool = mainBranchDishes.length > 0 ? mainBranchDishes : menus.menus;
-  const grouped = groupMenuItems(pool);
+
+  const dishCategoryMap = new Map<
+    string,
+    { id: string; title: string; imageUrl: string | null; items: UmarellaMenuItem[] }
+  >();
+  for (const item of pool) {
+    for (const cat of item.dishCategories ?? []) {
+      const name = cat.name?.trim();
+      if (!name) continue;
+      const key = cat.id || name.toLowerCase();
+      const itemImg = item.imageUrl?.trim() || null;
+      const existing = dishCategoryMap.get(key);
+      if (existing) {
+        existing.items.push(item);
+        if (!existing.imageUrl && itemImg) {
+          existing.imageUrl = itemImg;
+        }
+      } else {
+        dishCategoryMap.set(key, {
+          id: `dish-cat:${key}`,
+          title: name,
+          imageUrl: itemImg,
+          items: [item],
+        });
+      }
+    }
+  }
+
+  const grouped =
+    dishCategoryMap.size > 0
+      ? Array.from(dishCategoryMap.values())
+      : groupMenuItems(pool);
   const withPhotos = grouped.filter((group) => group.imageUrl !== null);
   const showcaseGroups = (withPhotos.length > 0 ? withPhotos : grouped).slice(
     0,
@@ -1020,8 +1050,9 @@ export async function getTemplate1Metadata(
   const mainBranch = getMainBranch(restaurant);
   const lang = langFor(restaurant);
 
-  const rawSeoTitle = pick(siteData.website.seo?.title, lang, lang)?.trim();
-  const rawSeoDesc = pick(siteData.website.seo?.description, lang, lang)?.trim();
+  const resolvedHomeSeo = resolveWebsiteSeo(siteData.website.seo, "home", lang, lang);
+  const rawSeoTitle = resolvedHomeSeo.title?.trim();
+  const rawSeoDesc = resolvedHomeSeo.description?.trim();
   const seoMatchesBrand = Boolean(
     rawSeoTitle &&
       rawSeoTitle.toLowerCase().includes(restaurant.name.toLowerCase())

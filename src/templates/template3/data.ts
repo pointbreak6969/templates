@@ -248,7 +248,7 @@ export interface Template3BlogPostCard {
   excerpt: string;
   coverUrl: string | null;
   category: string | null;
-  publishedAt: string;
+  publishedAt: string | null;
   author: string | null;
   tags: string[];
 }

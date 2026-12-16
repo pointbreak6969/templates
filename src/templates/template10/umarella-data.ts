@@ -23,6 +23,7 @@ import {
   getMainBranch,
   groupMenuItems,
   pick,
+  resolveWebsiteSeo,
   siteHref,
   stripHtml,
   summarizeText,
@@ -1371,12 +1372,9 @@ export async function getTemplate10Metadata(
 
   const mainBranch = getMainBranch(restaurant);
   const lang = mainBranch.defaultLocale || "en";
-  const rawSeoTitle = pick(siteData.website.seo?.title, lang, "en")?.trim();
-  const rawSeoDesc = pick(
-    siteData.website.seo?.description,
-    lang,
-    "en"
-  )?.trim();
+  const resolvedHomeSeo = resolveWebsiteSeo(siteData.website.seo, "home", lang, "en");
+  const rawSeoTitle = resolvedHomeSeo.title?.trim();
+  const rawSeoDesc = resolvedHomeSeo.description?.trim();
 
   const seoMatchesBrand = Boolean(
     rawSeoTitle &&

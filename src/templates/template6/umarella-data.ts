@@ -19,11 +19,13 @@ import {
 import {
   buildDoormatFooterData,
   collectAllBlocks,
+  collectTestimonials,
   formatBranchHours,
   formatTagLabel,
   getMainBranch,
   groupMenuItems,
   pick,
+  resolveWebsiteSeo,
   siteHref,
   stripHtml,
   summarizeText,
@@ -392,31 +394,23 @@ function buildBlogSidebar(
 }
 
 function buildTestimonialsFromBlock(
+  restaurant: UmarellaRestaurant,
   block: UmarellaBlock | undefined,
   city: string,
   images: UmarellaRestaurant["images"]
 ): Template6TestimonialItem[] {
-  const raw = Array.isArray(block?.props.items)
-    ? (block.props.items as { quote?: string; name?: string; role?: string }[])
-    : [];
-
-  return raw
-    .filter((item) => Boolean(item.quote?.trim()))
-    .map((item, idx) => {
-      const name = item.name?.trim() || "Guest";
-      const customRole =
-        typeof item.role === "string" ? item.role.trim() : "";
-      const fallbackRole =
-        idx === 0 && city ? `${city} Guest` : "Dining Guest";
-      return {
-        id: `t6-testimonial-${idx}`,
-        name,
-        role: customRole || fallbackRole,
-        quote: item.quote?.trim() ?? "",
-        initials: getInitials(name),
-        imageUrl: images?.[idx]?.url?.trim() || null,
-      };
-    });
+  return collectTestimonials(restaurant, block).map((item, idx) => {
+    const fallbackRole =
+      idx === 0 && city ? `${city} Guest` : "Dining Guest";
+    return {
+      id: `t6-testimonial-${idx}`,
+      name: item.name,
+      role: item.role || fallbackRole,
+      quote: item.quote,
+      initials: getInitials(item.name),
+      imageUrl: item.photoUrl || images?.[idx]?.url?.trim() || null,
+    };
+  });
 }
 
 function buildTeamFromBlock(block: UmarellaBlock | undefined): {
@@ -819,6 +813,7 @@ export async function getTemplate6HomeData(
     "Testimonials"
   );
   const testimonialItems = buildTestimonialsFromBlock(
+    restaurant,
     testimonialsBlock,
     mainBranch.address.city,
     restaurant.images
@@ -1037,6 +1032,7 @@ export async function getTemplate6AboutData(
   );
   const team = buildTeamFromBlock(teamBlock);
   const testimonials = buildTestimonialsFromBlock(
+    restaurantData,
     testimonialsBlock,
     mainBranch.address.city,
     restaurantData.images
@@ -1556,12 +1552,9 @@ export async function getTemplate6Metadata(
 
   const mainBranch = getMainBranch(restaurant);
   const lang = mainBranch.defaultLocale || "en";
-  const rawSeoTitle = pick(siteData.website.seo?.title, lang, "en")?.trim();
-  const rawSeoDesc = pick(
-    siteData.website.seo?.description,
-    lang,
-    "en"
-  )?.trim();
+  const resolvedHomeSeo = resolveWebsiteSeo(siteData.website.seo, "home", lang, "en");
+  const rawSeoTitle = resolvedHomeSeo.title?.trim();
+  const rawSeoDesc = resolvedHomeSeo.description?.trim();
 
   const seoMatchesBrand = Boolean(
     rawSeoTitle &&

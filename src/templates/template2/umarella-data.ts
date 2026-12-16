@@ -19,11 +19,13 @@ import {
 import {
   buildDoormatFooterData,
   collectAllBlocks,
+  collectTestimonials,
   formatBranchHours,
   formatMoney,
   formatTagLabel,
   getMainBranch,
   pick,
+  resolveWebsiteSeo,
   siteHref,
   stripHtml,
 } from "@/shared/umarella-helpers";
@@ -397,21 +399,22 @@ export async function getTemplate2HomeData(
   const menuPool = mainBranchMenu.length > 0 ? mainBranchMenu : menusData.menus;
   const availablePool = menuPool.filter((item) => !item.soldOut);
 
-  /* Hero dish collage: distinct photographed dishes, featured first. */
-  const photographed = availablePool.filter((item) =>
-    Boolean(item.imageUrl?.trim())
+  /* Hero dish collage: only dishOfDay & featured items (up to 3). */
+  const featuredItems = availablePool.filter(
+    (item) => item.dishOfDay || item.featured
   );
   const prioritized = [
-    ...photographed.filter((item) => item.featured),
-    ...photographed.filter((item) => !item.featured),
+    ...featuredItems.filter((item) => item.dishOfDay),
+    ...featuredItems.filter((item) => !item.dishOfDay && item.featured),
   ];
 
   const dishes: Template2HeroDish[] = [];
   const seenImages = new Set<string>();
   for (const item of prioritized) {
-    const imageUrl = item.imageUrl?.trim();
-    if (!imageUrl || seenImages.has(imageUrl)) continue;
-    seenImages.add(imageUrl);
+    const imageUrl =
+      item.imageUrl?.trim() || item.group?.imageUrl?.trim() || "";
+    if (imageUrl && seenImages.has(imageUrl)) continue;
+    if (imageUrl) seenImages.add(imageUrl);
     const { active } = formatItemPrice(item, capabilities.showPrices);
     dishes.push({
       id: item.id,
@@ -945,14 +948,12 @@ export async function getTemplate2EventsPageData(
         .filter((item) => Boolean(item.question && item.answer))
     : [];
 
-  const testimonials = Array.isArray(testimonialsBlock?.props.items)
-    ? (testimonialsBlock.props.items as { quote?: string; name?: string }[])
-        .map((item) => ({
-          quote: item.quote?.trim() ?? "",
-          name: item.name?.trim() || "Guest",
-        }))
-        .filter((item) => Boolean(item.quote))
-    : [];
+  const testimonials = collectTestimonials(restaurant, testimonialsBlock).map(
+    (item) => ({
+      quote: item.quote,
+      name: item.name,
+    })
+  );
 
   return {
     chrome,
@@ -1286,12 +1287,9 @@ export async function getTemplate2Metadata(
 
   const mainBranch = getMainBranch(restaurant);
   const lang = mainBranch.defaultLocale || "en";
-  const seoTitle = pick(siteData.website.seo?.title, lang, "en")?.trim();
-  const seoDescription = pick(
-    siteData.website.seo?.description,
-    lang,
-    "en"
-  )?.trim();
+  const resolvedHomeSeo = resolveWebsiteSeo(siteData.website.seo, "home", lang, "en");
+  const seoTitle = resolvedHomeSeo.title?.trim();
+  const seoDescription = resolvedHomeSeo.description?.trim();
   const defaultDescription =
     seoDescription ||
     stripHtml(restaurant.description) ||

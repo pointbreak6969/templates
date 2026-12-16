@@ -17,12 +17,14 @@ import {
 } from "@/shared/umarella-client";
 import {
   collectAllBlocks,
+  collectTestimonials,
   formatBranchHours,
   formatMoney,
   formatTagLabel,
   getMainBranch,
   groupMenuItems,
   pick,
+  resolveWebsiteSeo,
   siteHref,
   stripHtml,
   summarizeText,
@@ -532,28 +534,17 @@ function buildChefsFromBlock(
 }
 
 function buildTestimonialsFromBlock(
+  restaurant: UmarellaRestaurant,
   block: UmarellaBlock | undefined,
   city: string,
   siteCtx?: SiteContext
 ): Template9TestimonialItem[] {
-  const raw = Array.isArray(block?.props.items)
-    ? (block.props.items as { quote?: string; name?: string; role?: string }[])
-    : [];
-
-  const items = raw
-    .filter((item) => Boolean(item.quote?.trim()))
-    .map((item, idx) => {
-      const name = item.name?.trim() || "Guest";
-      const customRole =
-        typeof item.role === "string" ? item.role.trim() : "";
-      return {
-        id: `t9-testimonial-${idx}`,
-        name,
-        role:
-          customRole || (idx === 0 && city ? `${city} Guest` : "Dining Guest"),
-        quote: item.quote?.trim() ?? "",
-      };
-    });
+  const items = collectTestimonials(restaurant, block).map((item, idx) => ({
+    id: `t9-testimonial-${idx}`,
+    name: item.name,
+    role: item.role || (idx === 0 && city ? `${city} Guest` : "Dining Guest"),
+    quote: item.quote,
+  }));
 
   if (items.length > 0) return items;
   return siteCtx?.live ? [] : FALLBACK_TESTIMONIALS;
@@ -825,6 +816,7 @@ export async function getTemplate9HomeData(
     : [];
 
   const testimonials = buildTestimonialsFromBlock(
+    restaurant,
     allBlocks.find((block) => block.type === "Testimonials"),
     mainBranch.address.city,
     siteCtx
@@ -1087,6 +1079,7 @@ export async function getTemplate9AboutData(
       members: chefs.members,
     },
     testimonials: buildTestimonialsFromBlock(
+      restaurantData,
       blocks.find((block) => block.type === "Testimonials"),
       mainBranch.address.city,
       siteCtx
@@ -1511,12 +1504,9 @@ export async function getTemplate9Metadata(
 
   const mainBranch = getMainBranch(restaurant);
   const lang = mainBranch.defaultLocale || "en";
-  const rawSeoTitle = pick(siteData.website.seo?.title, lang, "en")?.trim();
-  const rawSeoDesc = pick(
-    siteData.website.seo?.description,
-    lang,
-    "en"
-  )?.trim();
+  const resolvedHomeSeo = resolveWebsiteSeo(siteData.website.seo, "home", lang, "en");
+  const rawSeoTitle = resolvedHomeSeo.title?.trim();
+  const rawSeoDesc = resolvedHomeSeo.description?.trim();
 
   const seoMatchesBrand = Boolean(
     rawSeoTitle &&

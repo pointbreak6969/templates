@@ -7,6 +7,8 @@ import type {
   UmarellaPostSummary,
   UmarellaRestaurant,
   UmarellaSiteResponse,
+  UmarellaWebsitePageSeo,
+  UmarellaWebsiteSeo,
 } from "./umarella-types";
 
 /**
@@ -25,6 +27,38 @@ export function pick(
     map[fallback] ??
     Object.values(map)[0]
   );
+}
+
+/**
+ * Resolves page-level SEO title/description from `website.seo`, supporting both
+ * the OpenAPI per-page map (`seo.home.title`) and flat `{ title, description }`.
+ */
+export function resolveWebsiteSeo(
+  seo: UmarellaWebsiteSeo | undefined | null,
+  page = "home",
+  lang = "en",
+  fallback = "en"
+): { title?: string; description?: string; noindex?: boolean } {
+  if (!seo) return {};
+  const entry = seo[page] as UmarellaWebsitePageSeo | undefined;
+  const pageTitle =
+    entry && typeof entry === "object" && ("title" in entry || "description" in entry)
+      ? pick(entry.title, lang, fallback)
+      : undefined;
+  const pageDesc =
+    entry && typeof entry === "object" && ("title" in entry || "description" in entry)
+      ? pick(entry.description, lang, fallback)
+      : undefined;
+  const flatTitle = pick(seo.title as LangMap | undefined, lang, fallback);
+  const flatDesc = pick(seo.description as LangMap | undefined, lang, fallback);
+  return {
+    title: pageTitle ?? flatTitle,
+    description: pageDesc ?? flatDesc,
+    noindex:
+      entry && typeof entry === "object" && "noindex" in entry
+        ? entry.noindex
+        : undefined,
+  };
 }
 
 /**
@@ -87,16 +121,19 @@ export function formatTimeInZone(
  * Formats an ISO date or timestamp into a readable date string.
  */
 export function formatDateInZone(
-  iso: string,
+  iso: string | null | undefined,
   timeZone = "UTC",
   locale = "en-US"
 ): string {
+  if (!iso) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
   return new Intl.DateTimeFormat(locale, {
     timeZone,
     month: "short",
     day: "numeric",
     year: "numeric",
-  }).format(new Date(iso));
+  }).format(date);
 }
 
 /**
@@ -299,7 +336,12 @@ const KIND_LABELS: Record<string, string> = {
   STARTERS: "Starters",
   MAIN: "Main Courses",
   SIDES: "Sides",
+  BREAKFAST: "Breakfast",
+  LUNCH: "Lunch",
+  DINNER: "Dinner",
   DRINKS: "Drinks",
+  DESSERT: "Desserts",
+  SEASONAL: "Seasonal",
   SPECIAL_OFFERS: "Set Menus & Offers",
   OTHER: "Specialties",
 };
@@ -312,7 +354,7 @@ export interface GroupedMenuSection {
 }
 
 /**
- * Groups branch menu items by their custom `group` or built-in `kind`,
+ * Groups branch menu items by their custom `group`, `groups` array, or built-in `kind`,
  * preserving API order.
  */
 export function groupMenuItems(
@@ -321,9 +363,21 @@ export function groupMenuItems(
   const sections = new Map<string, GroupedMenuSection>();
 
   for (const item of items) {
-    const key = item.group ? `group:${item.group.id}` : `kind:${item.kind}`;
+    const primaryGroup = item.groups?.[0];
+    const groupId = item.group?.id ?? primaryGroup?.id ?? null;
+    const groupName = item.group?.name ?? primaryGroup?.name ?? null;
+    const groupImage = item.group?.imageUrl ?? primaryGroup?.imageUrl ?? null;
+    const effectiveKind = primaryGroup?.kind ?? item.kind;
+
+    const key = groupId
+      ? `group:${groupId}`
+      : primaryGroup?.key
+        ? `kind:${primaryGroup.key}`
+        : `kind:${effectiveKind}`;
     const title =
-      item.group?.name ?? KIND_LABELS[item.kind] ?? item.kind.replace(/_/g, " ");
+      groupName ??
+      KIND_LABELS[effectiveKind] ??
+      effectiveKind.replace(/_/g, " ");
     const existing = sections.get(key);
     if (existing) {
       existing.items.push(item);
@@ -334,13 +388,78 @@ export function groupMenuItems(
       sections.set(key, {
         id: key,
         title,
-        imageUrl: item.group?.imageUrl ?? item.imageUrl ?? null,
+        imageUrl: groupImage ?? item.imageUrl ?? null,
         items: [item],
       });
     }
   }
 
   return Array.from(sections.values());
+}
+
+/**
+ * Formats API priceRange enums (`LOW`, `MEDIUM`, `HIGH`, `LUXURY`) or literal symbols (`€€`).
+ */
+export function formatPriceRange(priceRange: string | null | undefined): string | null {
+  if (!priceRange?.trim()) return null;
+  const map: Record<string, string> = {
+    LOW: "€",
+    MEDIUM: "€€",
+    MODERATE: "€€",
+    HIGH: "€€€",
+    EXPENSIVE: "€€€",
+    LUXURY: "€€€€",
+  };
+  const upper = priceRange.trim().toUpperCase();
+  return map[upper] ?? priceRange.trim();
+}
+
+export interface NormalizedTestimonial {
+  quote: string;
+  name: string;
+  role?: string;
+  rating?: number;
+  source?: string;
+  photoUrl?: string | null;
+}
+
+/**
+ * Collects guest testimonials from `restaurant.reviews.items` first,
+ * falling back to a `Testimonials` CMS block if no reviews exist.
+ */
+export function collectTestimonials(
+  restaurant: UmarellaRestaurant,
+  testimonialsBlock?: UmarellaBlock
+): NormalizedTestimonial[] {
+  const reviewItems = (restaurant.reviews?.items ?? []).filter((review) =>
+    Boolean(review.text?.trim() && review.author?.trim())
+  );
+  if (reviewItems.length > 0) {
+    return reviewItems.map((review) => ({
+      quote: review.text.trim(),
+      name: review.author.trim(),
+      role: review.source === "GOOGLE" ? "Google Review" : "Guest Review",
+      rating: review.rating,
+      source: review.source,
+      photoUrl: review.photoUrls?.[0] ?? null,
+    }));
+  }
+
+  const raw = Array.isArray(testimonialsBlock?.props.items)
+    ? (testimonialsBlock.props.items as {
+        quote?: string;
+        name?: string;
+        role?: string;
+      }[])
+    : [];
+
+  return raw
+    .filter((item) => Boolean(item.quote?.trim()))
+    .map((item) => ({
+      quote: item.quote?.trim() ?? "",
+      name: item.name?.trim() || "Guest",
+      role: typeof item.role === "string" ? item.role.trim() : undefined,
+    }));
 }
 
 /**

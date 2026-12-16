@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { UtensilsCrossed } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import type { Template2HeroDish } from "./data";
 
@@ -69,19 +70,31 @@ export function Template2HeroCollage({
             )}
           </div>
 
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div
+            className={`mt-3 grid grid-cols-1 gap-3 ${
+              previewDishes.length === 1
+                ? "sm:grid-cols-1"
+                : previewDishes.length === 2
+                  ? "sm:grid-cols-2"
+                  : "sm:grid-cols-3"
+            }`}
+          >
             {previewDishes.map((dish) => (
               <div
                 key={dish.id}
                 className="flex items-center gap-3 rounded-[8px] bg-[#F7F0ED] p-2"
               >
-                <div className="size-12 shrink-0 overflow-hidden rounded-[4px] bg-[#EFE4DF]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={dish.imageUrl}
-                    alt={dish.alt}
-                    className="block size-full object-cover"
-                  />
+                <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#EFE4DF]">
+                  {dish.imageUrl ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={dish.imageUrl}
+                      alt={dish.alt}
+                      className="block size-full object-cover"
+                    />
+                  ) : (
+                    <UtensilsCrossed className="size-4 stroke-[1.5] text-[#79576D]" />
+                  )}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-base font-medium text-[#30262D]">

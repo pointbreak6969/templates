@@ -20,8 +20,12 @@ interface Template3BlogPageProps {
 
 const POSTS_PER_PAGE = 3;
 
-function formatBadgeParts(iso: string): { day: string; month: string } {
+function formatBadgeParts(
+  iso: string | null
+): { day: string; month: string } | null {
+  if (!iso) return null;
   const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
   const day = new Intl.DateTimeFormat("en-US", {
     day: "2-digit",
     timeZone: "UTC",
@@ -169,7 +173,7 @@ export function Template3BlogPage({ data }: Template3BlogPageProps) {
             ) : (
               <div className="flex flex-col gap-10">
                 {pagedPosts.map((post) => {
-                  const { day, month } = formatBadgeParts(post.publishedAt);
+                  const badge = formatBadgeParts(post.publishedAt);
                   const postHref = `${basePath}/blog/${post.slug}`;
 
                   return (
@@ -191,22 +195,24 @@ export function Template3BlogPage({ data }: Template3BlogPageProps) {
                             </Link>
 
                             {/* Floating date badge */}
-                            <Link
-                              href={postHref}
-                              className="absolute -bottom-5 left-6 flex flex-col items-center rounded-xl bg-[#C6A15B] px-5 py-2.5 text-center text-[#183D32] shadow-sm transition-colors hover:bg-[#b58f48] sm:left-8"
-                            >
-                              <span
-                                style={{
-                                  fontFamily: "var(--font-template3-serif)",
-                                }}
-                                className="text-2xl leading-none font-semibold tabular-nums"
+                            {badge && (
+                              <Link
+                                href={postHref}
+                                className="absolute -bottom-5 left-6 flex flex-col items-center rounded-xl bg-[#C6A15B] px-5 py-2.5 text-center text-[#183D32] shadow-sm transition-colors hover:bg-[#b58f48] sm:left-8"
                               >
-                                {day}
-                              </span>
-                              <span className="mt-0.5 text-xs font-medium uppercase">
-                                {month}
-                              </span>
-                            </Link>
+                                <span
+                                  style={{
+                                    fontFamily: "var(--font-template3-serif)",
+                                  }}
+                                  className="text-2xl leading-none font-semibold tabular-nums"
+                                >
+                                  {badge.day}
+                                </span>
+                                <span className="mt-0.5 text-xs font-medium uppercase">
+                                  {badge.month}
+                                </span>
+                              </Link>
+                            )}
                           </div>
                         )}
 

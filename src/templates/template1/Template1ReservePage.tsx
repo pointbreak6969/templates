@@ -311,7 +311,7 @@ export function Template1ReservePage({
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
               src={heroImage.url}
-              alt={heroImage.alt}
+              alt={heroImage.alt ?? restaurant.name}
               className="block aspect-[16/7] min-h-[240px] max-h-[480px] w-full object-cover"
             />
           )}
@@ -421,7 +421,7 @@ export function Template1ReservePage({
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={photo.url}
-                          alt={photo.alt}
+                          alt={photo.alt ?? restaurant.name}
                           className="block aspect-[4/3] h-auto w-full object-cover"
                         />
                       </div>

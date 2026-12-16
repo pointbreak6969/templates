@@ -21,11 +21,14 @@ import {
 } from "@/shared/umarella-client";
 import {
   collectAllBlocks,
+  collectTestimonials,
   formatBranchHours,
   formatMoney,
+  formatPriceRange,
   formatTagLabel,
   getOptionalMainBranch,
   pick,
+  resolveWebsiteSeo,
   siteHref,
   stripHtml,
   summarizeText,
@@ -267,31 +270,23 @@ function buildVideoStoryData({
 }
 
 function buildTestimonialsData(
+  restaurant: UmarellaRestaurant,
   pages: (UmarellaPageDetail | null)[],
   city: string
 ): Template3TestimonialsData | null {
   const testimonialsBlock = findBlockAcrossPages(pages, "Testimonials");
-  const rawTestimonials = Array.isArray(testimonialsBlock?.props.items)
-    ? (testimonialsBlock.props.items as {
-        quote?: string;
-        name?: string;
-        role?: string;
-      }[])
-    : [];
+  const normalized = collectTestimonials(restaurant, testimonialsBlock);
 
-  const items: Template3TestimonialItem[] = rawTestimonials
-    .filter((item) => Boolean(item.quote?.trim()))
-    .map((item, idx) => {
-      const name = item.name?.trim() || "Guest";
-      const defaultRole = city ? `${city} guest` : "Guest";
-      return {
-        id: `testimonial-${idx}`,
-        name,
-        role: item.role?.trim() || defaultRole,
-        quote: item.quote!.trim(),
-        initials: getInitials(name),
-      };
-    });
+  const items: Template3TestimonialItem[] = normalized.map((item, idx) => {
+    const defaultRole = city ? `${city} guest` : "Guest";
+    return {
+      id: `testimonial-${idx}`,
+      name: item.name,
+      role: item.role || defaultRole,
+      quote: item.quote,
+      initials: getInitials(item.name),
+    };
+  });
 
   if (items.length === 0) {
     return null;
@@ -588,8 +583,9 @@ export async function getTemplate3HomeData(
       restaurantData.cuisines.slice(0, 2).map(formatTagLabel).join(" · ")
     );
   }
-  if (capabilities.showPrices && restaurantData.priceRange?.trim()) {
-    heroEyebrowParts.push(restaurantData.priceRange.trim());
+  const formattedPriceRange = formatPriceRange(restaurantData.priceRange);
+  if (capabilities.showPrices && formattedPriceRange) {
+    heroEyebrowParts.push(formattedPriceRange);
   }
 
   const heroImageUrl =
@@ -898,6 +894,7 @@ export async function getTemplate3HomeData(
 
   // 6. Testimonials
   const testimonials = buildTestimonialsData(
+    restaurantData,
     [
       capabilities.hasEventsPage ? eventsPage : null,
       capabilities.hasAboutPage ? aboutPage : null,
@@ -1318,6 +1315,7 @@ export async function getTemplate3AboutData(
           }
         : null,
     testimonials: buildTestimonialsData(
+      restaurantData,
       candidatePages,
       optionalMainBranch?.address.city ?? ""
     ),
@@ -1853,10 +1851,10 @@ export async function getTemplate3Metadata(
   const optionalMainBranch = getOptionalMainBranch(restaurant);
   const lang = optionalMainBranch?.defaultLocale || "en";
 
-  const siteTitle =
-    pick(site.website.seo?.title, lang, "en")?.trim() || restaurant.name;
+  const resolvedHomeSeo = resolveWebsiteSeo(site.website.seo, "home", lang, "en");
+  const siteTitle = resolvedHomeSeo.title?.trim() || restaurant.name;
   const siteDescription =
-    pick(site.website.seo?.description, lang, "en")?.trim() ||
+    resolvedHomeSeo.description?.trim() ||
     stripHtml(restaurant.description) ||
     undefined;
 

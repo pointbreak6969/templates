@@ -21,12 +21,15 @@ import {
 } from "@/shared/umarella-client";
 import {
   collectAllBlocks,
+  collectTestimonials,
   formatBranchHours,
   formatMoney,
+  formatPriceRange,
   formatTagLabel,
   getMainBranch,
   groupMenuItems,
   pick,
+  resolveWebsiteSeo,
   siteHref,
   stripHtml,
   summarizeText,
@@ -204,31 +207,23 @@ function formatMenuItemPreview(
 }
 
 function buildTestimonialsFromBlock(
+  restaurant: UmarellaRestaurant,
   block: UmarellaBlock | undefined,
   city: string,
   images: UmarellaRestaurant["images"]
 ): Template4TestimonialItem[] {
-  const raw = Array.isArray(block?.props.items)
-    ? (block.props.items as { quote?: string; name?: string; role?: string }[])
-    : [];
-
-  return raw
-    .filter((item) => Boolean(item.quote?.trim()))
-    .map((item, idx) => {
-      const name = item.name?.trim() || "Guest";
-      const customRole =
-        typeof item.role === "string" ? item.role.trim() : "";
-      const fallbackRole =
-        idx === 0 && city ? `${city} Guest` : "Dining Guest";
-      return {
-        id: `t4-testimonial-${idx}`,
-        name,
-        role: customRole || fallbackRole,
-        quote: item.quote?.trim() ?? "",
-        initials: getRestaurantInitials(name),
-        imageUrl: images?.[idx + 3]?.url?.trim() || null,
-      };
-    });
+  return collectTestimonials(restaurant, block).map((item, idx) => {
+    const fallbackRole =
+      idx === 0 && city ? `${city} Guest` : "Dining Guest";
+    return {
+      id: `t4-testimonial-${idx}`,
+      name: item.name,
+      role: item.role || fallbackRole,
+      quote: item.quote,
+      initials: getRestaurantInitials(item.name),
+      imageUrl: item.photoUrl || images?.[idx + 3]?.url?.trim() || null,
+    };
+  });
 }
 
 function buildTeamFromBlock(block: UmarellaBlock | undefined): {
@@ -674,7 +669,7 @@ export async function getTemplate4HomeData(
       .filter(Boolean)
       .join(" · "),
     title: pick(heroSection?.content.title, lang, "en") ?? restaurant.name,
-    accentLabel: [cuisinesLabel, restaurant.priceRange]
+    accentLabel: [cuisinesLabel, formatPriceRange(restaurant.priceRange)]
       .filter(Boolean)
       .join(" · "),
     subtitle:
@@ -701,7 +696,7 @@ export async function getTemplate4HomeData(
       eyebrow: [restaurant.name, citiesLabel].filter(Boolean).join(" · "),
       title:
         pick(heroCustomSection.content.title, lang, "en") ?? restaurant.name,
-      accentLabel: [restaurant.priceRange, citiesLabel]
+      accentLabel: [formatPriceRange(restaurant.priceRange), citiesLabel]
         .filter(Boolean)
         .join(" · "),
       subtitle:
@@ -717,7 +712,7 @@ export async function getTemplate4HomeData(
       id: "slide-2",
       eyebrow: [restaurant.name, citiesLabel].filter(Boolean).join(" · "),
       title: cuisinesLabel || secondDistinctImage.alt || restaurant.name,
-      accentLabel: citiesLabel || restaurant.priceRange || "",
+      accentLabel: citiesLabel || formatPriceRange(restaurant.priceRange) || "",
       subtitle: descText,
       imageUrl: secondDistinctImage.src,
       imageAlt: secondDistinctImage.alt,
@@ -879,6 +874,7 @@ export async function getTemplate4HomeData(
     backgroundImageUrl:
       distinctGallery[4]?.src || restaurant.coverUrl?.trim() || "",
     items: buildTestimonialsFromBlock(
+      restaurant,
       testimonialsBlock,
       mainBranch.address.city,
       restaurant.images
@@ -1114,6 +1110,7 @@ export async function getTemplate4AboutData(
   );
   const team = buildTeamFromBlock(teamBlock);
   const testimonials = buildTestimonialsFromBlock(
+    restaurantData,
     testimonialsBlock,
     mainBranch.address.city,
     restaurantData.images
@@ -1656,12 +1653,9 @@ export async function getTemplate4Metadata(
 
   const mainBranch = getMainBranch(restaurant);
   const lang = mainBranch.defaultLocale || "en";
-  const rawSeoTitle = pick(siteData.website.seo?.title, lang, "en")?.trim();
-  const rawSeoDesc = pick(
-    siteData.website.seo?.description,
-    lang,
-    "en"
-  )?.trim();
+  const resolvedHomeSeo = resolveWebsiteSeo(siteData.website.seo, "home", lang, "en");
+  const rawSeoTitle = resolvedHomeSeo.title?.trim();
+  const rawSeoDesc = resolvedHomeSeo.description?.trim();
 
   const seoMatchesBrand = Boolean(
     rawSeoTitle &&

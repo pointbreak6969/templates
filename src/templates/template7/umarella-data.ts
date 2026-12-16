@@ -19,12 +19,14 @@ import {
 import {
   buildDoormatFooterData,
   collectAllBlocks,
+  collectTestimonials,
   formatBranchHours,
   formatMoney,
   formatTagLabel,
   getMainBranch,
   groupMenuItems,
   pick,
+  resolveWebsiteSeo,
   siteHref,
   stripHtml,
   summarizeText,
@@ -646,35 +648,25 @@ function buildTeamFromBlock(
 }
 
 function buildTestimonialsFromBlock(
+  restaurant: UmarellaRestaurant,
   block: UmarellaBlock | undefined,
   city: string,
   siteCtx?: SiteContext
 ): Template7TestimonialItem[] {
-  const raw = Array.isArray(block?.props.items)
-    ? (block.props.items as { quote?: string; name?: string; role?: string }[])
-    : [];
-
-  const items = raw
-    .filter((item) => Boolean(item.quote?.trim()))
-    .map((item, idx) => {
-      const name = item.name?.trim() || "Guest";
-      const customRole =
-        typeof item.role === "string" ? item.role.trim() : "";
-      return {
-        id: `t7-testimonial-${idx}`,
-        name,
-        role: customRole || (idx === 0 && city ? `${city} Guest` : "Dining Guest"),
-        quote: item.quote?.trim() ?? "",
-        initials: getInitials(name),
-        imageUrl: imageFor(
-          siteCtx,
-          null,
-          TEMPLATE7_DEMO_IMAGES.testimonials[
-            idx % TEMPLATE7_DEMO_IMAGES.testimonials.length
-          ]
-        ),
-      };
-    });
+  const items = collectTestimonials(restaurant, block).map((item, idx) => ({
+    id: `t7-testimonial-${idx}`,
+    name: item.name,
+    role: item.role || (idx === 0 && city ? `${city} Guest` : "Dining Guest"),
+    quote: item.quote,
+    initials: getInitials(item.name),
+    imageUrl: imageFor(
+      siteCtx,
+      item.photoUrl ?? null,
+      TEMPLATE7_DEMO_IMAGES.testimonials[
+        idx % TEMPLATE7_DEMO_IMAGES.testimonials.length
+      ]
+    ),
+  }));
 
   if (items.length > 0) return items;
   return siteCtx?.live ? [] : FALLBACK_TESTIMONIALS;
@@ -769,7 +761,10 @@ function buildEventsGallery(
   if (rawImages.length === 0) {
     for (const image of restaurant.images ?? []) {
       if (image.url?.trim()) {
-        rawImages.push({ imageUrl: image.url.trim(), title: image.alt });
+        rawImages.push({
+          imageUrl: image.url.trim(),
+          title: image.alt?.trim() || "Celebration",
+        });
       }
     }
   }
@@ -904,6 +899,7 @@ export async function getTemplate7HomeData(
     siteCtx
   );
   const testimonials = buildTestimonialsFromBlock(
+    restaurant,
     allBlocks.find((block) => block.type === "Testimonials"),
     mainBranch.address.city,
     siteCtx
@@ -1158,6 +1154,7 @@ export async function getTemplate7AboutData(
       eyebrow: "Testimonial",
       title: "What Our Customers Says!",
       items: buildTestimonialsFromBlock(
+        restaurantData,
         blocks.find((block) => block.type === "Testimonials"),
         mainBranch.address.city,
         siteCtx
@@ -1606,12 +1603,9 @@ export async function getTemplate7Metadata(
 
   const mainBranch = getMainBranch(restaurant);
   const lang = mainBranch.defaultLocale || "en";
-  const rawSeoTitle = pick(siteData.website.seo?.title, lang, "en")?.trim();
-  const rawSeoDesc = pick(
-    siteData.website.seo?.description,
-    lang,
-    "en"
-  )?.trim();
+  const resolvedHomeSeo = resolveWebsiteSeo(siteData.website.seo, "home", lang, "en");
+  const rawSeoTitle = resolvedHomeSeo.title?.trim();
+  const rawSeoDesc = resolvedHomeSeo.description?.trim();
 
   const seoMatchesBrand = Boolean(
     rawSeoTitle &&

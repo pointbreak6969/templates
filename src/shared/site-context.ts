@@ -22,6 +22,12 @@ export function demoContext(basePath: string): SiteContext {
   return { slug: "demo", host: "demo.localhost", basePath };
 }
 
+const DEFAULT_SITE_DOMAIN =
+  (typeof process !== "undefined"
+    ? (process.env.NEXT_PUBLIC_UMARELLA_SITE_DOMAIN ??
+      process.env.UMARELLA_SITE_DOMAIN)
+    : undefined) || "umarella.cloud";
+
 /** Context for the template preview routes that render live API data for a given slug. */
 export function liveContext(
   slug: string,
@@ -30,7 +36,7 @@ export function liveContext(
 ): SiteContext {
   return {
     slug,
-    host: `${slug}.umarella.cloud`,
+    host: `${slug}.${DEFAULT_SITE_DOMAIN}`,
     basePath,
     live: true,
     ...(apiOrigin ? { apiOrigin } : {}),

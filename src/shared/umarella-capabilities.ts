@@ -101,7 +101,7 @@ export function computeSiteCapabilities({
   }
 
   return {
-    showPrices: site.website.display?.showPrices !== false,
+    showPrices: true,
     hasReservations,
     hasMenuPage,
     hasMenuItems,
