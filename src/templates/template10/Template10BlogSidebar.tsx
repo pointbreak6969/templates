@@ -23,7 +23,7 @@ export function Template10BlogSidebar({
       {sidebar.categories.length > 0 && (
         <Card className="rounded-none border-[#ddd6c8] bg-[#eae4d7]/40 p-6 shadow-none">
           <h3 className="t10-eyebrow text-[#1e1b18]">Categories</h3>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-4 space-y-2.5 text-[15px]">
             <li>
               <Link
                 href={blogHref}
@@ -82,7 +82,7 @@ export function Template10BlogSidebar({
                     {post.title}
                   </p>
                   {post.category && (
-                    <p className="mt-1 text-xs tracking-[0.14em] text-[#7a7065] uppercase">
+                    <p className="mt-1 text-[13px] tracking-[0.14em] text-[#7a7065] uppercase">
                       {post.category}
                     </p>
                   )}
@@ -106,8 +106,8 @@ export function Template10BlogSidebar({
                   variant="outline"
                   className={
                     activeTag === tag
-                      ? "rounded-[2px] border-[#3b332c] bg-[#3b332c] text-xs tracking-[0.12em] text-[#f9f7f2] uppercase"
-                      : "rounded-[2px] border-[#ddd6c8] text-xs tracking-[0.12em] text-[#4a433b] uppercase hover:border-[#3b332c]"
+                      ? "rounded-[2px] border-[#3b332c] bg-[#3b332c] text-[13px] tracking-[0.12em] text-[#f9f7f2] uppercase"
+                      : "rounded-[2px] border-[#ddd6c8] text-[13px] tracking-[0.12em] text-[#4a433b] uppercase hover:border-[#3b332c]"
                   }
                 >
                   {tag}

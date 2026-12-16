@@ -23,7 +23,7 @@ export function Template10Footer({ data }: Template10FooterProps) {
               {brandName}
             </Link>
             {footer.tagline && (
-              <p className="mt-4 max-w-sm text-[15px] leading-relaxed font-light text-[#a69d91]">
+              <p className="mt-4 max-w-sm text-base leading-relaxed font-normal text-[#a69d91]">
                 {footer.tagline}
               </p>
             )}
@@ -36,7 +36,7 @@ export function Template10Footer({ data }: Template10FooterProps) {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-medium tracking-[0.18em] text-[#eae4d7]/80 uppercase underline-offset-4 transition-colors hover:text-white hover:underline"
+                    className="text-[13px] font-medium tracking-[0.18em] text-[#eae4d7]/80 uppercase underline-offset-4 transition-colors hover:text-white hover:underline"
                   >
                     {social.label}
                   </a>
@@ -47,11 +47,11 @@ export function Template10Footer({ data }: Template10FooterProps) {
 
           {/* Location & Contact */}
           <div className="md:col-span-3">
-            <p className="text-xs font-medium tracking-[0.2em] text-[#a69d91] uppercase">
+            <p className="text-[13px] font-medium tracking-[0.2em] text-[#a69d91] uppercase">
               Location
             </p>
             {footer.location && (
-              <div className="mt-4 space-y-1.5 text-[15px] font-light text-[#eae4d7]/85">
+              <div className="mt-4 space-y-1.5 text-base font-normal text-[#eae4d7]/85">
                 <p className="font-normal text-[#f2efe7]">
                   {footer.location.branchName}
                 </p>
@@ -86,10 +86,10 @@ export function Template10Footer({ data }: Template10FooterProps) {
 
           {/* Hours */}
           <div className="md:col-span-2">
-            <p className="text-xs font-medium tracking-[0.2em] text-[#a69d91] uppercase">
+            <p className="text-[13px] font-medium tracking-[0.2em] text-[#a69d91] uppercase">
               Hours
             </p>
-            <dl className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#eae4d7]/80">
+            <dl className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-[#eae4d7]/80">
               {footer.hours.map((row) => (
                 <div key={row.label}>
                   <dt className="font-medium text-[#f2efe7]">{row.label}</dt>
@@ -101,10 +101,10 @@ export function Template10Footer({ data }: Template10FooterProps) {
 
           {/* Navigation */}
           <div className="md:col-span-2">
-            <p className="text-xs font-medium tracking-[0.2em] text-[#a69d91] uppercase">
+            <p className="text-[13px] font-medium tracking-[0.2em] text-[#a69d91] uppercase">
               Explore
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-2.5 text-[15px]">
               {footer.quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -121,11 +121,11 @@ export function Template10Footer({ data }: Template10FooterProps) {
 
         <Separator className="my-10 bg-white/10" />
 
-        <div className="flex flex-col items-center justify-between gap-4 text-sm text-[#a69d91] sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 text-[15px] text-[#a69d91] sm:flex-row">
           <p>{footer.copyright}</p>
           <a
             href="#top"
-            className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.18em] text-[#eae4d7]/80 uppercase transition-colors hover:text-white"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.18em] text-[#eae4d7]/80 uppercase transition-colors hover:text-white"
           >
             <span>Back to top</span>
             <ArrowUp className="size-4" />

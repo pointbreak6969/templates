@@ -67,7 +67,7 @@ export function Template10Header({
                 size="sm"
                 aria-label="Open navigation menu"
                 className={cn(
-                  "group h-10 gap-2.5 rounded-[2px] px-3 text-xs font-medium tracking-[0.2em] uppercase shadow-none transition-all duration-250",
+                  "group h-10 gap-2.5 rounded-[2px] px-3 text-[13px] font-medium tracking-[0.2em] uppercase shadow-none transition-all duration-250",
                   overlay
                     ? "text-white hover:bg-white/15 hover:text-white"
                     : "text-[#1e1b18] hover:bg-[#eae4d7] hover:text-[#1e1b18]"
@@ -164,7 +164,7 @@ export function Template10Header({
                 {data.footer.location && (
                   <>
                     <Separator className="my-7 bg-[#ddd6c8]" />
-                    <div className="space-y-1.5 px-2 text-sm leading-relaxed text-[#7a7065]">
+                    <div className="space-y-1.5 px-2 text-[15px] leading-relaxed text-[#7a7065]">
                       <p className="t10-eyebrow text-[#4a433b]">
                         {data.footer.location.branchName}
                       </p>
@@ -210,7 +210,7 @@ export function Template10Header({
               asChild
               size="sm"
               className={cn(
-                "h-9 rounded-[2px] px-4 text-xs font-semibold tracking-[0.16em] uppercase shadow-none transition-colors sm:h-10 sm:px-5",
+                "h-9 rounded-[2px] px-4 text-[13px] font-semibold tracking-[0.16em] uppercase shadow-none transition-colors sm:h-10 sm:px-5",
                 overlay
                   ? "bg-white/95 text-[#1e1b18] hover:bg-white"
                   : "bg-[#3b332c] text-[#f9f7f2] hover:bg-[#241f1b]"
@@ -224,7 +224,7 @@ export function Template10Header({
                 asChild
                 size="sm"
                 className={cn(
-                  "h-9 rounded-[2px] px-4 text-xs font-semibold tracking-[0.16em] uppercase shadow-none transition-colors sm:h-10 sm:px-5",
+                  "h-9 rounded-[2px] px-4 text-[13px] font-semibold tracking-[0.16em] uppercase shadow-none transition-colors sm:h-10 sm:px-5",
                   overlay
                     ? "bg-white/95 text-[#1e1b18] hover:bg-white"
                     : "bg-[#3b332c] text-[#f9f7f2] hover:bg-[#241f1b]"

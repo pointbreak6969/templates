@@ -113,7 +113,7 @@ export function Template10ContactPage({
                       <TabsTrigger
                         key={branch.id}
                         value={branch.id}
-                        className="h-auto flex-none rounded-[2px] border border-[#ddd6c8] bg-transparent px-4 py-2 text-xs font-medium tracking-[0.16em] text-[#4a433b] uppercase shadow-none data-[state=active]:border-[#3b332c] data-[state=active]:bg-[#3b332c] data-[state=active]:text-[#f9f7f2]"
+                        className="h-auto flex-none rounded-[2px] border border-[#ddd6c8] bg-transparent px-4 py-2 text-[13px] font-medium tracking-[0.16em] text-[#4a433b] uppercase shadow-none data-[state=active]:border-[#3b332c] data-[state=active]:bg-[#3b332c] data-[state=active]:text-[#f9f7f2]"
                       >
                         {branch.name}
                       </TabsTrigger>
@@ -148,7 +148,7 @@ export function Template10ContactPage({
                 </h2>
               </div>
 
-              <div className="space-y-4 text-sm leading-relaxed text-[#4a433b]">
+              <div className="space-y-4 text-[15px] leading-relaxed text-[#4a433b]">
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 size-4 shrink-0 text-[#7a7065]" />
                   <div>
@@ -255,7 +255,7 @@ export function Template10ContactPage({
                   <p className="t10-serif mt-3 text-2xl text-[#1e1b18]">
                     Thank you, {submittedName}.
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4a433b]">
+                  <p className="mt-2 text-[15px] leading-relaxed text-[#4a433b]">
                     Your note has been received by our hospitality team.
                   </p>
                   <Button
@@ -281,7 +281,7 @@ export function Template10ContactPage({
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-base focus-visible:border-[#3b332c] focus-visible:ring-0"
+                        className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[17px] focus-visible:border-[#3b332c] focus-visible:ring-0"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -297,7 +297,7 @@ export function Template10ContactPage({
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-base focus-visible:border-[#3b332c] focus-visible:ring-0"
+                        className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[17px] focus-visible:border-[#3b332c] focus-visible:ring-0"
                       />
                     </div>
                   </div>
@@ -314,7 +314,7 @@ export function Template10ContactPage({
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="h-11 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-sm focus-visible:border-[#3b332c] focus-visible:ring-0"
+                      className="h-11 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[15px] focus-visible:border-[#3b332c] focus-visible:ring-0"
                     />
                   </div>
 
@@ -331,7 +331,7 @@ export function Template10ContactPage({
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-base focus-visible:border-[#3b332c] focus-visible:ring-0"
+                      className="rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[17px] focus-visible:border-[#3b332c] focus-visible:ring-0"
                     />
                   </div>
 
@@ -365,7 +365,7 @@ export function Template10ContactPage({
                     <AccordionTrigger className="t10-serif text-left text-2xl font-normal text-[#1e1b18] hover:no-underline">
                       {item.question}
                     </AccordionTrigger>
-                    <AccordionContent className="text-sm leading-relaxed text-[#4a433b]">
+                    <AccordionContent className="text-[15px] leading-relaxed text-[#4a433b]">
                       {item.answer}
                     </AccordionContent>
                   </AccordionItem>

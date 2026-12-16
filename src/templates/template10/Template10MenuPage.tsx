@@ -59,7 +59,7 @@ export function Template10MenuPage({
             <h2 className="t10-serif mt-2.5 text-3xl font-normal text-[#1e1b18] sm:text-[42px]">
               {heading.title}
             </h2>
-            <div className="mt-5 flex flex-wrap justify-center gap-6 text-sm text-[#7a7065]">
+            <div className="mt-5 flex flex-wrap justify-center gap-6 text-[15px] text-[#7a7065]">
               {mainBranch.address.line1 && (
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="size-4" />
@@ -81,7 +81,7 @@ export function Template10MenuPage({
               <h3 className="t10-serif text-3xl font-normal text-[#1e1b18]">
                 Menu Coming Soon
               </h3>
-              <p className="text-sm leading-relaxed text-[#4a433b]">
+              <p className="text-[15px] leading-relaxed text-[#4a433b]">
                 {restaurant.name} has not published dishes yet.
               </p>
             </div>
@@ -92,7 +92,7 @@ export function Template10MenuPage({
                   <TabsTrigger
                     key={category.id}
                     value={category.id}
-                    className="h-auto flex-none rounded-[2px] border border-[#ddd6c8] bg-transparent px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-[#4a433b] uppercase shadow-none transition-colors data-[state=active]:border-[#3b332c] data-[state=active]:bg-[#3b332c] data-[state=active]:text-[#f9f7f2]"
+                    className="h-auto flex-none rounded-[2px] border border-[#ddd6c8] bg-transparent px-5 py-2.5 text-[13px] font-medium tracking-[0.16em] text-[#4a433b] uppercase shadow-none transition-colors data-[state=active]:border-[#3b332c] data-[state=active]:bg-[#3b332c] data-[state=active]:text-[#f9f7f2]"
                   >
                     {category.title}
                   </TabsTrigger>
@@ -135,13 +135,13 @@ export function Template10MenuPage({
                                 {item.name}
                               </h4>
                               {item.offerLabel && (
-                                <Badge className="rounded-[2px] bg-[#9e4836]/12 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[#9e4836] uppercase shadow-none">
+                                <Badge className="rounded-[2px] bg-[#9e4836]/12 px-2.5 py-0.5 text-xs font-semibold tracking-wider text-[#9e4836] uppercase shadow-none">
                                   {item.offerLabel}
                                 </Badge>
                               )}
                             </div>
                             {item.description && (
-                              <p className="mt-1.5 text-sm leading-relaxed text-[#4a433b]">
+                              <p className="mt-1.5 text-[15px] leading-relaxed text-[#4a433b]">
                                 {item.description}
                               </p>
                             )}
@@ -150,7 +150,7 @@ export function Template10MenuPage({
                                 {item.dietary.map((tag) => (
                                   <span
                                     key={tag}
-                                    className="border border-[#ddd6c8] px-2.5 py-0.5 text-[11px] tracking-[0.12em] text-[#7a7065] uppercase"
+                                    className="border border-[#ddd6c8] px-2.5 py-0.5 text-xs tracking-[0.12em] text-[#7a7065] uppercase"
                                   >
                                     {formatTagLabel(tag)}
                                   </span>

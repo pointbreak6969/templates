@@ -91,9 +91,9 @@ export function Template10BlogPage({ data }: Template10BlogPageProps) {
                     </Link>
                   )}
                   <CardContent className="p-7 sm:p-9">
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-[#7a7065]">
+                    <div className="flex flex-wrap items-center gap-4 text-[15px] text-[#7a7065]">
                       {post.category && (
-                        <Badge className="rounded-[2px] bg-[#3b332c] px-2.5 py-0.5 text-[11px] tracking-[0.14em] text-[#f9f7f2] uppercase shadow-none">
+                        <Badge className="rounded-[2px] bg-[#3b332c] px-2.5 py-0.5 text-xs tracking-[0.14em] text-[#f9f7f2] uppercase shadow-none">
                           {post.category}
                         </Badge>
                       )}
@@ -119,7 +119,7 @@ export function Template10BlogPage({ data }: Template10BlogPageProps) {
                     </h2>
 
                     {post.excerpt && (
-                      <p className="mt-3 text-[15px] leading-[1.8] text-[#4a433b]">
+                      <p className="mt-3 text-base leading-[1.8] text-[#4a433b]">
                         {post.excerpt}
                       </p>
                     )}

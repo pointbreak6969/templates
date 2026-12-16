@@ -43,7 +43,7 @@ export function Template10EventsPage({ data }: Template10EventsPageProps) {
 
       <main className="flex-1">
         {data.announcement && (
-          <div className="border-b border-[#ddd6c8] bg-[#eae4d7] px-6 py-4 text-center text-sm text-[#1e1b18]">
+          <div className="border-b border-[#ddd6c8] bg-[#eae4d7] px-6 py-4 text-center text-[15px] text-[#1e1b18]">
             <span className="inline-flex flex-wrap items-center justify-center gap-2">
               <Sparkles className="size-4 text-[#9e4836]" />
               <span>{data.announcement.text}</span>
@@ -69,7 +69,7 @@ export function Template10EventsPage({ data }: Template10EventsPageProps) {
                   {data.room.title}
                 </h2>
                 <div
-                  className="mt-5 space-y-4 text-[15px] leading-[1.85] text-[#4a433b] [&_li]:ml-5 [&_li]:list-disc"
+                  className="mt-5 space-y-4 text-base leading-[1.85] text-[#4a433b] [&_li]:ml-5 [&_li]:list-disc"
                   dangerouslySetInnerHTML={{ __html: cleanRoomHtml }}
                 />
               </div>
@@ -124,7 +124,7 @@ export function Template10EventsPage({ data }: Template10EventsPageProps) {
                         {item.title}
                       </h3>
                       {item.text && (
-                        <p className="mt-2 text-sm leading-relaxed text-[#4a433b]">
+                        <p className="mt-2 text-[15px] leading-relaxed text-[#4a433b]">
                           {item.text}
                         </p>
                       )}
@@ -160,7 +160,7 @@ export function Template10EventsPage({ data }: Template10EventsPageProps) {
                       {plan.title}
                     </h3>
                     {plan.highlighted && (
-                      <Badge className="rounded-[2px] bg-[#3b332c] px-2.5 py-0.5 text-[11px] tracking-widest text-[#f9f7f2] uppercase shadow-none">
+                      <Badge className="rounded-[2px] bg-[#3b332c] px-2.5 py-0.5 text-xs tracking-widest text-[#f9f7f2] uppercase shadow-none">
                         Signature
                       </Badge>
                     )}
@@ -176,18 +176,18 @@ export function Template10EventsPage({ data }: Template10EventsPageProps) {
                         )}
                       </span>
                       {plan.period && (
-                        <span className="text-sm text-[#7a7065]">
+                        <span className="text-[15px] text-[#7a7065]">
                           {plan.period}
                         </span>
                       )}
                     </div>
                   ) : (
-                    <p className="mt-4 text-sm text-[#7a7065]">
+                    <p className="mt-4 text-[15px] text-[#7a7065]">
                       Tailored by inquiry
                     </p>
                   )}
 
-                  <ul className="mt-6 flex-1 space-y-2.5 text-sm text-[#4a433b]">
+                  <ul className="mt-6 flex-1 space-y-2.5 text-[15px] text-[#4a433b]">
                     {plan.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
                         <Check className="mt-1 size-4 shrink-0 text-[#5c7382]" />
@@ -211,7 +211,7 @@ export function Template10EventsPage({ data }: Template10EventsPageProps) {
                     <TabsTrigger
                       key={tab.title}
                       value={tab.title}
-                      className="h-auto flex-none rounded-[2px] border border-[#ddd6c8] bg-transparent px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-[#4a433b] uppercase shadow-none data-[state=active]:border-[#3b332c] data-[state=active]:bg-[#3b332c] data-[state=active]:text-[#f9f7f2]"
+                      className="h-auto flex-none rounded-[2px] border border-[#ddd6c8] bg-transparent px-5 py-2.5 text-[13px] font-medium tracking-[0.16em] text-[#4a433b] uppercase shadow-none data-[state=active]:border-[#3b332c] data-[state=active]:bg-[#3b332c] data-[state=active]:text-[#f9f7f2]"
                     >
                       {tab.title}
                     </TabsTrigger>
@@ -221,7 +221,7 @@ export function Template10EventsPage({ data }: Template10EventsPageProps) {
                   <TabsContent
                     key={tab.title}
                     value={tab.title}
-                    className="border border-[#ddd6c8] bg-[#f2efe7] p-8 text-center text-base leading-relaxed text-[#4a433b]"
+                    className="border border-[#ddd6c8] bg-[#f2efe7] p-8 text-center text-[17px] leading-relaxed text-[#4a433b]"
                   >
                     {tab.body}
                   </TabsContent>
@@ -251,7 +251,7 @@ export function Template10EventsPage({ data }: Template10EventsPageProps) {
                   <AccordionTrigger className="t10-serif text-left text-2xl font-normal text-[#1e1b18] hover:no-underline">
                     {item.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-sm leading-relaxed text-[#4a433b]">
+                  <AccordionContent className="text-[15px] leading-relaxed text-[#4a433b]">
                     {item.answer}
                   </AccordionContent>
                 </AccordionItem>
@@ -268,7 +268,7 @@ export function Template10EventsPage({ data }: Template10EventsPageProps) {
               <h2 className="t10-serif mt-2.5 text-3xl font-normal text-[#1e1b18] sm:text-4xl">
                 {data.bookingBanner.title}
               </h2>
-              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#4a433b]">
+              <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-[#4a433b]">
                 {data.bookingBanner.body}
               </p>
               <Button

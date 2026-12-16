@@ -64,7 +64,7 @@ export function Template10Home({ data }: Template10HomeProps) {
           />
 
           <div className="mx-auto max-w-4xl">
-            <p className="text-xs font-medium tracking-[0.24em] text-white/90 uppercase sm:text-sm">
+            <p className="text-[13px] font-medium tracking-[0.24em] text-white/90 uppercase sm:text-[15px]">
               {data.hero.eyebrow}
             </p>
             <h1 className="t10-serif mt-3 text-5xl leading-[1.06] font-normal text-white sm:text-7xl lg:text-[82px]">
@@ -83,7 +83,7 @@ export function Template10Home({ data }: Template10HomeProps) {
             </h2>
             <EditorialFlourish />
 
-            <div className="mt-8 grid grid-cols-1 gap-6 text-left text-[15px] leading-[1.8] text-[#4a433b] sm:grid-cols-2 sm:gap-10 sm:text-base">
+            <div className="mt-8 grid grid-cols-1 gap-6 text-left text-base leading-[1.8] text-[#4a433b] sm:grid-cols-2 sm:gap-10 sm:text-[17px]">
               <p>{data.intro.leftParagraph}</p>
               <p>{data.intro.rightParagraph}</p>
             </div>
@@ -121,7 +121,7 @@ export function Template10Home({ data }: Template10HomeProps) {
                   {data.heritage.title}
                 </h2>
               </div>
-              <div className="grid grid-cols-1 gap-6 text-[15px] leading-[1.8] text-[#4a433b] sm:grid-cols-2 sm:gap-8 sm:text-base lg:col-span-8">
+              <div className="grid grid-cols-1 gap-6 text-base leading-[1.8] text-[#4a433b] sm:grid-cols-2 sm:gap-8 sm:text-[17px] lg:col-span-8">
                 <p>{data.heritage.leftParagraph}</p>
                 <p>{data.heritage.rightParagraph}</p>
               </div>
@@ -140,7 +140,7 @@ export function Template10Home({ data }: Template10HomeProps) {
                     />
                   )}
                 </div>
-                <figcaption className="mt-3 text-sm font-light text-[#7a7065]">
+                <figcaption className="mt-3 text-[15px] font-normal text-[#7a7065]">
                   {data.heritage.leftPhoto.caption}
                 </figcaption>
               </figure>
@@ -157,7 +157,7 @@ export function Template10Home({ data }: Template10HomeProps) {
                     />
                   )}
                 </div>
-                <figcaption className="mt-3 text-sm font-light text-[#7a7065]">
+                <figcaption className="mt-3 text-[15px] font-normal text-[#7a7065]">
                   {data.heritage.rightPhoto.caption}
                 </figcaption>
               </figure>
@@ -211,7 +211,7 @@ export function Template10Home({ data }: Template10HomeProps) {
                 <h2 className="t10-serif mt-2.5 text-3xl leading-[1.12] font-normal text-[#1e1b18] sm:text-[42px]">
                   {data.sourcing.title}
                 </h2>
-                <p className="mt-5 text-[15px] leading-[1.8] text-[#4a433b] sm:text-base">
+                <p className="mt-5 text-base leading-[1.8] text-[#4a433b] sm:text-[17px]">
                   {data.sourcing.description}
                 </p>
                 <Button
@@ -236,7 +236,7 @@ export function Template10Home({ data }: Template10HomeProps) {
                     />
                   )}
                 </div>
-                <figcaption className="mt-3 text-sm font-light text-[#7a7065]">
+                <figcaption className="mt-3 text-[15px] font-normal text-[#7a7065]">
                   {data.sourcing.caption}
                 </figcaption>
               </figure>
@@ -278,7 +278,7 @@ export function Template10Home({ data }: Template10HomeProps) {
                   <h3 className="t10-serif mt-2.5 text-3xl leading-[1.15] font-normal text-[#1e1b18] sm:text-[42px]">
                     {data.events.title}
                   </h3>
-                  <p className="mt-5 max-w-md text-[15px] leading-[1.8] text-[#4a433b] sm:text-base">
+                  <p className="mt-5 max-w-md text-base leading-[1.8] text-[#4a433b] sm:text-[17px]">
                     {data.events.description}
                   </p>
                   <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -347,7 +347,7 @@ export function Template10Home({ data }: Template10HomeProps) {
                   <h2 className="t10-serif mt-2.5 text-3xl leading-[1.15] font-normal text-[#1e1b18] sm:text-[42px]">
                     {data.privateCellar.title}
                   </h2>
-                  <p className="mt-5 max-w-md text-[15px] leading-[1.8] text-[#4a433b] sm:text-base">
+                  <p className="mt-5 max-w-md text-base leading-[1.8] text-[#4a433b] sm:text-[17px]">
                     {data.privateCellar.description}
                   </p>
                   <Button

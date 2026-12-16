@@ -236,13 +236,13 @@ export function Template10ReservePage({
                 <TabsList className="mb-8 flex h-auto flex-wrap gap-2 bg-transparent p-0 group-data-horizontal/tabs:h-auto">
                   <TabsTrigger
                     value="book"
-                    className="h-auto flex-none rounded-[2px] border border-[#ddd6c8] bg-transparent px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-[#4a433b] uppercase shadow-none data-[state=active]:border-[#3b332c] data-[state=active]:bg-[#3b332c] data-[state=active]:text-[#f9f7f2]"
+                    className="h-auto flex-none rounded-[2px] border border-[#ddd6c8] bg-transparent px-5 py-2.5 text-[13px] font-medium tracking-[0.16em] text-[#4a433b] uppercase shadow-none data-[state=active]:border-[#3b332c] data-[state=active]:bg-[#3b332c] data-[state=active]:text-[#f9f7f2]"
                   >
                     Reserve Table
                   </TabsTrigger>
                   <TabsTrigger
                     value="manage"
-                    className="h-auto flex-none rounded-[2px] border border-[#ddd6c8] bg-transparent px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-[#4a433b] uppercase shadow-none data-[state=active]:border-[#3b332c] data-[state=active]:bg-[#3b332c] data-[state=active]:text-[#f9f7f2]"
+                    className="h-auto flex-none rounded-[2px] border border-[#ddd6c8] bg-transparent px-5 py-2.5 text-[13px] font-medium tracking-[0.16em] text-[#4a433b] uppercase shadow-none data-[state=active]:border-[#3b332c] data-[state=active]:bg-[#3b332c] data-[state=active]:text-[#f9f7f2]"
                   >
                     Manage Booking
                   </TabsTrigger>
@@ -255,7 +255,7 @@ export function Template10ReservePage({
                       <h2 className="t10-serif mt-4 text-3xl font-normal text-[#1e1b18]">
                         Reservation Confirmed
                       </h2>
-                      <p className="mt-3 text-sm text-[#4a433b]">
+                      <p className="mt-3 text-[15px] text-[#4a433b]">
                         Reference:{" "}
                         <strong className="font-mono text-[#1e1b18]">
                           {confirmed.reference}
@@ -265,7 +265,7 @@ export function Template10ReservePage({
                           {confirmed.manageToken}
                         </strong>
                       </p>
-                      <p className="mt-1.5 text-sm text-[#4a433b]">
+                      <p className="mt-1.5 text-[15px] text-[#4a433b]">
                         {formatDateInZone(
                           confirmed.startsAt,
                           selectedBranch.timezone
@@ -301,7 +301,7 @@ export function Template10ReservePage({
                                 void refreshAvailability(date, partySize, next);
                               }}
                             >
-                              <SelectTrigger className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-base">
+                              <SelectTrigger className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[17px]">
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
@@ -337,7 +337,7 @@ export function Template10ReservePage({
                                 );
                               }
                             }}
-                            className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-base focus-visible:border-[#3b332c] focus-visible:ring-0"
+                            className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[17px] focus-visible:border-[#3b332c] focus-visible:ring-0"
                           />
                         </div>
 
@@ -357,7 +357,7 @@ export function Template10ReservePage({
                               );
                             }}
                           >
-                            <SelectTrigger className="h-11 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-sm">
+                            <SelectTrigger className="h-11 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[15px]">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -380,14 +380,14 @@ export function Template10ReservePage({
                             Available Times
                           </Label>
                           {loadingSlots && (
-                            <span className="text-xs text-[#7a7065]">
+                            <span className="text-[13px] text-[#7a7065]">
                               Checking...
                             </span>
                           )}
                         </div>
 
                         {slotError && (
-                          <p className="text-xs text-[#9e4836]">{slotError}</p>
+                          <p className="text-[13px] text-[#9e4836]">{slotError}</p>
                         )}
 
                         <div className="flex flex-wrap gap-2">
@@ -400,7 +400,7 @@ export function Template10ReservePage({
                                 disabled={!slot.available}
                                 onClick={() => setSelectedSlot(slot.startsAt)}
                                 className={cn(
-                                  "h-10 rounded-[2px] px-4 text-sm tabular-nums shadow-none",
+                                  "h-10 rounded-[2px] px-4 text-[15px] tabular-nums shadow-none",
                                   active
                                     ? "bg-[#3b332c] text-[#f9f7f2] hover:bg-[#241f1b]"
                                     : "border border-[#ddd6c8] bg-[#f2efe7] text-[#1e1b18] hover:border-[#3b332c]"
@@ -434,7 +434,7 @@ export function Template10ReservePage({
                               onChange={(event) =>
                                 setGuestName(event.target.value)
                               }
-                              className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-base focus-visible:border-[#3b332c] focus-visible:ring-0"
+                              className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[17px] focus-visible:border-[#3b332c] focus-visible:ring-0"
                             />
                           </div>
                           <div className="space-y-1.5">
@@ -452,7 +452,7 @@ export function Template10ReservePage({
                               onChange={(event) =>
                                 setGuestEmail(event.target.value)
                               }
-                              className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-base focus-visible:border-[#3b332c] focus-visible:ring-0"
+                              className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[17px] focus-visible:border-[#3b332c] focus-visible:ring-0"
                             />
                           </div>
                         </div>
@@ -472,7 +472,7 @@ export function Template10ReservePage({
                             onChange={(event) =>
                               setGuestPhone(event.target.value)
                             }
-                            className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-base focus-visible:border-[#3b332c] focus-visible:ring-0"
+                            className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[17px] focus-visible:border-[#3b332c] focus-visible:ring-0"
                           />
                         </div>
 
@@ -488,12 +488,12 @@ export function Template10ReservePage({
                             rows={3}
                             value={notes}
                             onChange={(event) => setNotes(event.target.value)}
-                            className="rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-base focus-visible:border-[#3b332c] focus-visible:ring-0"
+                            className="rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[17px] focus-visible:border-[#3b332c] focus-visible:ring-0"
                           />
                         </div>
 
                         {bookingError && (
-                          <p className="text-xs text-[#9e4836]">
+                          <p className="text-[13px] text-[#9e4836]">
                             {bookingError}
                           </p>
                         )}
@@ -528,7 +528,7 @@ export function Template10ReservePage({
                             required
                             value={lookupRef}
                             onChange={(e) => setLookupRef(e.target.value)}
-                            className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-base focus-visible:border-[#3b332c] focus-visible:ring-0"
+                            className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[17px] focus-visible:border-[#3b332c] focus-visible:ring-0"
                           />
                         </div>
                         <div className="space-y-1.5">
@@ -543,13 +543,13 @@ export function Template10ReservePage({
                             required
                             value={lookupToken}
                             onChange={(e) => setLookupToken(e.target.value)}
-                            className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-base focus-visible:border-[#3b332c] focus-visible:ring-0"
+                            className="h-12 rounded-[2px] border-[#ddd6c8] bg-[#f2efe7] text-[17px] focus-visible:border-[#3b332c] focus-visible:ring-0"
                           />
                         </div>
                       </div>
 
                       {lookupError && (
-                        <p className="text-xs text-[#9e4836]">{lookupError}</p>
+                        <p className="text-[13px] text-[#9e4836]">{lookupError}</p>
                       )}
 
                       <Button
@@ -568,7 +568,7 @@ export function Template10ReservePage({
                             <p className="t10-serif text-2xl text-[#1e1b18]">
                               {foundReservation.reference}
                             </p>
-                            <p className="mt-1 text-xs text-[#4a433b]">
+                            <p className="mt-1 text-[13px] text-[#4a433b]">
                               {formatDateInZone(
                                 foundReservation.startsAt,
                                 selectedBranch.timezone
@@ -615,7 +615,7 @@ export function Template10ReservePage({
                   </h3>
                 </div>
 
-                <div className="mt-4 space-y-3 text-sm text-[#4a433b]">
+                <div className="mt-4 space-y-3 text-[15px] text-[#4a433b]">
                   <p className="flex items-start gap-2">
                     <MapPin className="mt-0.5 size-4 shrink-0 text-[#7a7065]" />
                     <span>
@@ -643,7 +643,7 @@ export function Template10ReservePage({
                 <div className="border border-[#ddd6c8] bg-[#eae4d7]/40 p-6">
                   <p className="t10-eyebrow text-[#1e1b18]">Booking Policy</p>
                   <div
-                    className="mt-3 space-y-2 text-sm leading-relaxed text-[#4a433b]"
+                    className="mt-3 space-y-2 text-[15px] leading-relaxed text-[#4a433b]"
                     dangerouslySetInnerHTML={{ __html: cleanPolicyHtml }}
                   />
                 </div>

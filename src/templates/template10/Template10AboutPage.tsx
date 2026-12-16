@@ -55,13 +55,13 @@ export function Template10AboutPage({ data }: Template10AboutPageProps) {
               </h2>
 
               {data.story.excerpt && (
-                <p className="mt-5 border-l-2 border-[#3b332c] pl-4 text-base leading-relaxed font-medium text-[#1e1b18]">
+                <p className="mt-5 border-l-2 border-[#3b332c] pl-4 text-[17px] leading-relaxed font-medium text-[#1e1b18]">
                   {data.story.excerpt}
                 </p>
               )}
 
               <div
-                className="mt-5 space-y-4 text-[15px] leading-[1.85] text-[#4a433b] [&_h2]:mt-6 [&_h2]:text-2xl [&_h2]:text-[#1e1b18] [&_li]:ml-5 [&_li]:list-disc"
+                className="mt-5 space-y-4 text-base leading-[1.85] text-[#4a433b] [&_h2]:mt-6 [&_h2]:text-2xl [&_h2]:text-[#1e1b18] [&_li]:ml-5 [&_li]:list-disc"
                 dangerouslySetInnerHTML={{ __html: cleanHtml }}
               />
             </div>
@@ -108,7 +108,7 @@ export function Template10AboutPage({ data }: Template10AboutPageProps) {
                         <p className="t10-eyebrow mt-1">{member.role}</p>
                       )}
                       {member.bio && (
-                        <p className="mt-3 text-sm leading-relaxed text-[#4a433b]">
+                        <p className="mt-3 text-[15px] leading-relaxed text-[#4a433b]">
                           {member.bio}
                         </p>
                       )}
@@ -128,7 +128,7 @@ export function Template10AboutPage({ data }: Template10AboutPageProps) {
               {data.contactBanner.title}
             </h2>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-[#4a433b]">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] text-[#4a433b]">
               {data.contactBanner.address && (
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="size-4 text-[#7a7065]" />

@@ -43,7 +43,7 @@ export function Template10PageBanner({
 
       <div className="mx-auto flex w-full max-w-3xl flex-col items-center">
         <Breadcrumb>
-          <BreadcrumbList className="justify-center text-xs font-medium tracking-[0.2em] text-white/80 uppercase">
+          <BreadcrumbList className="justify-center text-[13px] font-medium tracking-[0.2em] text-white/80 uppercase">
             <BreadcrumbItem>
               <BreadcrumbLink
                 asChild
@@ -78,7 +78,7 @@ export function Template10PageBanner({
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-4 max-w-2xl text-base leading-relaxed font-light text-white/85 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed font-normal text-white/85 sm:text-lg">
             {subtitle}
           </p>
         )}
