@@ -69,9 +69,9 @@ export function Template10PostPage({
             </div>
           )}
 
-          <div className="mb-6 flex flex-wrap items-center gap-4 text-[15px] text-[#7a7065]">
+          <div className="mb-6 flex flex-wrap items-center gap-4 text-sm text-[#7a7065]">
             {post.category && (
-              <Badge className="rounded-[2px] bg-[#3b332c] px-2.5 py-0.5 text-xs tracking-[0.14em] text-[#f9f7f2] uppercase shadow-none">
+              <Badge className="rounded-[2px] bg-[#3b332c] px-2.5 py-0.5 text-[11px] tracking-[0.14em] text-[#f9f7f2] uppercase shadow-none">
                 {post.category}
               </Badge>
             )}
@@ -88,13 +88,13 @@ export function Template10PostPage({
           </div>
 
           {post.excerpt && (
-            <p className="mb-6 border-l-2 border-[#3b332c] bg-[#eae4d7]/60 px-5 py-4 text-[17px] leading-relaxed font-medium text-[#1e1b18]">
+            <p className="mb-6 border-l-2 border-[#3b332c] bg-[#eae4d7]/60 px-5 py-4 text-base leading-relaxed font-medium text-[#1e1b18]">
               {post.excerpt}
             </p>
           )}
 
           <div
-            className="space-y-5 text-[17px] leading-[1.85] text-[#4a433b] [&_h2]:mt-8 [&_h2]:text-3xl [&_h2]:text-[#1e1b18] [&_h3]:mt-6 [&_h3]:text-2xl [&_h3]:text-[#1e1b18] [&_li]:ml-5 [&_li]:list-disc"
+            className="space-y-5 text-base leading-[1.85] text-[#4a433b] [&_h2]:mt-8 [&_h2]:text-3xl [&_h2]:text-[#1e1b18] [&_h3]:mt-6 [&_h3]:text-2xl [&_h3]:text-[#1e1b18] [&_li]:ml-5 [&_li]:list-disc"
             dangerouslySetInnerHTML={{ __html: cleanHtml }}
           />
 
@@ -106,7 +106,7 @@ export function Template10PostPage({
                 href={`${chrome.basePath}/blog/${encodeURIComponent(prevPost.slug)}`}
                 className="border border-[#ddd6c8] p-4 transition-colors hover:bg-[#eae4d7]/50"
               >
-                <span className="inline-flex items-center gap-1 text-[13px] tracking-[0.16em] text-[#7a7065] uppercase">
+                <span className="inline-flex items-center gap-1 text-xs tracking-[0.16em] text-[#7a7065] uppercase">
                   <ArrowLeft className="size-3.5" /> Previous
                 </span>
                 <p className="t10-serif mt-1.5 text-xl text-[#1e1b18]">
@@ -122,7 +122,7 @@ export function Template10PostPage({
                 href={`${chrome.basePath}/blog/${encodeURIComponent(nextPost.slug)}`}
                 className="border border-[#ddd6c8] p-4 text-right transition-colors hover:bg-[#eae4d7]/50"
               >
-                <span className="inline-flex items-center gap-1 text-[13px] tracking-[0.16em] text-[#7a7065] uppercase">
+                <span className="inline-flex items-center gap-1 text-xs tracking-[0.16em] text-[#7a7065] uppercase">
                   Next <ArrowRight className="size-3.5" />
                 </span>
                 <p className="t10-serif mt-1.5 text-xl text-[#1e1b18]">
@@ -138,3 +138,4 @@ export function Template10PostPage({
     </div>
   );
 }
+

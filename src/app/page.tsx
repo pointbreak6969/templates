@@ -1,11 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Image from "next/image";
 import {
   Card,
-  CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -20,6 +17,7 @@ const TEMPLATES = [
   { id: "template7", name: "Template 7" },
   { id: "template8", name: "Template 8" },
   { id: "template9", name: "Template 9" },
+  { id: "template10", name: "Template 10" },
 ];
 
 export default function Home() {
@@ -34,24 +32,32 @@ export default function Home() {
         <code className="font-mono text-sm">/templates/template1/&lt;slug&gt;</code>.
       </p>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {TEMPLATES.map((template) => (
-          <Card key={template.id}>
-            <CardHeader>
-              <CardTitle>{template.name}</CardTitle>
-              <CardDescription className="font-mono text-xs">
-                /templates/{template.id}
-              </CardDescription>
-            </CardHeader>
-            <CardContent />
-            <CardFooter>
-              <Button asChild size="sm">
-                <Link href={`/templates/${template.id}`}>
-                  Open
-                  <ArrowUpRight className="size-3.5" />
-                </Link>
-              </Button>
-            </CardFooter>
-          </Card>
+        {TEMPLATES.map((template, index) => (
+          <Link
+            key={template.id}
+            href={`/templates/${template.id}`}
+            aria-label={`Preview ${template.name}`}
+            className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Card className="h-full transition-shadow hover:shadow-md">
+              <div className="relative -mt-6 aspect-[16/10] overflow-hidden border-b bg-muted">
+                <Image
+                  src={`/previews/${template.id}.png`}
+                  alt={`${template.name} preview`}
+                  fill
+                  loading={index < 3 ? "eager" : undefined}
+                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-top transition-transform duration-500 group-hover/card:scale-[1.03]"
+                />
+              </div>
+              <CardHeader>
+                <CardTitle>{template.name}</CardTitle>
+                <CardDescription className="font-mono text-xs">
+                  /templates/{template.id}
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
         ))}
       </div>
     </main>
