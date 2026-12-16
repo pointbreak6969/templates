@@ -110,7 +110,6 @@ export interface Template7ChromeData {
     columns: Template7FooterColumn[];
     galleryThumbs: { src: string; alt: string }[];
     socials: { label: string; href: string }[];
-    copyright: string;
   };
 }
 

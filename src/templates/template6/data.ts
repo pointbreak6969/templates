@@ -60,7 +60,6 @@ export interface Template6ChromeData {
     columns: Template6FooterColumn[];
     galleryThumbs: { src: string; alt: string }[];
     socials: { label: string; href: string }[];
-    copyright: string;
   };
 }
 

@@ -24,8 +24,6 @@ const TEMPLATE3_FOOTER_THEME: RestaurantFooterTheme = {
   ctaDescriptionClassName: "text-[#F4EBDD]/85",
   ctaButtonClassName:
     "rounded-full border-0 bg-[#C6A15B] text-[#183D32] shadow-none hover:bg-[#d6b26d]",
-  bottomTextClassName: "text-[#F4EBDD]/75",
-  bottomLinkClassName: "text-[#F4EBDD]/85 hover:text-[#D8B673]",
 };
 
 interface Template3FooterProps {

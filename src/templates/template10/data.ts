@@ -76,7 +76,6 @@ export interface Template10ChromeData {
     branches: Template10BranchSummary[];
     quickLinks: { label: string; href: string }[];
     socials: { label: string; href: string }[];
-    copyright: string;
   };
 }
 

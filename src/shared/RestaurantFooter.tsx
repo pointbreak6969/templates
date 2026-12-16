@@ -41,11 +41,6 @@ export interface RestaurantFooterTheme {
   ctaDescriptionClassName: string;
   /** Primary reservation/action shadcn Button classes. */
   ctaButtonClassName: string;
-  /** Optional distinct bottom bar background/border wrapper classes. */
-  bottomBarClassName?: string;
-  /** Bottom bar text & link classes. */
-  bottomTextClassName: string;
-  bottomLinkClassName: string;
 }
 
 interface RestaurantFooterProps {
@@ -337,63 +332,6 @@ export function RestaurantFooter({ data, theme }: RestaurantFooterProps) {
           </div>
         )}
 
-        {/* Section 4 · Bottom Bar */}
-        <div
-          className={cn(
-            "order-4 border-t pt-6",
-            theme.bottomBarClassName,
-            theme.separatorClassName
-          )}
-        >
-          <div
-            className={cn(
-              "flex flex-col items-start justify-between gap-4 text-[13px] sm:flex-row sm:items-center",
-              theme.bottomTextClassName
-            )}
-          >
-            <p>{data.copyright}</p>
-
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              {data.socials.length > 0 && (
-                <nav aria-label="Social media" className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  {data.socials.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${social.label} (opens in a new tab)`}
-                      className={cn(
-                        "inline-flex min-h-7 items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current",
-                        theme.bottomLinkClassName
-                      )}
-                    >
-                      <span>{social.label}</span>
-                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
-                    </a>
-                  ))}
-                </nav>
-              )}
-
-              {data.legalLinks.length > 0 && (
-                <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  {data.legalLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={cn(
-                        "inline-flex min-h-7 items-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current",
-                        theme.bottomLinkClassName
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </nav>
-              )}
-            </div>
-          </div>
-        </div>
       </div>
     </footer>
   );

@@ -46,7 +46,6 @@ export interface RestaurantFooterData {
   } | null;
   socials: { label: string; href: string }[];
   legalLinks: RestaurantFooterLink[];
-  copyright: string;
 }
 
 export interface BuildRestaurantFooterOptions {
@@ -252,8 +251,6 @@ export function buildRestaurantFooterData({
       : []),
   ];
 
-  const year = siteData.website.publishedAt?.slice(0, 4) ?? "2026";
-
   return {
     brandName: restaurant.name,
     homeHref,
@@ -267,6 +264,5 @@ export function buildRestaurantFooterData({
     cta,
     socials,
     legalLinks,
-    copyright: `© ${year} ${restaurant.name}. All rights reserved.`,
   };
 }

@@ -51,7 +51,6 @@ export interface Template3ChromeData {
     branches: Template3BranchSummary[];
     columns: Template3FooterColumn[];
     socials: { label: string; href: string }[];
-    copyright: string;
   };
 }
 

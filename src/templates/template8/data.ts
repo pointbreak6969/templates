@@ -105,7 +105,6 @@ export interface Template8ChromeData {
     branches: Template8BranchSummary[];
     quickLinks: { label: string; href: string }[];
     socials: { label: string; href: string }[];
-    copyright: string;
   };
 }
 

@@ -513,7 +513,6 @@ export interface DoormatFooterData {
   topColumns: DoormatFooterColumn[];
   bottomColumns: DoormatFooterColumn[];
   bottomLinks: DoormatFooterLink[];
-  copyright: string;
 }
 
 export interface DoormatFooterOptions {
@@ -773,12 +772,9 @@ export function buildDoormatFooterData(
     ...socials,
   ];
 
-  const year = siteData.website.publishedAt?.slice(0, 4) ?? "2026";
-
   return {
     topColumns,
     bottomColumns,
     bottomLinks,
-    copyright: `${year} © ${restaurantData.name} | All rights reserved.`,
   };
 }

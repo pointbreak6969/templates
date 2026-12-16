@@ -63,7 +63,6 @@ export interface Template4ChromeData {
     socials: { label: string; href: string }[];
     privacyHref: string | null;
     contactHref: string | null;
-    copyright: string;
   };
 }
 

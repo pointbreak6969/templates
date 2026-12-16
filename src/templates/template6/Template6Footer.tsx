@@ -20,8 +20,6 @@ const TEMPLATE6_FOOTER_THEME: RestaurantFooterTheme = {
   ctaDescriptionClassName: "text-[#c4c4c4]",
   ctaButtonClassName:
     "t6-display rounded-[8px] border-0 bg-[#d61c22] text-white uppercase tracking-[0.08em] shadow-none hover:bg-[#b9161c]",
-  bottomTextClassName: "text-[#b8b8b8]",
-  bottomLinkClassName: "text-[#d0d0d0] hover:text-[#f25c62]",
 };
 
 interface Template6FooterProps {

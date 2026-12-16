@@ -478,7 +478,6 @@ function buildChromeFromBundle(
       contactHref: capabilities.hasContactPage
         ? joinBase(basePath, "/contact")
         : null,
-      copyright: `© ${siteData.website.publishedAt?.slice(0, 4) ?? "2026"} ${restaurantData.name}. All rights reserved.`,
     },
   };
 }

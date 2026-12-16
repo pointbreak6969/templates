@@ -284,9 +284,6 @@ function buildChromeFromBundle(
       columns,
       socials,
       cuisines: (restaurant.cuisines ?? []).map(formatTagLabel),
-      copyright: `© ${
-        siteData.website.publishedAt?.slice(0, 4) ?? "2026"
-      } ${restaurant.name}. All rights reserved.`,
     },
   };
 }

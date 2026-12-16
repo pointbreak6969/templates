@@ -20,8 +20,6 @@ const TEMPLATE8_FOOTER_THEME: RestaurantFooterTheme = {
   ctaDescriptionClassName: "text-[#d0cbc5]",
   ctaButtonClassName:
     "t8-sans rounded-none border-0 bg-[#d6ad86] text-[#1c1a18] shadow-none hover:bg-[#ffb830]",
-  bottomTextClassName: "text-[#bdb8b2]",
-  bottomLinkClassName: "text-[#d0cbc5] hover:text-[#d6ad86]",
 };
 
 interface Template8FooterProps {

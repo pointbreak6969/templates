@@ -26,7 +26,6 @@ export interface Template2FooterData {
   columns: Template2FooterColumn[];
   socials: { label: string; href: string }[];
   cuisines: string[];
-  copyright: string;
 }
 
 /**

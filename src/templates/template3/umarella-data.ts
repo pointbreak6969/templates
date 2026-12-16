@@ -507,7 +507,6 @@ export function buildTemplate3Chrome(
       branches: buildBranchSummaries(capabilities.visibleBranches),
       columns,
       socials,
-      copyright: `© ${siteData.website.publishedAt?.slice(0, 4) ?? "2026"} ${restaurantData.name}. All rights reserved.`,
     },
   };
 }

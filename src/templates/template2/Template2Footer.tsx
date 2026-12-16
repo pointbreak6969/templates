@@ -23,9 +23,6 @@ const TEMPLATE2_FOOTER_THEME: RestaurantFooterTheme = {
   ctaDescriptionClassName: "text-[#68485C]",
   ctaButtonClassName:
     "rounded-lg border-0 bg-[#513449] text-[#FCF9F7] shadow-none hover:bg-[#3e2738]",
-  bottomTextClassName: "text-[#68485C]",
-  bottomLinkClassName:
-    "text-[#513449] ease-[var(--t2-ease)] hover:text-[#30262D]",
 };
 
 interface Template2FooterProps {

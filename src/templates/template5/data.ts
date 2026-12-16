@@ -61,7 +61,6 @@ export interface Template5ChromeData {
     columns: Template5FooterColumn[];
     galleryThumbs: { src: string; alt: string }[];
     socials: { label: string; href: string }[];
-    copyright: string;
   };
 }
 
