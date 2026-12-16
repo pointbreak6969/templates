@@ -27,6 +27,7 @@ import {
   siteHref,
   stripHtml,
 } from "@/shared/umarella-helpers";
+import { buildRestaurantFooterData } from "@/shared/restaurant-footer";
 import type {
   UmarellaBlock,
   UmarellaMenuItem,
@@ -251,6 +252,16 @@ function buildChromeFromBundle(
           capabilities.hasGalleryImages,
       }
     ),
+    restaurantFooter: buildRestaurantFooterData({
+      basePath,
+      siteData,
+      restaurant,
+      posts: posts.data,
+      capabilities,
+      hasGallerySection:
+        isHomeSectionEnabled(capabilities, "gallery") &&
+        capabilities.hasGalleryImages,
+    }),
     footer: {
       tagline:
         pick(footerConfig?.text, lang, "en")?.trim() ||

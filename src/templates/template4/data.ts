@@ -1,3 +1,5 @@
+import type { RestaurantFooterData } from "@/shared/restaurant-footer";
+
 export const TEMPLATE4_BASE_PATH = "/templates/template4";
 export const TEMPLATE4_PATH_ALIASES: Record<string, string> = {
   "/book": "/reserve",
@@ -44,6 +46,7 @@ export interface Template4ChromeData {
     hoursSummary: string;
   };
   navItems: Template4NavItem[];
+  restaurantFooter: RestaurantFooterData;
   footer: {
     tagline: string;
     hours: { label: string; value: string }[];

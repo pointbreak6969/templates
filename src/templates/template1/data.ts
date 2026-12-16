@@ -1,4 +1,5 @@
 import type { GalleryItem } from "@/components/ui/perspective-gallery";
+import type { RestaurantFooterData } from "@/shared/restaurant-footer";
 import type { SiteCapabilities } from "@/shared/umarella-capabilities";
 import type { DoormatFooterData } from "@/shared/umarella-helpers";
 import type {
@@ -40,6 +41,7 @@ export interface Template1ChromeData {
   showPrices: boolean;
   navItems: Template1NavItem[];
   doormatFooter: DoormatFooterData;
+  restaurantFooter: RestaurantFooterData;
 }
 
 export interface Template1MenuCategory {

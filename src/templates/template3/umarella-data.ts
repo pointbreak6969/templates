@@ -30,6 +30,7 @@ import {
   stripHtml,
   summarizeText,
 } from "@/shared/umarella-helpers";
+import { buildRestaurantFooterData } from "@/shared/restaurant-footer";
 import type {
   UmarellaAvailabilityResponse,
   UmarellaBlock,
@@ -483,6 +484,15 @@ export function buildTemplate3Chrome(
     hasMenuPage: capabilities.hasMenuPage,
     showPrices: capabilities.showPrices,
     navItems,
+    restaurantFooter: buildRestaurantFooterData({
+      basePath,
+      siteData,
+      restaurant: restaurantData,
+      posts: bundle.posts.data,
+      capabilities,
+      hasGallerySection: false,
+      eventsTitle: bundle.eventsPage?.title,
+    }),
     footer: {
       tagline:
         pick(footerConfig?.text, lang, "en") ??

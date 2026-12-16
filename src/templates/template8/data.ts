@@ -1,3 +1,5 @@
+import type { RestaurantFooterData } from "@/shared/restaurant-footer";
+
 export const TEMPLATE8_BASE_PATH = "/templates/template8";
 export const TEMPLATE8_PATH_ALIASES: Record<string, string> = {
   "/book": "/reserve",
@@ -88,6 +90,7 @@ export interface Template8ChromeData {
   hasBlog: boolean;
   showPrices: boolean;
   navItems: Template8NavItem[];
+  restaurantFooter: RestaurantFooterData;
   footer: {
     tagline: string;
     hours: { label: string; value: string }[];

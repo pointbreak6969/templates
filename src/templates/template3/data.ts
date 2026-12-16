@@ -1,3 +1,5 @@
+import type { RestaurantFooterData } from "@/shared/restaurant-footer";
+
 export const TEMPLATE3_BASE_PATH = "/templates/template3";
 export const TEMPLATE3_PATH_ALIASES: Record<string, string> = {
   "/book": "/reserve",
@@ -34,6 +36,7 @@ export interface Template3ChromeData {
   hasMenuPage: boolean;
   showPrices: boolean;
   navItems: Template3NavItem[];
+  restaurantFooter: RestaurantFooterData;
   footer: {
     tagline: string;
     hours: { label: string; value: string }[];

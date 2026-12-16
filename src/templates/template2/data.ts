@@ -1,3 +1,4 @@
+import type { RestaurantFooterData } from "@/shared/restaurant-footer";
 import type { DoormatFooterData } from "@/shared/umarella-helpers";
 
 export interface Template2NavItem {
@@ -48,6 +49,7 @@ export interface Template2ChromeData {
   showPrices: boolean;
   navItems: Template2NavItem[];
   doormatFooter: DoormatFooterData;
+  restaurantFooter: RestaurantFooterData;
   footer: Template2FooterData;
 }
 

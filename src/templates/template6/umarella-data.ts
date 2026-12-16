@@ -28,6 +28,7 @@ import {
   stripHtml,
   summarizeText,
 } from "@/shared/umarella-helpers";
+import { buildRestaurantFooterData } from "@/shared/restaurant-footer";
 import type {
   UmarellaAvailabilityResponse,
   UmarellaBlock,
@@ -310,6 +311,14 @@ function buildChromeFromBundle(
     hasBlog: capabilities.hasBlog,
     showPrices: capabilities.showPrices,
     navItems,
+    restaurantFooter: buildRestaurantFooterData({
+      basePath,
+      siteData,
+      restaurant: restaurantData,
+      posts: bundle.posts.data,
+      capabilities,
+      hasGallerySection: false,
+    }),
     footer: {
       tagline: rawTagline,
       hours: mainHours.slice(0, 4),

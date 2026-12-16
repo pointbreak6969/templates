@@ -27,6 +27,7 @@ import {
   siteHref,
   stripHtml,
 } from "@/shared/umarella-helpers";
+import { buildRestaurantFooterData } from "@/shared/restaurant-footer";
 import type {
   UmarellaAvailabilityResponse,
   UmarellaBlock,
@@ -364,6 +365,16 @@ function buildChromeFromBundle(
           capabilities.hasGalleryImages,
       }
     ),
+    restaurantFooter: buildRestaurantFooterData({
+      basePath,
+      siteData,
+      restaurant,
+      posts: posts.data,
+      capabilities,
+      hasGallerySection:
+        isHomeSectionEnabled(capabilities, "gallery") &&
+        capabilities.hasGalleryImages,
+    }),
   };
 }
 
