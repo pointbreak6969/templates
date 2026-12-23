@@ -6,23 +6,26 @@ import type { Template2ChromeData } from "./data";
 
 const TEMPLATE2_FOOTER_THEME: RestaurantFooterTheme = {
   rootClassName:
-    "border-t border-[#30262D]/12 bg-[#FCF9F7] text-[#30262D]",
-  brandClassName: "template2-display font-normal text-[#30262D]",
-  eyebrowClassName: "text-[#68485C]",
-  taglineClassName: "text-[#68485C]",
-  headingClassName: "text-[#513449]",
+    "border-t border-[var(--t2-border-subtle)] bg-[var(--t2-surface)] text-[var(--t2-ink)]",
+  brandClassName: "template2-display font-normal tracking-[-0.02em] text-[var(--t2-ink)]",
+  eyebrowClassName: "text-[var(--t2-ink-soft)]",
+  eyebrowTypographyClassName: "text-sm font-normal tracking-[0.005em]",
+  taglineClassName: "text-[var(--t2-ink-soft)]",
+  headingClassName: "text-[var(--t2-primary)]",
+  headingTypographyClassName: "text-sm font-medium tracking-[0.005em]",
   linkClassName:
-    "text-[#30262D] ease-[var(--t2-ease)] hover:text-[#513449]",
-  mutedTextClassName: "text-[#68485C]",
-  strongTextClassName: "text-[#30262D]",
-  accentTextClassName: "text-[#513449]",
-  separatorClassName: "bg-[#30262D]/10 border-[#30262D]/10",
+    "t2-press text-[var(--t2-ink)] hover:text-[var(--t2-primary)]",
+  mutedTextClassName: "text-[var(--t2-ink-soft)]",
+  strongTextClassName: "text-[var(--t2-ink)]",
+  accentTextClassName: "text-[var(--t2-primary)]",
+  separatorClassName: "bg-[var(--t2-border-subtle)] border-[var(--t2-border-subtle)]",
   ctaBoxClassName:
-    "rounded-xl border border-[#30262D]/12 bg-[#F7F0ED]",
-  ctaHeadingClassName: "template2-display font-normal text-[#30262D]",
-  ctaDescriptionClassName: "text-[#68485C]",
+    "rounded-[16px] border border-[var(--t2-border-subtle)] bg-[var(--t2-bg)]",
+  ctaHeadingClassName: "template2-display font-normal tracking-[-0.02em] text-[var(--t2-ink)]",
+  ctaDescriptionClassName: "text-[var(--t2-ink-soft)]",
   ctaButtonClassName:
-    "rounded-lg border-0 bg-[#513449] text-[#FCF9F7] shadow-none hover:bg-[#3e2738]",
+    "t2-btn-primary rounded-[8px] border-0 bg-[var(--t2-primary)] text-[var(--t2-primary-fg)] shadow-none",
+  ctaButtonTypographyClassName: "text-[15px] font-medium tracking-[-0.005em]",
 };
 
 interface Template2FooterProps {

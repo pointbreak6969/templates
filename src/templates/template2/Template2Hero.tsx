@@ -12,24 +12,43 @@ export function Template2Hero({ data }: Template2HeroProps) {
   return (
     <section
       aria-label="Hero"
-      className="mx-auto w-full max-w-7xl px-6 pt-12 pb-20 sm:px-8 sm:pt-16 sm:pb-24 lg:px-12 lg:pt-20 lg:pb-28"
+      className="mx-auto w-full max-w-7xl px-6 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24 lg:px-12 lg:pt-16 lg:pb-28"
     >
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Left copy & actions */}
-        <div className="t2-enter flex flex-col items-start lg:col-span-5">
-          <h1 className="template2-display max-w-lg text-5xl leading-[1.04] font-normal tracking-[-0.03em] text-[#30262D] sm:text-6xl lg:text-[68px]">
+        <div
+          data-t2-hero-copy
+          className="flex flex-col items-start lg:col-span-5"
+        >
+          <p
+            data-t2-hero-item
+            className="text-sm font-medium tracking-[0.01em] text-[var(--t2-ink-secondary)] tabular-nums"
+          >
+            {data.eyebrow}
+          </p>
+
+          <h1
+            data-t2-hero-item
+            className="template2-display mt-3 max-w-lg text-[clamp(2.75rem,5.2vw,4.375rem)] leading-[1.08] font-normal tracking-[-0.025em] text-[var(--t2-ink)]"
+          >
             {data.headline}
           </h1>
 
-          <p className="mt-5 max-w-md text-xl leading-[1.55] font-normal text-[#79576D]">
+          <p
+            data-t2-hero-item
+            className="mt-5 max-w-md text-[clamp(1.0625rem,1.6vw,1.25rem)] leading-[1.55] font-normal text-[var(--t2-ink-secondary)]"
+          >
             {data.subtitle}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div
+            data-t2-hero-item
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
             {data.primaryCta && (
               <Button
                 asChild
-                className="h-12 rounded-[8px] bg-[#513449] px-6 text-base font-medium text-[#FCF9F7] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#79576D]"
+                className="t2-btn-primary min-h-12 rounded-[8px] border-0 px-6 py-2.5 text-[15px] font-medium shadow-none"
               >
                 <Link
                   href={data.primaryCta.href}
@@ -45,25 +64,17 @@ export function Template2Hero({ data }: Template2HeroProps) {
               <Button
                 asChild
                 variant="outline"
-                className="h-12 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-6 text-base font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
+                className="t2-btn-outline min-h-12 rounded-[8px] px-6 py-2.5 text-[15px] font-medium shadow-none"
               >
                 <Link
                   href={data.chrome.reserveHref}
                   className="inline-flex items-center gap-2"
                 >
-                  <Calendar className="size-4 stroke-[1.5] text-[#79576D]" />
+                  <Calendar className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
                   <span>{data.chrome.reserveLabel}</span>
                 </Link>
               </Button>
             )}
-          </div>
-
-          <div className="mt-8 flex items-center gap-2.5 border-t border-[#30262D]/8 pt-5 text-sm text-[#79576D] tabular-nums">
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-[#C9A6A8]"
-            />
-            <span>{data.eyebrow}</span>
           </div>
         </div>
 
@@ -73,6 +84,7 @@ export function Template2Hero({ data }: Template2HeroProps) {
             heroImage={data.heroImage}
             dishes={data.dishes}
             menuHref={data.chrome.menuHref}
+            previewHeading={data.previewHeading}
           />
         </div>
       </div>

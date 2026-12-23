@@ -7,7 +7,7 @@ interface Template2AboutSectionProps {
 
 /**
  * About section below the hero: framed kitchen/counter photograph on the left
- * with an integrated caption bar, and story copy on the right.
+ * with an integrated caption bar, and editorial story copy on the right.
  */
 export function Template2AboutSection({ data }: Template2AboutSectionProps) {
   const hasFigure = Boolean(data.image);
@@ -17,7 +17,8 @@ export function Template2AboutSection({ data }: Template2AboutSectionProps) {
     <section
       id="about"
       aria-label="About us"
-      className="mx-auto w-full max-w-7xl border-t border-[#30262D]/8 px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      data-t2-reveal
+      className="mx-auto w-full max-w-7xl border-t border-[var(--t2-border-subtle)] px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
       <div
         className={cn(
@@ -28,25 +29,28 @@ export function Template2AboutSection({ data }: Template2AboutSectionProps) {
         {/* Left framed portrait */}
         {data.image && (
           <div className="lg:col-span-6">
-            <figure className="mx-auto max-w-md rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.05)]">
-              <div className="overflow-hidden rounded-[8px] bg-[#EFE4DF]">
+            <figure className="t2-card-elevated mx-auto max-w-md rounded-[16px] p-2">
+              <div className="overflow-hidden rounded-[8px] bg-[var(--t2-raised)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={data.image.src}
                   alt={data.image.alt}
                   loading="lazy"
+                  decoding="async"
                   className="block aspect-[4/5] w-full object-cover"
                 />
               </div>
               {hasCaption && (
-                <figcaption className="flex items-center justify-between px-2 pt-3 pb-1 text-sm text-[#79576D] tabular-nums">
-                  <span className="font-medium text-[#30262D]">
+                <figcaption className="flex items-center justify-between px-2 pt-3 pb-1 text-sm text-[var(--t2-ink-secondary)] tabular-nums">
+                  <span className="font-medium text-[var(--t2-ink)]">
                     {data.experience
                       ? `${data.experience.value} ${data.experience.label.toLowerCase()}`
                       : data.locationLabel}
                   </span>
                   {data.locationLabel && data.experience && (
-                    <span className="text-[#79576D]">{data.locationLabel}</span>
+                    <span className="text-[var(--t2-ink-secondary)]">
+                      {data.locationLabel}
+                    </span>
                   )}
                 </figcaption>
               )}
@@ -61,18 +65,21 @@ export function Template2AboutSection({ data }: Template2AboutSectionProps) {
             hasFigure ? "lg:col-span-6" : "w-full max-w-2xl"
           )}
         >
-          <h2 className="max-w-md text-3xl leading-[1.15] font-medium tracking-[-0.02em] text-[#30262D] sm:text-4xl lg:text-[44px]">
+          <h2 className="template2-display max-w-md text-[clamp(2rem,3.6vw,2.875rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[var(--t2-ink)]">
             {data.heading}
           </h2>
 
-          <div className="mt-6 flex max-w-lg flex-col gap-4 text-base leading-[1.65] text-[#79576D] sm:text-lg">
+          <div className="mt-6 flex max-w-lg flex-col gap-4 text-base leading-[1.68] text-[var(--t2-ink-secondary)] sm:text-[17px]">
             {data.paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </div>
 
-          <p className="mt-8 flex items-center gap-3 text-base font-medium text-[#79576D]">
-            <span aria-hidden="true" className="h-px w-6 bg-[#C9A6A8]" />
+          <p className="template2-display mt-8 flex items-center gap-3 text-lg italic text-[var(--t2-ink-soft)]">
+            <span
+              aria-hidden="true"
+              className="h-px w-6 bg-[var(--t2-accent-line)]"
+            />
             <span>{data.signOff}</span>
           </p>
         </div>

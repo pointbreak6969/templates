@@ -38,7 +38,7 @@ export default function Template2DynamicSlugPage({
   searchParams: Promise<SiteSearchParams>;
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F7F0ED]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[var(--t2-bg)]" />}>
       <DynamicTemplate2Content params={params} searchParams={searchParams} />
     </Suspense>
   );

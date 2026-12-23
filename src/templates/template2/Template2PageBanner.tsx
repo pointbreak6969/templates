@@ -19,7 +19,7 @@ interface Template2PageBannerProps {
 }
 
 /**
- * Shared warm limestone subpage header with page title and hairline breadcrumb.
+ * Shared warm porcelain subpage header with editorial Newsreader title and hairline breadcrumb.
  */
 export function Template2PageBanner({
   title,
@@ -30,43 +30,43 @@ export function Template2PageBanner({
   return (
     <section
       aria-label={`${title} header`}
-      className="w-full border-b border-[#30262D]/8 bg-[#EFE4DF]/55"
+      className="w-full border-b border-[var(--t2-border-subtle)] bg-[var(--t2-surface-soft)]"
     >
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-4 px-6 py-10 sm:flex-row sm:items-center sm:px-8 sm:py-12 lg:px-12">
-        <h1 className="text-4xl leading-[1.15] font-medium tracking-[-0.02em] text-[#30262D] sm:text-5xl">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-4 px-6 py-10 sm:flex-row sm:items-end sm:px-8 sm:py-12 lg:px-12">
+        <h1 className="template2-display text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.08] font-normal tracking-[-0.025em] text-[var(--t2-ink)]">
           {title}
         </h1>
 
         <Breadcrumb>
-          <BreadcrumbList className="rounded-[8px] border border-[#30262D]/8 bg-[#FCF9F7] px-3 py-1.5 text-sm font-normal text-[#79576D]">
+          <BreadcrumbList className="rounded-[8px] border border-[var(--t2-border-subtle)] bg-[var(--t2-surface)] px-3 py-1.5 text-sm font-normal text-[var(--t2-ink-secondary)] shadow-[var(--t2-shadow-resting)]">
             <BreadcrumbItem>
               <BreadcrumbLink asChild>
                 <Link
                   href={homeHref}
-                  className="text-[#79576D] transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#30262D]"
+                  className="t2-press text-[var(--t2-ink-secondary)] hover:text-[var(--t2-ink)]"
                 >
                   Home
                 </Link>
               </BreadcrumbLink>
             </BreadcrumbItem>
-            <BreadcrumbSeparator className="text-[#79576D]" />
+            <BreadcrumbSeparator className="text-[var(--t2-ink-secondary)]" />
             {parentCrumb && (
               <>
                 <BreadcrumbItem>
                   <BreadcrumbLink asChild>
                     <Link
                       href={parentCrumb.href}
-                      className="text-[#79576D] transition-colors duration-150 ease-[var(--t2-ease)] hover:text-[#30262D]"
+                      className="t2-press text-[var(--t2-ink-secondary)] hover:text-[var(--t2-ink)]"
                     >
                       {parentCrumb.label}
                     </Link>
                   </BreadcrumbLink>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-[#79576D]" />
+                <BreadcrumbSeparator className="text-[var(--t2-ink-secondary)]" />
               </>
             )}
             <BreadcrumbItem>
-              <BreadcrumbPage className="font-medium text-[#30262D]">
+              <BreadcrumbPage className="font-medium text-[var(--t2-ink)]">
                 {breadcrumbLabel}
               </BreadcrumbPage>
             </BreadcrumbItem>

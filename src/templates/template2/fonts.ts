@@ -11,6 +11,7 @@ export const newsreader = Newsreader({
   variable: "--font-template2-display",
   subsets: ["latin"],
   weight: ["400", "500"],
+  style: ["normal", "italic"],
 });
 
 /** Class string applied by both the template layout and the tenant Shell. */

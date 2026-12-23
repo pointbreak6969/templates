@@ -5,13 +5,13 @@ interface Template2DiagonalBackdropProps {
 }
 
 /**
- * Full-page warm limestone surface wrapper for Template 2.
+ * Full-page warm porcelain canvas wrapper for Template 2.
  */
 export function Template2DiagonalBackdrop({
   children,
 }: Template2DiagonalBackdropProps) {
   return (
-    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#F7F0ED] text-[#30262D]">
+    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[var(--t2-bg)] text-[var(--t2-ink)]">
       {children}
     </div>
   );

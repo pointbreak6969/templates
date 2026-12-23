@@ -204,11 +204,11 @@ function buildChromeFromBundle(
     footerConfig?.showSocials === false
       ? []
       : Object.entries(restaurant.socials ?? {})
-          .filter(([, url]) => Boolean(url && /^https:/i.test(url)))
-          .map(([key, url]) => ({
-            label: socialLabels[key] ?? key,
-            href: url as string,
-          }));
+        .filter(([, url]) => Boolean(url && /^https:/i.test(url)))
+        .map(([key, url]) => ({
+          label: socialLabels[key] ?? key,
+          href: url as string,
+        }));
 
   return {
     basePath,
@@ -271,15 +271,15 @@ function buildChromeFromBundle(
       hours: formatBranchHours(mainBranch),
       location: mainBranch
         ? {
-            branchName: mainBranch.name || restaurant.name,
-            addressLine1: mainBranch.address.line1,
-            addressLine2: mainBranch.address.line2,
-            cityLine: [mainBranch.address.postalCode, mainBranch.address.city]
-              .filter(Boolean)
-              .join(" "),
-            phone: mainBranch.phone,
-            email: mainBranch.email,
-          }
+          branchName: mainBranch.name || restaurant.name,
+          addressLine1: mainBranch.address.line1,
+          addressLine2: mainBranch.address.line2,
+          cityLine: [mainBranch.address.postalCode, mainBranch.address.city]
+            .filter(Boolean)
+            .join(" "),
+          phone: mainBranch.phone,
+          email: mainBranch.email,
+        }
         : null,
       columns,
       socials,
@@ -327,13 +327,13 @@ function formatItemPrice(
 ): { active: string; original: string | null } {
   const active = item.offer
     ? formatMoney(
-        {
-          amountMinor: item.offer.salePriceMinor,
-          currency: item.price.currency,
-        },
-        "en-GB",
-        showPrices
-      )
+      {
+        amountMinor: item.offer.salePriceMinor,
+        currency: item.price.currency,
+      },
+      "en-GB",
+      showPrices
+    )
     : formatMoney(item.price, "en-GB", showPrices);
   const original =
     item.offer && showPrices
@@ -438,13 +438,13 @@ export async function getTemplate2HomeData(
   const heroCtaHref = heroSection?.content.buttonHref;
   const heroCta = heroCtaHref
     ? resolveSafeCta(
-        basePath,
-        heroCtaHref,
-        pick(heroSection?.content.buttonLabel, lang, "en") ??
-          (capabilities.hasMenuPage ? "See the menu" : undefined),
-        capabilities,
-        TEMPLATE2_PATH_ALIASES
-      )
+      basePath,
+      heroCtaHref,
+      pick(heroSection?.content.buttonLabel, lang, "en") ??
+      (capabilities.hasMenuPage ? "See the menu" : undefined),
+      capabilities,
+      TEMPLATE2_PATH_ALIASES
+    )
     : null;
   const primaryCta =
     heroCta ??
@@ -642,12 +642,12 @@ export async function getTemplate2HomeData(
         imageAlt: title || restaurant.name,
         cta: ctaHref
           ? resolveSafeCta(
-              basePath,
-              ctaHref,
-              pick(section.content.buttonLabel, lang, "en"),
-              capabilities,
-              TEMPLATE2_PATH_ALIASES
-            )
+            basePath,
+            ctaHref,
+            pick(section.content.buttonLabel, lang, "en"),
+            capabilities,
+            TEMPLATE2_PATH_ALIASES
+          )
           : null,
       };
     })
@@ -695,35 +695,35 @@ const MENU_CATEGORY_META: {
   title: string;
   subtitle: string;
 }[] = [
-  {
-    key: "appetizers",
-    title: "Appetizers",
-    subtitle: "Small plates and starters to share at the table",
-  },
-  {
-    key: "main-course",
-    title: "Main course",
-    subtitle: "Signature mains, seasonal dishes, and sides",
-  },
-  {
-    key: "desserts",
-    title: "Desserts",
-    subtitle: "House-made sweets and after-dinner finishes",
-  },
-  {
-    key: "drinks",
-    title: "Drinks",
-    subtitle: "Wines, cold draughts, and fresh refreshments",
-  },
-];
+    {
+      key: "appetizers",
+      title: "Appetizers",
+      subtitle: "Small plates and starters to share at the table",
+    },
+    {
+      key: "main-course",
+      title: "Main course",
+      subtitle: "Signature mains, seasonal dishes, and sides",
+    },
+    {
+      key: "desserts",
+      title: "Desserts",
+      subtitle: "House-made sweets and after-dinner finishes",
+    },
+    {
+      key: "drinks",
+      title: "Drinks",
+      subtitle: "Wines, cold draughts, and fresh refreshments",
+    },
+  ];
 
 const CATEGORY_FALLBACK_DESCRIPTION: Record<Template2MenuCategoryKey, string> =
-  {
-    appetizers: "Prepared fresh to start your meal",
-    "main-course": "Prepared fresh to order in our kitchen",
-    desserts: "Baked and plated fresh each day",
-    drinks: "Served chilled from the bar and cellar",
-  };
+{
+  appetizers: "Prepared fresh to start your meal",
+  "main-course": "Prepared fresh to order in our kitchen",
+  desserts: "Baked and plated fresh each day",
+  drinks: "Served chilled from the bar and cellar",
+};
 
 export async function getTemplate2MenuPageData(
   siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)
@@ -744,12 +744,12 @@ export async function getTemplate2MenuPageData(
     null;
 
   const categoryFallbackImage: Record<Template2MenuCategoryKey, string | null> =
-    {
-      appetizers: fallbackFor("appetiser"),
-      "main-course": fallbackFor("special"),
-      desserts: fallbackFor("dessert"),
-      drinks: fallbackFor("drink"),
-    };
+  {
+    appetizers: fallbackFor("appetiser"),
+    "main-course": fallbackFor("special"),
+    desserts: fallbackFor("dessert"),
+    drinks: fallbackFor("drink"),
+  };
 
   const branches: Template2MenuBranch[] = capabilities.visibleBranches
     .map((branch) => {
@@ -881,12 +881,12 @@ export async function getTemplate2EventsPageData(
 
   const rawPlans = Array.isArray(pricingBlock?.props.plans)
     ? (pricingBlock.props.plans as {
-        title?: string;
-        price?: number | null;
-        period?: string;
-        features?: string;
-        featured?: boolean;
-      }[])
+      title?: string;
+      price?: number | null;
+      period?: string;
+      features?: string;
+      featured?: boolean;
+    }[])
     : [];
 
   const packages: Template2EventPackage[] = rawPlans
@@ -896,10 +896,10 @@ export async function getTemplate2EventsPageData(
       price:
         typeof plan.price === "number" && capabilities.showPrices
           ? formatMoney(
-              { amountMinor: plan.price, currency: mainBranch.currency },
-              "en-GB",
-              capabilities.showPrices
-            )
+            { amountMinor: plan.price, currency: mainBranch.currency },
+            "en-GB",
+            capabilities.showPrices
+          )
           : capabilities.showPrices
             ? "Custom"
             : null,
@@ -913,10 +913,10 @@ export async function getTemplate2EventsPageData(
 
   const rawSpaces = Array.isArray(cardsBlock?.props.items)
     ? (cardsBlock.props.items as {
-        imageUrl?: string;
-        title?: string;
-        text?: string;
-      }[])
+      imageUrl?: string;
+      title?: string;
+      text?: string;
+    }[])
     : [];
 
   const spaces: Template2EventSpaceCard[] = rawSpaces
@@ -929,20 +929,20 @@ export async function getTemplate2EventsPageData(
 
   const stats = Array.isArray(statsBlock?.props.items)
     ? (statsBlock.props.items as { value?: string; label?: string }[])
-        .map((stat) => ({
-          value: stat.value?.trim() ?? "",
-          label: stat.label?.trim() ?? "",
-        }))
-        .filter((stat) => Boolean(stat.value && stat.label))
+      .map((stat) => ({
+        value: stat.value?.trim() ?? "",
+        label: stat.label?.trim() ?? "",
+      }))
+      .filter((stat) => Boolean(stat.value && stat.label))
     : [];
 
   const faq = Array.isArray(faqBlock?.props.items)
     ? (faqBlock.props.items as { question?: string; answer?: string }[])
-        .map((item) => ({
-          question: item.question?.trim() ?? "",
-          answer: item.answer?.trim() ?? "",
-        }))
-        .filter((item) => Boolean(item.question && item.answer))
+      .map((item) => ({
+        question: item.question?.trim() ?? "",
+        answer: item.answer?.trim() ?? "",
+      }))
+      .filter((item) => Boolean(item.question && item.answer))
     : [];
 
   const testimonials = collectTestimonials(restaurant, testimonialsBlock).map(
@@ -959,7 +959,7 @@ export async function getTemplate2EventsPageData(
     subtitle: eventsPage.excerpt?.trim() ?? "",
     announcement:
       typeof announcementBlock?.props.text === "string" &&
-      announcementBlock.props.text.trim()
+        announcementBlock.props.text.trim()
         ? announcementBlock.props.text.trim()
         : null,
     stats,
@@ -1103,11 +1103,11 @@ export async function getTemplate2ContactData(siteCtx: SiteContext = demoContext
 
   const faqItems = Array.isArray(faqBlock?.props.items)
     ? (faqBlock.props.items as { question?: string; answer?: string }[])
-        .map((item) => ({
-          question: item.question?.trim() ?? "",
-          answer: item.answer?.trim() ?? "",
-        }))
-        .filter((item) => Boolean(item.question && item.answer))
+      .map((item) => ({
+        question: item.question?.trim() ?? "",
+        answer: item.answer?.trim() ?? "",
+      }))
+      .filter((item) => Boolean(item.question && item.answer))
     : [];
 
   return {
@@ -1117,12 +1117,12 @@ export async function getTemplate2ContactData(siteCtx: SiteContext = demoContext
     faq:
       faqItems.length > 0
         ? {
-            title:
-              (typeof faqBlock?.props.title === "string" &&
-                faqBlock.props.title.trim()) ||
-              "Questions",
-            items: faqItems,
-          }
+          title:
+            (typeof faqBlock?.props.title === "string" &&
+              faqBlock.props.title.trim()) ||
+            "Questions",
+          items: faqItems,
+        }
         : null,
   };
 }
@@ -1154,15 +1154,15 @@ export async function getTemplate2ReservePageData(
     featuredDish:
       dishOfDay && featuredImage
         ? {
-            name: dishOfDay.name,
-            description: dishOfDay.description?.trim() ?? "",
-            price: formatMoney(
-              dishOfDay.price,
-              "en-GB",
-              bundle.capabilities.showPrices
-            ),
-            imageUrl: featuredImage,
-          }
+          name: dishOfDay.name,
+          description: dishOfDay.description?.trim() ?? "",
+          price: formatMoney(
+            dishOfDay.price,
+            "en-GB",
+            bundle.capabilities.showPrices
+          ),
+          imageUrl: featuredImage,
+        }
         : null,
   };
 }
@@ -1254,9 +1254,9 @@ export async function getTemplate2Metadata(
         seoTitle && seoTitle.includes(restaurant.name)
           ? seoTitle
           : titleFor(
-              [mainBranch.address.city].filter(Boolean).join(" · ") ||
-                restaurant.name
-            ),
+            [mainBranch.address.city].filter(Boolean).join(" · ") ||
+            restaurant.name
+          ),
       description: defaultDescription,
     };
   }

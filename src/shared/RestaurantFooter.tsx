@@ -18,10 +18,14 @@ export interface RestaurantFooterTheme {
   brandStyle?: CSSProperties;
   /** Subtle uppercase eyebrow above or under the brand name. */
   eyebrowClassName: string;
+  /** Optional override for eyebrow size/tracking/case typography classes. */
+  eyebrowTypographyClassName?: string;
   /** Short brand statement color & typography classes. */
   taglineClassName: string;
   /** Column heading classes (About Us, Explore, Find Us, Opening Hours). */
   headingClassName: string;
+  /** Optional override for column heading size/tracking/case typography classes. */
+  headingTypographyClassName?: string;
   /** Navigation / contact link classes including hover & focus-visible. */
   linkClassName: string;
   /** Non-link supporting text (address lines, secondary copy). */
@@ -41,6 +45,8 @@ export interface RestaurantFooterTheme {
   ctaDescriptionClassName: string;
   /** Primary reservation/action shadcn Button classes. */
   ctaButtonClassName: string;
+  /** Optional override for CTA button typography classes. */
+  ctaButtonTypographyClassName?: string;
 }
 
 interface RestaurantFooterProps {
@@ -82,7 +88,8 @@ export function RestaurantFooter({ data, theme }: RestaurantFooterProps) {
             {data.eyebrow && (
               <p
                 className={cn(
-                  "text-xs font-medium tracking-[0.18em] uppercase",
+                  theme.eyebrowTypographyClassName ??
+                    "text-xs font-medium tracking-[0.18em] uppercase",
                   theme.eyebrowClassName
                 )}
               >
@@ -109,7 +116,8 @@ export function RestaurantFooter({ data, theme }: RestaurantFooterProps) {
               <div className="flex flex-col gap-5 lg:col-span-2">
                 <h3
                   className={cn(
-                    "text-[13px] font-semibold tracking-[0.14em] uppercase",
+                    theme.headingTypographyClassName ??
+                      "text-[13px] font-semibold tracking-[0.14em] uppercase",
                     theme.headingClassName
                   )}
                 >
@@ -136,7 +144,8 @@ export function RestaurantFooter({ data, theme }: RestaurantFooterProps) {
               <div className="flex flex-col gap-5 lg:col-span-2">
                 <h3
                   className={cn(
-                    "text-[13px] font-semibold tracking-[0.14em] uppercase",
+                    theme.headingTypographyClassName ??
+                      "text-[13px] font-semibold tracking-[0.14em] uppercase",
                     theme.headingClassName
                   )}
                 >
@@ -172,7 +181,8 @@ export function RestaurantFooter({ data, theme }: RestaurantFooterProps) {
               >
                 <h3
                   className={cn(
-                    "text-[13px] font-semibold tracking-[0.14em] uppercase",
+                    theme.headingTypographyClassName ??
+                      "text-[13px] font-semibold tracking-[0.14em] uppercase",
                     theme.headingClassName
                   )}
                 >
@@ -256,7 +266,8 @@ export function RestaurantFooter({ data, theme }: RestaurantFooterProps) {
               >
                 <h3
                   className={cn(
-                    "text-[13px] font-semibold tracking-[0.14em] uppercase",
+                    theme.headingTypographyClassName ??
+                      "text-[13px] font-semibold tracking-[0.14em] uppercase",
                     theme.headingClassName
                   )}
                 >
@@ -319,7 +330,9 @@ export function RestaurantFooter({ data, theme }: RestaurantFooterProps) {
                 asChild
                 size="lg"
                 className={cn(
-                  "h-12 shrink-0 px-7 text-sm font-semibold tracking-wide transition-colors",
+                  "min-h-12 shrink-0 px-7 py-2.5 transition-colors",
+                  theme.ctaButtonTypographyClassName ??
+                    "text-sm font-semibold tracking-wide",
                   theme.ctaButtonClassName
                 )}
               >

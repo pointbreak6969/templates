@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, UtensilsCrossed } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,10 +26,7 @@ function PopularDishesNavButtons() {
         onClick={scrollPrev}
         disabled={!canScrollPrev}
         aria-label="Previous dishes"
-        className={cn(
-          "size-10 rounded-[8px] border-[#30262D]/12 bg-[#FCF9F7] text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]",
-          "disabled:border-[#30262D]/8 disabled:text-[#79576D]/50 disabled:opacity-100"
-        )}
+        className="t2-btn-outline size-10 rounded-[8px] shadow-none disabled:border-[var(--t2-border-subtle)] disabled:text-[var(--t2-ink-secondary)] disabled:opacity-45"
       >
         <ArrowLeft className="size-4 stroke-[1.5]" />
       </Button>
@@ -40,13 +38,61 @@ function PopularDishesNavButtons() {
         onClick={scrollNext}
         disabled={!canScrollNext}
         aria-label="Next dishes"
-        className={cn(
-          "size-10 rounded-[8px] border-[#30262D]/12 bg-[#FCF9F7] text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]",
-          "disabled:border-[#30262D]/8 disabled:text-[#79576D]/50 disabled:opacity-100"
-        )}
+        className="t2-btn-outline size-10 rounded-[8px] shadow-none disabled:border-[var(--t2-border-subtle)] disabled:text-[var(--t2-ink-secondary)] disabled:opacity-45"
       >
         <ArrowRight className="size-4 stroke-[1.5]" />
       </Button>
+    </div>
+  );
+}
+
+function PopularDishesProgressDots() {
+  const { api } = useCarousel();
+  const [snapCount, setSnapCount] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+    const sync = () => {
+      setSnapCount(api.scrollSnapList().length);
+      setSelectedIndex(api.selectedScrollSnap());
+    };
+    sync();
+    api.on("select", sync);
+    api.on("reInit", sync);
+    return () => {
+      api.off("select", sync);
+      api.off("reInit", sync);
+    };
+  }, [api]);
+
+  if (snapCount <= 1) return null;
+
+  return (
+    <div
+      role="tablist"
+      aria-label="Carousel pages"
+      className="mt-6 flex items-center justify-center gap-1.5"
+    >
+      {Array.from({ length: snapCount }, (_, idx) => {
+        const active = idx === selectedIndex;
+        return (
+          <button
+            key={idx}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            aria-label={`Go to slide ${idx + 1}`}
+            onClick={() => api?.scrollTo(idx)}
+            className={cn(
+              "t2-press h-1.5 rounded-full transition-all duration-300 ease-[var(--t2-ease)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--t2-bg)]",
+              active
+                ? "w-6 bg-[var(--t2-primary)]"
+                : "w-1.5 bg-[var(--t2-border-strong)] hover:bg-[var(--t2-ink-secondary)]"
+            )}
+          />
+        );
+      })}
     </div>
   );
 }
@@ -64,16 +110,17 @@ export function Template2PopularDishesSection({
     <section
       id="popular-dishes"
       aria-label={data.heading}
-      className="mx-auto w-full max-w-7xl border-t border-[#30262D]/8 px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      data-t2-reveal
+      className="mx-auto w-full max-w-7xl border-t border-[var(--t2-border-subtle)] px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
-      <Carousel opts={{ align: "start" }} className="w-full">
+      <Carousel opts={{ align: "start", dragFree: false }} className="w-full">
         {/* Header row */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col items-start">
-            <h2 className="text-3xl leading-[1.15] font-medium tracking-[-0.02em] text-[#30262D] sm:text-4xl lg:text-[44px]">
+            <h2 className="template2-display text-[clamp(2rem,3.6vw,2.875rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[var(--t2-ink)]">
               {data.heading}
             </h2>
-            <p className="mt-3 max-w-md text-base leading-[1.6] text-[#79576D] sm:text-lg">
+            <p className="mt-3 max-w-md text-base leading-[1.6] text-[var(--t2-ink-secondary)] sm:text-[17px]">
               {data.subtitle}
             </p>
           </div>
@@ -85,13 +132,13 @@ export function Template2PopularDishesSection({
               <Button
                 asChild
                 variant="outline"
-                className="h-10 rounded-[8px] border-[#30262D]/14 bg-[#FCF9F7] px-4 text-base font-medium text-[#30262D] shadow-none transition-colors duration-150 ease-[var(--t2-ease)] hover:bg-[#EFE4DF]"
+                className="t2-btn-outline min-h-10 rounded-[8px] px-4 py-2 text-[15px] font-medium shadow-none"
               >
                 <Link
                   href={data.ctaHref}
                   className="inline-flex items-center gap-2"
                 >
-                  <UtensilsCrossed className="size-4 stroke-[1.5] text-[#79576D]" />
+                  <UtensilsCrossed className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
                   <span>{data.ctaLabel}</span>
                 </Link>
               </Button>
@@ -99,47 +146,48 @@ export function Template2PopularDishesSection({
           </div>
         </div>
 
-        {/* 4-column responsive dish carousel */}
-        <CarouselContent className="mt-10 -ml-6">
+        {/* Responsive dish carousel with subtle next-card peek on smaller viewports */}
+        <CarouselContent className="mt-10 -ml-5 sm:-ml-6">
           {data.items.map((dish) => (
             <CarouselItem
               key={dish.id}
-              className="basis-full pl-6 sm:basis-1/2 lg:basis-1/4"
+              className="basis-[84%] pl-5 sm:basis-[46%] sm:pl-6 lg:basis-1/4"
             >
-              <Card className="flex h-full flex-col gap-0 rounded-[16px] border border-[#30262D]/8 bg-[#FCF9F7] p-2 shadow-[0_1px_2px_rgba(48,38,45,0.04)] ring-0 transition-colors duration-150 ease-[var(--t2-ease)] hover:border-[#30262D]/16">
-                <div className="aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[#EFE4DF]">
+              <Card className="group t2-card t2-card-interactive flex h-full flex-col gap-0 rounded-[16px] p-2 ring-0">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[var(--t2-raised)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={dish.imageUrl}
                     alt={dish.name}
                     loading="lazy"
-                    className="block size-full object-cover"
+                    decoding="async"
+                    className="t2-media-zoom block size-full object-cover"
                   />
                 </div>
 
                 <div className="flex flex-1 flex-col gap-2 px-2 pt-3 pb-2">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="min-w-0 flex-1 truncate text-lg font-medium text-[#30262D]">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="line-clamp-2 min-w-0 flex-1 text-[17px] leading-[1.3] font-medium text-[var(--t2-ink)]">
                       {dish.name}
                     </h3>
-                    <span className="shrink-0 text-base font-medium text-[#30262D] tabular-nums">
+                    <span className="shrink-0 text-[15px] leading-[1.4] font-medium text-[var(--t2-ink)] tabular-nums">
                       {dish.price}
                     </span>
                   </div>
 
-                  <p className="line-clamp-2 text-base leading-[1.55] text-[#79576D]">
+                  <p className="line-clamp-2 text-[15px] leading-[1.55] text-[var(--t2-ink-secondary)]">
                     {dish.description}
                   </p>
 
                   {dish.tag && (
-                    <div className="mt-auto flex items-center gap-2 pt-2 text-sm text-[#79576D]">
+                    <div className="mt-auto flex items-center gap-2 pt-2 text-sm text-[var(--t2-ink-secondary)]">
                       <span
                         aria-hidden="true"
                         className={cn(
                           "size-1.5 rounded-full",
                           dish.tag.tone === "hot"
-                            ? "bg-[#C9A6A8]"
-                            : "bg-[#236b43]"
+                            ? "bg-[var(--t2-accent-line)]"
+                            : "bg-[var(--t2-positive)]"
                         )}
                       />
                       <span>{dish.tag.label}</span>
@@ -150,6 +198,8 @@ export function Template2PopularDishesSection({
             </CarouselItem>
           ))}
         </CarouselContent>
+
+        <PopularDishesProgressDots />
       </Carousel>
     </section>
   );

@@ -18,7 +18,7 @@ export default function Template2Layout({
 }: LayoutProps<"/templates/template2">) {
   return (
     <div
-      className={`${template2FontClassName} template2-root w-full bg-[#F7F0ED] text-[#30262D] antialiased`}
+      className={`${template2FontClassName} template2-root w-full bg-[var(--t2-bg)] text-[var(--t2-ink)] antialiased`}
     >
       {children}
     </div>
