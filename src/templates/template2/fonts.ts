@@ -1,18 +1,19 @@
-import { Instrument_Sans, Newsreader } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 
 /** Shared font declarations so both the template layout and its tenant Shell use identical typography. */
-export const instrumentSans = Instrument_Sans({
+export const dmSans = DM_Sans({
   variable: "--font-template2-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  style: ["normal"],
 });
 
-export const newsreader = Newsreader({
+export const fraunces = Fraunces({
   variable: "--font-template2-display",
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
+  style: ["normal"],
 });
 
 /** Class string applied by both the template layout and the tenant Shell. */
-export const template2FontClassName = `${instrumentSans.className} ${instrumentSans.variable} ${newsreader.variable}`;
+export const template2FontClassName = `${dmSans.className} ${dmSans.variable} ${fraunces.variable}`;

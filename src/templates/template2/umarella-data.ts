@@ -233,7 +233,7 @@ function buildChromeFromBundle(
     reserveHref: capabilities.hasReservations
       ? joinBase(basePath, "/reserve")
       : null,
-    reserveLabel: "Book a table",
+    reserveLabel: "Reserve a table",
     showPrices: capabilities.showPrices,
     navItems: buildNavItems(basePath, siteData, capabilities, lang),
     doormatFooter: buildDoormatFooterData(
@@ -473,14 +473,12 @@ export async function getTemplate2HomeData(
       pick(aboutSection?.content.body, lang, "en")
         ?.replace(/\n/g, " ")
         .trim() ?? "";
-    const aboutPageText = stripHtml(aboutPage?.content);
-    const aboutExcerpt = aboutPage?.excerpt?.trim() ?? "";
-    const paragraphs = [
-      sectionBody || description,
-      aboutExcerpt && aboutPageText
-        ? `${aboutExcerpt} ${aboutPageText}`.trim()
-        : aboutPageText || description,
-    ].filter((paragraph) => Boolean(paragraph?.trim()));
+    const rawParagraph = sectionBody || description;
+    const shortParagraph = (() => {
+      const sentences = rawParagraph.split(/(?<=[.!?])\s+/).filter(Boolean);
+      return sentences.slice(0, 2).join(" ");
+    })();
+    const paragraphs = shortParagraph ? [shortParagraph] : [];
 
     if (paragraphs.length > 0) {
       const imageSrc =
@@ -641,7 +639,9 @@ export async function getTemplate2HomeData(
 
   /* Additional custom CMS sections (not rendered by the default home layout). */
   const customSections: Template2CustomSectionItem[] = enabledSections
-    .filter((section) => section.type === "custom")
+    .filter(
+      (section) => section.type === "custom" && section.id !== "custom-vouchers"
+    )
     .map((section) => {
       const title = pick(section.content.title, lang, "en")?.trim() ?? "";
       const body = pick(section.content.body, lang, "en")?.trim() ?? "";
@@ -666,23 +666,53 @@ export async function getTemplate2HomeData(
     })
     .filter((section) => Boolean(section.title || section.body));
 
+  const city = mainBranch.address?.city?.trim();
+  const primaryCuisine = (restaurant.cuisines ?? [])[0]
+    ? formatTagLabel(restaurant.cuisines[0])
+    : null;
+  const directHeadline = (() => {
+    const desc = stripHtml(restaurant.description).toLowerCase();
+    if (desc.includes("charcoal grill")) {
+      return city ? `Charcoal grill in ${city}` : "Charcoal grill";
+    }
+    if (primaryCuisine && city) return `${primaryCuisine} dining in ${city}`;
+    return primaryCuisine || restaurant.name;
+  })();
   const mainBranchHours = mainBranch ? formatBranchHours(mainBranch) : [];
   const firstHours = mainBranchHours[0]
     ? `${mainBranchHours[0].label} · ${mainBranchHours[0].value}`
     : null;
 
+  const directSubtitle = (() => {
+    const raw =
+      pick(heroSection?.content.subtitle, lang, "en")?.trim() || description;
+    const cleaned = raw
+      .replace(/,?\s*open since \d{4}\.?/gi, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    const firstSentence = cleaned.split(/(?<=[.!?])\s+/)[0] || "";
+    const trimmed = firstSentence.replace(/\.$/, "");
+    if (trimmed.length > 0 && trimmed.length <= 68) {
+      return `${trimmed}.`;
+    }
+    return firstHours || "Open for lunch and dinner.";
+  })();
+
   return {
     chrome,
     hasReservations: capabilities.hasReservations,
     eyebrow,
-    headline:
-      pick(heroSection?.content.title, lang, "en")?.trim() || restaurant.name,
-    subtitle:
-      pick(heroSection?.content.subtitle, lang, "en")?.trim() || description,
+    headline: directHeadline,
+    subtitle: directSubtitle,
     heroImage: heroSrc ? { src: heroSrc, alt: heroAlt } : null,
-    primaryCta,
+    primaryCta: capabilities.hasReservations
+      ? {
+          label: "Book a table online",
+          href: joinBase(basePath, "/reserve"),
+        }
+      : primaryCta,
     previewHeading:
-      pick(menuSection?.content.title, lang, "en")?.trim() || "Our menu",
+      pick(menuSection?.content.title, lang, "en")?.trim() || "On the menu",
     dishes,
     serviceHours: mainBranch
       ? {

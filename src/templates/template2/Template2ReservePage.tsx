@@ -304,8 +304,10 @@ export function Template2ReservePage({
       <Template2Header data={chrome} />
 
       <Template2Motion>
-      <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12">
-        <h1 className="sr-only">Reservations</h1>
+      <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-6 py-10 sm:px-8 sm:py-14 lg:px-12">
+        <h1 className="template2-display mb-10 text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.02] font-medium tracking-[-0.03em] text-[var(--t2-ink)]">
+          Reservations
+        </h1>
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           {/* Table reservation form column */}
           <div className="lg:col-span-7">
@@ -865,74 +867,67 @@ export function Template2ReservePage({
             </Card>
           </div>
 
-          {/* Right sidebar: branch hours, policy, featured dish */}
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            <Card className="t2-card gap-0 rounded-[16px] p-0 ring-0">
-              <CardHeader className="border-b border-[var(--t2-border-subtle)] bg-[var(--t2-surface-soft)] px-6 py-4">
-                <CardTitle className="flex items-center gap-2 text-lg font-medium text-[var(--t2-ink)]">
-                  <MapPin className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
-                  <span>{selectedBranch.name}</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-5 p-6 text-base">
-                <div className="text-[var(--t2-ink-secondary)]">
-                  <p>{selectedBranch.address.line1}</p>
-                  {selectedBranch.address.line2 && (
-                    <p>{selectedBranch.address.line2}</p>
-                  )}
-                  <p>
-                    {selectedBranch.address.postalCode}{" "}
-                    {selectedBranch.address.city}
-                  </p>
-                  {selectedBranch.phone && (
-                    <a
-                      href={`tel:${selectedBranch.phone}`}
-                      className="t2-press mt-2 inline-block font-medium text-[var(--t2-ink)] tabular-nums hover:text-[var(--t2-primary)]"
-                    >
-                      {selectedBranch.phone}
-                    </a>
-                  )}
-                </div>
-
-                <Separator className="bg-[var(--t2-border-subtle)]" />
-
-                <div className="flex flex-col gap-2.5">
-                  <p className="flex items-center gap-2 text-sm font-medium text-[var(--t2-ink-secondary)]">
-                    <Clock className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
-                    <span>Opening hours</span>
-                  </p>
-                  <dl className="flex flex-col gap-2">
-                    {branchHours.map((entry) => (
-                      <div
-                        key={entry.label}
-                        className="flex items-center justify-between gap-4"
-                      >
-                        <dt className="font-medium text-[var(--t2-ink)]">
-                          {entry.label}
-                        </dt>
-                        <dd className="text-[var(--t2-ink-secondary)] tabular-nums">
-                          {entry.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-
-                {policyHtml && (
-                  <>
-                    <Separator className="bg-[var(--t2-border-subtle)]" />
-                    <div
-                      className="flex flex-col gap-1.5 text-sm leading-[1.6] text-[var(--t2-ink-secondary)]"
-                      dangerouslySetInnerHTML={{ __html: policyHtml }}
-                    />
-                  </>
+          {/* Right sidebar (unboxed to break symmetry with the booking panel) */}
+          <div className="flex flex-col gap-10 lg:col-span-5 lg:pl-4">
+            <div className="flex flex-col gap-5 text-base">
+              <h2 className="template2-display flex items-center gap-2 text-2xl font-medium text-[var(--t2-ink)]">
+                <MapPin className="size-4 stroke-[1.5] text-[var(--t2-accent)]" />
+                <span>{selectedBranch.name}</span>
+              </h2>
+              <div className="text-[var(--t2-ink-secondary)]">
+                <p>{selectedBranch.address.line1}</p>
+                {selectedBranch.address.line2 && (
+                  <p>{selectedBranch.address.line2}</p>
                 )}
-              </CardContent>
-            </Card>
+                <p>
+                  {selectedBranch.address.postalCode}{" "}
+                  {selectedBranch.address.city}
+                </p>
+                {selectedBranch.phone && (
+                  <a
+                    href={`tel:${selectedBranch.phone}`}
+                    className="t2-press mt-2 inline-block font-medium text-[var(--t2-ink)] tabular-nums hover:text-[var(--t2-accent)]"
+                  >
+                    {selectedBranch.phone}
+                  </a>
+                )}
+              </div>
+
+              <Separator className="bg-[var(--t2-border-subtle)]" />
+
+              <div className="flex flex-col gap-2.5">
+                <p className="flex items-center gap-2 text-sm font-medium text-[var(--t2-accent)]">
+                  <Clock className="size-4 stroke-[1.5]" />
+                  <span>Opening hours</span>
+                </p>
+                <dl className="flex flex-col gap-2">
+                  {branchHours.map((entry) => (
+                    <div
+                      key={entry.label}
+                      className="flex items-center justify-between gap-4 border-b border-[var(--t2-border-subtle)] pb-2"
+                    >
+                      <dt className="font-medium text-[var(--t2-ink)]">
+                        {entry.label}
+                      </dt>
+                      <dd className="text-[var(--t2-ink-secondary)] tabular-nums">
+                        {entry.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              {policyHtml && (
+                <div
+                  className="flex flex-col gap-1.5 text-sm leading-[1.6] text-[var(--t2-ink-secondary)]"
+                  dangerouslySetInnerHTML={{ __html: policyHtml }}
+                />
+              )}
+            </div>
 
             {featuredDish && (
-              <Card className="t2-card gap-0 overflow-hidden rounded-[16px] p-2 ring-0">
-                <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[var(--t2-raised)]">
+              <div className="flex flex-col gap-3">
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[var(--t2-surface)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={featuredDish.imageUrl}
@@ -942,31 +937,22 @@ export function Template2ReservePage({
                     className="block size-full object-cover"
                   />
                 </div>
-                <div className="flex flex-col gap-2 px-3 pt-4 pb-3">
-                  <div className="flex items-center gap-2 text-sm font-medium text-[var(--t2-primary)]">
-                    <span
-                      aria-hidden="true"
-                      className="size-1.5 rounded-full bg-[var(--t2-accent-line)]"
-                    />
-                    <span>Dish of the day</span>
-                  </div>
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="line-clamp-2 text-lg leading-[1.3] font-medium text-[var(--t2-ink)]">
-                      {featuredDish.name}
-                    </h3>
-                    {featuredDish.price && (
-                      <span className="shrink-0 text-base font-medium text-[var(--t2-ink)] tabular-nums">
-                        {featuredDish.price}
-                      </span>
-                    )}
-                  </div>
-                  {featuredDish.description && (
-                    <p className="text-[15px] leading-[1.58] text-[var(--t2-ink-secondary)]">
-                      {featuredDish.description}
-                    </p>
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="template2-display text-xl font-medium text-[var(--t2-ink)]">
+                    {featuredDish.name}
+                  </h3>
+                  {featuredDish.price && (
+                    <span className="shrink-0 text-lg font-medium text-[var(--t2-ink)] tabular-nums">
+                      {featuredDish.price}
+                    </span>
                   )}
                 </div>
-              </Card>
+                {featuredDish.description && (
+                  <p className="line-clamp-2 text-sm leading-[1.55] text-[var(--t2-ink-secondary)]">
+                    {featuredDish.description}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         </div>

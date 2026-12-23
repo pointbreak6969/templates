@@ -200,20 +200,6 @@ export const site: UmarellaSiteResponse = {
         },
       },
       {
-        id: "custom-vouchers",
-        type: "custom",
-        enabled: true,
-        content: {
-          title: { en: "Gift vouchers", "pt-PT": "Cheques-oferta" },
-          body: {
-            en: "Give someone an evening with us.",
-            "pt-PT": "Ofereça uma noite connosco.",
-          },
-          buttonLabel: { en: "Ask us", "pt-PT": "Pergunte-nos" },
-          buttonHref: "mailto:hello@example.com",
-        },
-      },
-      {
         id: "contact",
         type: "contact",
         enabled: true,

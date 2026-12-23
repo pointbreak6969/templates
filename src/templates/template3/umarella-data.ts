@@ -1080,6 +1080,7 @@ export async function getTemplate3HomeData(
   for (const section of enabledSections) {
     if (section.type !== "custom") continue;
     if (consumedSundaySection && section.id === "custom-sunday") continue;
+    if (section.id === "custom-vouchers") continue;
 
     const title = pick(section.content.title, lang, "en")?.trim() ?? "";
     const eyebrow = pick(section.content.subtitle, lang, "en")?.trim() ?? "";

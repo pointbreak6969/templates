@@ -134,7 +134,7 @@ export function Template2DishQuickView({
               </div>
 
               <div className="flex items-start justify-between gap-4">
-                <DialogTitle className="template2-display text-[28px] leading-[1.12] font-normal tracking-[-0.02em] text-[var(--t2-ink)]">
+                <DialogTitle className="template2-display text-[28px] leading-[1.12] font-medium tracking-[-0.02em] text-[var(--t2-ink)]">
                   {dish.name}
                 </DialogTitle>
                 {dish.price && (

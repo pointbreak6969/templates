@@ -23,7 +23,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -123,9 +122,11 @@ export function Template2ContactPage({
       <Template2Motion>
         <main
           id="main-content"
-          className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12"
+          className="mx-auto w-full max-w-7xl flex-1 px-6 py-10 sm:px-8 sm:py-14 lg:px-12"
         >
-          <h1 className="sr-only">Contact</h1>
+          <h1 className="template2-display mb-10 text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.02] font-medium tracking-[-0.03em] text-[var(--t2-ink)]">
+            Contact
+          </h1>
           {/* Top split: Message form + Direct Contact */}
           <section
             aria-label="Send a message"
@@ -139,15 +140,11 @@ export function Template2ContactPage({
                   : "lg:col-span-8 lg:col-start-3"
               }
             >
-              <Card className="t2-card gap-0 rounded-[16px] p-0 ring-0">
+              <Card className="t2-card gap-0 rounded-[12px] p-0 ring-0">
                 <CardHeader className="border-b border-[var(--t2-border-subtle)] bg-[var(--t2-surface-soft)] px-6 py-5">
-                  <CardTitle className="template2-display text-2xl font-normal tracking-[-0.015em] text-[var(--t2-ink)]">
-                    Send us a message
+                  <CardTitle className="template2-display text-2xl font-medium tracking-[-0.015em] text-[var(--t2-ink)]">
+                    Write to us
                   </CardTitle>
-                  <CardDescription className="mt-1 text-base text-[var(--t2-ink-secondary)]">
-                    Questions about tables, private dining, or allergies? Write to
-                    our team directly.
-                  </CardDescription>
                 </CardHeader>
 
                 <CardContent className="p-6">
@@ -340,85 +337,72 @@ export function Template2ContactPage({
               </Card>
             </div>
 
-            {/* Direct channels */}
+            {/* Direct channels (unboxed) */}
             {hasDirectChannels && (
-              <div className="flex flex-col gap-6 lg:col-span-5">
-                <Card className="t2-card gap-0 rounded-[16px] p-0 ring-0">
-                  <CardHeader className="border-b border-[var(--t2-border-subtle)] bg-[var(--t2-surface-soft)] px-6 py-5">
-                    <CardTitle className="template2-display text-2xl font-normal tracking-[-0.015em] text-[var(--t2-ink)]">
-                      Get in touch directly
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex flex-col gap-5 p-6 text-base">
-                    {(mainBranch.phone || mainBranch.email) && (
-                      <div className="flex flex-col gap-3">
-                        {mainBranch.phone && (
-                          <a
-                            href={`tel:${mainBranch.phone}`}
-                            className="t2-press inline-flex items-center gap-3 font-medium text-[var(--t2-ink)] tabular-nums hover:text-[var(--t2-primary)]"
-                          >
-                            <span className="flex size-9 items-center justify-center rounded-[8px] bg-[var(--t2-raised)]">
-                              <Phone className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
-                            </span>
-                            <span>{mainBranch.phone}</span>
-                          </a>
-                        )}
-                        {mainBranch.email && (
-                          <a
-                            href={`mailto:${mainBranch.email}`}
-                            className="t2-press inline-flex items-center gap-3 font-medium text-[var(--t2-ink)] hover:text-[var(--t2-primary)]"
-                          >
-                            <span className="flex size-9 items-center justify-center rounded-[8px] bg-[var(--t2-raised)]">
-                              <Mail className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
-                            </span>
-                            <span>{mainBranch.email}</span>
-                          </a>
-                        )}
-                      </div>
-                    )}
-
-                    {(mainBranch.phone || mainBranch.email) &&
-                      (chrome.reserveHref || whatsappUrl) && (
-                        <Separator className="bg-[var(--t2-border-subtle)]" />
+              <div className="flex flex-col gap-6 lg:col-span-5 lg:pt-2">
+                <h2 className="template2-display text-2xl font-medium tracking-[-0.015em] text-[var(--t2-ink)]">
+                  Direct
+                </h2>
+                <div className="flex flex-col gap-5 text-base">
+                  {(mainBranch.phone || mainBranch.email) && (
+                    <div className="flex flex-col gap-3">
+                      {mainBranch.phone && (
+                        <a
+                          href={`tel:${mainBranch.phone}`}
+                          className="t2-press inline-flex items-center gap-3 font-medium text-[var(--t2-ink)] tabular-nums hover:text-[var(--t2-accent)]"
+                        >
+                          <Phone className="size-4 stroke-[1.5] text-[var(--t2-accent)]" />
+                          <span>{mainBranch.phone}</span>
+                        </a>
                       )}
+                      {mainBranch.email && (
+                        <a
+                          href={`mailto:${mainBranch.email}`}
+                          className="t2-press inline-flex items-center gap-3 font-medium text-[var(--t2-ink)] hover:text-[var(--t2-accent)]"
+                        >
+                          <Mail className="size-4 stroke-[1.5] text-[var(--t2-accent)]" />
+                          <span>{mainBranch.email}</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
 
-                    {(chrome.reserveHref || whatsappUrl) && (
-                      <div className="flex flex-wrap gap-3">
-                        {chrome.reserveHref && (
-                          <Button
-                            asChild
-                            className="t2-btn-primary min-h-10 rounded-[8px] border-0 px-4 py-2 text-[15px] font-medium shadow-none"
+                  {(chrome.reserveHref || whatsappUrl) && (
+                    <div className="flex flex-wrap gap-3 pt-2">
+                      {chrome.reserveHref && (
+                        <Button
+                          asChild
+                          className="t2-btn-primary min-h-10 rounded-[8px] border-0 px-5 py-2 text-[15px] font-medium shadow-none"
+                        >
+                          <Link
+                            href={chrome.reserveHref}
+                            className="inline-flex items-center gap-2"
                           >
-                            <Link
-                              href={chrome.reserveHref}
-                              className="inline-flex items-center gap-2"
-                            >
-                              <Calendar className="size-4 stroke-[1.5]" />
-                              <span>{chrome.reserveLabel}</span>
-                            </Link>
-                          </Button>
-                        )}
-                        {whatsappUrl && (
-                          <Button
-                            asChild
-                            variant="outline"
-                            className="t2-btn-outline min-h-10 rounded-[8px] px-4 py-2 text-[15px] font-medium shadow-none"
+                            <Calendar className="size-4 stroke-[1.5]" />
+                            <span>{chrome.reserveLabel}</span>
+                          </Link>
+                        </Button>
+                      )}
+                      {whatsappUrl && (
+                        <Button
+                          asChild
+                          variant="outline"
+                          className="t2-btn-outline min-h-10 rounded-[8px] px-4 py-2 text-[15px] font-medium shadow-none"
+                        >
+                          <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2"
                           >
-                            <a
-                              href={whatsappUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2"
-                            >
-                              <MessageCircle className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
-                              <span>WhatsApp</span>
-                            </a>
-                          </Button>
-                        )}
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
+                            <MessageCircle className="size-4 stroke-[1.5] text-[var(--t2-accent)]" />
+                            <span>WhatsApp</span>
+                          </a>
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </section>
@@ -453,27 +437,27 @@ export function Template2ContactPage({
                   : null;
 
                 return (
-                  <Card
+                  <div
                     key={branch.id}
-                    className="t2-card t2-card-interactive flex flex-col gap-0 rounded-[16px] p-0 ring-0"
+                    className="flex flex-col gap-5 border-t border-[var(--t2-border-subtle)] pt-6"
                   >
-                    <CardHeader className="border-b border-[var(--t2-border-subtle)] bg-[var(--t2-surface-soft)] px-6 py-5">
+                    <div>
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <CardTitle className="text-lg font-medium text-[var(--t2-ink)]">
+                        <h3 className="template2-display text-2xl font-medium text-[var(--t2-ink)]">
                           {branch.name}
-                        </CardTitle>
+                        </h3>
                         {branch.isDefault && (
-                          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--t2-primary)]">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--t2-accent)]">
                             <span
                               aria-hidden="true"
-                              className="size-1.5 rounded-full bg-[var(--t2-accent-line)]"
+                              className="size-1.5 rounded-full bg-[var(--t2-accent)]"
                             />
-                            <span>Main branch</span>
+                            <span>Main</span>
                           </span>
                         )}
                       </div>
-                      <CardDescription className="mt-2 flex items-start gap-2 text-base text-[var(--t2-ink-secondary)]">
-                        <MapPin className="mt-1 size-4 shrink-0 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
+                      <p className="mt-2 flex items-start gap-2 text-sm text-[var(--t2-ink-secondary)]">
+                        <MapPin className="mt-0.5 size-4 shrink-0 stroke-[1.5] text-[var(--t2-accent)]" />
                         <span>
                           {branch.address.line1}
                           {branch.address.line2
@@ -482,18 +466,18 @@ export function Template2ContactPage({
                           <br />
                           {branch.address.postalCode} {branch.address.city}
                         </span>
-                      </CardDescription>
-                    </CardHeader>
+                      </p>
+                    </div>
 
-                    <CardContent className="flex flex-1 flex-col gap-5 p-6 text-base">
+                    <div className="flex flex-1 flex-col gap-4 text-sm">
                       {(branch.phone || branch.email) && (
-                        <div className="flex flex-col gap-2 text-sm text-[var(--t2-ink-secondary)]">
+                        <div className="flex flex-col gap-1.5 text-[var(--t2-ink-secondary)]">
                           {branch.phone && (
                             <a
                               href={`tel:${branch.phone}`}
-                              className="t2-press inline-flex w-fit items-center gap-2 font-medium text-[var(--t2-ink)] tabular-nums hover:text-[var(--t2-primary)]"
+                              className="t2-press inline-flex w-fit items-center gap-2 font-medium text-[var(--t2-ink)] tabular-nums hover:text-[var(--t2-accent)]"
                             >
-                              <Phone className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
+                              <Phone className="size-4 stroke-[1.5] text-[var(--t2-accent)]" />
                               <span>{branch.phone}</span>
                             </a>
                           )}
@@ -502,39 +486,31 @@ export function Template2ContactPage({
                               href={`mailto:${branch.email}`}
                               className="t2-press inline-flex w-fit items-center gap-2 hover:text-[var(--t2-ink)] hover:underline"
                             >
-                              <Mail className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
+                              <Mail className="size-4 stroke-[1.5] text-[var(--t2-accent)]" />
                               <span>{branch.email}</span>
                             </a>
                           )}
                         </div>
                       )}
 
-                      <div className="flex flex-col gap-2">
-                        <h3 className="text-sm font-medium text-[var(--t2-ink-secondary)]">
-                          Opening hours
-                        </h3>
-                        <dl className="flex flex-col gap-1.5 text-sm">
-                          {hours.map((entry) => (
-                            <div
-                              key={entry.label}
-                              className="flex items-center justify-between gap-2 rounded-[6px] bg-[var(--t2-bg)] px-3 py-2"
-                            >
-                              <dt className="font-medium text-[var(--t2-ink)]">
-                                {entry.label}
-                              </dt>
-                              <dd className="text-[var(--t2-ink-secondary)] tabular-nums">
-                                {entry.value}
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </div>
+                      <dl className="flex flex-col gap-1.5">
+                        {hours.map((entry) => (
+                          <div
+                            key={entry.label}
+                            className="flex items-center justify-between gap-2 border-b border-[var(--t2-border-subtle)] py-1.5"
+                          >
+                            <dt className="font-medium text-[var(--t2-ink)]">
+                              {entry.label}
+                            </dt>
+                            <dd className="text-[var(--t2-ink-secondary)] tabular-nums">
+                              {entry.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
 
                       {branch.hours.special.length > 0 && (
-                        <div className="flex flex-col gap-1.5 rounded-[8px] border border-[var(--t2-border-subtle)] bg-[var(--t2-bg)] p-3 text-sm text-[var(--t2-ink-secondary)]">
-                          <span className="font-medium text-[var(--t2-ink)]">
-                            Special hours
-                          </span>
+                        <div className="flex flex-col gap-1 text-xs text-[var(--t2-ink-secondary)]">
                           {branch.hours.special.map((special) => (
                             <p
                               key={`${special.startDate}-${special.endDate}`}
@@ -558,66 +534,48 @@ export function Template2ContactPage({
                       )}
 
                       {chrome.reserveHref && (
-                        <div className="flex flex-wrap items-center gap-2 border-t border-[var(--t2-border-subtle)] pt-3 text-sm text-[var(--t2-ink-secondary)]">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--t2-ink-secondary)]">
                           {branch.booking.enabled ? (
                             <>
                               <span className="inline-flex items-center gap-1.5 font-medium text-[var(--t2-ink)] tabular-nums">
-                                <Users className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
+                                <Users className="size-3.5 stroke-[1.5] text-[var(--t2-accent)]" />
                                 {branch.booking.minPartySize ?? 1}–
                                 {branch.booking.maxPartySize ?? 10} guests
                               </span>
-                              {branch.booking.waitlist && (
-                                <span className="rounded-[4px] border border-[var(--t2-border-subtle)] bg-[var(--t2-bg)] px-2 py-0.5 text-xs text-[var(--t2-ink-secondary)]">
-                                  Waitlist available
-                                </span>
-                              )}
+                              {branch.booking.waitlist && <span>· Waitlist</span>}
                             </>
                           ) : (
-                            <span className="rounded-[4px] border border-[var(--t2-border-subtle)] bg-[var(--t2-bg)] px-2 py-0.5 text-xs text-[var(--t2-ink-secondary)]">
-                              Walk-in only
-                            </span>
+                            <span>Walk-in only</span>
                           )}
                         </div>
                       )}
 
                       {(mapsUrl ||
                         (chrome.reserveHref && branch.booking.enabled)) && (
-                        <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
+                        <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
                           {mapsUrl && (
-                            <Button
-                              asChild
-                              variant="outline"
-                              size="sm"
-                              className="t2-btn-outline min-h-9 rounded-[8px] px-3.5 py-1.5 text-sm font-medium shadow-none"
+                            <a
+                              href={mapsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="t2-press inline-flex items-center gap-1 font-medium text-[var(--t2-ink)] hover:text-[var(--t2-accent)]"
                             >
-                              <a
-                                href={mapsUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5"
-                              >
-                                <span>Open in Maps</span>
-                                <ExternalLink className="size-3.5 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
-                              </a>
-                            </Button>
+                              <span>Maps</span>
+                              <ExternalLink className="size-3.5 stroke-[1.5]" />
+                            </a>
                           )}
                           {chrome.reserveHref && branch.booking.enabled && (
-                            <Button
-                              asChild
-                              size="sm"
-                              className="t2-btn-primary min-h-9 rounded-[8px] border-0 px-4 py-1.5 text-sm font-medium shadow-none"
+                            <Link
+                              href={`${chrome.reserveHref}?branch=${branch.slug}`}
+                              className="t2-press inline-flex items-center gap-1 font-medium text-[var(--t2-accent)] hover:text-[var(--t2-ink)]"
                             >
-                              <Link
-                                href={`${chrome.reserveHref}?branch=${branch.slug}`}
-                              >
-                                Book table
-                              </Link>
-                            </Button>
+                              <span>Reserve</span>
+                            </Link>
                           )}
                         </div>
                       )}
-                    </CardContent>
-                  </Card>
+                    </div>
+                  </div>
                 );
               })}
             </div>
@@ -745,7 +703,7 @@ export function Template2ContactPage({
               <Accordion
                 type="single"
                 collapsible
-                className="t2-card w-full rounded-[16px] px-6"
+                className="w-full border-t border-[var(--t2-border-subtle)]"
               >
                 {faq.items.map((item, idx) => (
                   <AccordionItem

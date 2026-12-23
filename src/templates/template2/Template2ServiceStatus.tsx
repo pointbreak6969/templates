@@ -70,12 +70,11 @@ function computeLiveStatus(info: Template2ServiceHoursInfo): LiveStatus | null {
       return {
         isOpen: false,
         label: "Closed now",
-        detail: `Opens today at ${nextToday.opens}`,
+        detail: `Opens today ${nextToday.opens}`,
       };
     }
   }
 
-  // Check next open day within a week
   for (let offset = 1; offset <= 7; offset += 1) {
     const candidateDay = (weekday + offset) % 7;
     const entry = info.days.find((d) => d.weekday === candidateDay);
@@ -84,7 +83,7 @@ function computeLiveStatus(info: Template2ServiceHoursInfo): LiveStatus | null {
       return {
         isOpen: false,
         label: "Closed now",
-        detail: `Opens ${dayLabel} at ${entry.shifts[0].opens}`,
+        detail: `Opens ${dayLabel} ${entry.shifts[0].opens}`,
       };
     }
   }
@@ -93,16 +92,16 @@ function computeLiveStatus(info: Template2ServiceHoursInfo): LiveStatus | null {
 }
 
 interface Template2ServiceStatusProps {
+  brandName: string;
   hours: Template2ServiceHoursInfo;
   contactHref?: string | null;
 }
 
 /**
- * Quiet hospitality status strip beneath the Hero copy.
- * Renders the static branch schedule on SSR to stay Cache-Components safe,
- * then refines to live open/closed status after mount.
+ * Quiet caption strip below the hero photo showing restaurant ownership + live service hours.
  */
 export function Template2ServiceStatus({
+  brandName,
   hours,
   contactHref,
 }: Template2ServiceStatusProps) {
@@ -123,45 +122,43 @@ export function Template2ServiceStatus({
 
   if (!live && !hours.fallbackSchedule) return null;
 
-  const content = (
-    <>
-      {live ? (
-        <span
-          aria-hidden="true"
-          className={
-            live.isOpen
-              ? "size-1.5 shrink-0 rounded-full bg-[var(--t2-positive)]"
-              : "size-1.5 shrink-0 rounded-full bg-[var(--t2-accent-line)]"
-          }
-        />
-      ) : null}
-      <span className="font-medium text-[var(--t2-ink)]">
-        {live ? live.label : "Hours"}
-      </span>
-      <span aria-hidden="true" className="text-[var(--t2-border-strong)]">
-        ·
-      </span>
-      <span className="text-[var(--t2-ink-secondary)] tabular-nums">
-        {live ? live.detail : hours.fallbackSchedule}
-      </span>
-    </>
-  );
-
   return (
-    <div
-      data-t2-hero-item
-      className="mt-9 flex w-full max-w-md flex-wrap items-center justify-between gap-3 border-t border-[var(--t2-border-subtle)] pt-5 text-sm"
-    >
-      <p className="inline-flex items-center gap-2">{content}</p>
+    <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--t2-ink-secondary)]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="font-medium text-[var(--t2-ink)]">{brandName}</span>
+        <span aria-hidden="true" className="text-[var(--t2-border-strong)]">
+          /
+        </span>
+        <span className="inline-flex items-center gap-2 tabular-nums">
+          {live && (
+            <span
+              aria-hidden="true"
+              className={
+                live.isOpen
+                  ? "size-1.5 shrink-0 rounded-full bg-[var(--t2-positive)]"
+                  : "size-1.5 shrink-0 rounded-full bg-[var(--t2-accent)]"
+              }
+            />
+          )}
+          <span className="text-[var(--t2-ink)]">
+            {live ? live.label : "Hours"}
+          </span>
+          <span aria-hidden="true" className="text-[var(--t2-border-strong)]">
+            ·
+          </span>
+          <span>{live ? live.detail : hours.fallbackSchedule}</span>
+        </span>
+      </div>
+
       {contactHref && (
         <Link
           href={contactHref}
-          className="t2-press group inline-flex items-center gap-1 rounded-[4px] px-1 py-0.5 font-medium text-[var(--t2-primary)] hover:text-[var(--t2-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+          className="t2-press group inline-flex items-center gap-1 rounded-[4px] font-medium text-[var(--t2-ink)] hover:text-[var(--t2-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
         >
-          <span>Hours & map</span>
+          <span>Directions & hours</span>
           <ArrowUpRight className="size-3.5 stroke-[1.5] transition-transform duration-150 ease-[var(--t2-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       )}
-    </div>
+    </figcaption>
   );
 }

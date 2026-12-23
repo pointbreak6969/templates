@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
@@ -25,6 +24,10 @@ interface Template2MenuPageProps {
   data: Template2MenuPageData;
 }
 
+/**
+ * Restaurant menu ledger: bold upright Fraunces category titles, clean hairline-divided
+ * rows with upfront prices right-aligned (no repetitive card boxes).
+ */
 export function Template2MenuPage({ data }: Template2MenuPageProps) {
   const [selectedBranchId, setSelectedBranchId] = useState(
     data.branches[0]?.id ?? ""
@@ -32,29 +35,29 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<
     "all" | Template2MenuCategoryKey
   >("all");
-  const gridRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      const container = gridRef.current;
+      const container = listRef.current;
       if (!container || prefersReducedMotion()) return;
-      const cards = container.querySelectorAll<HTMLElement>("[data-t2-menu-card]");
-      if (cards.length === 0) return;
+      const rows = container.querySelectorAll<HTMLElement>("[data-t2-menu-card]");
+      if (rows.length === 0) return;
       gsap.fromTo(
-        cards,
-        { opacity: 0, y: 10 },
+        rows,
+        { opacity: 0, y: 8 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.34,
-          stagger: { amount: 0.16, from: "start" },
+          duration: 0.3,
+          stagger: { amount: 0.14, from: "start" },
           ease: T2_EASE_OUT,
           overwrite: "auto",
           clearProps: "transform,opacity",
         }
       );
     },
-    { dependencies: [selectedBranchId, selectedCategory], scope: gridRef }
+    { dependencies: [selectedBranchId, selectedCategory], scope: listRef }
   );
 
   return (
@@ -64,16 +67,19 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
       <Template2Motion>
         <main
           id="main-content"
-          className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12"
+          className="mx-auto w-full max-w-7xl flex-1 px-6 py-10 sm:px-8 sm:py-14 lg:px-12"
         >
-          <h1 className="sr-only">{data.title}</h1>
+          <h1 className="template2-display text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.02] font-medium tracking-[-0.03em] text-[var(--t2-ink)]">
+            {data.title}
+          </h1>
+
           <Tabs
             value={selectedBranchId}
             onValueChange={(value) => {
               setSelectedBranchId(value);
               setSelectedCategory("all");
             }}
-            className="w-full"
+            className="mt-8 w-full"
           >
             {data.branches.length > 1 && (
               <div className="flex flex-col items-start justify-between gap-4 border-b border-[var(--t2-border-subtle)] pb-6 sm:flex-row sm:items-center">
@@ -90,7 +96,7 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
                   ))}
                 </TabsList>
 
-                <p className="text-sm text-[var(--t2-ink-secondary)] sm:text-[15px]">
+                <p className="text-sm text-[var(--t2-ink-secondary)]">
                   {
                     data.branches.find((b) => b.id === selectedBranchId)
                       ?.addressLine
@@ -99,7 +105,7 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
               </div>
             )}
 
-            <div ref={gridRef} className="w-full">
+            <div ref={listRef} className="w-full">
               {data.branches.map((branch) => {
                 const visibleCategories =
                   selectedCategory === "all"
@@ -123,13 +129,13 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
                         onClick={() => setSelectedCategory("all")}
                         variant={selectedCategory === "all" ? "default" : "outline"}
                         className={cn(
-                          "min-h-10 rounded-[8px] px-4 py-2 text-[15px] font-medium shadow-none",
+                          "min-h-10 rounded-[8px] px-4 py-2 text-sm font-medium shadow-none",
                           selectedCategory === "all"
                             ? "t2-btn-primary border-0"
                             : "t2-btn-outline"
                         )}
                       >
-                        All categories
+                        All
                       </Button>
                       {branch.categories.map((cat) => (
                         <Button
@@ -140,71 +146,62 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
                             selectedCategory === cat.key ? "default" : "outline"
                           }
                           className={cn(
-                            "min-h-10 rounded-[8px] px-4 py-2 text-[15px] font-medium tabular-nums shadow-none",
+                            "min-h-10 rounded-[8px] px-4 py-2 text-sm font-medium shadow-none",
                             selectedCategory === cat.key
                               ? "t2-btn-primary border-0"
                               : "t2-btn-outline"
                           )}
                         >
-                          {cat.title} ({cat.items.length})
+                          {cat.title}
                         </Button>
                       ))}
                     </div>
 
-                    {/* Divided sections */}
-                    <div className="mt-12 flex flex-col gap-16">
+                    {/* Hairline-ruled category ledgers */}
+                    <div className="mt-14 flex flex-col gap-16">
                       {visibleCategories.map((category) => (
                         <section
                           key={category.key}
                           id={category.key}
                           aria-label={category.title}
-                          className="flex flex-col gap-6"
+                          className="flex flex-col"
                         >
-                          <div className="flex flex-col gap-2">
-                            <div className="flex items-baseline justify-between gap-4">
-                              <h2 className="template2-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.12] font-normal tracking-[-0.02em] text-[var(--t2-ink)]">
-                                {category.title}
-                              </h2>
-                              <span className="text-sm text-[var(--t2-ink-secondary)] tabular-nums">
-                                {category.items.length}{" "}
-                                {category.items.length === 1 ? "item" : "items"}
-                              </span>
-                            </div>
-                            <p className="text-base text-[var(--t2-ink-secondary)]">
-                              {category.subtitle}
-                            </p>
-                            <Separator className="mt-2 bg-[var(--t2-border-subtle)]" />
+                          <div className="flex items-baseline justify-between gap-4 pb-4">
+                            <h2 className="template2-display text-[clamp(1.875rem,3vw,2.5rem)] leading-[1.08] font-medium tracking-[-0.02em] text-[var(--t2-ink)]">
+                              {category.title}
+                            </h2>
                           </div>
+                          <Separator className="bg-[var(--t2-border-subtle)]" />
 
-                          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                          <div className="grid grid-cols-1 gap-x-14 lg:grid-cols-2">
                             {category.items.map((item) => (
-                              <Card
+                              <article
                                 key={item.id}
                                 data-t2-menu-card
                                 className={cn(
-                                  "group t2-card t2-card-interactive flex h-full flex-col gap-0 rounded-[16px] p-2 ring-0",
-                                  item.soldOut && "opacity-70"
+                                  "flex items-start gap-4 border-b border-[var(--t2-border-subtle)] py-5",
+                                  item.soldOut && "opacity-55"
                                 )}
                               >
                                 {item.imageUrl && (
-                                  <div className="aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[var(--t2-raised)]">
+                                  <div className="size-16 shrink-0 overflow-hidden rounded-[6px] bg-[var(--t2-surface)]">
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
                                       src={item.imageUrl}
                                       alt={item.name}
                                       loading="lazy"
                                       decoding="async"
-                                      className="t2-media-zoom block size-full object-cover"
+                                      className="block size-full object-cover"
                                     />
                                   </div>
                                 )}
 
-                                <div className="flex flex-1 flex-col gap-2 px-3 pt-4 pb-3">
-                                  <div className="flex items-start justify-between gap-3">
-                                    <h3 className="line-clamp-2 min-w-0 flex-1 text-[17px] leading-[1.3] font-medium text-[var(--t2-ink)]">
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-baseline justify-between gap-4">
+                                    <h3 className="template2-display line-clamp-2 text-xl leading-[1.2] font-medium tracking-[-0.015em] text-[var(--t2-ink)]">
                                       {item.name}
                                     </h3>
-                                    <div className="flex shrink-0 items-baseline gap-2 text-[15px] leading-[1.4] tabular-nums">
+                                    <div className="flex shrink-0 items-baseline gap-2 text-lg tabular-nums">
                                       {item.originalPrice && (
                                         <span className="text-sm text-[var(--t2-ink-secondary)] line-through">
                                           {item.originalPrice}
@@ -218,24 +215,26 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
                                     </div>
                                   </div>
 
-                                  <p className="text-[15px] leading-[1.58] text-[var(--t2-ink-secondary)]">
-                                    {item.description}
-                                  </p>
+                                  {item.description && (
+                                    <p className="mt-1 line-clamp-2 text-sm leading-[1.55] text-[var(--t2-ink-secondary)]">
+                                      {item.description}
+                                    </p>
+                                  )}
 
                                   {(item.badge || item.dietary.length > 0) && (
-                                    <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-2 text-sm text-[var(--t2-ink-secondary)]">
+                                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[var(--t2-ink-secondary)]">
                                       {item.badge && (
-                                        <span className="inline-flex items-center gap-1.5 font-medium text-[var(--t2-ink)]">
+                                        <span className="inline-flex items-center gap-1.5 text-[var(--t2-ink)]">
                                           <span
                                             aria-hidden="true"
                                             className={cn(
                                               "size-1.5 rounded-full",
                                               item.badge.tone === "hot" &&
-                                                "bg-[var(--t2-accent-line)]",
+                                                "bg-[var(--t2-accent)]",
                                               item.badge.tone === "vegan" &&
                                                 "bg-[var(--t2-positive)]",
                                               item.badge.tone === "offer" &&
-                                                "bg-[var(--t2-accent-line)]",
+                                                "bg-[var(--t2-accent)]",
                                               item.badge.tone === "soldOut" &&
                                                 "bg-[var(--t2-ink-secondary)]"
                                             )}
@@ -243,19 +242,13 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
                                           <span>{item.badge.label}</span>
                                         </span>
                                       )}
-
                                       {item.dietary.map((label) => (
-                                        <span
-                                          key={label}
-                                          className="rounded-[4px] border border-[var(--t2-border-subtle)] bg-[var(--t2-bg)] px-2 py-0.5 text-xs text-[var(--t2-ink-secondary)]"
-                                        >
-                                          {label}
-                                        </span>
+                                        <span key={label}>{label}</span>
                                       ))}
                                     </div>
                                   )}
                                 </div>
-                              </Card>
+                              </article>
                             ))}
                           </div>
                         </section>

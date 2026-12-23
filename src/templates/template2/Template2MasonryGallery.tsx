@@ -3,9 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { Calendar, ChevronLeft, ChevronRight, Expand } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -13,7 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import type { Template2GalleryData, Template2GalleryItem } from "./data";
+import type { Template2GalleryData } from "./data";
 import {
   computeVelocity,
   prefersReducedMotion,
@@ -25,17 +24,13 @@ import {
   type PointerSample,
 } from "./motion";
 
-const ASPECT_CLASSES: Record<Template2GalleryItem["aspect"], string> = {
-  tall: "aspect-[3/4]",
-  portrait: "aspect-[4/5]",
-  square: "aspect-square",
-  landscape: "aspect-[4/3]",
-};
-
 interface Template2MasonryGalleryProps {
   data: Template2GalleryData;
 }
 
+/**
+ * Asymmetric unboxed editorial photo grid with origin-anchored swipeable lightbox.
+ */
 export function Template2MasonryGallery({
   data,
 }: Template2MasonryGalleryProps) {
@@ -85,7 +80,6 @@ export function Template2MasonryGallery({
     [itemCount]
   );
 
-  // Keyboard navigation inside lightbox
   useEffect(() => {
     if (selectedIndex === null) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -101,7 +95,6 @@ export function Template2MasonryGallery({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedIndex, stepImage]);
 
-  // Origin-anchored open & directional cross-slide transitions via GSAP
   useEffect(() => {
     if (selectedIndex === null) {
       hasOpenedRef.current = false;
@@ -130,7 +123,7 @@ export function Template2MasonryGallery({
 
       gsap.fromTo(
         frame,
-        { x: dx, y: dy, scale, opacity: 0.7 },
+        { x: dx, y: dy, scale, opacity: 0.72 },
         {
           x: 0,
           y: 0,
@@ -261,82 +254,69 @@ export function Template2MasonryGallery({
 
   if (itemCount === 0) return null;
 
+  // Show up to 5 curated unboxed frames in an asymmetric editorial collage on Home
+  const visibleItems = data.items.slice(0, 5);
+
   return (
     <section
       id="gallery"
       aria-label={data.heading}
       data-t2-reveal
-      className="mx-auto w-full max-w-7xl border-t border-[var(--t2-border-subtle)] px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="mx-auto w-full max-w-7xl border-t border-[var(--t2-border-subtle)] px-6 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
-      {/* Header row */}
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col items-start">
-          <h2 className="template2-display text-[clamp(2rem,3.6vw,2.875rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[var(--t2-ink)]">
-            {data.heading}
-          </h2>
-          <p className="mt-3 max-w-md text-base leading-[1.6] text-[var(--t2-ink-secondary)] sm:text-[17px]">
-            {data.subtitle}
-          </p>
-        </div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2 className="template2-display text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.06] font-medium tracking-[-0.025em] text-[var(--t2-ink)]">
+          Inside the room
+        </h2>
 
         {data.ctaHref && (
-          <Button
-            asChild
-            variant="outline"
-            className="t2-btn-outline min-h-10 w-fit rounded-[8px] px-4 py-2 text-[15px] font-medium shadow-none"
+          <Link
+            href={data.ctaHref}
+            className="t2-press group inline-flex w-fit items-center gap-1.5 text-[15px] font-medium text-[var(--t2-accent)] hover:text-[var(--t2-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
           >
-            <Link
-              href={data.ctaHref}
-              className="inline-flex items-center gap-2"
-            >
-              <Calendar className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
-              <span>{data.ctaLabel}</span>
-            </Link>
-          </Button>
+            <span>{data.ctaLabel}</span>
+            <ArrowRight className="size-4 stroke-[1.5] transition-transform duration-150 ease-[var(--t2-ease)] group-hover:translate-x-0.5" />
+          </Link>
         )}
       </div>
 
-      {/* Multi-column masonry layout (mb-6 avoids CSS-column top spacing drift) */}
-      <div className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
-        {data.items.map((item, index) => (
-          <Card
-            key={item.id}
-            className="group t2-card t2-card-interactive mb-6 break-inside-avoid gap-0 overflow-hidden rounded-[14px] p-2 ring-0"
-          >
+      {/* Asymmetric unboxed photo grid — breaks matching card repetition */}
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12">
+        {visibleItems.map((item, index) => {
+          const layoutClass =
+            index === 0
+              ? "col-span-2 lg:col-span-7 lg:row-span-2 aspect-[4/3] lg:aspect-auto lg:min-h-[460px]"
+              : index === 1
+                ? "col-span-1 lg:col-span-5 aspect-[4/3]"
+                : index === 2
+                  ? "col-span-1 lg:col-span-5 aspect-[4/3]"
+                  : "col-span-1 lg:col-span-6 aspect-[16/10]";
+
+          return (
             <button
+              key={item.id}
               type="button"
               onClick={(event) => openItem(index, event.currentTarget)}
               aria-label={`View ${item.alt}`}
-              className="block w-full rounded-[8px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--t2-surface)]"
+              className={cn(
+                "group t2-press relative overflow-hidden rounded-[6px] bg-[var(--t2-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
+                layoutClass
+              )}
             >
-              <div
-                className={cn(
-                  "w-full overflow-hidden rounded-[6px] bg-[var(--t2-raised)]",
-                  ASPECT_CLASSES[item.aspect]
-                )}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="t2-media-zoom block size-full object-cover"
-                />
-              </div>
-
-              <div className="flex items-center justify-between gap-3 px-2 pt-2.5 pb-1">
-                <span className="truncate text-sm font-medium text-[var(--t2-ink-secondary)]">
-                  {item.alt}
-                </span>
-                <Expand className="size-4 shrink-0 stroke-[1.5] text-[var(--t2-ink-secondary)] transition-colors duration-150 ease-[var(--t2-ease)] group-hover:text-[var(--t2-ink)]" />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                decoding="async"
+                className="t2-media-zoom block size-full object-cover"
+              />
             </button>
-          </Card>
-        ))}
+          );
+        })}
       </div>
 
-      {/* Origin-anchored, swipeable lightbox dialog */}
+      {/* Origin-anchored, swipeable lightbox dialog (cycles through ALL gallery photos) */}
       <Dialog
         open={selectedItem !== null}
         onOpenChange={(open) => {
@@ -345,7 +325,7 @@ export function Template2MasonryGallery({
       >
         <DialogContent
           overlayClassName="t2-dialog-overlay template2-portal"
-          className="t2-dialog template2-portal max-w-3xl gap-3 rounded-[16px] border border-[var(--t2-border-subtle)] bg-[var(--t2-surface)] p-3 text-[var(--t2-ink)] ring-0 sm:max-w-3xl"
+          className="t2-dialog template2-portal max-w-3xl gap-3 rounded-[12px] border border-[var(--t2-border-subtle)] bg-[var(--t2-surface)] p-3 text-[var(--t2-ink)] ring-0 sm:max-w-3xl"
         >
           {selectedItem && selectedIndex !== null && (
             <>
@@ -355,7 +335,7 @@ export function Template2MasonryGallery({
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerEnd}
                 onPointerCancel={handlePointerEnd}
-                className="relative touch-none overflow-hidden rounded-[8px] bg-[var(--t2-raised)] select-none"
+                className="relative touch-none overflow-hidden rounded-[6px] bg-[var(--t2-raised)] select-none"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -376,7 +356,7 @@ export function Template2MasonryGallery({
                         event.stopPropagation();
                         stepImage(-1);
                       }}
-                      className="t2-btn-outline absolute top-1/2 left-3 size-10 -translate-y-1/2 rounded-full border-[var(--t2-border)] bg-[var(--t2-surface)]/82 backdrop-blur-md"
+                      className="t2-btn-outline absolute top-1/2 left-3 size-10 -translate-y-1/2 rounded-full border-[var(--t2-border)] bg-[var(--t2-bg)]/85 backdrop-blur-md"
                     >
                       <ChevronLeft className="size-4 stroke-[1.75]" />
                     </Button>
@@ -389,7 +369,7 @@ export function Template2MasonryGallery({
                         event.stopPropagation();
                         stepImage(1);
                       }}
-                      className="t2-btn-outline absolute top-1/2 right-3 size-10 -translate-y-1/2 rounded-full border-[var(--t2-border)] bg-[var(--t2-surface)]/82 backdrop-blur-md"
+                      className="t2-btn-outline absolute top-1/2 right-3 size-10 -translate-y-1/2 rounded-full border-[var(--t2-border)] bg-[var(--t2-bg)]/85 backdrop-blur-md"
                     >
                       <ChevronRight className="size-4 stroke-[1.75]" />
                     </Button>
@@ -397,14 +377,12 @@ export function Template2MasonryGallery({
                 )}
               </div>
               <div className="flex items-end justify-between gap-4 px-2 pb-1">
-                <div className="min-w-0">
-                  <DialogTitle className="template2-display text-xl font-normal tracking-[-0.015em] text-[var(--t2-ink)]">
-                    {selectedItem.alt}
-                  </DialogTitle>
-                  <DialogDescription className="mt-0.5 text-sm text-[var(--t2-ink-secondary)]">
-                    {data.eyebrow}
-                  </DialogDescription>
-                </div>
+                <DialogTitle className="template2-display text-xl font-medium tracking-[-0.015em] text-[var(--t2-ink)]">
+                  {selectedItem.alt}
+                </DialogTitle>
+                <DialogDescription className="sr-only">
+                  Gallery photograph {selectedIndex + 1} of {itemCount}
+                </DialogDescription>
                 {itemCount > 1 && (
                   <span className="shrink-0 text-sm font-medium text-[var(--t2-ink-secondary)] tabular-nums">
                     {selectedIndex + 1} / {itemCount}

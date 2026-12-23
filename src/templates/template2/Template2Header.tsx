@@ -86,10 +86,22 @@ export function Template2Header({ data }: Template2HeaderProps) {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  // Keep the primary reservation link as the single header button when present
-  const navLinks = data.reserveHref
-    ? data.navItems.filter((item) => item.href !== data.reserveHref)
-    : data.navItems;
+  // Full restaurant navigation (brand wordmark links home; Reserve stays the single primary button)
+  const navLinks = [
+    data.menuHref ? { id: "nav-menu", label: "Menu", href: data.menuHref } : null,
+    data.aboutHref ? { id: "nav-about", label: "About", href: data.aboutHref } : null,
+    data.eventsHref
+      ? { id: "nav-events", label: "Private Events", href: data.eventsHref }
+      : null,
+    data.blogHref
+      ? { id: "nav-blog", label: "Journal", href: data.blogHref }
+      : null,
+    data.contactHref
+      ? { id: "nav-contact", label: "Contact", href: data.contactHref }
+      : null,
+  ].filter(
+    (item): item is { id: string; label: string; href: string } => item !== null
+  );
 
   useGSAP(
     () => {
@@ -255,7 +267,7 @@ export function Template2Header({ data }: Template2HeaderProps) {
           href={data.homeHref}
           className="t2-press inline-flex shrink-0 items-center rounded-[6px] px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
         >
-          <span className="template2-display text-[23px] leading-none font-medium tracking-[-0.02em] text-[var(--t2-ink)]">
+          <span className="template2-display text-[24px] leading-none font-semibold tracking-[-0.025em] text-[var(--t2-ink)]">
             {data.brandName}
           </span>
         </Link>

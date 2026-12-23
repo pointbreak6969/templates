@@ -587,7 +587,9 @@ export async function getTemplate4HomeData(
   const aboutSection = findSection("about");
   const menuSection = findSection("menu");
   const featuresSection = findSection("features");
-  const customSectionsRaw = enabledSections.filter((s) => s.type === "custom");
+  const customSectionsRaw = enabledSections.filter(
+    (s) => s.type === "custom" && s.id !== "custom-vouchers"
+  );
 
   const distinctGallery = pickDistinctImages(
     (restaurant.images ?? []).map((img) => ({ url: img.url, alt: img.alt })),

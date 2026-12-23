@@ -206,7 +206,7 @@ export function Template2TabIndicator() {
     <span
       ref={pillRef}
       aria-hidden="true"
-      className="pointer-events-none absolute top-0 left-0 z-0 rounded-[6px] bg-[var(--t2-surface)] opacity-0 shadow-[0_1px_2px_rgba(48,38,45,0.08),inset_0_1px_0_rgba(255,255,255,0.85)]"
+      className="pointer-events-none absolute top-0 left-0 z-0 rounded-[6px] bg-[var(--t2-bg)] opacity-0 shadow-[0_2px_8px_rgba(18,5,8,0.35),inset_0_1px_0_rgba(246,238,231,0.12)]"
     />
   );
 }

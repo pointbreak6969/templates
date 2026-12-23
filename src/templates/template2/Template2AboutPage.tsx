@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Calendar, UtensilsCrossed } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { sanitizeRichHtml } from "@/shared/umarella-helpers";
 import type { Template2AboutPageData } from "./data";
@@ -13,6 +12,9 @@ interface Template2AboutPageProps {
   data: Template2AboutPageData;
 }
 
+/**
+ * Unboxed editorial About page: no fabricated year captions, no matching cards.
+ */
 export function Template2AboutPage({ data }: Template2AboutPageProps) {
   const cleanStoryHtml = sanitizeRichHtml(data.contentHtml);
   const cleanPolicyHtml = sanitizeRichHtml(
@@ -35,187 +37,122 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
       <Template2Motion>
         <main
           id="main-content"
-          className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12"
+          className="mx-auto w-full max-w-7xl flex-1 px-6 py-10 sm:px-8 sm:py-14 lg:px-12"
         >
-          {/* Story split section */}
+          {/* Open story split */}
           <section
             aria-label="Our story"
             data-t2-reveal
             className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16"
           >
-            {/* Left framed portrait */}
             {data.image && (
-              <div className="lg:col-span-6">
-                <figure className="t2-card-elevated mx-auto max-w-md rounded-[16px] p-2">
-                  <div className="overflow-hidden rounded-[8px] bg-[var(--t2-raised)]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={data.image.src}
-                      alt={data.image.alt}
-                      fetchPriority="high"
-                      decoding="async"
-                      className="block aspect-[4/5] w-full object-cover"
-                    />
-                  </div>
-                  {data.experience && (
-                    <figcaption className="flex items-center justify-between px-2 pt-3 pb-1 text-sm text-[var(--t2-ink-secondary)] tabular-nums">
-                      <span className="font-medium text-[var(--t2-ink)]">
-                        {data.experience.value}{" "}
-                        {data.experience.label.toLowerCase()}
-                      </span>
-                      <span className="text-[var(--t2-ink-secondary)]">
-                        {data.eyebrow}
-                      </span>
-                    </figcaption>
-                  )}
-                </figure>
+              <div className="lg:col-span-5">
+                <div className="overflow-hidden rounded-[6px] bg-[var(--t2-surface)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={data.image.src}
+                    alt={data.image.alt}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="block aspect-[4/5] w-full object-cover"
+                  />
+                </div>
               </div>
             )}
 
-            {/* Right copy */}
-            <div className="flex flex-col items-start lg:col-span-6">
-              <h1 className="template2-display text-[clamp(2rem,3.6vw,2.75rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[var(--t2-ink)]">
+            <div className="flex flex-col items-start lg:col-span-7">
+              <h1 className="template2-display text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[1.02] font-medium tracking-[-0.03em] text-[var(--t2-ink)]">
                 {data.heading}
               </h1>
 
               {data.excerpt && (
-                <p className="mt-4 text-lg leading-[1.5] font-medium text-[var(--t2-ink)]">
+                <p className="mt-5 max-w-xl text-lg leading-[1.55] font-medium text-[var(--t2-ink)]">
                   {data.excerpt}
                 </p>
               )}
 
               {cleanStoryHtml && (
                 <div
-                  className="mt-4 flex flex-col gap-3 text-base leading-[1.68] text-[var(--t2-ink-secondary)] sm:text-[17px] [&_h2]:mt-3 [&_h2]:font-[family-name:var(--font-template2-display)] [&_h2]:text-2xl [&_h2]:font-normal [&_h2]:text-[var(--t2-ink)] [&_h3]:mt-2 [&_h3]:text-lg [&_h3]:font-medium [&_h3]:text-[var(--t2-ink)] [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-medium [&_strong]:text-[var(--t2-ink)]"
+                  className="mt-4 flex max-w-xl flex-col gap-3 text-base leading-[1.65] text-[var(--t2-ink-secondary)] [&_h2]:mt-4 [&_h2]:font-[family-name:var(--font-template2-display)] [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-[var(--t2-ink)] [&_h3]:mt-2 [&_h3]:text-lg [&_h3]:font-medium [&_h3]:text-[var(--t2-ink)] [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-medium [&_strong]:text-[var(--t2-ink)]"
                   dangerouslySetInnerHTML={{ __html: cleanStoryHtml }}
                 />
               )}
 
-              {(data.chrome.menuHref || data.chrome.reserveHref) && (
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  {data.chrome.menuHref && (
-                    <Button
-                      asChild
-                      className="t2-btn-primary min-h-11 rounded-[8px] border-0 px-5 py-2.5 text-[15px] font-medium shadow-none"
-                    >
-                      <Link
-                        href={data.chrome.menuHref}
-                        className="inline-flex items-center gap-2"
-                      >
-                        <UtensilsCrossed className="size-4 stroke-[1.5]" />
-                        <span>Explore menu</span>
-                      </Link>
-                    </Button>
-                  )}
-
-                  {data.chrome.reserveHref && (
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="t2-btn-outline min-h-11 rounded-[8px] px-5 py-2.5 text-[15px] font-medium shadow-none"
-                    >
-                      <Link
-                        href={data.chrome.reserveHref}
-                        className="inline-flex items-center gap-2"
-                      >
-                        <Calendar className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
-                        <span>{data.chrome.reserveLabel}</span>
-                      </Link>
-                    </Button>
-                  )}
-                </div>
+              {data.chrome.reserveHref && (
+                <Button
+                  asChild
+                  className="t2-btn-primary mt-8 min-h-12 rounded-[8px] border-0 px-7 py-3 text-[15px] font-medium shadow-none"
+                >
+                  <Link
+                    href={data.chrome.reserveHref}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <span>Book a table online</span>
+                    <ArrowRight className="size-4 stroke-[1.75]" />
+                  </Link>
+                </Button>
               )}
             </div>
           </section>
 
-          {/* House info & policies */}
+          {/* Open hairline house info */}
           {hasHouseInfo && (
             <section
-              aria-label="Booking and house policies"
+              aria-label="House information"
               data-t2-reveal
-              className="mt-20"
+              className="mt-20 border-t border-[var(--t2-border-subtle)] pt-14"
             >
-              <Card className="t2-card gap-0 rounded-[16px] p-0 ring-0">
-                <CardHeader className="border-b border-[var(--t2-border-subtle)] bg-[var(--t2-surface-soft)] px-6 py-5">
-                  <span className="text-sm font-medium text-[var(--t2-ink-secondary)]">
-                    House information
-                  </span>
-                  <CardTitle className="template2-display mt-1 text-2xl font-normal tracking-[-0.015em] text-[var(--t2-ink)]">
-                    Booking & house policies
-                  </CardTitle>
-                </CardHeader>
+              <h2 className="template2-display text-[clamp(1.875rem,3vw,2.5rem)] leading-[1.08] font-medium tracking-[-0.02em] text-[var(--t2-ink)]">
+                Good to know
+              </h2>
 
-                <CardContent className="flex flex-col gap-6 p-6">
-                  {cleanPolicyHtml && (
-                    <div
-                      className="flex flex-col gap-2 text-base leading-[1.65] text-[var(--t2-ink-secondary)] [&_strong]:font-medium [&_strong]:text-[var(--t2-ink)]"
-                      dangerouslySetInnerHTML={{ __html: cleanPolicyHtml }}
-                    />
-                  )}
+              {cleanPolicyHtml && (
+                <div
+                  className="mt-5 max-w-2xl flex flex-col gap-2 text-base leading-[1.6] text-[var(--t2-ink-secondary)] [&_strong]:font-medium [&_strong]:text-[var(--t2-ink)]"
+                  dangerouslySetInnerHTML={{ __html: cleanPolicyHtml }}
+                />
+              )}
 
-                  {cleanPolicyHtml && hasHouseTags && (
-                    <Separator className="bg-[var(--t2-border-subtle)]" />
-                  )}
+              {cleanPolicyHtml && hasHouseTags && (
+                <Separator className="my-8 bg-[var(--t2-border-subtle)]" />
+              )}
 
-                  {hasHouseTags && (
-                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                      {cuisineTags.length > 0 && (
-                        <div>
-                          <h3 className="mb-3 text-sm font-medium text-[var(--t2-ink-secondary)]">
-                            Cuisines & dietary
-                          </h3>
-                          <div className="flex flex-wrap gap-2">
-                            {cuisineTags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="rounded-[6px] border border-[var(--t2-border-subtle)] bg-[var(--t2-bg)] px-3 py-1 text-sm font-normal text-[var(--t2-ink)]"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {data.houseInfo.facilities.length > 0 && (
-                        <div>
-                          <h3 className="mb-3 text-sm font-medium text-[var(--t2-ink-secondary)]">
-                            Facilities
-                          </h3>
-                          <div className="flex flex-wrap gap-2">
-                            {data.houseInfo.facilities.map((facility) => (
-                              <span
-                                key={facility}
-                                className="rounded-[6px] border border-[var(--t2-border-subtle)] bg-[var(--t2-bg)] px-3 py-1 text-sm font-normal text-[var(--t2-ink)]"
-                              >
-                                {facility}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {data.houseInfo.paymentMethods.length > 0 && (
-                        <div>
-                          <h3 className="mb-3 text-sm font-medium text-[var(--t2-ink-secondary)]">
-                            Payment methods
-                          </h3>
-                          <div className="flex flex-wrap gap-2">
-                            {data.houseInfo.paymentMethods.map((method) => (
-                              <span
-                                key={method}
-                                className="rounded-[6px] border border-[var(--t2-border-subtle)] bg-[var(--t2-bg)] px-3 py-1 text-sm font-normal text-[var(--t2-ink)]"
-                              >
-                                {method}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
+              {hasHouseTags && (
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                  {cuisineTags.length > 0 && (
+                    <div>
+                      <h3 className="mb-3 text-sm font-medium text-[var(--t2-accent)]">
+                        Kitchen & dietary
+                      </h3>
+                      <p className="text-sm leading-[1.7] text-[var(--t2-ink-secondary)]">
+                        {cuisineTags.join(" · ")}
+                      </p>
                     </div>
                   )}
-                </CardContent>
-              </Card>
+
+                  {data.houseInfo.facilities.length > 0 && (
+                    <div>
+                      <h3 className="mb-3 text-sm font-medium text-[var(--t2-accent)]">
+                        Facilities
+                      </h3>
+                      <p className="text-sm leading-[1.7] text-[var(--t2-ink-secondary)]">
+                        {data.houseInfo.facilities.join(" · ")}
+                      </p>
+                    </div>
+                  )}
+
+                  {data.houseInfo.paymentMethods.length > 0 && (
+                    <div>
+                      <h3 className="mb-3 text-sm font-medium text-[var(--t2-accent)]">
+                        Payment
+                      </h3>
+                      <p className="text-sm leading-[1.7] text-[var(--t2-ink-secondary)]">
+                        {data.houseInfo.paymentMethods.join(" · ")}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
             </section>
           )}
         </main>
