@@ -99,41 +99,59 @@ export function Template1PricingSection({
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-7">
         {plans.map((plan, idx) => (
           <Card
             key={idx}
             className={cn(
-              "group flex flex-col rounded-2xl bg-white shadow-none ring-0 transition-[transform,border-color,box-shadow] duration-200 ease-[var(--ease-out)] hover:-translate-y-1 hover:border-[#4b6a88] hover:shadow-[0_16px_40px_rgba(63,89,115,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+              "group relative flex flex-col overflow-hidden rounded-[2rem] shadow-none ring-0 transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out)] hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
               plan.featured
-                ? "border border-[#4b6a88]"
-                : "border border-neutral-900/8"
+                ? "border border-white/10 bg-[#111418] text-[#f5f2ec] hover:shadow-[0_28px_70px_-30px_rgba(17,20,24,0.5)]"
+                : "border border-neutral-900/10 bg-[#f8f6f2] text-neutral-950 hover:border-neutral-900/25 hover:shadow-[0_22px_55px_-30px_rgba(17,20,24,0.2)]"
             )}
           >
-            <CardHeader className="pb-4">
+            {plan.featured && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_65%_at_50%_0%,rgba(139,177,212,0.22),transparent_65%)]"
+              />
+            )}
+
+            <CardHeader className="relative px-7 pt-8 pb-5 sm:px-8">
               <div className="flex items-center justify-between gap-2">
                 <CardTitle
                   style={{ fontFamily: "var(--font-template1-serif)" }}
-                  className="text-2xl font-medium text-neutral-900"
+                  className={cn(
+                    "text-3xl font-normal tracking-[-0.015em]",
+                    plan.featured ? "text-white" : "text-neutral-950"
+                  )}
                 >
                   {plan.title}
                 </CardTitle>
                 {plan.featured && (
-                  <span className="text-xs font-medium text-[#3f5973]">
+                  <span className="text-xs font-medium text-[#8bb1d4]">
                     Most requested
                   </span>
                 )}
               </div>
               {showPrices && (
-                <div className="pt-2">
+                <div className="pt-3">
                   <span
                     style={{ fontFamily: "var(--font-template1-serif)" }}
-                    className="text-4xl font-medium tabular-nums text-neutral-900"
+                    className={cn(
+                      "text-5xl font-normal tabular-nums tracking-[-0.02em]",
+                      plan.featured ? "text-white" : "text-neutral-950"
+                    )}
                   >
                     {formatPlanPrice(plan)}
                   </span>
                   {plan.period && (
-                    <span className="ml-2 text-xs text-neutral-500">
+                    <span
+                      className={cn(
+                        "ml-2.5 text-xs",
+                        plan.featured ? "text-[#f5f2ec]/65" : "text-neutral-500"
+                      )}
+                    >
                       {plan.period}
                     </span>
                   )}
@@ -141,14 +159,24 @@ export function Template1PricingSection({
               )}
             </CardHeader>
 
-            <CardContent className="flex flex-1 flex-col gap-6 pt-0">
-              <ul className="flex flex-col gap-2 text-sm text-neutral-600">
+            <CardContent className="relative flex flex-1 flex-col gap-7 px-7 pt-1 pb-8 sm:px-8">
+              <ul
+                className={cn(
+                  "flex flex-col gap-3 text-sm sm:text-[15px]",
+                  plan.featured ? "text-[#f5f2ec]/80" : "text-neutral-600"
+                )}
+              >
                 {(plan.features ?? "")
                   .split("\n")
                   .filter(Boolean)
                   .map((line, lineIdx) => (
                     <li key={lineIdx} className="flex items-center gap-3">
-                      <span className="size-1.5 shrink-0 rounded-full bg-[#4b6a88] transition-transform duration-200 group-hover:scale-125" />
+                      <span
+                        className={cn(
+                          "size-1.5 shrink-0 rounded-full transition-transform duration-200 group-hover:scale-125",
+                          plan.featured ? "bg-[#8bb1d4]" : "bg-[#3f5973]"
+                        )}
+                      />
                       <span>{line}</span>
                     </li>
                   ))}
@@ -160,10 +188,10 @@ export function Template1PricingSection({
                   variant={plan.featured ? "default" : "outline"}
                   onClick={() => handleSelectPlan(plan)}
                   className={cn(
-                    "mt-auto h-10 rounded-full text-sm font-medium transition-colors duration-200",
+                    "mt-auto h-11 rounded-full text-sm font-medium shadow-none transition-colors duration-200",
                     plan.featured
-                      ? "bg-[#4b6a88] text-white hover:bg-[#3f5973] group-hover:bg-[#3f5973]"
-                      : "border-neutral-300 bg-white text-neutral-900 group-hover:border-[#4b6a88] group-hover:bg-[#4b6a88] group-hover:text-white hover:border-[#3f5973] hover:bg-[#3f5973] hover:text-white"
+                      ? "border-0 bg-[#8bb1d4] text-[#111418] hover:bg-white hover:text-[#111418]"
+                      : "border-neutral-900/20 bg-white text-neutral-950 hover:border-neutral-950 hover:bg-[#14171a] hover:text-white"
                   )}
                 >
                   {plan.buttonLabel}
@@ -175,41 +203,41 @@ export function Template1PricingSection({
       </div>
 
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-        <DialogContent className="rounded-2xl border border-neutral-900/10 bg-white p-6 text-neutral-900 sm:max-w-lg">
+        <DialogContent className="rounded-[2rem] border border-neutral-900/10 bg-[#f8f6f2] p-6 text-neutral-900 sm:max-w-lg sm:p-8">
           <DialogHeader className="text-left">
-            <span className="text-xs font-medium text-neutral-500">
+            <span className="text-sm font-medium text-[#3f5973]">
               Private events
             </span>
             <DialogTitle
               style={{ fontFamily: "var(--font-template1-serif)" }}
-              className="text-3xl font-normal text-neutral-900"
+              className="text-3xl font-normal tracking-[-0.02em] text-neutral-950 sm:text-4xl"
             >
               {submittedInquiry
                 ? "Inquiry received"
                 : `Inquire about ${draft.packageTitle}`}
             </DialogTitle>
-            <DialogDescription className="text-sm text-neutral-600">
+            <DialogDescription className="text-sm leading-relaxed text-neutral-600">
               {submittedInquiry
-                ? "Your inquiry is with our events team"
+                ? "Your inquiry is with our events team."
                 : "Share your preferred date and party size and our events coordinator will reply with room availability and a menu proposal."}
             </DialogDescription>
           </DialogHeader>
 
           {submittedInquiry ? (
-            <div className="mt-2 flex flex-col gap-4">
-              <div className="flex items-start gap-3 rounded-xl border border-[#8bb1d4]/50 bg-[#8bb1d4]/15 p-4">
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 stroke-[1.5] text-[#3f5973]" />
+            <div className="mt-2 flex flex-col gap-5">
+              <div className="flex items-start gap-3 rounded-2xl border border-[#8bb1d4]/50 bg-white p-4">
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 stroke-[1.6] text-[#3f5973]" />
                 <div className="flex flex-col gap-1">
-                  <p className="text-sm font-medium text-neutral-900">
+                  <p className="text-sm font-medium text-neutral-950">
                     We have received your request
                   </p>
                   <p className="text-xs leading-relaxed text-neutral-600">
                     Our events team will write to{" "}
-                    <span className="font-medium text-neutral-900">
+                    <span className="font-medium text-neutral-950">
                       {submittedInquiry.email}
                     </span>{" "}
                     within one business day regarding{" "}
-                    <span className="font-medium text-neutral-900">
+                    <span className="font-medium text-neutral-950">
                       {submittedInquiry.packageTitle}
                     </span>
                     .
@@ -217,38 +245,38 @@ export function Template1PricingSection({
                 </div>
               </div>
 
-              <dl className="grid grid-cols-2 gap-4 rounded-xl border border-neutral-900/8 p-4 text-xs">
+              <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-neutral-900/8 bg-white p-4 text-xs">
                 <div>
                   <dt className="text-neutral-500">Package</dt>
-                  <dd className="mt-1 font-medium text-neutral-900">
+                  <dd className="mt-1 font-medium text-neutral-950">
                     {submittedInquiry.packageTitle}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-neutral-500">Guests</dt>
-                  <dd className="mt-1 font-medium tabular-nums text-neutral-900">
+                  <dd className="mt-1 font-medium tabular-nums text-neutral-950">
                     {submittedInquiry.guests} guests
                   </dd>
                 </div>
                 <div>
                   <dt className="text-neutral-500">Preferred date</dt>
-                  <dd className="mt-1 font-medium tabular-nums text-neutral-900">
+                  <dd className="mt-1 font-medium tabular-nums text-neutral-950">
                     {submittedInquiry.date}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-neutral-500">Contact</dt>
-                  <dd className="mt-1 font-medium text-neutral-900">
+                  <dd className="mt-1 font-medium text-neutral-950">
                     {submittedInquiry.name}
                   </dd>
                 </div>
               </dl>
 
-              <div className="flex flex-col gap-2 sm:flex-row">
+              <div className="flex flex-col gap-2.5 sm:flex-row">
                 <Button
                   type="button"
                   onClick={() => handleOpenChange(false)}
-                  className="h-10 flex-1 rounded-full bg-[#4b6a88] text-sm font-medium text-white hover:bg-[#3f5973]"
+                  className="h-11 flex-1 rounded-full bg-[#14171a] text-sm font-medium text-white hover:bg-[#3f5973]"
                 >
                   Done
                 </Button>
@@ -256,7 +284,7 @@ export function Template1PricingSection({
                   type="button"
                   variant="outline"
                   onClick={() => setSubmittedInquiry(null)}
-                  className="h-10 rounded-full border-neutral-300 text-sm font-medium"
+                  className="h-11 rounded-full border-neutral-900/20 bg-white text-sm font-medium text-neutral-950 hover:bg-neutral-100"
                 >
                   Send another
                 </Button>
@@ -274,7 +302,7 @@ export function Template1PricingSection({
                 >
                   <SelectTrigger
                     id="event-package"
-                    className="h-10 w-full rounded-lg border-neutral-300"
+                    className="h-11 w-full rounded-xl border-neutral-900/15 bg-white"
                   >
                     <SelectValue placeholder="Choose package" />
                   </SelectTrigger>
@@ -305,7 +333,7 @@ export function Template1PricingSection({
                     onChange={(e) =>
                       setDraft((prev) => ({ ...prev, date: e.target.value }))
                     }
-                    className="h-10 rounded-lg border-neutral-300 tabular-nums"
+                    className="h-11 rounded-xl border-neutral-900/15 bg-white tabular-nums"
                   />
                 </div>
 
@@ -321,7 +349,7 @@ export function Template1PricingSection({
                     onChange={(e) =>
                       setDraft((prev) => ({ ...prev, guests: e.target.value }))
                     }
-                    className="h-10 rounded-lg border-neutral-300 tabular-nums"
+                    className="h-11 rounded-xl border-neutral-900/15 bg-white tabular-nums"
                   />
                 </div>
               </div>
@@ -337,7 +365,7 @@ export function Template1PricingSection({
                   onChange={(e) =>
                     setDraft((prev) => ({ ...prev, name: e.target.value }))
                   }
-                  className="h-10 rounded-lg border-neutral-300"
+                  className="h-11 rounded-xl border-neutral-900/15 bg-white"
                 />
               </div>
 
@@ -353,7 +381,7 @@ export function Template1PricingSection({
                     onChange={(e) =>
                       setDraft((prev) => ({ ...prev, email: e.target.value }))
                     }
-                    className="h-10 rounded-lg border-neutral-300"
+                    className="h-11 rounded-xl border-neutral-900/15 bg-white"
                   />
                 </div>
 
@@ -368,7 +396,7 @@ export function Template1PricingSection({
                     onChange={(e) =>
                       setDraft((prev) => ({ ...prev, phone: e.target.value }))
                     }
-                    className="h-10 rounded-lg border-neutral-300 tabular-nums"
+                    className="h-11 rounded-xl border-neutral-900/15 bg-white tabular-nums"
                   />
                 </div>
               </div>
@@ -383,14 +411,14 @@ export function Template1PricingSection({
                   onChange={(e) =>
                     setDraft((prev) => ({ ...prev, notes: e.target.value }))
                   }
-                  className="rounded-lg border-neutral-300"
+                  className="rounded-xl border-neutral-900/15 bg-white"
                 />
               </div>
 
               <Template1ReserveButton
                 type="submit"
                 label="Submit inquiry"
-                className="mt-1 h-11 w-full text-sm"
+                className="mt-1 h-12 w-full text-[15px]"
               />
             </form>
           )}

@@ -446,6 +446,10 @@ function readTestimonials(bundle: UmarellaSiteBundle): Template1Testimonial[] {
   return collectTestimonials(bundle.restaurant, block).map((item) => ({
     quote: item.quote,
     name: item.name,
+    role: item.role,
+    rating: item.rating,
+    source: item.source,
+    photoUrl: item.photoUrl,
   }));
 }
 
@@ -631,6 +635,7 @@ export async function getTemplate1HomeData(
   const aboutSection = findSection(siteData, "about");
   const sundaySection = findSection(siteData, "custom-sunday");
   const gallerySection = findSection(siteData, "gallery");
+  const homeTestimonials = readTestimonials(bundle);
 
   const galleryImages = pickDistinctImages(
     [
@@ -743,7 +748,8 @@ export async function getTemplate1HomeData(
       (sec) =>
         sec.enabled !== false &&
         sec.type === "custom" &&
-        sec.id !== "custom-sunday"
+        sec.id !== "custom-sunday" &&
+        sec.id !== "custom-vouchers"
     )
     .map((sec) => {
       const title = pick(sec.content.title, lang, lang)?.trim() ?? "";
@@ -804,6 +810,63 @@ export async function getTemplate1HomeData(
     .map(formatTagLabel)
     .join(" · ");
 
+  const marqueeSource = [
+    restaurant.name,
+    mainBranch.address.city,
+    ...(restaurant.cuisines ?? []).slice(0, 4).map(formatTagLabel),
+    ...(restaurant.dietaryOptions ?? []).slice(0, 3).map(formatTagLabel),
+    ...(restaurant.facilities ?? []).slice(0, 3).map(formatTagLabel),
+    restaurant.branches.length > 1
+      ? `${restaurant.branches.length} Locations`
+      : null,
+  ]
+    .map((entry) => entry?.trim() ?? "")
+    .filter(Boolean);
+  const marqueeItems = Array.from(new Set(marqueeSource)).slice(0, 10);
+
+  const primaryCuisine = restaurant.cuisines?.[0]
+    ? formatTagLabel(restaurant.cuisines[0]).toLowerCase()
+    : "seasonal";
+  const statementImages = pickDistinctImages(
+    [
+      galleryImages[1] ? { url: galleryImages[1].src, alt: galleryImages[1].alt } : null,
+      galleryImages[3] ? { url: galleryImages[3].src, alt: galleryImages[3].alt } : null,
+      galleryImages[4] ? { url: galleryImages[4].src, alt: galleryImages[4].alt } : null,
+    ],
+    2,
+    restaurant.name
+  );
+  const aboutBodyClean =
+    pick(aboutSection?.content.body, lang, lang)?.replace(/\n+/g, " ").trim() ??
+    stripHtml(restaurant.description);
+  const statement: Template1HomeData["statement"] =
+    statementImages.length > 0 || aboutBodyClean
+      ? {
+          before: "Seasonal",
+          middle: mainBranch.address.city
+            ? `${primaryCuisine} dining in ${mainBranch.address.city},`
+            : `${primaryCuisine} cooking,`,
+          after: "made for unhurried evenings.",
+          images: statementImages.map((photo) => ({
+            src: photo.src,
+            alt: photo.alt,
+          })),
+          body: aboutBodyClean,
+        }
+      : null;
+
+  const reviewsMeta = {
+    rating:
+      typeof restaurant.reviews?.rating === "number" &&
+      restaurant.reviews.rating > 0
+        ? restaurant.reviews.rating
+        : null,
+    count:
+      typeof restaurant.reviews?.count === "number"
+        ? restaurant.reviews.count
+        : homeTestimonials.length,
+  };
+
   return {
     chrome,
     welcomePrefix: [mainBranch.address.city, cuisineLabel]
@@ -825,12 +888,18 @@ export async function getTemplate1HomeData(
       : null,
     viewMenuButtonLabel: viewMenuCta?.label ?? "View menu",
     menuHref: viewMenuCta?.href ?? menuHref,
+    reserveHref: chrome.reserveHref,
+    reserveButtonLabel: chrome.reserveButtonLabel,
     menuCategories: buildMenuCategories(bundle),
     carouselItems: buildCarouselItems(bundle),
     privateEvents,
     reserveNow,
     customSections,
     gallery,
+    marqueeItems,
+    statement,
+    testimonials: homeTestimonials,
+    reviewsMeta,
   };
 }
 

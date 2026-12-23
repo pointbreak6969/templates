@@ -24,7 +24,7 @@ import {
   getTemplate1ReservePageData,
 } from "./umarella-data";
 
-const PAGE_FALLBACK = <div className="min-h-screen bg-white" />;
+const PAGE_FALLBACK = <div className="min-h-screen bg-[#f8f6f2]" />;
 
 async function Template1ReserveRoute({
   ctx,

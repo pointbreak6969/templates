@@ -1,11 +1,14 @@
-import type { CSSProperties } from "react";
 import type { Template1HomeData } from "./data";
 import { Template1Carousel } from "./Template1Carousel";
 import { Template1Footer } from "./Template1Footer";
 import { Template1Gallery } from "./Template1Gallery";
 import { Template1Header } from "./Template1Header";
+import { Template1Hero } from "./Template1Hero";
+import { Template1Marquee } from "./Template1Marquee";
 import { Template1MenuShowcase } from "./Template1MenuShowcase";
 import { Template1SplitSection } from "./Template1SplitSection";
+import { Template1Statement } from "./Template1Statement";
+import { Template1Testimonials } from "./Template1Testimonials";
 
 interface Template1HomeProps {
   data: Template1HomeData;
@@ -20,100 +23,30 @@ export function Template1Home({ data }: Template1HomeProps) {
       ? `${data.heroTitle} — ${data.heroSubtitle}`
       : data.heroSubtitle;
 
-  const headlineWords = headline.split(/\s+/).filter(Boolean);
-  const isLongHeadline = headline.length > 22 || headlineWords.length > 3;
-  const headlineTokens = headlineWords.map((word, wordIndex) => {
-    const start =
-      3 +
-      headlineWords
-        .slice(0, wordIndex)
-        .reduce((total, previousWord) => total + previousWord.length + 1, 0);
-    const hasTrailingSpace = wordIndex < headlineWords.length - 1;
-    return {
-      word,
-      start,
-      hasTrailingSpace,
-      spaceIndex: start + word.length,
-    };
-  });
+  const fallbackTestimonialImages = (data.gallery?.items ?? [])
+    .filter((item): item is typeof item & { imageSrc: string } =>
+      Boolean(item.imageSrc)
+    )
+    .map((item) => ({ src: item.imageSrc, alt: item.imageAlt ?? item.title }));
 
   return (
-    <div id="top" className="min-h-screen bg-white text-neutral-900">
+    <div id="top" className="template1-scope min-h-screen bg-[#f8f6f2] text-neutral-900">
       <Template1Header data={data.chrome} />
 
-      <main className="flex w-full flex-col items-center">
-        <section
-          aria-label="Welcome"
-          className="mx-auto flex w-full max-w-7xl flex-col items-center px-6 pt-16 pb-12 text-center sm:px-10 sm:pt-24 sm:pb-16 lg:px-12"
-        >
-          <span
-            style={{ "--i": 2 } as CSSProperties}
-            className="fx-fade-item text-sm font-medium text-neutral-500"
-          >
-            {data.welcomePrefix}
-          </span>
-          <h1 className="sr-only">{headline}</h1>
-          <div
-            className={`fx-fade mt-3 flex-wrap justify-center text-center leading-[1.02] font-medium tracking-[-0.02em] ${
-              isLongHeadline
-                ? "text-5xl sm:text-7xl lg:text-[88px]"
-                : "text-6xl sm:text-8xl lg:text-[120px]"
-            }`}
-            role="img"
-            aria-label={headline}
-            style={
-              {
-                "--ink": "#171717",
-                fontFamily: "var(--font-template1-serif)",
-              } as CSSProperties
-            }
-          >
-            {headlineTokens.map((token) => (
-              <span
-                key={`${token.word}-${token.start}`}
-                className="inline-flex whitespace-nowrap"
-                aria-hidden="true"
-              >
-                {Array.from(token.word).map((char, charIndex) => (
-                  <b
-                    key={charIndex}
-                    style={
-                      { "--i": token.start + charIndex } as CSSProperties
-                    }
-                  >
-                    {char}
-                  </b>
-                ))}
-                {token.hasTrailingSpace && (
-                  <b style={{ "--i": token.spaceIndex } as CSSProperties}>
-                    {"\u00A0"}
-                  </b>
-                )}
-              </span>
-            ))}
-          </div>
-          <p
-            style={{ "--i": 8 } as CSSProperties}
-            className="fx-fade-item mt-6 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg"
-          >
-            {subhead}
-          </p>
-        </section>
+      <main className="w-full max-w-full overflow-x-clip">
+        <Template1Hero
+          welcomePrefix={data.welcomePrefix}
+          headline={headline}
+          subhead={subhead}
+          heroImage={data.heroImage}
+          menuHref={data.menuHref}
+          viewMenuLabel={data.viewMenuButtonLabel}
+          reserveHref={data.reserveHref ?? data.chrome.reserveHref}
+          reserveLabel={data.reserveButtonLabel ?? data.chrome.reserveButtonLabel}
+        />
 
-        {data.heroImage && (
-          <div
-            style={{ "--i": 10 } as CSSProperties}
-            className="fx-fade-item mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12"
-          >
-            <div className="overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={data.heroImage.src}
-                alt={data.heroImage.alt}
-                className="block aspect-[16/9] w-full object-cover"
-              />
-            </div>
-          </div>
+        {data.marqueeItems && data.marqueeItems.length > 0 && (
+          <Template1Marquee items={data.marqueeItems} />
         )}
 
         {data.menuCategories.length > 0 && (
@@ -124,19 +57,30 @@ export function Template1Home({ data }: Template1HomeProps) {
           />
         )}
 
+        {data.statement && <Template1Statement data={data.statement} />}
+
         {data.carouselItems.length > 0 && (
-          <Template1Carousel items={data.carouselItems} />
+          <Template1Carousel
+            items={data.carouselItems}
+            menuHref={data.menuHref}
+            viewMenuLabel={data.viewMenuButtonLabel}
+          />
         )}
 
         {data.privateEvents && (
           <Template1SplitSection
             data={data.privateEvents}
             imagePosition="left"
+            surface="white"
           />
         )}
 
         {data.reserveNow && (
-          <Template1SplitSection data={data.reserveNow} imagePosition="right" />
+          <Template1SplitSection
+            data={data.reserveNow}
+            imagePosition="right"
+            surface="alabaster"
+          />
         )}
 
         {data.customSections.map((section, idx) => (
@@ -144,8 +88,17 @@ export function Template1Home({ data }: Template1HomeProps) {
             key={section.id}
             data={section}
             imagePosition={idx % 2 === 0 ? "left" : "right"}
+            surface={idx % 2 === 0 ? "white" : "alabaster"}
           />
         ))}
+
+        {data.testimonials && data.testimonials.length > 0 && (
+          <Template1Testimonials
+            items={data.testimonials}
+            reviewsMeta={data.reviewsMeta}
+            fallbackImages={fallbackTestimonialImages}
+          />
+        )}
 
         {data.gallery && (
           <Template1Gallery

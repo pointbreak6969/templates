@@ -2,11 +2,7 @@
 
 import { useCallback, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CalendarCheck,
-  Clock,
-} from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,7 +21,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { umarella } from "@/shared/umarella-demo";
@@ -51,6 +46,7 @@ import type {
 } from "./data";
 import { Template1Footer } from "./Template1Footer";
 import { Template1Header } from "./Template1Header";
+import { Template1PageMotion } from "./Template1PageMotion";
 import { Template1ReserveButton } from "./Template1ReserveButton";
 
 interface Template1ReservePageProps {
@@ -108,7 +104,7 @@ export function Template1ReservePage({
   const [waitlistResult, setWaitlistResult] =
     useState<UmarellaWaitlistResponse | null>(null);
 
-  // Step 3: View / Cancel reservation state
+  // View / Cancel reservation state
   const [cardMode, setCardMode] = useState<"book" | "manage">("book");
   const [manageRef, setManageRef] = useState("");
   const [manageToken, setManageToken] = useState("");
@@ -292,698 +288,673 @@ export function Template1ReservePage({
     return list;
   }, [minParty, maxParty]);
 
-  const galleryPhotos = restaurant.images.filter((i) => i.kind !== "COVER");
   const heroImage =
-    restaurant.images.find((i) => i.kind === "COVER") ?? galleryPhotos[0];
+    restaurant.images.find((i) => i.kind === "COVER") ??
+    restaurant.images.find((i) => i.kind !== "COVER");
   const activeDishOfDay =
     dishesOfDay.find((d) => d.branchId === selectedBranch.id) ??
     dishesOfDay.find((d) => d.branchId === mainBranch.id) ??
     null;
+  const hasLeftColumn = Boolean(activeDishOfDay || testimonials.length > 0);
 
   return (
-    <div id="top" className="min-h-screen bg-white text-neutral-900">
+    <div id="top" className="template1-scope min-h-screen bg-[#f8f6f2] text-neutral-900">
       <Template1Header data={chrome} />
 
-      <main className="mx-auto w-full max-w-7xl px-6 pt-8 pb-24 sm:px-10 sm:pb-32 lg:px-12">
-        {/* Top Banner Image */}
-        <div className="relative overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
-          {heroImage && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={heroImage.url}
-              alt={heroImage.alt ?? restaurant.name}
-              className="block aspect-[16/7] min-h-[240px] max-h-[480px] w-full object-cover"
-            />
-          )}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
-          />
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-            <span className="text-xs font-medium text-white/85 sm:text-sm">
-              {restaurant.name}
-            </span>
-            <h1
-              style={{ fontFamily: "var(--font-template1-serif)" }}
-              className="mt-2 text-4xl leading-none font-medium tracking-[-0.02em] text-white sm:text-6xl"
-            >
-              Reservations
-            </h1>
-          </div>
-        </div>
-
-        {/* Left: Dish of the Day + Photos / Reviews | Right: Live Availability & Booking */}
-        <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            {activeDishOfDay && (
-              <Link
-                href={activeDishOfDay.href}
-                className="group mb-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-neutral-900/8 bg-neutral-50/70 p-6 transition-colors duration-150 hover:border-neutral-900/20 hover:bg-neutral-50 sm:flex-row sm:items-center"
-              >
-                <div className="flex items-center gap-4">
-                  {activeDishOfDay.imageUrl && (
-                    <div className="size-16 shrink-0 overflow-hidden rounded-xl border border-neutral-900/8 bg-white sm:size-20">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={activeDishOfDay.imageUrl}
-                        alt={activeDishOfDay.name}
-                        className="block size-full object-cover"
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-col gap-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge
-                        variant="secondary"
-                        className="bg-[#8bb1d4]/20 text-xs font-medium text-[#3f5973]"
-                      >
-                        Dish of the day
-                      </Badge>
-                      <span className="text-xs font-medium tabular-nums text-neutral-900">
-                        {activeDishOfDay.price}
-                      </span>
-                    </div>
-                    <h2
-                      style={{ fontFamily: "var(--font-template1-serif)" }}
-                      className="text-2xl font-medium text-neutral-900"
-                    >
-                      {activeDishOfDay.name}
-                    </h2>
-                    <p className="text-xs leading-relaxed text-neutral-600 sm:text-sm">
-                      {activeDishOfDay.description}
-                    </p>
-                  </div>
-                </div>
-
-                <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-[#3f5973]">
-                  <span>View menu</span>
-                  <ArrowRight className="size-4 stroke-[1.5]" />
-                </span>
-              </Link>
+      <Template1PageMotion>
+        <main className="w-full max-w-full overflow-x-clip">
+          {/* Dark charcoal cinematic banner */}
+          <section className="relative w-full overflow-hidden bg-[#111418] text-white">
+            {heroImage && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={heroImage.url}
+                alt={heroImage.alt ?? restaurant.name}
+                className="absolute inset-0 size-full object-cover opacity-55 contrast-[1.06] saturate-[0.92]"
+              />
             )}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111418]/92 via-[#111418]/50 to-[#111418]/35"
+            />
+            <div
+              aria-hidden="true"
+              className="template1-grain pointer-events-none absolute inset-0 opacity-[0.04]"
+            />
 
-            <Tabs defaultValue="photos" className="w-full">
-              <div className="border-b border-neutral-900/8">
-                <TabsList
-                  variant="line"
-                  aria-label="Venue details"
-                  className="flex h-auto w-full justify-start gap-8 bg-transparent p-0 sm:gap-12"
-                >
-                  {[
-                    { id: "photos", label: "Photos" },
-                    ...(testimonials.length > 0
-                      ? [{ id: "reviews", label: "Reviews" }]
-                      : []),
-                  ].map((tab) => (
-                    <TabsTrigger
-                      key={tab.id}
-                      value={tab.id}
-                      style={{ fontFamily: "var(--font-template1-serif)" }}
-                      className="relative h-auto flex-none rounded-none border-0 bg-transparent px-1 pt-1 pb-3 text-2xl font-normal text-neutral-400 shadow-none transition-colors duration-200 ease-[var(--ease-out)] after:bg-[#3f5973] group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-[2px] data-active:bg-transparent data-active:text-neutral-900 data-active:shadow-none sm:text-3xl [@media(hover:hover)_and_(pointer:fine)]:hover:text-neutral-700"
-                    >
-                      {tab.label}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-              </div>
-
-              <TabsContent
-                value="photos"
-                className="mt-8 animate-in fade-in-0 duration-300 ease-[var(--ease-out)] motion-reduce:animate-none"
+            <div className="relative mx-auto flex min-h-[260px] w-full max-w-[1440px] flex-col justify-end px-5 py-12 sm:min-h-[320px] sm:px-8 sm:py-16 lg:min-h-[380px] lg:px-12 lg:py-20">
+              <p data-page-reveal className="text-sm font-medium text-[#8bb1d4]">
+                {restaurant.name} · {selectedBranch.address.city}
+              </p>
+              <h1
+                data-page-reveal
+                style={{ fontFamily: "var(--font-template1-serif)" }}
+                className="mt-2.5 text-[clamp(2.85rem,5.8vw,5.5rem)] leading-[0.98] font-normal tracking-[-0.03em] text-white"
               >
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                  {galleryPhotos.map((photo) => (
-                    <figure
-                      key={photo.url}
-                      className="flex flex-col gap-2"
-                    >
-                      <div className="overflow-hidden rounded-xl border border-neutral-900/8 bg-neutral-100">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={photo.url}
-                          alt={photo.alt ?? restaurant.name}
-                          className="block aspect-[4/3] h-auto w-full object-cover"
-                        />
-                      </div>
-                      <figcaption className="flex flex-col">
-                        <span
-                          style={{ fontFamily: "var(--font-template1-serif)" }}
-                          className="text-xl font-medium text-neutral-900"
-                        >
-                          {photo.alt}
-                        </span>
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </TabsContent>
+                Reservations
+              </h1>
+              <p
+                data-page-reveal
+                className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#f5f2ec]/78 sm:text-base"
+              >
+                Select your branch, date, and seating time for instant confirmation or manage an existing table.
+              </p>
+            </div>
+          </section>
 
-              {testimonials.length > 0 && (
-                <TabsContent
-                  value="reviews"
-                  className="mt-8 animate-in fade-in-0 duration-300 ease-[var(--ease-out)] motion-reduce:animate-none"
-                >
-                  <div className="flex flex-col gap-4">
-                    {testimonials.map((review, idx) => (
-                      <Card
-                        key={`${review.name}-${idx}`}
-                        className="rounded-2xl border border-neutral-900/8 bg-white shadow-none ring-0"
-                      >
-                        <CardContent className="flex flex-col gap-3 p-6">
-                          <blockquote
+          {/* Main Booking Workspace */}
+          <section className="w-full bg-[#f8f6f2] py-12 sm:py-16 lg:py-24">
+            <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12 xl:gap-16">
+              {/* Left column: Dish of the day + Reviews */}
+              {hasLeftColumn && (
+                <div className="flex flex-col gap-10 lg:col-span-7">
+                  {activeDishOfDay && (
+                    <Link
+                      data-section-reveal
+                      href={activeDishOfDay.href}
+                      className="group relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-[2rem] border border-white/10 bg-[#111418] p-6 text-[#f5f2ec] shadow-[0_24px_60px_-34px_rgba(17,20,24,0.45)] transition-transform duration-300 ease-out hover:-translate-y-0.5 sm:flex-row sm:items-center sm:p-7"
+                    >
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_95%_50%,rgba(139,177,212,0.16),transparent_65%)]"
+                      />
+                      <div className="relative flex items-center gap-5">
+                        {activeDishOfDay.imageUrl && (
+                          <div className="size-20 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-neutral-900 sm:size-24">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={activeDishOfDay.imageUrl}
+                              alt={activeDishOfDay.name}
+                              className="block size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                            />
+                          </div>
+                        )}
+                        <div className="flex flex-col gap-1.5">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <Badge
+                              variant="secondary"
+                              className="rounded-full border-0 bg-[#8bb1d4]/18 px-3 py-0.5 text-xs font-medium text-[#8bb1d4]"
+                            >
+                              Dish of the day
+                            </Badge>
+                            <span className="text-sm font-medium tabular-nums text-white">
+                              {activeDishOfDay.price}
+                            </span>
+                          </div>
+                          <h2
                             style={{ fontFamily: "var(--font-template1-serif)" }}
-                            className="text-xl leading-snug text-neutral-900 sm:text-2xl"
+                            className="text-2xl font-normal text-white sm:text-3xl"
                           >
-                            &ldquo;{review.quote}&rdquo;
-                          </blockquote>
-                          <span className="text-xs font-medium text-neutral-600">
-                            {review.name}
-                          </span>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                </TabsContent>
-              )}
-            </Tabs>
-          </div>
-
-          <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <Card className="rounded-2xl border border-neutral-900/8 bg-white py-6 shadow-sm ring-0">
-              <CardHeader className="border-b border-neutral-900/8 px-6 pb-5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-neutral-500">
-                    Table reservations
-                  </span>
-                  <div className="flex gap-1 rounded-full bg-neutral-100 p-1">
-                    <button
-                      type="button"
-                      onClick={() => setCardMode("book")}
-                      className={cn(
-                        "rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150",
-                        cardMode === "book"
-                          ? "bg-white text-neutral-900 shadow-xs"
-                          : "text-neutral-500 hover:text-neutral-900"
-                      )}
-                    >
-                      Book
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setCardMode("manage")}
-                      className={cn(
-                        "rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150",
-                        cardMode === "manage"
-                          ? "bg-white text-neutral-900 shadow-xs"
-                          : "text-neutral-500 hover:text-neutral-900"
-                      )}
-                    >
-                      Manage
-                    </button>
-                  </div>
-                </div>
-                <CardTitle
-                  style={{ fontFamily: "var(--font-template1-serif)" }}
-                  className="text-3xl font-normal text-neutral-900 sm:text-4xl"
-                >
-                  {cardMode === "book"
-                    ? "Reserve your table"
-                    : "Manage reservation"}
-                </CardTitle>
-                <CardDescription className="text-sm text-neutral-600">
-                  {cardMode === "book"
-                    ? `Live availability in ${availability.timezone} (${availability.durationMin} min seating)`
-                    : "Look up an existing booking using your reference and manage token"}
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="px-6 pt-4">
-                {cardMode === "manage" ? (
-                  <div className="flex flex-col gap-5">
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div className="flex flex-col gap-2">
-                        <Label htmlFor="manage-ref">Reference</Label>
-                        <Input
-                          id="manage-ref"
-                          value={manageRef}
-                          onChange={(e) => setManageRef(e.target.value)}
-                          placeholder="UMB-4821"
-                          className="h-10 rounded-lg border-neutral-300 font-mono"
-                        />
+                            {activeDishOfDay.name}
+                          </h2>
+                          <p className="line-clamp-2 max-w-md text-xs leading-relaxed text-[#f5f2ec]/72 sm:text-sm">
+                            {activeDishOfDay.description}
+                          </p>
+                        </div>
                       </div>
-                      <div className="flex flex-col gap-2">
-                        <Label htmlFor="manage-token">Manage token</Label>
-                        <Input
-                          id="manage-token"
-                          value={manageToken}
-                          onChange={(e) => setManageToken(e.target.value)}
-                          placeholder="Enter token"
-                          className="h-10 rounded-lg border-neutral-300"
-                        />
+
+                      <span className="relative inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-white transition-colors group-hover:text-[#8bb1d4]">
+                        <span>View menu</span>
+                        <ArrowUpRight className="size-4 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </Link>
+                  )}
+
+                  {testimonials.length > 0 && (
+                    <section aria-labelledby="reserve-reviews-heading" className="w-full">
+                      <div className="mb-8 border-b border-neutral-900/10 pb-4">
+                        <h2
+                          id="reserve-reviews-heading"
+                          style={{ fontFamily: "var(--font-template1-serif)" }}
+                          className="text-3xl font-normal tracking-[-0.02em] text-neutral-950 sm:text-4xl"
+                        >
+                          Guest reviews
+                        </h2>
+                      </div>
+
+                      <div className="flex flex-col gap-5">
+                        {testimonials.map((review, idx) => (
+                          <Card
+                            key={`${review.name}-${idx}`}
+                            className="rounded-[1.75rem] border border-neutral-900/8 bg-white shadow-none ring-0"
+                          >
+                            <CardContent className="flex flex-col gap-4 p-7 sm:p-8">
+                              <blockquote
+                                style={{ fontFamily: "var(--font-template1-serif)" }}
+                                className="text-2xl leading-[1.28] text-neutral-950 sm:text-[1.7rem]"
+                              >
+                                &ldquo;{review.quote}&rdquo;
+                              </blockquote>
+                              <span className="text-sm font-medium text-[#3f5973]">
+                                {review.name}
+                              </span>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </section>
+                  )}
+                </div>
+              )}
+
+              {/* Right column: Sticky booking console */}
+              <div
+                className={cn(
+                  hasLeftColumn
+                    ? "lg:sticky lg:top-24 lg:col-span-5"
+                    : "mx-auto w-full max-w-2xl lg:col-span-8 lg:col-start-3"
+                )}
+              >
+                <Card className="rounded-[2rem] border border-neutral-900/10 bg-white py-7 shadow-[0_28px_80px_-42px_rgba(17,20,24,0.28)] ring-0 sm:py-8">
+                  <CardHeader className="border-b border-neutral-900/10 px-6 pb-6 sm:px-8">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium tracking-[0.06em] uppercase text-[#3f5973]">
+                        Table reservations
+                      </span>
+                      <div className="flex gap-1 rounded-full bg-[#f8f6f2] p-1">
+                        <button
+                          type="button"
+                          onClick={() => setCardMode("book")}
+                          className={cn(
+                            "rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-150",
+                            cardMode === "book"
+                              ? "bg-[#14171a] text-white"
+                              : "text-neutral-600 hover:text-neutral-950"
+                          )}
+                        >
+                          Book
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCardMode("manage")}
+                          className={cn(
+                            "rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-150",
+                            cardMode === "manage"
+                              ? "bg-[#14171a] text-white"
+                              : "text-neutral-600 hover:text-neutral-950"
+                          )}
+                        >
+                          Manage
+                        </button>
                       </div>
                     </div>
-
-                    <Button
-                      type="button"
-                      disabled={isManaging}
-                      onClick={() => void handleFetchReservation()}
-                      className="h-10 rounded-full bg-[#4b6a88] text-sm font-medium text-white hover:bg-[#3f5973]"
+                    <CardTitle
+                      style={{ fontFamily: "var(--font-template1-serif)" }}
+                      className="mt-1 text-3xl font-normal tracking-[-0.02em] text-neutral-950 sm:text-4xl"
                     >
-                      {isManaging ? "Searching" : "Find reservation"}
-                    </Button>
+                      {cardMode === "book"
+                        ? "Reserve your table"
+                        : "Manage reservation"}
+                    </CardTitle>
+                    <CardDescription className="text-sm text-neutral-600">
+                      {cardMode === "book"
+                        ? `Live availability in ${availability.timezone} (${availability.durationMin} min seating)`
+                        : "Look up an existing booking using your reference and manage token"}
+                    </CardDescription>
+                  </CardHeader>
 
-                    {manageError && (
-                      <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
-                        {manageError}
-                      </p>
-                    )}
-
-                    {reservationDetail && (
-                      <div className="flex flex-col gap-4 rounded-xl border border-neutral-900/8 p-4 text-sm">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-xs font-medium text-neutral-900">
-                            {reservationDetail.reference}
-                          </span>
-                          <Badge
-                            variant={
-                              reservationDetail.status === "CANCELLED"
-                                ? "destructive"
-                                : "secondary"
-                            }
-                          >
-                            {reservationDetail.status}
-                          </Badge>
+                  <CardContent className="px-6 pt-5 sm:px-8">
+                    {cardMode === "manage" ? (
+                      <div className="flex flex-col gap-5">
+                        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                          <div className="flex flex-col gap-2">
+                            <Label htmlFor="manage-ref">Reference</Label>
+                            <Input
+                              id="manage-ref"
+                              value={manageRef}
+                              onChange={(e) => setManageRef(e.target.value)}
+                              placeholder="UMB-4821"
+                              className="h-11 rounded-xl border-neutral-900/15 bg-[#f8f6f2] font-mono"
+                            />
+                          </div>
+                          <div className="flex flex-col gap-2">
+                            <Label htmlFor="manage-token">Manage token</Label>
+                            <Input
+                              id="manage-token"
+                              value={manageToken}
+                              onChange={(e) => setManageToken(e.target.value)}
+                              placeholder="Enter token"
+                              className="h-11 rounded-xl border-neutral-900/15 bg-[#f8f6f2]"
+                            />
+                          </div>
                         </div>
 
-                        <dl className="grid grid-cols-2 gap-3 text-xs">
+                        <Button
+                          type="button"
+                          disabled={isManaging}
+                          onClick={() => void handleFetchReservation()}
+                          className="h-11 rounded-full bg-[#14171a] text-sm font-medium text-white hover:bg-[#3f5973]"
+                        >
+                          {isManaging ? "Searching" : "Find reservation"}
+                        </Button>
+
+                        {manageError && (
+                          <p className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+                            {manageError}
+                          </p>
+                        )}
+
+                        {reservationDetail && (
+                          <div className="flex flex-col gap-4 rounded-2xl border border-neutral-900/10 bg-[#f8f6f2] p-5 text-sm">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-mono text-xs font-medium text-neutral-950">
+                                {reservationDetail.reference}
+                              </span>
+                              <Badge
+                                variant={
+                                  reservationDetail.status === "CANCELLED"
+                                    ? "destructive"
+                                    : "secondary"
+                                }
+                              >
+                                {reservationDetail.status}
+                              </Badge>
+                            </div>
+
+                            <dl className="grid grid-cols-2 gap-3.5 text-xs">
+                              <div>
+                                <dt className="text-neutral-500">Date</dt>
+                                <dd className="mt-1 font-medium tabular-nums text-neutral-950">
+                                  {formatDateInZone(
+                                    reservationDetail.startsAt,
+                                    reservationDetail.timezone
+                                  )}
+                                </dd>
+                              </div>
+                              <div>
+                                <dt className="text-neutral-500">Time</dt>
+                                <dd className="mt-1 font-medium tabular-nums text-neutral-950">
+                                  {formatTimeInZone(
+                                    reservationDetail.startsAt,
+                                    reservationDetail.timezone
+                                  )}{" "}
+                                  ({reservationDetail.timezone})
+                                </dd>
+                              </div>
+                              <div>
+                                <dt className="text-neutral-500">Party size</dt>
+                                <dd className="mt-1 font-medium tabular-nums text-neutral-950">
+                                  {reservationDetail.partySize} guests
+                                </dd>
+                              </div>
+                              {reservationDetail.cancelUntil && (
+                                <div>
+                                  <dt className="text-neutral-500">
+                                    Free cancel until
+                                  </dt>
+                                  <dd className="mt-1 font-medium tabular-nums text-neutral-950">
+                                    {formatTimeInZone(
+                                      reservationDetail.cancelUntil,
+                                      reservationDetail.timezone
+                                    )}
+                                  </dd>
+                                </div>
+                              )}
+                            </dl>
+
+                            {reservationDetail.specialRequests && (
+                              <p className="text-xs text-neutral-600">
+                                Notes: {reservationDetail.specialRequests}
+                              </p>
+                            )}
+
+                            {reservationDetail.canCancel && (
+                              <Button
+                                type="button"
+                                variant="destructive"
+                                disabled={isManaging}
+                                onClick={() => void handleCancelReservation()}
+                                className="h-11 rounded-full text-sm font-medium"
+                              >
+                                Cancel reservation
+                              </Button>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    ) : confirmedBooking ? (
+                      <div className="flex flex-col gap-5 py-2">
+                        <div className="flex items-start gap-3 rounded-2xl border border-[#8bb1d4]/50 bg-[#f8f6f2] p-4">
+                          <CalendarCheck className="mt-0.5 size-4 shrink-0 stroke-[1.6] text-[#3f5973]" />
+                          <div className="flex flex-col gap-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="text-sm font-medium text-neutral-950">
+                                {confirmedBooking.status === "CONFIRMED"
+                                  ? "Reservation confirmed"
+                                  : "Reservation pending confirmation"}
+                              </p>
+                              <Badge variant="secondary" className="text-xs">
+                                {confirmedBooking.status}
+                              </Badge>
+                            </div>
+                            <p className="text-xs leading-relaxed text-neutral-600">
+                              Reference{" "}
+                              <span className="font-mono font-medium text-neutral-950">
+                                {confirmedBooking.reference}
+                              </span>{" "}
+                              for {confirmedBooking.restaurant.name}
+                            </p>
+                          </div>
+                        </div>
+
+                        <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-neutral-900/10 bg-[#f8f6f2] p-5 text-sm">
                           <div>
-                            <dt className="text-neutral-500">Date</dt>
-                            <dd className="mt-1 font-medium tabular-nums text-neutral-900">
+                            <dt className="text-xs text-neutral-500">Branch</dt>
+                            <dd className="mt-1 font-medium text-neutral-950">
+                              {selectedBranch.name}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt className="text-xs text-neutral-500">Party</dt>
+                            <dd className="mt-1 font-medium tabular-nums text-neutral-950">
+                              {confirmedBooking.partySize} guests
+                            </dd>
+                          </div>
+                          <div>
+                            <dt className="text-xs text-neutral-500">Date</dt>
+                            <dd className="mt-1 font-medium tabular-nums text-neutral-950">
                               {formatDateInZone(
-                                reservationDetail.startsAt,
-                                reservationDetail.timezone
+                                confirmedBooking.startsAt,
+                                selectedBranch.timezone
                               )}
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-neutral-500">Time</dt>
-                            <dd className="mt-1 font-medium tabular-nums text-neutral-900">
-                              {formatTimeInZone(
-                                reservationDetail.startsAt,
-                                reservationDetail.timezone
-                              )}{" "}
-                              ({reservationDetail.timezone})
-                            </dd>
-                          </div>
-                          <div>
-                            <dt className="text-neutral-500">
-                              Party size
+                            <dt className="text-xs text-neutral-500">
+                              Time ({selectedBranch.timezone})
                             </dt>
-                            <dd className="mt-1 font-medium tabular-nums text-neutral-900">
-                              {reservationDetail.partySize} guests
+                            <dd className="mt-1 font-medium tabular-nums text-neutral-950">
+                              {formatTimeInZone(
+                                confirmedBooking.startsAt,
+                                selectedBranch.timezone
+                              )}
                             </dd>
                           </div>
-                          {reservationDetail.cancelUntil && (
-                            <div>
-                              <dt className="text-neutral-500">
-                                Free cancel until
-                              </dt>
-                              <dd className="mt-1 font-medium tabular-nums text-neutral-900">
-                                {formatTimeInZone(
-                                  reservationDetail.cancelUntil,
-                                  reservationDetail.timezone
-                                )}
-                              </dd>
-                            </div>
-                          )}
                         </dl>
 
-                        {reservationDetail.specialRequests && (
-                          <p className="text-xs text-neutral-600">
-                            Notes: {reservationDetail.specialRequests}
-                          </p>
-                        )}
-
-                        {reservationDetail.canCancel && (
+                        <div className="flex flex-col gap-2.5 sm:flex-row">
                           <Button
                             type="button"
-                            variant="destructive"
-                            disabled={isManaging}
-                            onClick={() => void handleCancelReservation()}
-                            className="h-10 rounded-full text-sm font-medium"
+                            onClick={() =>
+                              void handleFetchReservation(
+                                confirmedBooking.reference,
+                                confirmedBooking.manageToken
+                              )
+                            }
+                            className="h-11 flex-1 rounded-full bg-[#14171a] text-sm font-medium text-white hover:bg-[#3f5973]"
                           >
-                            Cancel reservation
+                            View or cancel booking
                           </Button>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                ) : confirmedBooking ? (
-                  <div className="flex flex-col gap-5 py-2">
-                    <div className="flex items-start gap-3 rounded-xl border border-[#8bb1d4]/50 bg-[#8bb1d4]/15 p-4">
-                      <CalendarCheck className="mt-0.5 size-4 shrink-0 stroke-[1.5] text-[#3f5973]" />
-                      <div className="flex flex-col gap-1">
-                        <div className="flex items-center gap-2">
-                          <p className="text-sm font-medium text-neutral-900">
-                            {confirmedBooking.status === "CONFIRMED"
-                              ? "Reservation confirmed"
-                              : "Reservation pending confirmation"}
-                          </p>
-                          <Badge variant="secondary" className="text-xs">
-                            {confirmedBooking.status}
-                          </Badge>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setConfirmedBooking(null)}
+                            className="h-11 rounded-full border-neutral-900/20 text-sm font-medium text-neutral-950"
+                          >
+                            New booking
+                          </Button>
                         </div>
-                        <p className="text-xs leading-relaxed text-neutral-600">
-                          Reference{" "}
-                          <span className="font-mono font-medium text-neutral-900">
-                            {confirmedBooking.reference}
-                          </span>{" "}
-                          for {confirmedBooking.restaurant.name}
-                        </p>
                       </div>
-                    </div>
-
-                    <dl className="grid grid-cols-2 gap-4 rounded-xl border border-neutral-900/8 p-4 text-sm">
-                      <div>
-                        <dt className="text-xs text-neutral-500">
-                          Branch
-                        </dt>
-                        <dd className="mt-1 font-medium text-neutral-900">
-                          {selectedBranch.name}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs text-neutral-500">
-                          Party
-                        </dt>
-                        <dd className="mt-1 font-medium tabular-nums text-neutral-900">
-                          {confirmedBooking.partySize} guests
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs text-neutral-500">
-                          Date
-                        </dt>
-                        <dd className="mt-1 font-medium tabular-nums text-neutral-900">
-                          {formatDateInZone(
-                            confirmedBooking.startsAt,
-                            selectedBranch.timezone
-                          )}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs text-neutral-500">
-                          Time ({selectedBranch.timezone})
-                        </dt>
-                        <dd className="mt-1 font-medium tabular-nums text-neutral-900">
-                          {formatTimeInZone(
-                            confirmedBooking.startsAt,
-                            selectedBranch.timezone
-                          )}
-                        </dd>
-                      </div>
-                    </dl>
-
-                    <div className="flex flex-col gap-2 sm:flex-row">
-                      <Button
-                        type="button"
-                        onClick={() =>
-                          void handleFetchReservation(
-                            confirmedBooking.reference,
-                            confirmedBooking.manageToken
-                          )
-                        }
-                        className="h-10 flex-1 rounded-full bg-[#4b6a88] text-sm font-medium text-white hover:bg-[#3f5973]"
-                      >
-                        View or cancel booking
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => setConfirmedBooking(null)}
-                        className="h-10 rounded-full border-neutral-300 text-sm font-medium"
-                      >
-                        New booking
-                      </Button>
-                    </div>
-                  </div>
-                ) : waitlistResult ? (
-                  <div className="flex flex-col gap-5 py-2">
-                    <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/70 p-4">
-                      <Clock className="mt-0.5 size-4 shrink-0 stroke-[1.5] text-amber-700" />
-                      <div className="flex flex-col gap-1">
-                        <p className="text-sm font-medium text-neutral-900">
-                          Added to waitlist ({waitlistResult.status})
-                        </p>
-                        <p className="text-xs leading-relaxed tabular-nums text-neutral-600">
-                          We&apos;ll reach out if a table for{" "}
-                          {waitlistResult.partySize} opens up at{" "}
-                          {formatTimeInZone(
-                            waitlistResult.desiredStart,
-                            selectedBranch.timezone
-                          )}{" "}
-                          on{" "}
-                          {formatDateInZone(
-                            waitlistResult.desiredStart,
-                            selectedBranch.timezone
-                          )}
-                        </p>
-                      </div>
-                    </div>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={() => setWaitlistResult(null)}
-                      className="h-10 rounded-full border-neutral-300 text-sm font-medium"
-                    >
-                      Back to availability
-                    </Button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                    <div className="flex flex-col gap-2">
-                      <Label htmlFor="reserve-branch">Branch</Label>
-                      <Select
-                        value={branchId}
-                        onValueChange={handleBranchChange}
-                      >
-                        <SelectTrigger
-                          id="reserve-branch"
-                          className="h-10 w-full rounded-lg border-neutral-300"
+                    ) : waitlistResult ? (
+                      <div className="flex flex-col gap-5 py-2">
+                        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+                          <Clock className="mt-0.5 size-4 shrink-0 stroke-[1.6] text-amber-700" />
+                          <div className="flex flex-col gap-1">
+                            <p className="text-sm font-medium text-neutral-950">
+                              Added to waitlist ({waitlistResult.status})
+                            </p>
+                            <p className="text-xs leading-relaxed tabular-nums text-neutral-600">
+                              We&apos;ll reach out if a table for{" "}
+                              {waitlistResult.partySize} opens up at{" "}
+                              {formatTimeInZone(
+                                waitlistResult.desiredStart,
+                                selectedBranch.timezone
+                              )}{" "}
+                              on{" "}
+                              {formatDateInZone(
+                                waitlistResult.desiredStart,
+                                selectedBranch.timezone
+                              )}
+                            </p>
+                          </div>
+                        </div>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => setWaitlistResult(null)}
+                          className="h-11 rounded-full border-neutral-900/20 text-sm font-medium text-neutral-950"
                         >
-                          <SelectValue placeholder="Select branch" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {restaurant.branches.map((branch) => (
-                            <SelectItem key={branch.id} value={branch.id}>
-                              {branch.name}
-                              {!branch.booking.enabled ? " (Walk-in only)" : ""}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    {!selectedBranch.booking.enabled ? (
-                      <div className="rounded-xl border border-neutral-900/8 bg-neutral-50 p-4 text-sm text-neutral-600">
-                        <p className="font-medium text-neutral-900">
-                          Online reservations are not enabled for{" "}
-                          {selectedBranch.name}
-                        </p>
-                        <p className="mt-1 text-xs">
-                          Visit us at {selectedBranch.address.line1},{" "}
-                          {selectedBranch.address.city}. Walk-in counter service
-                          is welcome during opening hours.
-                        </p>
+                          Back to availability
+                        </Button>
                       </div>
                     ) : (
-                      <>
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          <div className="flex flex-col gap-2">
-                            <Label htmlFor="reserve-date">Date</Label>
-                            <Input
-                              id="reserve-date"
-                              type="date"
-                              required
-                              value={date}
-                              onChange={(e) => handleDateChange(e.target.value)}
-                              className="h-10 rounded-lg border-neutral-300 tabular-nums"
-                            />
-                          </div>
-
-                          <div className="flex flex-col gap-2">
-                            <Label htmlFor="reserve-party">Party size</Label>
-                            <Select
-                              value={String(partySize)}
-                              onValueChange={handlePartyChange}
+                      <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                        <div className="flex flex-col gap-2">
+                          <Label htmlFor="reserve-branch">Branch</Label>
+                          <Select
+                            value={branchId}
+                            onValueChange={handleBranchChange}
+                          >
+                            <SelectTrigger
+                              id="reserve-branch"
+                              className="h-11 w-full rounded-xl border-neutral-900/15 bg-[#f8f6f2]"
                             >
-                              <SelectTrigger
-                                id="reserve-party"
-                                className="h-10 w-full rounded-lg border-neutral-300"
-                              >
-                                <SelectValue placeholder="Guests" />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {partyOptions.map((count) => (
-                                  <SelectItem
-                                    key={count}
-                                    value={String(count)}
-                                  >
-                                    {count} {count === 1 ? "guest" : "guests"}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                          </div>
+                              <SelectValue placeholder="Select branch" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {restaurant.branches.map((branch) => (
+                                <SelectItem key={branch.id} value={branch.id}>
+                                  {branch.name}
+                                  {!branch.booking.enabled ? " (Walk-in only)" : ""}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
                         </div>
 
-                        <div className="flex flex-col gap-2">
-                          <div className="flex items-center justify-between">
-                            <Label>
-                              Available times ({availability.timezone})
-                            </Label>
-                            {isLoadingSlots && (
-                              <span className="text-xs text-neutral-500">
-                                Updating
-                              </span>
-                            )}
+                        {!selectedBranch.booking.enabled ? (
+                          <div className="rounded-2xl border border-neutral-900/10 bg-[#f8f6f2] p-5 text-sm text-neutral-600">
+                            <p className="font-medium text-neutral-950">
+                              Online reservations are not enabled for{" "}
+                              {selectedBranch.name}
+                            </p>
+                            <p className="mt-1.5 text-xs leading-relaxed">
+                              Visit us at {selectedBranch.address.line1},{" "}
+                              {selectedBranch.address.city}. Walk-in counter service
+                              is welcome during opening hours.
+                            </p>
                           </div>
+                        ) : (
+                          <>
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                              <div className="flex flex-col gap-2">
+                                <Label htmlFor="reserve-date">Date</Label>
+                                <Input
+                                  id="reserve-date"
+                                  type="date"
+                                  required
+                                  value={date}
+                                  onChange={(e) => handleDateChange(e.target.value)}
+                                  className="h-11 rounded-xl border-neutral-900/15 bg-[#f8f6f2] tabular-nums"
+                                />
+                              </div>
 
-                          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-                            {availability.slots.map((slot) => {
-                              const label = formatTimeInZone(
-                                slot.startsAt,
-                                availability.timezone
-                              );
-                              const canWaitlist =
-                                !slot.available &&
-                                slot.waitlistable &&
-                                Boolean(selectedBranch.booking.waitlist);
-                              const isSelectable = slot.available || canWaitlist;
-                              const isSelected =
-                                selectedSlot?.startsAt === slot.startsAt;
-
-                              return (
-                                <Button
-                                  key={slot.startsAt}
-                                  type="button"
-                                  variant={isSelected ? "default" : "outline"}
-                                  disabled={!isSelectable}
-                                  onClick={() => setSelectedSlot(slot)}
-                                  className={cn(
-                                    "h-11 flex-col gap-0 rounded-lg px-2 py-2 text-xs tabular-nums",
-                                    isSelected &&
-                                      "bg-[#4b6a88] text-white hover:bg-[#3f5973]",
-                                    canWaitlist &&
-                                      !isSelected &&
-                                      "border-amber-300 text-amber-900 hover:bg-amber-50"
-                                  )}
+                              <div className="flex flex-col gap-2">
+                                <Label htmlFor="reserve-party">Party size</Label>
+                                <Select
+                                  value={String(partySize)}
+                                  onValueChange={handlePartyChange}
                                 >
-                                  <span>{label}</span>
-                                  {canWaitlist && (
-                                    <span className="text-xs opacity-80">
-                                      Waitlist
-                                    </span>
-                                  )}
-                                </Button>
-                              );
-                            })}
-                          </div>
-                        </div>
+                                  <SelectTrigger
+                                    id="reserve-party"
+                                    className="h-11 w-full rounded-xl border-neutral-900/15 bg-[#f8f6f2]"
+                                  >
+                                    <SelectValue placeholder="Guests" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    {partyOptions.map((count) => (
+                                      <SelectItem
+                                        key={count}
+                                        value={String(count)}
+                                      >
+                                        {count} {count === 1 ? "guest" : "guests"}
+                                      </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                            </div>
 
-                        <div className="flex flex-col gap-2">
-                          <Label htmlFor="reserve-name">Full name</Label>
-                          <Input
-                            id="reserve-name"
-                            type="text"
-                            required
-                            placeholder="Ana Silva"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            className="h-10 rounded-lg border-neutral-300"
-                          />
-                        </div>
+                            <div className="flex flex-col gap-2.5">
+                              <div className="flex items-center justify-between">
+                                <Label>
+                                  Available times ({availability.timezone})
+                                </Label>
+                                {isLoadingSlots && (
+                                  <span className="text-xs text-[#3f5973]">
+                                    Updating
+                                  </span>
+                                )}
+                              </div>
 
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          <div className="flex flex-col gap-2">
-                            <Label htmlFor="reserve-email">Email</Label>
-                            <Input
-                              id="reserve-email"
-                              type="email"
-                              required
-                              placeholder="ana@example.com"
-                              value={email}
-                              onChange={(e) => setEmail(e.target.value)}
-                              className="h-10 rounded-lg border-neutral-300"
+                              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                                {availability.slots.map((slot) => {
+                                  const label = formatTimeInZone(
+                                    slot.startsAt,
+                                    availability.timezone
+                                  );
+                                  const canWaitlist =
+                                    !slot.available &&
+                                    slot.waitlistable &&
+                                    Boolean(selectedBranch.booking.waitlist);
+                                  const isSelectable = slot.available || canWaitlist;
+                                  const isSelected =
+                                    selectedSlot?.startsAt === slot.startsAt;
+
+                                  return (
+                                    <Button
+                                      key={slot.startsAt}
+                                      type="button"
+                                      variant={isSelected ? "default" : "outline"}
+                                      disabled={!isSelectable}
+                                      onClick={() => setSelectedSlot(slot)}
+                                      className={cn(
+                                        "h-11 flex-col gap-0 rounded-xl px-2 py-2 text-xs font-medium tabular-nums shadow-none",
+                                        isSelected
+                                          ? "border-0 bg-[#14171a] text-white hover:bg-[#3f5973]"
+                                          : "border-neutral-900/15 bg-[#f8f6f2] text-neutral-900 hover:border-neutral-950 hover:bg-white",
+                                        canWaitlist &&
+                                          !isSelected &&
+                                          "border-amber-300 bg-amber-50/50 text-amber-900 hover:bg-amber-50"
+                                      )}
+                                    >
+                                      <span>{label}</span>
+                                      {canWaitlist && (
+                                        <span className="text-[10px] opacity-80">
+                                          Waitlist
+                                        </span>
+                                      )}
+                                    </Button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+
+                            <div className="flex flex-col gap-2">
+                              <Label htmlFor="reserve-name">Full name</Label>
+                              <Input
+                                id="reserve-name"
+                                type="text"
+                                required
+                                placeholder="Ana Silva"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                className="h-11 rounded-xl border-neutral-900/15 bg-[#f8f6f2]"
+                              />
+                            </div>
+
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                              <div className="flex flex-col gap-2">
+                                <Label htmlFor="reserve-email">Email</Label>
+                                <Input
+                                  id="reserve-email"
+                                  type="email"
+                                  required
+                                  placeholder="ana@example.com"
+                                  value={email}
+                                  onChange={(e) => setEmail(e.target.value)}
+                                  className="h-11 rounded-xl border-neutral-900/15 bg-[#f8f6f2]"
+                                />
+                              </div>
+
+                              <div className="flex flex-col gap-2">
+                                <Label htmlFor="reserve-phone">Phone</Label>
+                                <Input
+                                  id="reserve-phone"
+                                  type="tel"
+                                  required
+                                  placeholder="+351 912 345 678"
+                                  value={phone}
+                                  onChange={(e) => setPhone(e.target.value)}
+                                  className="h-11 rounded-xl border-neutral-900/15 bg-[#f8f6f2] tabular-nums"
+                                />
+                              </div>
+                            </div>
+
+                            <div className="flex flex-col gap-2">
+                              <Label htmlFor="reserve-notes">
+                                Notes (optional)
+                              </Label>
+                              <Textarea
+                                id="reserve-notes"
+                                rows={2}
+                                placeholder="Window table, dietary needs, or occasion"
+                                value={specialRequests}
+                                onChange={(e) => setSpecialRequests(e.target.value)}
+                                className="rounded-xl border-neutral-900/15 bg-[#f8f6f2]"
+                              />
+                            </div>
+
+                            {selectedBranch.booking.policy && (
+                              <div
+                                className="text-xs text-neutral-500 [&_p]:leading-relaxed"
+                                dangerouslySetInnerHTML={{
+                                  __html: sanitizeRichHtml(
+                                    selectedBranch.booking.policy
+                                  ),
+                                }}
+                              />
+                            )}
+
+                            {bookingError && (
+                              <p className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+                                {bookingError}
+                              </p>
+                            )}
+
+                            <Template1ReserveButton
+                              type="submit"
+                              disabled={isSubmitting || !selectedSlot}
+                              label={
+                                isSubmitting
+                                  ? "Submitting"
+                                  : selectedSlot && !selectedSlot.available
+                                    ? "Join waitlist"
+                                    : "Confirm reservation"
+                              }
+                              className="mt-1 h-12 w-full text-[15px]"
                             />
-                          </div>
-
-                          <div className="flex flex-col gap-2">
-                            <Label htmlFor="reserve-phone">Phone</Label>
-                            <Input
-                              id="reserve-phone"
-                              type="tel"
-                              required
-                              placeholder="+351 912 345 678"
-                              value={phone}
-                              onChange={(e) => setPhone(e.target.value)}
-                              className="h-10 rounded-lg border-neutral-300 tabular-nums"
-                            />
-                          </div>
-                        </div>
-
-                        <div className="flex flex-col gap-2">
-                          <Label htmlFor="reserve-notes">
-                            Notes (optional)
-                          </Label>
-                          <Textarea
-                            id="reserve-notes"
-                            rows={2}
-                            placeholder="Window table, dietary needs, or occasion"
-                            value={specialRequests}
-                            onChange={(e) => setSpecialRequests(e.target.value)}
-                            className="rounded-lg border-neutral-300"
-                          />
-                        </div>
-
-                        {selectedBranch.booking.policy && (
-                          <div
-                            className="text-xs text-neutral-500 [&_p]:leading-relaxed"
-                            dangerouslySetInnerHTML={{
-                              __html: sanitizeRichHtml(
-                                selectedBranch.booking.policy
-                              ),
-                            }}
-                          />
+                          </>
                         )}
-
-                        {bookingError && (
-                          <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
-                            {bookingError}
-                          </p>
-                        )}
-
-                        <Template1ReserveButton
-                          type="submit"
-                          disabled={isSubmitting || !selectedSlot}
-                          label={
-                            isSubmitting
-                              ? "Submitting"
-                              : selectedSlot && !selectedSlot.available
-                                ? "Join waitlist"
-                                : "Confirm reservation"
-                          }
-                          className="mt-1 h-11 w-full text-sm"
-                        />
-                      </>
+                      </form>
                     )}
-                  </form>
-                )}
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </main>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </section>
+        </main>
+      </Template1PageMotion>
 
       <Template1Footer data={chrome} />
     </div>

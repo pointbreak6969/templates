@@ -1,0 +1,62 @@
+.template1-scope {
+  --t1-paper: #ffffff;
+  --t1-alabaster: #f8f6f2;
+  --t1-stone: #efebe4;
+  --t1-charcoal: #111418;
+  --t1-charcoal-soft: #181d24;
+  --t1-slate: #3f5973;
+  --t1-slate-mid: #4b6a88;
+  --t1-slate-mist: #8bb1d4;
+  --t1-ink: #14171a;
+  --t1-ink-muted: #5a6068;
+}
+
+.template1-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+.t1-marquee-viewport {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+.t1-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: t1-marquee-scroll 34s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .t1-marquee-viewport:hover .t1-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes t1-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t1-marquee-track {
+    animation: none;
+  }
+}

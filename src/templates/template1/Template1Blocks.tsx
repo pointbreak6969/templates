@@ -97,16 +97,16 @@ const SPACER_MAP: Record<string, string> = {
 };
 
 const SECTION_BG: Record<string, string> = {
-  none: "bg-transparent text-neutral-900",
-  soft: "bg-neutral-50 text-neutral-900",
-  dark: "bg-neutral-950 text-white",
-  brand: "bg-[#4b6a88] text-white",
+  none: "bg-transparent text-neutral-950",
+  soft: "bg-[#f8f6f2] text-neutral-950",
+  dark: "bg-[#111418] text-[#f5f2ec]",
+  brand: "bg-[#3f5973] text-white",
 };
 
 const SECTION_SPACING: Record<string, string> = {
-  small: "py-10",
-  medium: "py-16",
-  large: "py-24",
+  small: "py-12 sm:py-16",
+  medium: "py-16 sm:py-24",
+  large: "py-24 sm:py-32",
 };
 
 function hideClasses(block: UmarellaBlock): string {
@@ -148,7 +148,7 @@ export function Template1Blocks({
                 visibilityClass,
                 isFullSection
                   ? "w-full"
-                  : "mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12"
+                  : "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12"
               )}
             >
               {rendered}
@@ -190,8 +190,8 @@ function renderBlock(
       return (
         <section
           className={cn(
-            "relative flex flex-col justify-center overflow-hidden px-6",
-            isFull ? "" : "rounded-2xl",
+            "relative flex flex-col justify-center overflow-hidden px-5 sm:px-8 lg:px-12",
+            isFull ? "" : "rounded-[2rem]",
             imageUrl ? SECTION_BG.dark : (SECTION_BG[bg] ?? SECTION_BG.none),
             SECTION_SPACING[spacing] ?? SECTION_SPACING.medium
           )}
@@ -205,7 +205,7 @@ function renderBlock(
           )}
           <div
             className={cn(
-              "relative mx-auto flex w-full max-w-7xl flex-col",
+              "relative mx-auto flex w-full max-w-[1440px] flex-col",
               GAP_MAP[gap] ?? GAP_MAP.medium
             )}
           >
@@ -307,14 +307,15 @@ function renderBlock(
 
       return (
         <section
+          data-page-reveal
           className={cn(
-            "flex w-full flex-col py-8 sm:py-12",
+            "flex w-full flex-col border-b border-neutral-900/10 py-10 sm:py-16",
             isLeft ? "items-start text-left" : "items-center text-center"
           )}
         >
           <h2
             style={{ fontFamily: "var(--font-template1-serif)" }}
-            className="text-5xl leading-[0.98] font-medium tracking-[-0.02em] text-neutral-900 sm:text-7xl lg:text-8xl"
+            className="max-w-5xl text-[clamp(2.85rem,5.8vw,5.5rem)] leading-[0.98] font-medium tracking-[-0.03em] text-neutral-950 text-balance"
           >
             {title}
           </h2>
@@ -328,16 +329,16 @@ function renderBlock(
         : [];
       if (items.length === 0) return null;
       return (
-        <dl className="grid grid-cols-1 gap-6 rounded-2xl border border-neutral-900/8 bg-neutral-50/60 p-8 sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-8 rounded-[2rem] border border-white/10 bg-[#111418] px-8 py-10 text-[#f5f2ec] sm:grid-cols-3 sm:py-12">
           {items.map((item, idx) => (
             <div key={idx} className="flex flex-col items-center text-center">
               <dd
                 style={{ fontFamily: "var(--font-template1-serif)" }}
-                className="text-4xl font-medium tabular-nums text-neutral-900 sm:text-5xl"
+                className="text-5xl font-normal tabular-nums text-white sm:text-6xl"
               >
                 {item.value}
               </dd>
-              <dt className="mt-2 text-xs font-medium text-neutral-500">
+              <dt className="mt-2.5 text-sm font-medium text-[#8bb1d4]">
                 {item.label}
               </dt>
             </div>
@@ -428,11 +429,11 @@ function renderBlock(
       const imageRight = p.side === "right";
 
       return (
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12 lg:gap-16">
           {imageUrl && (
             <div
               className={cn(
-                "overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100 md:col-span-6",
+                "group overflow-hidden rounded-[2rem] border border-neutral-900/10 bg-neutral-100 md:col-span-6",
                 imageRight && "md:order-2"
               )}
             >
@@ -441,27 +442,27 @@ function renderBlock(
                 src={imageUrl}
                 alt={title}
                 loading="lazy"
-                className="block aspect-[4/3] w-full object-cover"
+                className="block aspect-[4/3] w-full object-cover contrast-[1.04] saturate-[0.96] transition-transform duration-700 ease-out group-hover:scale-105"
               />
             </div>
           )}
           <div
             className={cn(
-              "flex flex-col items-start gap-4 md:col-span-6",
+              "flex flex-col items-start gap-5 md:col-span-6",
               imageRight && "md:order-1"
             )}
           >
             {title && (
               <h3
                 style={{ fontFamily: "var(--font-template1-serif)" }}
-                className="text-3xl font-normal text-neutral-900 sm:text-4xl"
+                className="text-3xl leading-[1.05] font-normal tracking-[-0.02em] text-neutral-950 sm:text-5xl"
               >
                 {title}
               </h3>
             )}
             {body && (
               <div
-                className="text-base leading-relaxed text-neutral-600"
+                className="text-[15px] leading-relaxed text-neutral-600 sm:text-base lg:text-[17px]"
                 dangerouslySetInnerHTML={{ __html: body }}
               />
             )}
@@ -469,7 +470,7 @@ function renderBlock(
               <Button
                 asChild
                 variant="outline"
-                className="h-10 rounded-full border-neutral-300 px-6 text-sm"
+                className="h-11 rounded-full border-neutral-900/20 bg-white px-7 text-sm font-medium text-neutral-950 hover:border-neutral-950 hover:bg-[#14171a] hover:text-white"
               >
                 <Link href={buttonHref}>
                   {buttonLabel}
@@ -521,16 +522,18 @@ function renderBlock(
             return (
               <Card
                 key={idx}
-                className="flex flex-col overflow-hidden rounded-2xl border border-neutral-900/8 bg-white pt-0 shadow-none ring-0"
+                className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-neutral-900/8 bg-[#f8f6f2] pt-0 shadow-none ring-0 transition-[border-color,box-shadow] duration-300 hover:border-neutral-900/20 hover:shadow-[0_20px_50px_-30px_rgba(17,20,24,0.2)]"
               >
                 {item.imageUrl && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={item.imageUrl}
-                    alt={item.title ?? ""}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover"
-                  />
+                  <div className="overflow-hidden bg-neutral-200">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.imageUrl}
+                      alt={item.title ?? ""}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full object-cover contrast-[1.04] saturate-[0.96] transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </div>
                 )}
                 <CardContent className="flex flex-1 flex-col gap-3 p-6">
                   {item.title && (
@@ -981,26 +984,26 @@ function renderBlock(
       return (
         <section
           className={cn(
-            "flex flex-col items-start justify-between gap-4 rounded-2xl px-8 py-10 md:flex-row md:items-center",
-            SECTION_BG[bg] ?? SECTION_BG.brand
+            "flex flex-col items-start justify-between gap-6 rounded-[2rem] px-8 py-12 md:flex-row md:items-center md:px-12 md:py-14",
+            SECTION_BG[bg] ?? SECTION_BG.dark
           )}
         >
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-2">
             {title && (
               <h3
                 style={{ fontFamily: "var(--font-template1-serif)" }}
-                className="text-3xl font-normal sm:text-4xl"
+                className="text-3xl font-normal tracking-[-0.02em] sm:text-5xl"
               >
                 {title}
               </h3>
             )}
-            {text && <p className="text-sm opacity-90 sm:text-base">{text}</p>}
+            {text && <p className="max-w-xl text-[15px] opacity-85 sm:text-base">{text}</p>}
           </div>
           {buttonLabel && buttonHref && (
             <Button
               asChild
               variant="secondary"
-              className="h-10 rounded-full px-6 text-sm font-medium"
+              className="h-12 shrink-0 rounded-full bg-[#8bb1d4] px-8 text-sm font-medium text-[#111418] hover:bg-white hover:text-[#111418]"
             >
               <Link href={buttonHref}>
                 {buttonLabel}
@@ -1017,21 +1020,21 @@ function renderBlock(
       const body = asString(p.body);
       const buttonLabel = asString(p.buttonLabel, "Reserve");
       return (
-        <Card className="rounded-2xl border border-neutral-900/8 bg-white shadow-none ring-0">
-          <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
+        <Card className="rounded-[2rem] border border-white/10 bg-[#111418] text-[#f5f2ec] shadow-none ring-0">
+          <CardContent className="flex flex-col items-start justify-between gap-5 p-7 sm:flex-row sm:items-center sm:p-10">
             <div>
               <h3
                 style={{ fontFamily: "var(--font-template1-serif)" }}
-                className="text-3xl font-medium text-neutral-900"
+                className="text-3xl font-normal tracking-[-0.02em] text-white sm:text-4xl"
               >
                 {title}
               </h3>
-              {body && <p className="mt-1 text-sm text-neutral-600">{body}</p>}
+              {body && <p className="mt-1.5 text-sm text-[#f5f2ec]/75 sm:text-[15px]">{body}</p>}
             </div>
             <Template1ReserveButton
               href={joinBase(context.basePath, "/reserve")}
               label={buttonLabel}
-              className="h-11 px-8 text-sm"
+              className="h-12 px-8 text-[15px]"
             />
           </CardContent>
         </Card>

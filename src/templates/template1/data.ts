@@ -109,6 +109,23 @@ export interface Template1GalleryData {
 export interface Template1Testimonial {
   quote: string;
   name: string;
+  role?: string;
+  rating?: number;
+  source?: string;
+  photoUrl?: string | null;
+}
+
+export interface Template1StatementData {
+  before: string;
+  middle: string;
+  after: string;
+  images: { src: string; alt: string }[];
+  body: string;
+}
+
+export interface Template1ReviewsMeta {
+  rating: number | null;
+  count: number;
 }
 
 export interface Template1FaqData {
@@ -149,4 +166,14 @@ export interface Template1HomeData {
   customSections: Template1SplitFeatureData[];
   /** `null` when no gallery images are available. */
   gallery: Template1GalleryData | null;
+  /** Optional reservation link for the hero secondary/primary CTA. */
+  reserveHref?: string | null;
+  reserveButtonLabel?: string;
+  /** Short signals rendered inside the infinite editorial marquee. */
+  marqueeItems?: string[];
+  /** Editorial manifesto with inline pill imagery. */
+  statement?: Template1StatementData | null;
+  /** Guest reviews/testimonials for the home feedback carousel. */
+  testimonials?: Template1Testimonial[];
+  reviewsMeta?: Template1ReviewsMeta;
 }

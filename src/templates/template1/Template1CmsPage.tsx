@@ -10,6 +10,8 @@ import {
 } from "./Template1Blocks";
 import { Template1Footer } from "./Template1Footer";
 import { Template1Header } from "./Template1Header";
+import { Template1PageHeader } from "./Template1PageHeader";
+import { Template1PageMotion } from "./Template1PageMotion";
 
 interface Template1CmsPageProps {
   chrome: Template1ChromeData;
@@ -33,164 +35,154 @@ export function Template1CmsPage({
     : "";
 
   return (
-    <div id="top" className="min-h-screen bg-white text-neutral-900">
+    <div id="top" className="template1-scope min-h-screen bg-[#f8f6f2] text-neutral-900">
       <Template1Header data={chrome} />
 
-      {isBlockPage ? (
-        <main className="flex w-full flex-col gap-12 pt-8 pb-24 sm:pb-32">
-          <h1 className="sr-only">{page.title}</h1>
-          <Template1Blocks
-            blocks={page.blocks}
-            context={blockContext}
-            topLevel
-          />
-        </main>
-      ) : (
-        <main className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-6 pb-24 sm:px-10 sm:pb-32 lg:px-12">
-          <div className="flex w-full flex-col gap-12 sm:gap-16">
-            <header className="flex w-full flex-col items-center py-16 text-center sm:py-20">
-              <span className="text-xs font-medium text-neutral-500 sm:text-sm">
-                {chrome.brandName}
-              </span>
-              <h1
-                style={{ fontFamily: "var(--font-template1-serif)" }}
-                className={
-                  isAboutPage
-                    ? "mt-3 text-6xl leading-[0.98] font-medium tracking-[-0.02em] text-neutral-900 sm:text-8xl lg:text-9xl"
-                    : "mt-3 text-5xl leading-[1.02] font-medium tracking-[-0.02em] text-neutral-900 sm:text-6xl lg:text-7xl"
-                }
-              >
-                {displayTitle}
-              </h1>
-              {page.excerpt && (
-                <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
-                  {page.excerpt}
-                </p>
-              )}
-            </header>
+      <Template1PageMotion>
+        {isBlockPage ? (
+          <main className="flex w-full max-w-full flex-col gap-12 overflow-x-clip bg-white pt-10 pb-24 sm:gap-16 sm:pt-14 sm:pb-32">
+            <h1 className="sr-only">{page.title}</h1>
+            <Template1Blocks
+              blocks={page.blocks}
+              context={blockContext}
+              topLevel
+            />
+          </main>
+        ) : (
+          <main className="w-full max-w-full overflow-x-clip">
+            <Template1PageHeader
+              eyebrow={chrome.brandName}
+              title={displayTitle}
+              description={page.excerpt ?? undefined}
+              coverImage={
+                page.coverUrl
+                  ? { src: page.coverUrl, alt: page.title }
+                  : null
+              }
+            />
 
-            {page.coverUrl && (
-              <div className="overflow-hidden rounded-2xl border border-neutral-900/8 bg-neutral-100">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={page.coverUrl}
-                  alt={page.title}
-                  className="aspect-[16/9] w-full object-cover"
-                />
-              </div>
-            )}
-
-            {cleanHtml &&
-              (isAboutPage ? (
-                <section
-                  aria-labelledby="about-story-heading"
-                  className="grid w-full grid-cols-1 gap-8 pt-2 lg:grid-cols-12 lg:gap-12"
-                >
-                  <div className="lg:col-span-4">
-                    <span className="text-xs font-medium text-neutral-500">
-                      Our story
-                    </span>
-                    <h2
-                      id="about-story-heading"
-                      style={{ fontFamily: "var(--font-template1-serif)" }}
-                      className="mt-2 text-3xl font-normal tracking-[-0.015em] text-neutral-900 sm:text-4xl"
+            <section className="w-full bg-white py-16 sm:py-24 lg:py-28">
+              <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-16 px-5 sm:gap-20 sm:px-8 lg:px-12">
+                {cleanHtml &&
+                  (isAboutPage ? (
+                    <section
+                      data-section-reveal
+                      aria-labelledby="about-story-heading"
+                      className="grid w-full grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14"
                     >
-                      {chrome.brandName}
-                    </h2>
-                  </div>
+                      <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+                        <p className="text-sm font-medium text-[#3f5973]">
+                          Our story
+                        </p>
+                        <h2
+                          id="about-story-heading"
+                          style={{ fontFamily: "var(--font-template1-serif)" }}
+                          className="mt-2.5 text-4xl leading-[1.04] font-normal tracking-[-0.025em] text-neutral-950 sm:text-5xl"
+                        >
+                          {chrome.brandName}
+                        </h2>
+                      </div>
 
-                  <div
-                    className="flex flex-col gap-5 text-base leading-[1.8] text-neutral-700 sm:text-[17px] lg:col-span-8 [&_a]:text-[#3f5973] [&_a]:underline [&_h2]:mt-4 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:text-neutral-900 [&_h3]:mt-2 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-medium [&_h3]:text-neutral-900 [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-neutral-900"
-                    dangerouslySetInnerHTML={{ __html: cleanHtml }}
-                  />
-                </section>
-              ) : (
-                <div
-                  className="mx-auto flex w-full max-w-3xl flex-col gap-4 text-base leading-relaxed text-neutral-700 [&_a]:text-[#3f5973] [&_a]:underline [&_h2]:mt-4 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:text-neutral-900 [&_h3]:mt-2 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-medium [&_h3]:text-neutral-900 [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-neutral-900"
-                  dangerouslySetInnerHTML={{ __html: cleanHtml }}
-                />
-              ))}
-          </div>
-
-          {extraBlocks.length > 0 && (
-            <div className="border-t border-neutral-900/8 pt-16">
-              <Template1Blocks blocks={extraBlocks} context={blockContext} />
-            </div>
-          )}
-
-          {isAboutPage && (
-            <section
-              aria-labelledby="about-policies-heading"
-              className="border-t border-neutral-900/8 pt-16"
-            >
-              <Card className="rounded-2xl border border-neutral-900/8 bg-white shadow-none ring-0">
-                <CardHeader>
-                  <span className="text-xs font-medium text-neutral-500">
-                    House information
-                  </span>
-                  <CardTitle
-                    id="about-policies-heading"
-                    style={{ fontFamily: "var(--font-template1-serif)" }}
-                    className="text-3xl font-normal text-neutral-900 sm:text-4xl"
-                  >
-                    Booking & house policies
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-6 text-sm text-neutral-600">
-                  {safeCancellationHtml && (
+                      <div
+                        className="flex flex-col gap-5 text-base leading-[1.85] text-neutral-700 sm:text-[18px] lg:col-span-8 [&_a]:text-[#3f5973] [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-4 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-normal [&_h2]:text-neutral-950 [&_h3]:mt-2 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-medium [&_h3]:text-neutral-950 [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-neutral-950"
+                        dangerouslySetInnerHTML={{ __html: cleanHtml }}
+                      />
+                    </section>
+                  ) : (
                     <div
-                      className="flex flex-col gap-2 leading-relaxed [&_strong]:font-semibold [&_strong]:text-neutral-900"
-                      dangerouslySetInnerHTML={{
-                        __html: safeCancellationHtml,
-                      }}
+                      data-section-reveal
+                      className="mx-auto flex w-full max-w-[68ch] flex-col gap-5 text-base leading-[1.82] text-neutral-700 sm:text-[17px] [&_a]:text-[#3f5973] [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-5 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-normal [&_h2]:text-neutral-950 [&_h3]:mt-3 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-medium [&_h3]:text-neutral-950 [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-neutral-950"
+                      dangerouslySetInnerHTML={{ __html: cleanHtml }}
                     />
-                  )}
+                  ))}
 
-                  <Separator className="bg-neutral-900/8" />
-
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <div>
-                      <h3 className="mb-3 text-xs font-medium text-neutral-500">
-                        Facilities
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {blockContext.restaurant.facilities.map((facility) => (
-                          <Badge
-                            key={facility}
-                            variant="outline"
-                            className="text-xs font-normal"
-                          >
-                            {formatTagLabel(facility)}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <h3 className="mb-3 text-xs font-medium text-neutral-500">
-                        Payment methods
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {blockContext.restaurant.paymentMethods.map(
-                          (method) => (
-                            <Badge
-                              key={method}
-                              variant="secondary"
-                              className="text-xs font-normal"
-                            >
-                              {formatTagLabel(method)}
-                            </Badge>
-                          )
-                        )}
-                      </div>
-                    </div>
+                {extraBlocks.length > 0 && (
+                  <div className="border-t border-neutral-900/10 pt-16">
+                    <Template1Blocks blocks={extraBlocks} context={blockContext} />
                   </div>
-                </CardContent>
-              </Card>
+                )}
+
+                {isAboutPage && (
+                  <section
+                    data-section-reveal
+                    aria-labelledby="about-policies-heading"
+                    className="border-t border-neutral-900/10 pt-16 sm:pt-20"
+                  >
+                    <Card className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#111418] p-7 text-[#f5f2ec] shadow-[0_28px_80px_-42px_rgba(17,20,24,0.45)] ring-0 sm:p-10 lg:p-12">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_70%_at_0%_0%,rgba(139,177,212,0.18),transparent_65%)]"
+                      />
+                      <CardHeader className="relative p-0 pb-6">
+                        <span className="text-sm font-medium text-[#8bb1d4]">
+                          House information
+                        </span>
+                        <CardTitle
+                          id="about-policies-heading"
+                          style={{ fontFamily: "var(--font-template1-serif)" }}
+                          className="mt-2 text-3xl font-normal tracking-[-0.02em] text-white sm:text-5xl"
+                        >
+                          Booking &amp; house policies
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="relative flex flex-col gap-8 p-0 text-sm text-[#f5f2ec]/78">
+                        {safeCancellationHtml && (
+                          <div
+                            className="flex max-w-3xl flex-col gap-2 text-[15px] leading-relaxed [&_strong]:font-semibold [&_strong]:text-white"
+                            dangerouslySetInnerHTML={{
+                              __html: safeCancellationHtml,
+                            }}
+                          />
+                        )}
+
+                        <Separator className="bg-white/12" />
+
+                        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                          <div>
+                            <h3 className="mb-3.5 text-xs font-medium tracking-[0.08em] uppercase text-[#8bb1d4]">
+                              Facilities
+                            </h3>
+                            <div className="flex flex-wrap gap-2">
+                              {blockContext.restaurant.facilities.map((facility) => (
+                                <Badge
+                                  key={facility}
+                                  variant="outline"
+                                  className="rounded-full border-white/20 bg-white/5 px-3.5 py-1 text-xs font-normal text-[#f5f2ec]/90"
+                                >
+                                  {formatTagLabel(facility)}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h3 className="mb-3.5 text-xs font-medium tracking-[0.08em] uppercase text-[#8bb1d4]">
+                              Payment methods
+                            </h3>
+                            <div className="flex flex-wrap gap-2">
+                              {blockContext.restaurant.paymentMethods.map(
+                                (method) => (
+                                  <Badge
+                                    key={method}
+                                    variant="secondary"
+                                    className="rounded-full border-0 bg-white/12 px-3.5 py-1 text-xs font-normal text-white"
+                                  >
+                                    {formatTagLabel(method)}
+                                  </Badge>
+                                )
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </section>
+                )}
+              </div>
             </section>
-          )}
-        </main>
-      )}
+          </main>
+        )}
+      </Template1PageMotion>
 
       <Template1Footer data={chrome} />
     </div>
