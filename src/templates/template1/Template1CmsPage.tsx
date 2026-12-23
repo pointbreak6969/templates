@@ -46,20 +46,24 @@ export function Template1CmsPage({
           />
         </main>
       ) : (
-        <main className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-6 pt-12 pb-24 sm:px-10 sm:pb-32 lg:px-12">
-          <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
-            <header className="flex flex-col gap-3">
+        <main className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-6 pb-24 sm:px-10 sm:pb-32 lg:px-12">
+          <div className="flex w-full flex-col gap-12 sm:gap-16">
+            <header className="flex w-full flex-col items-center py-16 text-center sm:py-20">
               <span className="text-xs font-medium text-neutral-500 sm:text-sm">
                 {chrome.brandName}
               </span>
               <h1
                 style={{ fontFamily: "var(--font-template1-serif)" }}
-                className="text-5xl leading-[1.02] font-medium tracking-[-0.02em] text-neutral-900 sm:text-6xl"
+                className={
+                  isAboutPage
+                    ? "mt-3 text-6xl leading-[0.98] font-medium tracking-[-0.02em] text-neutral-900 sm:text-8xl lg:text-9xl"
+                    : "mt-3 text-5xl leading-[1.02] font-medium tracking-[-0.02em] text-neutral-900 sm:text-6xl lg:text-7xl"
+                }
               >
                 {displayTitle}
               </h1>
               {page.excerpt && (
-                <p className="text-lg leading-relaxed text-neutral-600">
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
                   {page.excerpt}
                 </p>
               )}
@@ -71,15 +75,41 @@ export function Template1CmsPage({
                 <img
                   src={page.coverUrl}
                   alt={page.title}
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/9] w-full object-cover"
                 />
               </div>
             )}
 
-            <div
-              className="flex flex-col gap-4 text-base leading-relaxed text-neutral-700 [&_a]:text-[#3f5973] [&_a]:underline [&_h2]:mt-4 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:text-neutral-900 [&_h3]:mt-2 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-medium [&_h3]:text-neutral-900 [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-neutral-900"
-              dangerouslySetInnerHTML={{ __html: cleanHtml }}
-            />
+            {cleanHtml &&
+              (isAboutPage ? (
+                <section
+                  aria-labelledby="about-story-heading"
+                  className="grid w-full grid-cols-1 gap-8 pt-2 lg:grid-cols-12 lg:gap-12"
+                >
+                  <div className="lg:col-span-4">
+                    <span className="text-xs font-medium text-neutral-500">
+                      Our story
+                    </span>
+                    <h2
+                      id="about-story-heading"
+                      style={{ fontFamily: "var(--font-template1-serif)" }}
+                      className="mt-2 text-3xl font-normal tracking-[-0.015em] text-neutral-900 sm:text-4xl"
+                    >
+                      {chrome.brandName}
+                    </h2>
+                  </div>
+
+                  <div
+                    className="flex flex-col gap-5 text-base leading-[1.8] text-neutral-700 sm:text-[17px] lg:col-span-8 [&_a]:text-[#3f5973] [&_a]:underline [&_h2]:mt-4 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:text-neutral-900 [&_h3]:mt-2 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-medium [&_h3]:text-neutral-900 [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-neutral-900"
+                    dangerouslySetInnerHTML={{ __html: cleanHtml }}
+                  />
+                </section>
+              ) : (
+                <div
+                  className="mx-auto flex w-full max-w-3xl flex-col gap-4 text-base leading-relaxed text-neutral-700 [&_a]:text-[#3f5973] [&_a]:underline [&_h2]:mt-4 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:text-neutral-900 [&_h3]:mt-2 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-medium [&_h3]:text-neutral-900 [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-neutral-900"
+                  dangerouslySetInnerHTML={{ __html: cleanHtml }}
+                />
+              ))}
           </div>
 
           {extraBlocks.length > 0 && (
