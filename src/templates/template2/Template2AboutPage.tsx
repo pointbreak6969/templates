@@ -8,7 +8,6 @@ import type { Template2AboutPageData } from "./data";
 import { Template2Footer } from "./Template2Footer";
 import { Template2Header } from "./Template2Header";
 import { Template2Motion } from "./Template2Motion";
-import { Template2PageBanner } from "./Template2PageBanner";
 
 interface Template2AboutPageProps {
   data: Template2AboutPageData;
@@ -32,11 +31,6 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
   return (
     <div className="flex min-h-screen w-full flex-col bg-[var(--t2-bg)] text-[var(--t2-ink)]">
       <Template2Header data={data.chrome} />
-
-      <Template2PageBanner
-        title={data.title}
-        homeHref={data.chrome.homeHref}
-      />
 
       <Template2Motion>
         <main
@@ -80,9 +74,9 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
 
             {/* Right copy */}
             <div className="flex flex-col items-start lg:col-span-6">
-              <h2 className="template2-display text-[clamp(2rem,3.6vw,2.75rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[var(--t2-ink)]">
+              <h1 className="template2-display text-[clamp(2rem,3.6vw,2.75rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[var(--t2-ink)]">
                 {data.heading}
-              </h2>
+              </h1>
 
               {data.excerpt && (
                 <p className="mt-4 text-lg leading-[1.5] font-medium text-[var(--t2-ink)]">

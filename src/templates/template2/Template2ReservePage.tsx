@@ -45,7 +45,6 @@ import { Template2DatePicker } from "./Template2DatePicker";
 import { Template2Footer } from "./Template2Footer";
 import { Template2Header } from "./Template2Header";
 import { Template2Motion, Template2TabIndicator } from "./Template2Motion";
-import { Template2PageBanner } from "./Template2PageBanner";
 import { validateEmail, validateName, validatePhone } from "./validation";
 
 interface Template2ReservePageProps {
@@ -304,13 +303,9 @@ export function Template2ReservePage({
     <div className="flex min-h-screen w-full flex-col bg-[var(--t2-bg)] text-[var(--t2-ink)]">
       <Template2Header data={chrome} />
 
-      <Template2PageBanner
-        title="Reservations"
-        homeHref={chrome.homeHref}
-      />
-
       <Template2Motion>
       <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12">
+        <h1 className="sr-only">Reservations</h1>
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           {/* Table reservation form column */}
           <div className="lg:col-span-7">

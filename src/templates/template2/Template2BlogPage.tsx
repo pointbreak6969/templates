@@ -19,7 +19,6 @@ import type { Template2ChromeData } from "./data";
 import { prefersReducedMotion, T2_EASE_OUT } from "./motion";
 import { Template2Footer } from "./Template2Footer";
 import { Template2Header } from "./Template2Header";
-import { Template2PageBanner } from "./Template2PageBanner";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(useGSAP);
@@ -78,20 +77,15 @@ export function Template2BlogPage({
     <div className="flex min-h-screen w-full flex-col bg-[var(--t2-bg)] text-[var(--t2-ink)]">
       <Template2Header data={chrome} />
 
-      <Template2PageBanner
-        title="Journal"
-        homeHref={chrome.homeHref}
-      />
-
       <main
         id="main-content"
         className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12"
       >
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-2">
-            <h2 className="template2-display text-[clamp(1.875rem,3vw,2.375rem)] leading-[1.12] font-normal tracking-[-0.02em] text-[var(--t2-ink)]">
+            <h1 className="template2-display text-[clamp(1.875rem,3vw,2.375rem)] leading-[1.12] font-normal tracking-[-0.02em] text-[var(--t2-ink)]">
               Stories from the kitchen
-            </h2>
+            </h1>
             <p className="max-w-xl text-base leading-[1.6] text-[var(--t2-ink-secondary)]">
               Seasonal menus, local producers, recipes, and evenings at{" "}
               {chrome.brandName}
@@ -213,16 +207,6 @@ export function Template2PostPage({
     <div className="flex min-h-screen w-full flex-col bg-[var(--t2-bg)] text-[var(--t2-ink)]">
       <Template2Header data={chrome} />
 
-      <Template2PageBanner
-        title={post.title}
-        homeHref={chrome.homeHref}
-        breadcrumbLabel={post.category ?? "Story"}
-        parentCrumb={{
-          label: "Journal",
-          href: joinBase(chrome.basePath, "/blog"),
-        }}
-      />
-
       <main
         id="main-content"
         className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:px-8 sm:py-16"
@@ -256,6 +240,10 @@ export function Template2PostPage({
         </div>
 
         <article className="mt-8 flex flex-col gap-8">
+          <h1 className="template2-display text-[clamp(2rem,3.6vw,2.875rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[var(--t2-ink)]">
+            {post.title}
+          </h1>
+
           {post.coverUrl && (
             <div className="t2-card-elevated rounded-[16px] p-2">
               <div className="overflow-hidden rounded-[8px] bg-[var(--t2-raised)]">

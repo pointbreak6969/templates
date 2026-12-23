@@ -36,7 +36,6 @@ import { Template2DatePicker } from "./Template2DatePicker";
 import { Template2Footer } from "./Template2Footer";
 import { Template2Header } from "./Template2Header";
 import { Template2Motion } from "./Template2Motion";
-import { Template2PageBanner } from "./Template2PageBanner";
 import {
   validateEmail,
   validateGuestCount,
@@ -113,11 +112,6 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
     <div className="flex min-h-screen w-full flex-col bg-[var(--t2-bg)] text-[var(--t2-ink)]">
       <Template2Header data={data.chrome} />
 
-      <Template2PageBanner
-        title={data.title}
-        homeHref={data.chrome.homeHref}
-      />
-
       <Template2Motion>
         <main
           id="main-content"
@@ -136,9 +130,9 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                 </p>
               )}
 
-              <h2 className="template2-display text-[clamp(2rem,3.6vw,2.75rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[var(--t2-ink)]">
+              <h1 className="template2-display text-[clamp(2rem,3.6vw,2.75rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[var(--t2-ink)]">
                 {data.room.heading}
-              </h2>
+              </h1>
 
               {data.subtitle && (
                 <p className="mt-4 text-lg leading-[1.5] font-medium text-[var(--t2-ink)]">

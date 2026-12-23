@@ -16,7 +16,6 @@ import { prefersReducedMotion, T2_EASE_OUT } from "./motion";
 import { Template2Footer } from "./Template2Footer";
 import { Template2Header } from "./Template2Header";
 import { Template2Motion, Template2TabIndicator } from "./Template2Motion";
-import { Template2PageBanner } from "./Template2PageBanner";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(useGSAP);
@@ -62,16 +61,12 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
     <div className="flex min-h-screen w-full flex-col bg-[var(--t2-bg)] text-[var(--t2-ink)]">
       <Template2Header data={data.chrome} />
 
-      <Template2PageBanner
-        title={data.title}
-        homeHref={data.chrome.homeHref}
-      />
-
       <Template2Motion>
         <main
           id="main-content"
           className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12"
         >
+          <h1 className="sr-only">{data.title}</h1>
           <Tabs
             value={selectedBranchId}
             onValueChange={(value) => {

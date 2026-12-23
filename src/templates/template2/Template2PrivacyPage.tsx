@@ -6,7 +6,6 @@ import { sanitizeRichHtml } from "@/shared/umarella-helpers";
 import type { Template2ChromeData } from "./data";
 import { Template2Footer } from "./Template2Footer";
 import { Template2Header } from "./Template2Header";
-import { Template2PageBanner } from "./Template2PageBanner";
 
 interface Template2PrivacyPageProps {
   chrome: Template2ChromeData;
@@ -27,8 +26,6 @@ export function Template2PrivacyPage({
     <div className="flex min-h-screen w-full flex-col bg-[var(--t2-bg)] text-[var(--t2-ink)]">
       <Template2Header data={chrome} />
 
-      <Template2PageBanner title={title} homeHref={chrome.homeHref} />
-
       <main
         id="main-content"
         className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:px-8 sm:py-16"
@@ -46,6 +43,9 @@ export function Template2PrivacyPage({
 
         <Card className="t2-card mt-8 rounded-[16px] p-6 ring-0 sm:p-8">
           <CardContent className="flex flex-col gap-4 p-0">
+            <h1 className="template2-display text-[clamp(2rem,3.4vw,2.625rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[var(--t2-ink)]">
+              {title}
+            </h1>
             <p className="text-lg font-medium leading-[1.5] text-[var(--t2-ink)]">
               {excerpt}
             </p>

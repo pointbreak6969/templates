@@ -48,7 +48,6 @@ import type { Template2ChromeData } from "./data";
 import { Template2Footer } from "./Template2Footer";
 import { Template2Header } from "./Template2Header";
 import { Template2Motion, Template2TabIndicator } from "./Template2Motion";
-import { Template2PageBanner } from "./Template2PageBanner";
 import { validateEmail, validateMessage, validateName } from "./validation";
 
 function getEmbedUrl(branch: UmarellaBranch): string | null {
@@ -121,16 +120,12 @@ export function Template2ContactPage({
     <div className="flex min-h-screen w-full flex-col bg-[var(--t2-bg)] text-[var(--t2-ink)]">
       <Template2Header data={chrome} />
 
-      <Template2PageBanner
-        title="Contact"
-        homeHref={chrome.homeHref}
-      />
-
       <Template2Motion>
         <main
           id="main-content"
           className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:px-12"
         >
+          <h1 className="sr-only">Contact</h1>
           {/* Top split: Message form + Direct Contact */}
           <section
             aria-label="Send a message"
