@@ -8,16 +8,56 @@ import {
 } from "@/components/ui/card";
 
 const TEMPLATES = [
-  { id: "template1", name: "Template 1" },
-  { id: "template2", name: "Template 2" },
-  { id: "template3", name: "Template 3" },
-  { id: "template4", name: "Template 4" },
-  { id: "template5", name: "Template 5" },
-  { id: "template6", name: "Template 6" },
-  { id: "template7", name: "Template 7" },
-  { id: "template8", name: "Template 8" },
-  { id: "template9", name: "Template 9" },
-  { id: "template10", name: "Template 10" },
+  {
+    id: "template1",
+    name: "Alabaster",
+    style: "Editorial serif, slate accents & dark showcase chapters",
+  },
+  {
+    id: "template2",
+    name: "Rosewood",
+    style: "Soft linen & plum modern bistro",
+  },
+  {
+    id: "template3",
+    name: "Veranda",
+    style: "Deep forest green & warm gold cream classic",
+  },
+  {
+    id: "template4",
+    name: "Brasserie",
+    style: "Crimson & charcoal script with inline booking",
+  },
+  {
+    id: "template5",
+    name: "Ember",
+    style: "Bold dark grill with flame-orange geometric type",
+  },
+  {
+    id: "template6",
+    name: "Trattoria",
+    style: "Classic dark hero with red & script accents",
+  },
+  {
+    id: "template7",
+    name: "Saffron",
+    style: "Warm gold catering & events collage",
+  },
+  {
+    id: "template8",
+    name: "Noir",
+    style: "Midnight fine dining with warm sand serif",
+  },
+  {
+    id: "template9",
+    name: "Hearth",
+    style: "Dark wood & amber italic editorial",
+  },
+  {
+    id: "template10",
+    name: "Harbor",
+    style: "Coastal linen & serene seaside editorial",
+  },
 ];
 
 export default function Home() {
@@ -52,6 +92,7 @@ export default function Home() {
               </div>
               <CardHeader>
                 <CardTitle>{template.name}</CardTitle>
+                <CardDescription>{template.style}</CardDescription>
                 <CardDescription className="font-mono text-xs">
                   /templates/{template.id}
                 </CardDescription>
