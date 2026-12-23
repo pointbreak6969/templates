@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { demoContext, joinBase, type SiteContext } from "@/shared/site-context";
 import {
   findBlockAcrossPages,
-  isHomeSectionEnabled,
   isInternalHrefAllowed,
   resolveSafeCta,
   type SiteCapabilities,
@@ -747,7 +746,7 @@ export async function getTemplate10HomeData(
       alt: `${restaurant.name} sunlit dining room`,
     },
     events:
-      capabilities.hasEventsPage || isHomeSectionEnabled(capabilities, "events")
+      capabilities.hasEventsPage
         ? {
             sectionEyebrow: "Calendar & Cellar",
             sectionTitle: `${restaurant.name}'s Events`,
@@ -779,7 +778,7 @@ export async function getTemplate10HomeData(
           }
         : null,
     privateCellar:
-      capabilities.hasReservations || capabilities.hasEventsPage
+      capabilities.hasEventsPage
         ? {
             eyebrow: "Private Dining",
             title:

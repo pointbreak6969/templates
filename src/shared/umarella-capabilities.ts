@@ -7,7 +7,7 @@ import type {
   UmarellaRestaurant,
   UmarellaSiteResponse,
 } from "./umarella-types";
-import { collectAllBlocks, siteHref } from "./umarella-helpers";
+import { collectAllBlocks, EVENTS_PAGES_ENABLED, siteHref } from "./umarella-helpers";
 
 export interface SiteCapabilities {
   showPrices: boolean;
@@ -73,6 +73,7 @@ export function computeSiteCapabilities({
       hasAboutEntry);
 
   const hasEventsPage =
+    EVENTS_PAGES_ENABLED &&
     standard.events !== false &&
     standard["private-events"] !== false &&
     eventsPage !== null &&

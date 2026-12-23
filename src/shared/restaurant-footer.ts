@@ -1,4 +1,5 @@
 import {
+  EVENTS_PAGES_ENABLED,
   formatBranchHours,
   formatTagLabel,
   getOptionalMainBranch,
@@ -96,11 +97,12 @@ export function buildRestaurantFooterData({
     (standard.about !== false &&
       (restaurant.entryPages ?? []).some((p) => p.slug === "about"));
   const hasEventsPage =
-    capabilities?.hasEventsPage ??
-    (standard.events !== false &&
-      (restaurant.entryPages ?? []).some(
-        (p) => p.slug === "private-events" || p.slug === "events"
-      ));
+    EVENTS_PAGES_ENABLED &&
+    (capabilities?.hasEventsPage ??
+      (standard.events !== false &&
+        (restaurant.entryPages ?? []).some(
+          (p) => p.slug === "private-events" || p.slug === "events"
+        )));
   const hasPrivacyPage =
     capabilities?.hasPrivacyPage ??
     (standard.privacy !== false &&

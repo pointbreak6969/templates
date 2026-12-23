@@ -12,6 +12,12 @@ import type {
 } from "./umarella-types";
 
 /**
+ * Private events and events pages are hidden across all templates until v2.
+ * Flip to `true` to restore routes, nav/footer links, and home sections.
+ */
+export const EVENTS_PAGES_ENABLED = false;
+
+/**
  * Picks the best localized string from an Umarella language map.
  */
 export function pick(
@@ -557,11 +563,12 @@ export function buildDoormatFooterData(
     (standard.about !== false &&
       (restaurantData.entryPages ?? []).some((p) => p.slug === "about"));
   const hasEventsPage =
-    options.hasEventsPage ??
-    (standard.events !== false &&
-      (restaurantData.entryPages ?? []).some(
-        (p) => p.slug === "private-events" || p.slug === "events"
-      ));
+    EVENTS_PAGES_ENABLED &&
+    (options.hasEventsPage ??
+      (standard.events !== false &&
+        (restaurantData.entryPages ?? []).some(
+          (p) => p.slug === "private-events" || p.slug === "events"
+        )));
   const hasPrivacyPage =
     options.hasPrivacyPage ??
     (standard.privacy !== false &&
