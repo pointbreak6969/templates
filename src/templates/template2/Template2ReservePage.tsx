@@ -41,10 +41,12 @@ import type {
   UmarellaWaitlistResponse,
 } from "@/shared/umarella-types";
 import type { Template2ChromeData } from "./data";
+import { Template2DatePicker } from "./Template2DatePicker";
 import { Template2Footer } from "./Template2Footer";
 import { Template2Header } from "./Template2Header";
 import { Template2Motion, Template2TabIndicator } from "./Template2Motion";
 import { Template2PageBanner } from "./Template2PageBanner";
+import { validateEmail, validateName, validatePhone } from "./validation";
 
 interface Template2ReservePageProps {
   chrome: Template2ChromeData;
@@ -95,6 +97,20 @@ export function Template2ReservePage({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [specialRequests, setSpecialRequests] = useState("");
+  const [touched, setTouched] = useState<{
+    name?: boolean;
+    email?: boolean;
+    phone?: boolean;
+  }>({});
+
+  const fieldErrors = useMemo(
+    () => ({
+      name: validateName(name),
+      email: validateEmail(email),
+      phone: validatePhone(phone),
+    }),
+    [name, email, phone]
+  );
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bookingError, setBookingError] = useState<string | null>(null);
@@ -164,6 +180,10 @@ export function Template2ReservePage({
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setTouched({ name: true, email: true, phone: true });
+    if (fieldErrors.name || fieldErrors.email || fieldErrors.phone) {
+      return;
+    }
     if (!selectedSlot) {
       setBookingError("Please select an available time slot.");
       return;
@@ -426,7 +446,7 @@ export function Template2ReservePage({
                         </Button>
                       </div>
                     ) : (
-                      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+                      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
                         {/* Branch, Date & Party Size */}
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                           <div className="flex flex-col gap-2">
@@ -463,14 +483,11 @@ export function Template2ReservePage({
                             >
                               Date
                             </Label>
-                            <Input
+                            <Template2DatePicker
                               id="reserve-date"
-                              type="date"
                               value={date}
-                              onChange={(e) => handleDateChange(e.target.value)}
+                              onChange={handleDateChange}
                               disabled={!selectedBranch.booking.enabled}
-                              required
-                              className="min-h-10 rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] tabular-nums shadow-none md:text-base"
                             />
                           </div>
 
@@ -532,48 +549,56 @@ export function Template2ReservePage({
                               </div>
 
                               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-                                {availability.slots.map((slot) => {
-                                  const timeLabel = formatTimeInZone(
-                                    slot.startsAt,
-                                    selectedBranch.timezone
-                                  );
-                                  const isSelected =
-                                    selectedSlot?.startsAt === slot.startsAt;
-                                  const disabled =
-                                    !slot.available && !slot.waitlistable;
+                                {isLoadingSlots
+                                  ? Array.from({ length: Math.max(5, Math.min(10, availability.slots.length || 8)) }, (_, idx) => (
+                                      <div
+                                        key={`slot-skeleton-${idx}`}
+                                        aria-hidden="true"
+                                        className="t2-skeleton min-h-11 rounded-[8px] border border-[var(--t2-border-subtle)]"
+                                      />
+                                    ))
+                                  : availability.slots.map((slot) => {
+                                      const timeLabel = formatTimeInZone(
+                                        slot.startsAt,
+                                        selectedBranch.timezone
+                                      );
+                                      const isSelected =
+                                        selectedSlot?.startsAt === slot.startsAt;
+                                      const disabled =
+                                        !slot.available && !slot.waitlistable;
 
-                                  return (
-                                    <Button
-                                      key={slot.startsAt}
-                                      type="button"
-                                      disabled={disabled}
-                                      variant="outline"
-                                      onClick={() => setSelectedSlot(slot)}
-                                      className={cn(
-                                        "min-h-11 flex-col gap-0 rounded-[8px] border py-1.5 text-sm font-medium tabular-nums shadow-none",
-                                        isSelected
-                                          ? "t2-btn-primary border-[var(--t2-primary)]"
-                                          : "t2-btn-outline border-[var(--t2-border)] bg-[var(--t2-bg)]",
-                                        disabled &&
-                                          "bg-[var(--t2-surface)] text-[var(--t2-ink-secondary)] line-through opacity-45"
-                                      )}
-                                    >
-                                      <span>{timeLabel}</span>
-                                      {!slot.available && slot.waitlistable && (
-                                        <span
+                                      return (
+                                        <Button
+                                          key={slot.startsAt}
+                                          type="button"
+                                          disabled={disabled}
+                                          variant="outline"
+                                          onClick={() => setSelectedSlot(slot)}
                                           className={cn(
-                                            "text-xs font-normal",
+                                            "min-h-11 flex-col gap-0 rounded-[8px] border py-1.5 text-sm font-medium tabular-nums shadow-none",
                                             isSelected
-                                              ? "text-[var(--t2-primary-fg)]/85"
-                                              : "text-[var(--t2-ink-secondary)]"
+                                              ? "t2-btn-primary border-[var(--t2-primary)]"
+                                              : "t2-btn-outline border-[var(--t2-border)] bg-[var(--t2-bg)]",
+                                            disabled &&
+                                              "bg-[var(--t2-surface)] text-[var(--t2-ink-secondary)] line-through opacity-45"
                                           )}
                                         >
-                                          Waitlist
-                                        </span>
-                                      )}
-                                    </Button>
-                                  );
-                                })}
+                                          <span>{timeLabel}</span>
+                                          {!slot.available && slot.waitlistable && (
+                                            <span
+                                              className={cn(
+                                                "text-xs font-normal",
+                                                isSelected
+                                                  ? "text-[var(--t2-primary-fg)]/85"
+                                                  : "text-[var(--t2-ink-secondary)]"
+                                              )}
+                                            >
+                                              Waitlist
+                                            </span>
+                                          )}
+                                        </Button>
+                                      );
+                                    })}
                               </div>
                             </div>
 
@@ -590,10 +615,30 @@ export function Template2ReservePage({
                                   id="guest-name"
                                   value={name}
                                   onChange={(e) => setName(e.target.value)}
+                                  onBlur={() =>
+                                    setTouched((prev) => ({ ...prev, name: true }))
+                                  }
                                   placeholder="Your name"
+                                  aria-invalid={Boolean(
+                                    touched.name && fieldErrors.name
+                                  )}
+                                  aria-describedby={
+                                    touched.name && fieldErrors.name
+                                      ? "guest-name-error"
+                                      : undefined
+                                  }
                                   required
                                   className="min-h-10 rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] shadow-none md:text-base"
                                 />
+                                {touched.name && fieldErrors.name && (
+                                  <p
+                                    id="guest-name-error"
+                                    role="alert"
+                                    className="t2-field-error text-xs text-[var(--t2-negative)]"
+                                  >
+                                    {fieldErrors.name}
+                                  </p>
+                                )}
                               </div>
 
                               <div className="flex flex-col gap-2">
@@ -608,10 +653,30 @@ export function Template2ReservePage({
                                   type="email"
                                   value={email}
                                   onChange={(e) => setEmail(e.target.value)}
+                                  onBlur={() =>
+                                    setTouched((prev) => ({ ...prev, email: true }))
+                                  }
                                   placeholder="name@domain.com"
+                                  aria-invalid={Boolean(
+                                    touched.email && fieldErrors.email
+                                  )}
+                                  aria-describedby={
+                                    touched.email && fieldErrors.email
+                                      ? "guest-email-error"
+                                      : undefined
+                                  }
                                   required
                                   className="min-h-10 rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] shadow-none md:text-base"
                                 />
+                                {touched.email && fieldErrors.email && (
+                                  <p
+                                    id="guest-email-error"
+                                    role="alert"
+                                    className="t2-field-error text-xs text-[var(--t2-negative)]"
+                                  >
+                                    {fieldErrors.email}
+                                  </p>
+                                )}
                               </div>
                             </div>
 
@@ -627,10 +692,30 @@ export function Template2ReservePage({
                                 type="tel"
                                 value={phone}
                                 onChange={(e) => setPhone(e.target.value)}
+                                onBlur={() =>
+                                  setTouched((prev) => ({ ...prev, phone: true }))
+                                }
                                 placeholder="+351 912 345 678"
+                                aria-invalid={Boolean(
+                                  touched.phone && fieldErrors.phone
+                                )}
+                                aria-describedby={
+                                  touched.phone && fieldErrors.phone
+                                    ? "guest-phone-error"
+                                    : undefined
+                                }
                                 required
                                 className="min-h-10 rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] tabular-nums shadow-none md:text-base"
                               />
+                              {touched.phone && fieldErrors.phone && (
+                                <p
+                                  id="guest-phone-error"
+                                  role="alert"
+                                  className="t2-field-error text-xs text-[var(--t2-negative)]"
+                                >
+                                  {fieldErrors.phone}
+                                </p>
+                              )}
                             </div>
 
                             <div className="flex flex-col gap-2">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { Calendar, Check, CheckCircle2 } from "lucide-react";
 import {
   Accordion,
@@ -32,10 +32,17 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { sanitizeRichHtml } from "@/shared/umarella-helpers";
 import type { Template2EventsPageData } from "./data";
+import { Template2DatePicker } from "./Template2DatePicker";
 import { Template2Footer } from "./Template2Footer";
 import { Template2Header } from "./Template2Header";
 import { Template2Motion } from "./Template2Motion";
 import { Template2PageBanner } from "./Template2PageBanner";
+import {
+  validateEmail,
+  validateGuestCount,
+  validateName,
+  validatePhone,
+} from "./validation";
 
 function defaultEventDate(): string {
   const date = new Date();
@@ -59,17 +66,43 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
   const [contactPhone, setContactPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [touched, setTouched] = useState<{
+    guests?: boolean;
+    name?: boolean;
+    phone?: boolean;
+    email?: boolean;
+  }>({});
+
+  const fieldErrors = useMemo(
+    () => ({
+      guests: validateGuestCount(guestCount, 8, 90),
+      name: validateName(contactName),
+      phone: validatePhone(contactPhone),
+      email: validateEmail(contactEmail),
+    }),
+    [guestCount, contactName, contactPhone, contactEmail]
+  );
 
   const openInquiryDialog = (packageTitle?: string) => {
     if (packageTitle) {
       setSelectedPackage(packageTitle);
     }
+    setTouched({});
     setSubmittedRef(null);
     setDialogOpen(true);
   };
 
   const handleInquirySubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setTouched({ guests: true, name: true, phone: true, email: true });
+    if (
+      fieldErrors.guests ||
+      fieldErrors.name ||
+      fieldErrors.phone ||
+      fieldErrors.email
+    ) {
+      return;
+    }
     const randomCode = Math.floor(1000 + Math.random() * 9000);
     setSubmittedRef(`EVT-${randomCode}`);
   };
@@ -413,6 +446,7 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
           ) : (
             <form
               onSubmit={handleInquirySubmit}
+              noValidate
               className="flex flex-col gap-4 p-6"
             >
               <div className="flex flex-col gap-2">
@@ -450,13 +484,10 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                   >
                     Preferred date
                   </Label>
-                  <Input
+                  <Template2DatePicker
                     id="event-date"
-                    type="date"
                     value={eventDate}
-                    onChange={(e) => setEventDate(e.target.value)}
-                    required
-                    className="min-h-10 rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] tabular-nums shadow-none md:text-base"
+                    onChange={setEventDate}
                   />
                 </div>
 
@@ -474,9 +505,27 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                     max={90}
                     value={guestCount}
                     onChange={(e) => setGuestCount(e.target.value)}
+                    onBlur={() =>
+                      setTouched((prev) => ({ ...prev, guests: true }))
+                    }
+                    aria-invalid={Boolean(touched.guests && fieldErrors.guests)}
+                    aria-describedby={
+                      touched.guests && fieldErrors.guests
+                        ? "event-guests-error"
+                        : undefined
+                    }
                     required
                     className="min-h-10 rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] tabular-nums shadow-none md:text-base"
                   />
+                  {touched.guests && fieldErrors.guests && (
+                    <p
+                      id="event-guests-error"
+                      role="alert"
+                      className="t2-field-error text-xs text-[var(--t2-negative)]"
+                    >
+                      {fieldErrors.guests}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -492,10 +541,28 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                     id="event-name"
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
+                    onBlur={() =>
+                      setTouched((prev) => ({ ...prev, name: true }))
+                    }
                     placeholder="Full name"
+                    aria-invalid={Boolean(touched.name && fieldErrors.name)}
+                    aria-describedby={
+                      touched.name && fieldErrors.name
+                        ? "event-name-error"
+                        : undefined
+                    }
                     required
                     className="min-h-10 rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] shadow-none md:text-base"
                   />
+                  {touched.name && fieldErrors.name && (
+                    <p
+                      id="event-name-error"
+                      role="alert"
+                      className="t2-field-error text-xs text-[var(--t2-negative)]"
+                    >
+                      {fieldErrors.name}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -510,10 +577,28 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                     type="tel"
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
+                    onBlur={() =>
+                      setTouched((prev) => ({ ...prev, phone: true }))
+                    }
                     placeholder="+351 912 345 678"
+                    aria-invalid={Boolean(touched.phone && fieldErrors.phone)}
+                    aria-describedby={
+                      touched.phone && fieldErrors.phone
+                        ? "event-phone-error"
+                        : undefined
+                    }
                     required
                     className="min-h-10 rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] tabular-nums shadow-none md:text-base"
                   />
+                  {touched.phone && fieldErrors.phone && (
+                    <p
+                      id="event-phone-error"
+                      role="alert"
+                      className="t2-field-error text-xs text-[var(--t2-negative)]"
+                    >
+                      {fieldErrors.phone}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -529,10 +614,28 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                   type="email"
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
+                  onBlur={() =>
+                    setTouched((prev) => ({ ...prev, email: true }))
+                  }
                   placeholder="name@domain.com"
+                  aria-invalid={Boolean(touched.email && fieldErrors.email)}
+                  aria-describedby={
+                    touched.email && fieldErrors.email
+                      ? "event-email-error"
+                      : undefined
+                  }
                   required
                   className="min-h-10 rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] shadow-none md:text-base"
                 />
+                {touched.email && fieldErrors.email && (
+                  <p
+                    id="event-email-error"
+                    role="alert"
+                    className="t2-field-error text-xs text-[var(--t2-negative)]"
+                  >
+                    {fieldErrors.email}
+                  </p>
+                )}
               </div>
 
               <div className="flex flex-col gap-2">

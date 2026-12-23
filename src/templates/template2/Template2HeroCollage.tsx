@@ -1,7 +1,14 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, UtensilsCrossed } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import type { Template2HeroDish } from "./data";
+import {
+  Template2DishQuickView,
+  type Template2QuickViewDish,
+} from "./Template2DishQuickView";
 
 interface Template2HeroCollageProps {
   heroImage?: {
@@ -10,19 +17,28 @@ interface Template2HeroCollageProps {
   } | null;
   dishes: Template2HeroDish[];
   menuHref?: string | null;
+  reserveHref?: string | null;
+  reserveLabel?: string;
   previewHeading?: string;
 }
 
 /**
  * Framed dining-room photograph paired with a grounded menu preview card
- * listing today's featured dishes.
+ * listing today's featured dishes with origin-anchored quick-view modals.
  */
 export function Template2HeroCollage({
   heroImage,
   dishes,
   menuHref,
+  reserveHref,
+  reserveLabel,
   previewHeading = "Our menu",
 }: Template2HeroCollageProps) {
+  const [quickView, setQuickView] = useState<{
+    dish: Template2QuickViewDish;
+    originRect: DOMRect | null;
+  } | null>(null);
+
   const leadImage = heroImage?.src
     ? heroImage
     : dishes[0]
@@ -80,61 +96,68 @@ export function Template2HeroCollage({
                   : "sm:grid-cols-3"
             }`}
           >
-            {previewDishes.map((dish) => {
-              const content = (
-                <>
-                  <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-[var(--t2-raised)]">
-                    {dish.imageUrl ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={dish.imageUrl}
-                        alt={dish.alt}
-                        decoding="async"
-                        className="t2-media-zoom block size-full object-cover"
-                      />
-                    ) : (
-                      <UtensilsCrossed className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="line-clamp-1 text-[15px] leading-[1.3] font-medium text-[var(--t2-ink)]">
-                      {dish.name}
-                    </p>
-                    {dish.price && (
-                      <p className="mt-0.5 text-sm text-[var(--t2-ink-secondary)] tabular-nums">
-                        {dish.price}
-                      </p>
-                    )}
-                  </div>
-                </>
-              );
-
-              if (menuHref) {
-                return (
-                  <Link
-                    key={dish.id}
-                    data-t2-hero-chip
-                    href={menuHref}
-                    className="group t2-press flex items-center gap-3 rounded-[12px] border border-transparent bg-[var(--t2-bg)] p-2 hover:border-[var(--t2-border-subtle)] hover:bg-[var(--t2-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
-                  >
-                    {content}
-                  </Link>
-                );
-              }
-
-              return (
-                <div
-                  key={dish.id}
-                  data-t2-hero-chip
-                  className="flex items-center gap-3 rounded-[12px] bg-[var(--t2-bg)] p-2"
-                >
-                  {content}
+            {previewDishes.map((dish) => (
+              <button
+                key={dish.id}
+                type="button"
+                data-t2-hero-chip
+                aria-label={`Preview ${dish.name}`}
+                onClick={(event) => {
+                  setQuickView({
+                    dish: {
+                      id: dish.id,
+                      name: dish.name,
+                      description: dish.description,
+                      price: dish.price,
+                      imageUrl: dish.imageUrl,
+                      tag: dish.tag,
+                      badgeText: dish.badgeText,
+                      categoryKey: dish.categoryKey,
+                    },
+                    originRect: event.currentTarget.getBoundingClientRect(),
+                  });
+                }}
+                className="group t2-press flex w-full items-center gap-3 rounded-[12px] border border-transparent bg-[var(--t2-bg)] p-2 text-left hover:border-[var(--t2-border-subtle)] hover:bg-[var(--t2-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+              >
+                <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-[var(--t2-raised)]">
+                  {dish.imageUrl ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={dish.imageUrl}
+                      alt={dish.alt}
+                      decoding="async"
+                      className="t2-media-zoom block size-full object-cover"
+                    />
+                  ) : (
+                    <UtensilsCrossed className="size-4 stroke-[1.5] text-[var(--t2-ink-secondary)]" />
+                  )}
                 </div>
-              );
-            })}
+                <div className="min-w-0 flex-1">
+                  <p className="line-clamp-1 text-[15px] leading-[1.3] font-medium text-[var(--t2-ink)]">
+                    {dish.name}
+                  </p>
+                  {dish.price && (
+                    <p className="mt-0.5 text-sm text-[var(--t2-ink-secondary)] tabular-nums">
+                      {dish.price}
+                    </p>
+                  )}
+                </div>
+              </button>
+            ))}
           </div>
         </Card>
       )}
+
+      <Template2DishQuickView
+        dish={quickView?.dish ?? null}
+        originRect={quickView?.originRect ?? null}
+        onOpenChange={(open) => {
+          if (!open) setQuickView(null);
+        }}
+        menuHref={menuHref}
+        reserveHref={reserveHref}
+        reserveLabel={reserveLabel}
+      />
     </div>
   );
 }

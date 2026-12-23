@@ -13,6 +13,10 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 import type { Template2PopularDishesData } from "./data";
+import {
+  Template2DishQuickView,
+  type Template2QuickViewDish,
+} from "./Template2DishQuickView";
 
 function PopularDishesNavButtons() {
   const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } = useCarousel();
@@ -99,11 +103,20 @@ function PopularDishesProgressDots() {
 
 interface Template2PopularDishesSectionProps {
   data: Template2PopularDishesData;
+  reserveHref?: string | null;
+  reserveLabel?: string;
 }
 
 export function Template2PopularDishesSection({
   data,
+  reserveHref,
+  reserveLabel,
 }: Template2PopularDishesSectionProps) {
+  const [quickView, setQuickView] = useState<{
+    dish: Template2QuickViewDish;
+    originRect: DOMRect | null;
+  } | null>(null);
+
   if (data.items.length === 0) return null;
 
   return (
@@ -113,7 +126,10 @@ export function Template2PopularDishesSection({
       data-t2-reveal
       className="mx-auto w-full max-w-7xl border-t border-[var(--t2-border-subtle)] px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
-      <Carousel opts={{ align: "start", dragFree: false }} className="w-full">
+      <Carousel
+        opts={{ align: "start", dragFree: false, duration: 28 }}
+        className="w-full"
+      >
         {/* Header row */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col items-start">
@@ -154,46 +170,66 @@ export function Template2PopularDishesSection({
               className="basis-[84%] pl-5 sm:basis-[46%] sm:pl-6 lg:basis-1/4"
             >
               <Card className="group t2-card t2-card-interactive flex h-full flex-col gap-0 rounded-[16px] p-2 ring-0">
-                <div className="aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[var(--t2-raised)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={dish.imageUrl}
-                    alt={dish.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="t2-media-zoom block size-full object-cover"
-                  />
-                </div>
-
-                <div className="flex flex-1 flex-col gap-2 px-2 pt-3 pb-2">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="line-clamp-2 min-w-0 flex-1 text-[17px] leading-[1.3] font-medium text-[var(--t2-ink)]">
-                      {dish.name}
-                    </h3>
-                    <span className="shrink-0 text-[15px] leading-[1.4] font-medium text-[var(--t2-ink)] tabular-nums">
-                      {dish.price}
-                    </span>
+                <button
+                  type="button"
+                  aria-label={`View details for ${dish.name}`}
+                  onClick={(event) => {
+                    setQuickView({
+                      dish: {
+                        id: dish.id,
+                        name: dish.name,
+                        description: dish.description,
+                        price: dish.price,
+                        imageUrl: dish.imageUrl,
+                        tag: dish.tag,
+                        categoryKey: dish.categoryKey,
+                      },
+                      originRect: event.currentTarget.getBoundingClientRect(),
+                    });
+                  }}
+                  className="flex h-full w-full flex-col rounded-[10px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--t2-surface)]"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[var(--t2-raised)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={dish.imageUrl}
+                      alt={dish.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="t2-media-zoom block size-full object-cover"
+                    />
                   </div>
 
-                  <p className="line-clamp-2 text-[15px] leading-[1.55] text-[var(--t2-ink-secondary)]">
-                    {dish.description}
-                  </p>
-
-                  {dish.tag && (
-                    <div className="mt-auto flex items-center gap-2 pt-2 text-sm text-[var(--t2-ink-secondary)]">
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "size-1.5 rounded-full",
-                          dish.tag.tone === "hot"
-                            ? "bg-[var(--t2-accent-line)]"
-                            : "bg-[var(--t2-positive)]"
-                        )}
-                      />
-                      <span>{dish.tag.label}</span>
+                  <div className="flex flex-1 flex-col gap-2 px-2 pt-3 pb-2">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="line-clamp-2 min-w-0 flex-1 text-[17px] leading-[1.3] font-medium text-[var(--t2-ink)]">
+                        {dish.name}
+                      </h3>
+                      <span className="shrink-0 text-[15px] leading-[1.4] font-medium text-[var(--t2-ink)] tabular-nums">
+                        {dish.price}
+                      </span>
                     </div>
-                  )}
-                </div>
+
+                    <p className="line-clamp-2 text-[15px] leading-[1.55] text-[var(--t2-ink-secondary)]">
+                      {dish.description}
+                    </p>
+
+                    {dish.tag && (
+                      <div className="mt-auto flex items-center gap-2 pt-2 text-sm text-[var(--t2-ink-secondary)]">
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "size-1.5 rounded-full",
+                            dish.tag.tone === "hot"
+                              ? "bg-[var(--t2-accent-line)]"
+                              : "bg-[var(--t2-positive)]"
+                          )}
+                        />
+                        <span>{dish.tag.label}</span>
+                      </div>
+                    )}
+                  </div>
+                </button>
               </Card>
             </CarouselItem>
           ))}
@@ -201,6 +237,17 @@ export function Template2PopularDishesSection({
 
         <PopularDishesProgressDots />
       </Carousel>
+
+      <Template2DishQuickView
+        dish={quickView?.dish ?? null}
+        originRect={quickView?.originRect ?? null}
+        onOpenChange={(open) => {
+          if (!open) setQuickView(null);
+        }}
+        menuHref={data.ctaHref}
+        reserveHref={reserveHref}
+        reserveLabel={reserveLabel}
+      />
     </section>
   );
 }

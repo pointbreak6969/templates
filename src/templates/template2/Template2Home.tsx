@@ -25,7 +25,11 @@ export function Template2Home({ data }: Template2HomeProps) {
           <Template2Hero data={data} />
           {data.about && <Template2AboutSection data={data.about} />}
           {data.popularDishes && (
-            <Template2PopularDishesSection data={data.popularDishes} />
+            <Template2PopularDishesSection
+              data={data.popularDishes}
+              reserveHref={data.chrome.reserveHref}
+              reserveLabel={data.chrome.reserveLabel}
+            />
           )}
           {data.customSections.length > 0 && (
             <section

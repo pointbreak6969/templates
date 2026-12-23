@@ -327,6 +327,81 @@
   animation: none !important;
 }
 
+/* Origin-aware materializing popovers (date picker, etc.) */
+@keyframes t2-popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes t2-popover-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97) translateY(-2px);
+  }
+}
+
+.t2-popover {
+  box-shadow: var(--t2-shadow-floating), var(--t2-specular);
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
+.t2-popover[data-state="open"],
+.t2-popover[data-open] {
+  animation: t2-popover-in 200ms var(--t2-ease) both;
+}
+
+.t2-popover[data-state="closed"],
+.t2-popover[data-closed] {
+  animation: t2-popover-out 140ms var(--t2-ease) both;
+}
+
+/* Gentle warm-parchment shimmer for slot & map loading placeholders */
+@keyframes t2-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.t2-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(239, 228, 223, 0.72) 25%,
+    rgba(252, 249, 247, 0.92) 50%,
+    rgba(239, 228, 223, 0.72) 75%
+  );
+  background-size: 200% 100%;
+  animation: t2-shimmer 1.6s var(--t2-ease) infinite;
+}
+
+/* Subtle inline field validation entrance */
+@keyframes t2-field-error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.t2-field-error {
+  animation: t2-field-error-in 180ms var(--t2-ease) both;
+}
+
 /* Reduced motion: swap spatial transitions for gentle opacity fades */
 @media (prefers-reduced-motion: reduce) {
   .t2-enter,
@@ -339,11 +414,21 @@
   .t2-sheet[data-state="open"],
   .t2-sheet[data-state="closed"],
   .t2-sheet[data-open],
-  .t2-sheet[data-closed] {
+  .t2-sheet[data-closed],
+  .t2-popover[data-state="open"],
+  .t2-popover[data-state="closed"],
+  .t2-popover[data-open],
+  .t2-popover[data-closed],
+  .t2-field-error {
     animation-name: t2-scrim-in;
-    animation-duration: 180ms;
+    animation-duration: 160ms;
     transform: none !important;
     filter: none !important;
+  }
+
+  .t2-skeleton {
+    animation: none;
+    background: var(--t2-raised);
   }
 
   .t2-enter {
@@ -380,41 +465,9 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-}
 
-/* Higher contrast: crisp borders and darker secondary ink */
-@media (prefers-contrast: more) {
-  .template2-root,
-  .template2-portal {
-    --t2-border-subtle: rgba(48, 38, 45, 0.28);
-    --t2-border: rgba(48, 38, 45, 0.42);
-    --t2-border-strong: rgba(48, 38, 45, 0.65);
-    --t2-ink-secondary: #513449;
-    --t2-ink-soft: #30262D;
-    --t2-ink-muted: #513449;
-    --t2-chrome-bg: #F7F0ED;
-  }
-
-  .t2-header[data-scrolled="true"] {
-    background-color: var(--t2-bg);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    border-bottom-color: var(--t2-border-strong);
-  }
-}
-
-
-/* Reduced transparency: solid frosted surfaces without blur */
-@media (prefers-reduced-transparency: reduce) {
-  .t2-header[data-scrolled="true"] {
-    background-color: var(--t2-bg);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  .t2-dialog-overlay,
-  .t2-sheet-overlay {
-    background-color: rgba(48, 38, 45, 0.56);
+  .t2-popover {
+    background-color: var(--t2-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

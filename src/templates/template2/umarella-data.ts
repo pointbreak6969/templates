@@ -413,15 +413,27 @@ export async function getTemplate2HomeData(
     if (imageUrl && seenImages.has(imageUrl)) continue;
     if (imageUrl) seenImages.add(imageUrl);
     const { active } = formatItemPrice(item, capabilities.showPrices);
+    const categoryKey = classifyMenuCategory(item.kind, item.group?.name);
+    const tag: Template2HeroDish["tag"] =
+      item.spiceLevel >= 2
+        ? { label: "Hot", tone: "hot" }
+        : (item.dietary ?? []).includes("vegan")
+          ? { label: "Vegan", tone: "vegan" }
+          : (item.dietary ?? []).includes("vegetarian")
+            ? { label: "Vegetarian", tone: "vegan" }
+            : null;
     dishes.push({
       id: item.id,
       name: item.name,
+      description: item.description?.trim() ?? "",
       price: active,
       badgeText:
         item.offer?.label ??
         (item.dishOfDay ? "Dish of the day" : active),
       imageUrl,
       alt: item.name,
+      tag,
+      categoryKey,
     });
     if (dishes.length === 3) break;
   }
@@ -531,7 +543,7 @@ export async function getTemplate2HomeData(
     ].slice(0, limit);
 
     const items: Template2PopularDish[] = candidates
-      .map((item) => {
+      .map((item): Template2PopularDish | null => {
         const key = classifyMenuCategory(item.kind, item.group?.name);
         const imageUrl =
           item.imageUrl?.trim() ||
@@ -557,6 +569,7 @@ export async function getTemplate2HomeData(
           price: active,
           imageUrl,
           tag,
+          categoryKey: key,
         };
       })
       .filter((item): item is Template2PopularDish => item !== null);
@@ -653,6 +666,11 @@ export async function getTemplate2HomeData(
     })
     .filter((section) => Boolean(section.title || section.body));
 
+  const mainBranchHours = mainBranch ? formatBranchHours(mainBranch) : [];
+  const firstHours = mainBranchHours[0]
+    ? `${mainBranchHours[0].label} · ${mainBranchHours[0].value}`
+    : null;
+
   return {
     chrome,
     hasReservations: capabilities.hasReservations,
@@ -666,6 +684,14 @@ export async function getTemplate2HomeData(
     previewHeading:
       pick(menuSection?.content.title, lang, "en")?.trim() || "Our menu",
     dishes,
+    serviceHours: mainBranch
+      ? {
+          timezone: mainBranch.timezone || "UTC",
+          days: mainBranch.hours?.days ?? [],
+          fallbackSchedule: firstHours,
+          branchName: mainBranch.name || restaurant.name,
+        }
+      : null,
     about,
     popularDishes,
     customSections,

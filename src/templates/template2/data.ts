@@ -55,10 +55,16 @@ export interface Template2ChromeData {
 export interface Template2HeroDish {
   id: string;
   name: string;
+  description?: string;
   price: string;
   badgeText: string;
   imageUrl: string;
   alt: string;
+  tag?: {
+    label: string;
+    tone: "vegan" | "hot";
+  } | null;
+  categoryKey?: Template2MenuCategoryKey;
 }
 
 export interface Template2AboutSectionData {
@@ -92,6 +98,7 @@ export interface Template2PopularDish {
     label: string;
     tone: "vegan" | "hot";
   } | null;
+  categoryKey?: Template2MenuCategoryKey;
 }
 
 export interface Template2PopularDishesData {
@@ -258,6 +265,13 @@ export interface Template2BlogPostPageData {
   post: import("@/shared/umarella-types").UmarellaPostDetail;
 }
 
+export interface Template2ServiceHoursInfo {
+  timezone: string;
+  days: import("@/shared/umarella-types").UmarellaOpeningDay[];
+  fallbackSchedule: string | null;
+  branchName: string;
+}
+
 export interface Template2HomeData {
   chrome: Template2ChromeData;
   hasReservations: boolean;
@@ -274,6 +288,7 @@ export interface Template2HomeData {
   } | null;
   previewHeading: string;
   dishes: Template2HeroDish[];
+  serviceHours: Template2ServiceHoursInfo | null;
   about: Template2AboutSectionData | null;
   popularDishes: Template2PopularDishesData | null;
   customSections: Template2CustomSectionItem[];

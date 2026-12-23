@@ -3,6 +3,7 @@ import { Calendar, UtensilsCrossed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Template2HomeData } from "./data";
 import { Template2HeroCollage } from "./Template2HeroCollage";
+import { Template2ServiceStatus } from "./Template2ServiceStatus";
 
 interface Template2HeroProps {
   data: Template2HomeData;
@@ -76,6 +77,13 @@ export function Template2Hero({ data }: Template2HeroProps) {
               </Button>
             )}
           </div>
+
+          {data.serviceHours && (
+            <Template2ServiceStatus
+              hours={data.serviceHours}
+              contactHref={data.chrome.contactHref}
+            />
+          )}
         </div>
 
         {/* Right framed dining-room scene + live menu preview */}
@@ -84,6 +92,8 @@ export function Template2Hero({ data }: Template2HeroProps) {
             heroImage={data.heroImage}
             dishes={data.dishes}
             menuHref={data.chrome.menuHref}
+            reserveHref={data.chrome.reserveHref}
+            reserveLabel={data.chrome.reserveLabel}
             previewHeading={data.previewHeading}
           />
         </div>

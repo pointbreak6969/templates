@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   Calendar,
@@ -49,6 +49,7 @@ import { Template2Footer } from "./Template2Footer";
 import { Template2Header } from "./Template2Header";
 import { Template2Motion, Template2TabIndicator } from "./Template2Motion";
 import { Template2PageBanner } from "./Template2PageBanner";
+import { validateEmail, validateMessage, validateName } from "./validation";
 
 function getEmbedUrl(branch: UmarellaBranch): string | null {
   if (branch.mapEmbedUrl) return branch.mapEmbedUrl;
@@ -79,6 +80,21 @@ export function Template2ContactPage({
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [sentMessage, setSentMessage] = useState(false);
+  const [loadedMaps, setLoadedMaps] = useState<Record<string, boolean>>({});
+  const [touched, setTouched] = useState<{
+    name?: boolean;
+    email?: boolean;
+    message?: boolean;
+  }>({});
+
+  const fieldErrors = useMemo(
+    () => ({
+      name: validateName(name),
+      email: validateEmail(email),
+      message: validateMessage(message),
+    }),
+    [name, email, message]
+  );
 
   const whatsappUrl = whatsapp?.phone
     ? `https://wa.me/${whatsapp.phone.replace(/[^\d]/g, "")}${
@@ -94,6 +110,10 @@ export function Template2ContactPage({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setTouched({ name: true, email: true, message: true });
+    if (fieldErrors.name || fieldErrors.email || fieldErrors.message) {
+      return;
+    }
     setSentMessage(true);
   };
 
@@ -159,6 +179,7 @@ export function Template2ContactPage({
                         onClick={() => {
                           setSentMessage(false);
                           setMessage("");
+                          setTouched({});
                         }}
                         className="t2-btn-outline min-h-10 w-fit rounded-[8px] px-4 py-2 text-sm font-medium shadow-none"
                       >
@@ -166,7 +187,7 @@ export function Template2ContactPage({
                       </Button>
                     </div>
                   ) : (
-                    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
                       {visibleBranches.length > 1 && (
                         <div className="flex flex-col gap-2">
                           <Label
@@ -208,10 +229,30 @@ export function Template2ContactPage({
                             id="contact-name"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
+                            onBlur={() =>
+                              setTouched((prev) => ({ ...prev, name: true }))
+                            }
                             placeholder="Full name"
+                            aria-invalid={Boolean(
+                              touched.name && fieldErrors.name
+                            )}
+                            aria-describedby={
+                              touched.name && fieldErrors.name
+                                ? "contact-name-error"
+                                : undefined
+                            }
                             required
                             className="min-h-10 rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] shadow-none md:text-base"
                           />
+                          {touched.name && fieldErrors.name && (
+                            <p
+                              id="contact-name-error"
+                              role="alert"
+                              className="t2-field-error text-xs text-[var(--t2-negative)]"
+                            >
+                              {fieldErrors.name}
+                            </p>
+                          )}
                         </div>
 
                         <div className="flex flex-col gap-2">
@@ -226,10 +267,30 @@ export function Template2ContactPage({
                             type="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
+                            onBlur={() =>
+                              setTouched((prev) => ({ ...prev, email: true }))
+                            }
                             placeholder="name@domain.com"
+                            aria-invalid={Boolean(
+                              touched.email && fieldErrors.email
+                            )}
+                            aria-describedby={
+                              touched.email && fieldErrors.email
+                                ? "contact-email-error"
+                                : undefined
+                            }
                             required
                             className="min-h-10 rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] shadow-none md:text-base"
                           />
+                          {touched.email && fieldErrors.email && (
+                            <p
+                              id="contact-email-error"
+                              role="alert"
+                              className="t2-field-error text-xs text-[var(--t2-negative)]"
+                            >
+                              {fieldErrors.email}
+                            </p>
+                          )}
                         </div>
                       </div>
 
@@ -244,11 +305,31 @@ export function Template2ContactPage({
                           id="contact-message"
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
+                          onBlur={() =>
+                            setTouched((prev) => ({ ...prev, message: true }))
+                          }
                           placeholder="How can we help"
                           rows={4}
+                          aria-invalid={Boolean(
+                            touched.message && fieldErrors.message
+                          )}
+                          aria-describedby={
+                            touched.message && fieldErrors.message
+                              ? "contact-message-error"
+                              : undefined
+                          }
                           required
                           className="rounded-[8px] border-[var(--t2-border)] bg-[var(--t2-surface)] text-base text-[var(--t2-ink)] shadow-none md:text-base"
                         />
+                        {touched.message && fieldErrors.message && (
+                          <p
+                            id="contact-message-error"
+                            role="alert"
+                            className="t2-field-error text-xs text-[var(--t2-negative)]"
+                          >
+                            {fieldErrors.message}
+                          </p>
+                        )}
                       </div>
 
                       <Button
@@ -589,14 +670,27 @@ export function Template2ContactPage({
                       className="t2-tab-panel mt-6"
                     >
                       <div className="t2-card-elevated rounded-[16px] p-2">
-                        <div className="overflow-hidden rounded-[8px] bg-[var(--t2-raised)]">
+                        <div className="relative overflow-hidden rounded-[8px] bg-[var(--t2-raised)]">
+                          {!loadedMaps[branch.id] && (
+                            <div
+                              aria-hidden="true"
+                              className="t2-skeleton absolute inset-0 z-0"
+                            />
+                          )}
                           <iframe
                             src={embedUrl}
                             title={`Google Map for ${branch.name}`}
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
                             allowFullScreen
-                            className="block aspect-[16/9] min-h-[320px] w-full border-0"
+                            onLoad={() =>
+                              setLoadedMaps((prev) => ({
+                                ...prev,
+                                [branch.id]: true,
+                              }))
+                            }
+                            className="relative z-10 block aspect-[16/9] min-h-[320px] w-full border-0 transition-opacity duration-300 ease-[var(--t2-ease)]"
+                            style={{ opacity: loadedMaps[branch.id] ? 1 : 0 }}
                           />
                         </div>
                       </div>
