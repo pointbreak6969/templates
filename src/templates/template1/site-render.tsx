@@ -124,7 +124,6 @@ async function renderPage(
           page={data.page}
           blockContext={data.blockContext}
           extraBlocks={data.extraBlocks}
-          featuresSection={data.featuresSection}
         />
       </Suspense>
     );

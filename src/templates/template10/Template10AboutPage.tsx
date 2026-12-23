@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { sanitizeRichHtml } from "@/shared/umarella-helpers";
 import type { Template10AboutData } from "./data";
 import { Template10Footer } from "./Template10Footer";
@@ -67,58 +66,6 @@ export function Template10AboutPage({ data }: Template10AboutPageProps) {
             </div>
           </div>
         </section>
-
-        {/* Culinary & Cellar Team */}
-        {data.chefs.members.length > 0 && (
-          <section className="border-t border-[#ddd6c8] bg-[#eae4d7]/55 py-20 lg:py-24">
-            <div className="mx-auto max-w-5xl px-6 sm:px-8">
-              <div className="text-center">
-                <p className="t10-eyebrow">{data.chefs.eyebrow}</p>
-                <h2 className="t10-serif mt-2.5 text-3xl font-normal text-[#1e1b18] sm:text-[42px]">
-                  {data.chefs.title}
-                </h2>
-              </div>
-
-              <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {data.chefs.members.map((member) => (
-                  <Card
-                    key={member.name}
-                    className="overflow-hidden rounded-none border-[#ddd6c8] bg-[#f2efe7] p-0 shadow-none"
-                  >
-                    <div className="aspect-[3/4] w-full overflow-hidden bg-[#e5dfd2]">
-                      {member.imageUrl ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
-                          src={member.imageUrl}
-                          alt={member.name}
-                          loading="lazy"
-                          className="size-full object-cover"
-                        />
-                      ) : (
-                        <div className="t10-serif flex size-full items-center justify-center text-4xl text-[#7a7065]">
-                          {member.initials}
-                        </div>
-                      )}
-                    </div>
-                    <CardContent className="p-6">
-                      <h3 className="t10-serif text-2xl font-normal text-[#1e1b18]">
-                        {member.name}
-                      </h3>
-                      {member.role && (
-                        <p className="t10-eyebrow mt-1">{member.role}</p>
-                      )}
-                      {member.bio && (
-                        <p className="mt-3 text-[15px] leading-relaxed text-[#4a433b]">
-                          {member.bio}
-                        </p>
-                      )}
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
 
         {/* Visit Info Banner */}
         <section className="mx-auto max-w-5xl px-6 py-20 sm:px-8">

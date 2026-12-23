@@ -12,7 +12,6 @@ import {
   Play,
   Quote,
   Sandwich,
-  Share2,
   Star,
   Truck,
   Users,
@@ -531,71 +530,6 @@ export function Template7Home({ data }: Template7HomeProps) {
             </div>
           </div>
         </section>
-
-        {/* 8. Team */}
-        {data.team.members.length > 0 && (
-          <section className="w-full bg-white pb-20">
-            <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-              <Template7Reveal variant="up">
-                <Template7SectionHeading
-                  eyebrow={data.team.eyebrow}
-                  title={data.team.title}
-                  className="mb-12"
-                />
-              </Template7Reveal>
-
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {data.team.members.slice(0, 4).map((member, idx) => (
-                  <Template7Reveal
-                    key={member.name}
-                    variant="up"
-                    delay={0.1 * idx}
-                    className="h-full"
-                  >
-                    <article className="t7-team-item relative h-full overflow-hidden rounded-lg">
-                      <div className="t7-zoom-frame overflow-hidden">
-                        {member.imageUrl ? (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={member.imageUrl}
-                            alt={member.name}
-                            loading="lazy"
-                            className="aspect-[3/4] w-full object-cover"
-                          />
-                        ) : (
-                          <div className="flex aspect-[3/4] w-full items-center justify-center bg-[#efe7da] text-4xl font-bold text-[#d4a762]">
-                            {member.initials}
-                          </div>
-                        )}
-                      </div>
-                      <div className="t7-team-content bg-[#050709] py-5 text-center">
-                        <h3 className="text-xl font-bold text-[#d4a762]">
-                          {member.name}
-                        </h3>
-                        <p className="mt-1 text-sm text-white/80">
-                          {member.role}
-                        </p>
-                      </div>
-                      <div className="t7-team-icon flex flex-col gap-2">
-                        <span className="flex size-10 items-center justify-center rounded-full bg-[#d4a762] text-white">
-                          <Share2 className="size-4" />
-                        </span>
-                        {["F", "T", "I"].map((label) => (
-                          <span
-                            key={label}
-                            className="t7-share-link flex size-10 items-center justify-center rounded-full bg-[#d4a762] text-xs font-bold text-white"
-                          >
-                            {label}
-                          </span>
-                        ))}
-                      </div>
-                    </article>
-                  </Template7Reveal>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
 
         {/* 9. Testimonials */}
         {data.testimonials.items.length > 0 && (

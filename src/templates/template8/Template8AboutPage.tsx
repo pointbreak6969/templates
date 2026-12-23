@@ -4,7 +4,6 @@ import { Template8ContactBanner } from "./Template8ContactBanner";
 import { Template8Footer } from "./Template8Footer";
 import { Template8Header } from "./Template8Header";
 import { Template8PageBanner } from "./Template8PageBanner";
-import { Template8SectionHeading } from "./Template8SectionHeading";
 import { Template8TestimonialsSection } from "./Template8TestimonialsSection";
 import { Template8VideoBanner } from "./Template8VideoBanner";
 
@@ -74,61 +73,6 @@ export function Template8AboutPage({ data }: Template8AboutPageProps) {
             embedUrl={data.video.embedUrl}
             caption={data.video.caption}
           />
-        )}
-
-        {/* Chefs Grid */}
-        {data.chefs.members.length > 0 && (
-          <section className="w-full bg-[#f6f5f1] py-20 lg:py-28">
-            <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-              <Template8SectionHeading
-                eyebrow={data.chefs.eyebrow}
-                title={data.chefs.title}
-                className="mb-14"
-              />
-
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {data.chefs.members.map((member) => (
-                  <article
-                    key={member.name}
-                    className="bg-white shadow-[0_12px_30px_rgba(0,0,0,0.04)]"
-                  >
-                    <div className="t8-zoom-frame aspect-[4/4.2] w-full bg-[#e9e2d6]">
-                      {member.imageUrl ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
-                          src={member.imageUrl}
-                          alt={member.name}
-                          loading="lazy"
-                          className="size-full object-cover object-top"
-                        />
-                      ) : (
-                        <div className="flex size-full items-center justify-center">
-                          <span className="t8-serif text-4xl font-bold text-[#d6ad86]">
-                            {member.initials}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                    <div className="px-6 py-7 text-center">
-                      <h3 className="t8-serif text-2xl font-semibold text-[#2c3033]">
-                        {member.name}
-                      </h3>
-                      {member.role && (
-                        <p className="mt-1 text-xs font-medium tracking-wider text-[#d6ad86] uppercase">
-                          {member.role}
-                        </p>
-                      )}
-                      {member.bio && (
-                        <p className="mt-3 text-sm leading-relaxed text-[#555555]">
-                          {member.bio}
-                        </p>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
         )}
 
         {/* Testimonials (Horizontally Scrollable) */}

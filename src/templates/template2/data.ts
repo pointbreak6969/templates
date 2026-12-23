@@ -227,15 +227,6 @@ export interface Template2AboutPageData {
     value: string;
     label: string;
   } | null;
-  features: {
-    eyebrow: string;
-    title: string;
-    items: { title: string; text: string; imageUrl: string | null }[];
-  } | null;
-  team: {
-    title: string;
-    members: { name: string; role: string; imageUrl: string | null }[];
-  } | null;
   houseInfo: {
     cancellationPolicyHtml: string;
     cuisines: string[];

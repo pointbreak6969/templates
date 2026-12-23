@@ -57,7 +57,6 @@ import {
   type Template6MenuShowcaseCard,
   type Template6NavItem,
   type Template6StatItem,
-  type Template6TeamMember,
   type Template6TestimonialItem,
 } from "./data";
 
@@ -410,47 +409,6 @@ function buildTestimonialsFromBlock(
       imageUrl: item.photoUrl || images?.[idx]?.url?.trim() || null,
     };
   });
-}
-
-function buildTeamFromBlock(block: UmarellaBlock | undefined): {
-  title: string;
-  members: Template6TeamMember[];
-} {
-  const rawMembers = Array.isArray(block?.props.members)
-    ? (
-        block.props.members as {
-          name?: string;
-          role?: string;
-          bio?: string;
-          text?: string;
-          imageUrl?: string | null;
-        }[]
-      )
-    : [];
-
-  return {
-    title:
-      typeof block?.props.title === "string" && block.props.title.trim()
-        ? block.props.title.trim()
-        : "Our Culinary Team",
-    members: rawMembers
-      .filter((m) => Boolean(m.name?.trim()))
-      .map((member) => {
-        const name = member.name?.trim() ?? "";
-        const role = member.role?.trim() ?? "";
-        const bio =
-          (typeof member.bio === "string" && member.bio.trim()) ||
-          (typeof member.text === "string" && member.text.trim()) ||
-          "";
-        return {
-          name,
-          role,
-          bio,
-          imageUrl: member.imageUrl?.trim() || null,
-          initials: getInitials(name),
-        };
-      }),
-  };
 }
 
 function buildBottomCta(
@@ -1024,12 +982,10 @@ export async function getTemplate6AboutData(
         .filter((item) => Boolean(item.title || item.text))
     : [];
 
-  const teamBlock = findBlockAcrossPages([aboutPage, eventsPage], "Team");
   const testimonialsBlock = findBlockAcrossPages(
     [aboutPage, eventsPage],
     "Testimonials"
   );
-  const team = buildTeamFromBlock(teamBlock);
   const testimonials = buildTestimonialsFromBlock(
     restaurantData,
     testimonialsBlock,
@@ -1068,11 +1024,6 @@ export async function getTemplate6AboutData(
       stats,
     },
     introCards,
-    team: {
-      eyebrow: "Meet Our",
-      title: team.title,
-      members: team.members,
-    },
     testimonials: {
       eyebrow: "Customers Say",
       title: "Review",

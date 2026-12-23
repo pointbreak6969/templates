@@ -48,7 +48,6 @@ import {
   type Template9BlogPostCard,
   type Template9BlogSidebarData,
   type Template9BranchSummary,
-  type Template9ChefMember,
   type Template9ChromeData,
   type Template9EventPricingPlan,
   type Template9EventsData,
@@ -60,30 +59,6 @@ import {
   type Template9NavItem,
   type Template9TestimonialItem,
 } from "./data";
-
-const FALLBACK_CHEFS: Template9ChefMember[] = [
-  {
-    name: "Fred Bill",
-    role: "Executive Chef",
-    bio: "Leads the seasonal tasting menu and open-hearth grill with classical precision.",
-    imageUrl: TEMPLATE9_DEMO_IMAGES.food[0],
-    initials: "FB",
-  },
-  {
-    name: "Adam Billiard",
-    role: "Chef de Cuisine",
-    bio: "Crafts handmade pastas, stocks, and market-driven plates sourced from local farms.",
-    imageUrl: TEMPLATE9_DEMO_IMAGES.food[1],
-    initials: "AB",
-  },
-  {
-    name: "Justin Stuard",
-    role: "Pastry & Garde Manger",
-    bio: "Balances bright botanical starters with warm, heritage-inspired desserts.",
-    imageUrl: TEMPLATE9_DEMO_IMAGES.food[2],
-    initials: "JS",
-  },
-];
 
 const FALLBACK_TESTIMONIALS: Template9TestimonialItem[] = [
   {
@@ -205,13 +180,6 @@ function imageFor(
 ): string {
   if (!siteCtx?.live) return demoUrl;
   return liveUrl?.trim() || "";
-}
-
-function getInitials(name: string): string {
-  const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "F";
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return `${words[0][0] ?? ""}${words[1][0] ?? ""}`.toUpperCase();
 }
 
 function buildNavItems(
@@ -483,50 +451,6 @@ function buildBlogSidebar(
     })),
     recentPosts: posts.slice(0, 4),
     tags: Array.from(tagSet),
-  };
-}
-
-function buildChefsFromBlock(
-  block: UmarellaBlock | undefined,
-  siteCtx?: SiteContext
-): { title: string; members: Template9ChefMember[] } {
-  const rawMembers = Array.isArray(block?.props.members)
-    ? (block.props.members as {
-        name?: string;
-        role?: string;
-        bio?: string;
-        text?: string;
-        imageUrl?: string | null;
-      }[])
-    : [];
-
-  const members = rawMembers
-    .filter((member) => Boolean(member.name?.trim()))
-    .map((member, idx) => {
-      const name = member.name?.trim() ?? "";
-      return {
-        name,
-        role: member.role?.trim() ?? "",
-        bio:
-          (typeof member.bio === "string" && member.bio.trim()) ||
-          (typeof member.text === "string" && member.text.trim()) ||
-          "",
-        imageUrl: imageFor(
-          siteCtx,
-          member.imageUrl,
-          TEMPLATE9_DEMO_IMAGES.food[idx % TEMPLATE9_DEMO_IMAGES.food.length]
-        ),
-        initials: getInitials(name),
-      };
-    });
-
-  return {
-    title:
-      typeof block?.props.title === "string" && block.props.title.trim()
-        ? block.props.title.trim()
-        : "Our Culinary Team",
-    members:
-      members.length > 0 ? members : siteCtx?.live ? [] : FALLBACK_CHEFS,
   };
 }
 
@@ -1012,11 +936,6 @@ export async function getTemplate9AboutData(
       videoBlock.props.embedUrl.trim()) ||
     (!siteCtx?.live ? "https://www.youtube.com/embed/pBFQdxA-apI" : "");
 
-  const chefs = buildChefsFromBlock(
-    blocks.find((block) => block.type === "Team"),
-    siteCtx
-  );
-
   const address = [
     mainBranch.address.line1,
     mainBranch.address.line2,
@@ -1070,11 +989,6 @@ export async function getTemplate9AboutData(
             `Inside ${restaurantData.name}`,
         }
       : null,
-    chefs: {
-      eyebrow: "Kitchen Team",
-      title: chefs.title,
-      members: chefs.members,
-    },
     testimonials: buildTestimonialsFromBlock(
       restaurantData,
       blocks.find((block) => block.type === "Testimonials"),

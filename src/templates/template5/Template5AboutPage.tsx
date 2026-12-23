@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ChefHat, Quote, Sparkles, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -11,9 +11,8 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { cn } from "@/lib/utils";
 import { sanitizeRichHtml } from "@/shared/umarella-helpers";
-import type { Template5AboutData, Template5ServiceCard } from "./data";
+import type { Template5AboutData } from "./data";
 import { Template5Footer } from "./Template5Footer";
 import { Template5Header } from "./Template5Header";
 import { Template5PageBanner } from "./Template5PageBanner";
@@ -21,17 +20,6 @@ import { Template5SectionHeading } from "./Template5SectionHeading";
 
 interface Template5AboutPageProps {
   data: Template5AboutData;
-}
-
-function renderServiceIcon(icon: Template5ServiceCard["icon"]) {
-  switch (icon) {
-    case "chef":
-      return <ChefHat className="size-12 stroke-[1.4] text-[#212025]" />;
-    case "sparkles":
-      return <Sparkles className="size-12 stroke-[1.4] text-[#212025]" />;
-    default:
-      return <UtensilsCrossed className="size-12 stroke-[1.4] text-[#212025]" />;
-  }
 }
 
 export function Template5AboutPage({ data }: Template5AboutPageProps) {
@@ -116,94 +104,6 @@ export function Template5AboutPage({ data }: Template5AboutPageProps) {
                   </p>
                 </div>
               ))}
-            </div>
-          </section>
-        )}
-
-        {/* Services / Pillars */}
-        {data.pillars.items.length > 0 && (
-          <section className="mx-auto w-full max-w-7xl px-6 py-20 sm:px-10 lg:px-12">
-            <Template5SectionHeading
-              eyebrow={data.pillars.eyebrow}
-              title={data.pillars.title}
-              align="center"
-              className="mb-14"
-            />
-
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {data.pillars.items.map((item) => (
-                <Card
-                  key={item.id}
-                  className={cn(
-                    "t5-service-card rounded-[8px] border border-transparent bg-white text-center shadow-none ring-0",
-                    item.highlighted && "t5-service-card-active"
-                  )}
-                >
-                  <CardContent className="flex flex-col items-center px-7 py-12">
-                    <div className="mb-5">{renderServiceIcon(item.icon)}</div>
-                    <h3 className="t5-heading mb-3 text-2xl font-semibold text-[#15181d]">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm leading-7 text-[#828282]">
-                      {item.text}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Culinary Team */}
-        {data.team.members.length > 0 && (
-          <section className="w-full bg-[#f7f7fd] px-6 py-20 sm:px-10 lg:px-12">
-            <div className="mx-auto max-w-7xl">
-              <Template5SectionHeading
-                eyebrow={data.team.eyebrow}
-                title={data.team.title}
-                align="center"
-                className="mb-14"
-              />
-
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                {data.team.members.map((member) => (
-                  <Card
-                    key={member.name}
-                    className="overflow-hidden rounded-[8px] border border-neutral-200 bg-white shadow-none ring-0"
-                  >
-                    <div className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#16161a]/5">
-                      {member.imageUrl ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
-                          src={member.imageUrl}
-                          alt={member.name}
-                          loading="lazy"
-                          className="size-full object-cover"
-                        />
-                      ) : (
-                        <span className="t5-heading text-3xl font-bold text-[#ff5600]">
-                          {member.initials}
-                        </span>
-                      )}
-                    </div>
-                    <CardContent className="p-6">
-                      <h3 className="t5-heading text-xl font-bold text-[#212025]">
-                        {member.name}
-                      </h3>
-                      {member.role && (
-                        <p className="mt-1 text-xs font-medium tracking-wider text-[#ff5600] uppercase">
-                          {member.role}
-                        </p>
-                      )}
-                      {member.bio && (
-                        <p className="mt-3 text-sm leading-relaxed text-[#7e7e7e]">
-                          {member.bio}
-                        </p>
-                      )}
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
             </div>
           </section>
         )}

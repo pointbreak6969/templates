@@ -195,11 +195,6 @@ export interface Template10AboutData {
     contentHtml: string;
     imageUrl: string;
   };
-  chefs: {
-    eyebrow: string;
-    title: string;
-    members: Template10ChefMember[];
-  };
   contactBanner: {
     title: string;
     address: string;

@@ -172,16 +172,6 @@ export interface Template5AboutData {
     imageUrl: string;
     stats: Template5StatItem[];
   };
-  pillars: {
-    eyebrow: string;
-    title: string;
-    items: Template5ServiceCard[];
-  };
-  team: {
-    eyebrow: string;
-    title: string;
-    members: Template5TeamMember[];
-  };
   testimonials: {
     eyebrow: string;
     title: string;

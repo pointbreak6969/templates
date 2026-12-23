@@ -61,7 +61,6 @@ import {
   type Template5PillarItem,
   type Template5ServiceCard,
   type Template5StatItem,
-  type Template5TeamMember,
   type Template5TestimonialItem,
 } from "./data";
 
@@ -448,47 +447,6 @@ function buildTestimonialsFromBlock(
       imageUrl: item.photoUrl || images?.[idx]?.url?.trim() || null,
     };
   });
-}
-
-function buildTeamFromBlock(block: UmarellaBlock | undefined): {
-  title: string;
-  members: Template5TeamMember[];
-} {
-  const rawMembers = Array.isArray(block?.props.members)
-    ? (
-        block.props.members as {
-          name?: string;
-          role?: string;
-          bio?: string;
-          text?: string;
-          imageUrl?: string | null;
-        }[]
-      )
-    : [];
-
-  return {
-    title:
-      typeof block?.props.title === "string" && block.props.title.trim()
-        ? block.props.title.trim()
-        : "Our Culinary Team",
-    members: rawMembers
-      .filter((m) => Boolean(m.name?.trim()))
-      .map((member) => {
-        const name = member.name?.trim() ?? "";
-        const role = member.role?.trim() ?? "";
-        const bio =
-          (typeof member.bio === "string" && member.bio.trim()) ||
-          (typeof member.text === "string" && member.text.trim()) ||
-          "";
-        return {
-          name,
-          role,
-          bio,
-          imageUrl: member.imageUrl?.trim() || null,
-          initials: getRestaurantInitials(name),
-        };
-      }),
-  };
 }
 
 function buildBottomCta(
@@ -1038,10 +996,6 @@ export async function getTemplate5AboutData(
   const aboutSection = sections.find(
     (s) => s.id === "about" || s.type === "about"
   );
-  const featuresSection = sections.find(
-    (s) => s.id === "features" || s.type === "features"
-  );
-
   const statsBlock = findBlockAcrossPages([aboutPage, eventsPage], "Stats");
   const stats: Template5StatItem[] = Array.isArray(statsBlock?.props.items)
     ? (statsBlock.props.items as { value?: string; label?: string }[])
@@ -1052,31 +1006,10 @@ export async function getTemplate5AboutData(
         .filter((item) => Boolean(item.value && item.label))
     : [];
 
-  const pillars: Template5ServiceCard[] = isHomeSectionEnabled(
-    capabilities,
-    "features"
-  )
-    ? (featuresSection?.content.items ?? [])
-        .map((item, idx) => ({
-          id: `about-pillar-${idx}`,
-          icon: (idx === 0
-            ? "chef"
-            : idx === 1
-              ? "utensils"
-              : "sparkles") as Template5ServiceCard["icon"],
-          title: pick(item.title, lang, "en")?.trim() ?? "",
-          text: pick(item.text, lang, "en")?.trim() ?? "",
-          highlighted: idx === 1,
-        }))
-        .filter((item) => Boolean(item.title || item.text))
-    : [];
-
-  const teamBlock = findBlockAcrossPages([aboutPage, eventsPage], "Team");
   const testimonialsBlock = findBlockAcrossPages(
     [aboutPage, eventsPage],
     "Testimonials"
   );
-  const team = buildTeamFromBlock(teamBlock);
   const testimonials = buildTestimonialsFromBlock(
     restaurantData,
     testimonialsBlock,
@@ -1113,20 +1046,6 @@ export async function getTemplate5AboutData(
         restaurantData.coverUrl?.trim() ||
         "",
       stats,
-    },
-    pillars: {
-      eyebrow:
-        pick(featuresSection?.content.subtitle, lang, "en") ??
-        "Services We Offer",
-      title:
-        pick(featuresSection?.content.title, lang, "en") ??
-        "Our Best Services",
-      items: pillars,
-    },
-    team: {
-      eyebrow: "Culinary Team",
-      title: team.title,
-      members: team.members,
     },
     testimonials: {
       eyebrow: "Guest Voices",

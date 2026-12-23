@@ -201,12 +201,6 @@ export interface Template3TeamMember {
   initials: string;
 }
 
-export interface Template3StrengthItem {
-  title: string;
-  text: string;
-  imageUrl: string | null;
-}
-
 export interface Template3StatItem {
   value: string;
   label: string;
@@ -228,16 +222,6 @@ export interface Template3AboutData {
     stats: Template3StatItem[];
   };
   videoStory: Template3VideoStoryData | null;
-  strengths: {
-    eyebrow: string;
-    title: string;
-    items: Template3StrengthItem[];
-  } | null;
-  team: {
-    eyebrow: string;
-    title: string;
-    members: Template3TeamMember[];
-  } | null;
   testimonials: Template3TestimonialsData | null;
 }
 

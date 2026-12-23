@@ -63,8 +63,6 @@ import {
   type Template4MenuPreviewItem,
   type Template4NavItem,
   type Template4StatItem,
-  type Template4StrengthItem,
-  type Template4TeamMember,
   type Template4TestimonialItem,
 } from "./data";
 
@@ -224,47 +222,6 @@ function buildTestimonialsFromBlock(
       imageUrl: item.photoUrl || images?.[idx + 3]?.url?.trim() || null,
     };
   });
-}
-
-function buildTeamFromBlock(block: UmarellaBlock | undefined): {
-  title: string;
-  members: Template4TeamMember[];
-} {
-  const rawMembers = Array.isArray(block?.props.members)
-    ? (
-        block.props.members as {
-          name?: string;
-          role?: string;
-          bio?: string;
-          text?: string;
-          imageUrl?: string | null;
-        }[]
-      )
-    : [];
-
-  return {
-    title:
-      typeof block?.props.title === "string" && block.props.title.trim()
-        ? block.props.title.trim()
-        : "Our Team",
-    members: rawMembers
-      .filter((m) => Boolean(m.name?.trim()))
-      .map((member) => {
-        const name = member.name?.trim() ?? "";
-        const role = member.role?.trim() ?? "";
-        const bio =
-          (typeof member.bio === "string" && member.bio.trim()) ||
-          (typeof member.text === "string" && member.text.trim()) ||
-          "";
-        return {
-          name,
-          role,
-          bio,
-          imageUrl: member.imageUrl?.trim() || null,
-          initials: getRestaurantInitials(name),
-        };
-      }),
-  };
 }
 
 function buildNavItems(
@@ -576,11 +533,6 @@ export interface Template4HomeData {
     backgroundImageUrl: string;
     items: Template4TestimonialItem[];
   };
-  chefs: {
-    eyebrow: string;
-    title: string;
-    members: Template4TeamMember[];
-  };
   ingredients: {
     eyebrow: string;
     title: string;
@@ -861,7 +813,6 @@ export async function getTemplate4HomeData(
     [aboutPage, eventsPage],
     "Testimonials"
   );
-  const teamBlock = findBlockAcrossPages([aboutPage, eventsPage], "Team");
 
   const testimonials = {
     eyebrow: "Testimonials",
@@ -878,13 +829,6 @@ export async function getTemplate4HomeData(
       mainBranch.address.city,
       restaurant.images
     ),
-  };
-
-  const team = buildTeamFromBlock(teamBlock);
-  const chefs = {
-    eyebrow: "Team",
-    title: team.title,
-    members: team.members,
   };
 
   // Section 7: Features / Ingredients
@@ -990,7 +934,6 @@ export async function getTemplate4HomeData(
     menuHeading,
     menuGroups,
     testimonials,
-    chefs,
     ingredients,
     customSections,
     recentPosts: capabilities.hasBlog ? blogCards.slice(0, 3) : [],
@@ -1075,9 +1018,6 @@ export async function getTemplate4AboutData(
   const aboutSection = sections.find(
     (s) => s.id === "about" || s.type === "about"
   );
-  const featuresSection = sections.find(
-    (s) => s.id === "features" || s.type === "features"
-  );
 
   const statsBlock = findBlockAcrossPages([aboutPage, eventsPage], "Stats");
   const stats: Template4StatItem[] = Array.isArray(statsBlock?.props.items)
@@ -1089,25 +1029,10 @@ export async function getTemplate4AboutData(
         .filter((item) => Boolean(item.value && item.label))
     : [];
 
-  const strengths: Template4StrengthItem[] = isHomeSectionEnabled(
-    capabilities,
-    "features"
-  )
-    ? (featuresSection?.content.items ?? [])
-        .map((item) => ({
-          title: pick(item.title, lang, "en")?.trim() ?? "",
-          text: pick(item.text, lang, "en")?.trim() ?? "",
-          imageUrl: item.imageUrl?.trim() || null,
-        }))
-        .filter((item) => Boolean(item.title || item.text))
-    : [];
-
-  const teamBlock = findBlockAcrossPages([aboutPage, eventsPage], "Team");
   const testimonialsBlock = findBlockAcrossPages(
     [aboutPage, eventsPage],
     "Testimonials"
   );
-  const team = buildTeamFromBlock(teamBlock);
   const testimonials = buildTestimonialsFromBlock(
     restaurantData,
     testimonialsBlock,
@@ -1144,17 +1069,6 @@ export async function getTemplate4AboutData(
         restaurantData.coverUrl?.trim() ||
         "",
       stats,
-    },
-    strengths: {
-      eyebrow:
-        pick(featuresSection?.content.subtitle, lang, "en") ?? "Highlights",
-      title: pick(featuresSection?.content.title, lang, "en") ?? "Our Approach",
-      items: strengths,
-    },
-    team: {
-      eyebrow: "Team",
-      title: team.title,
-      members: team.members,
     },
     testimonials,
     cta: buildBottomCta(basePath, restaurantData.name, capabilities),

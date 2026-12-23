@@ -3,10 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { formatTagLabel, sanitizeRichHtml } from "@/shared/umarella-helpers";
 import type { UmarellaBlock, UmarellaPageDetail } from "@/shared/umarella-types";
-import type {
-  Template1ChromeData,
-  Template1FeaturesSectionData,
-} from "./data";
+import type { Template1ChromeData } from "./data";
 import {
   Template1Blocks,
   type Template1BlocksContext,
@@ -19,7 +16,6 @@ interface Template1CmsPageProps {
   page: UmarellaPageDetail;
   blockContext: Template1BlocksContext;
   extraBlocks?: UmarellaBlock[];
-  featuresSection?: Template1FeaturesSectionData | null;
 }
 
 export function Template1CmsPage({
@@ -27,7 +23,6 @@ export function Template1CmsPage({
   page,
   blockContext,
   extraBlocks = [],
-  featuresSection = null,
 }: Template1CmsPageProps) {
   const isBlockPage = page.blocks.length > 0;
   const cleanHtml = sanitizeRichHtml(page.content);
@@ -86,54 +81,6 @@ export function Template1CmsPage({
               dangerouslySetInnerHTML={{ __html: cleanHtml }}
             />
           </div>
-
-          {featuresSection && (
-            <section
-              aria-label={featuresSection.title}
-              className="w-full border-t border-neutral-900/8 pt-16"
-            >
-              <div className="flex flex-col items-center text-center">
-                <span className="text-xs font-medium text-neutral-500 sm:text-sm">
-                  {featuresSection.eyebrow}
-                </span>
-                <h2
-                  style={{ fontFamily: "var(--font-template1-serif)" }}
-                  className="mt-2 text-4xl font-normal text-neutral-900 sm:text-5xl"
-                >
-                  {featuresSection.title}
-                </h2>
-              </div>
-
-              <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {featuresSection.items.map((item) => (
-                  <div
-                    key={item.title}
-                    className="flex flex-col items-center rounded-2xl border border-neutral-900/8 bg-neutral-50/50 p-6 text-center"
-                  >
-                    {item.imageUrl && (
-                      <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-neutral-900 p-3">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={item.imageUrl}
-                          alt=""
-                          className="size-full object-contain"
-                        />
-                      </div>
-                    )}
-                    <h3
-                      style={{ fontFamily: "var(--font-template1-serif)" }}
-                      className="text-2xl font-medium text-neutral-900"
-                    >
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                      {item.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
 
           {extraBlocks.length > 0 && (
             <div className="border-t border-neutral-900/8 pt-16">

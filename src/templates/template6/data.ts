@@ -153,11 +153,6 @@ export interface Template6AboutData {
     stats: Template6StatItem[];
   };
   introCards: Template6IntroCard[];
-  team: {
-    eyebrow: string;
-    title: string;
-    members: Template6TeamMember[];
-  };
   testimonials: {
     eyebrow: string;
     title: string;

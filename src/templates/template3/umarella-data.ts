@@ -63,8 +63,6 @@ import {
   type Template3NavItem,
   type Template3ReserveShowcaseData,
   type Template3StatItem,
-  type Template3StrengthItem,
-  type Template3TeamMember,
   type Template3TestimonialItem,
   type Template3TestimonialsData,
   type Template3VideoStoryData,
@@ -1191,9 +1189,6 @@ export async function getTemplate3AboutData(
   const aboutSection = enabledSections.find(
     (s) => s.id === "about" || s.type === "about"
   );
-  const featuresSection = enabledSections.find(
-    (s) => s.id === "features" || s.type === "features"
-  );
 
   const candidatePages: (UmarellaPageDetail | null)[] = [
     aboutPage,
@@ -1222,42 +1217,6 @@ export async function getTemplate3AboutData(
           label: item.label?.trim() ?? "",
         }))
         .filter((item) => Boolean(item.value || item.label))
-    : [];
-
-  const teamBlock = findBlockAcrossPages(candidatePages, "Team");
-  const teamMembers: Template3TeamMember[] = Array.isArray(
-    teamBlock?.props.members
-  )
-    ? (
-        teamBlock.props.members as {
-          name?: string;
-          role?: string;
-          imageUrl?: string | null;
-        }[]
-      )
-        .filter((member) => Boolean(member.name?.trim()))
-        .map((member) => {
-          const name = member.name!.trim();
-          return {
-            name,
-            role: member.role?.trim() ?? "",
-            imageUrl: member.imageUrl?.trim() || null,
-            initials: getInitials(name),
-          };
-        })
-    : [];
-
-  const strengthItems: Template3StrengthItem[] = isHomeSectionEnabled(
-    capabilities,
-    "features"
-  )
-    ? (featuresSection?.content.items ?? [])
-        .map((item) => ({
-          title: pick(item.title, lang, "en")?.trim() ?? "",
-          text: pick(item.text, lang, "en")?.trim() ?? "",
-          imageUrl: item.imageUrl?.trim() || null,
-        }))
-        .filter((item) => Boolean(item.title || item.text))
     : [];
 
   const bannerImage =
@@ -1289,30 +1248,6 @@ export async function getTemplate3AboutData(
       stats,
     },
     videoStory,
-    strengths:
-      strengthItems.length > 0
-        ? {
-            eyebrow:
-              pick(featuresSection?.content.subtitle, lang, "en") ??
-              restaurantData.name,
-            title:
-              pick(featuresSection?.content.title, lang, "en") ??
-              "What sets us apart",
-            items: strengthItems,
-          }
-        : null,
-    team:
-      teamMembers.length > 0
-        ? {
-            eyebrow: "The Team",
-            title:
-              typeof teamBlock?.props.title === "string" &&
-              teamBlock.props.title.trim()
-                ? teamBlock.props.title.trim()
-                : "Our People",
-            members: teamMembers,
-          }
-        : null,
     testimonials: buildTestimonialsData(
       restaurantData,
       candidatePages,

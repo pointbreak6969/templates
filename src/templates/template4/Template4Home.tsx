@@ -20,7 +20,6 @@ import {
   type Template4CtaLink,
   type Template4HeroSlide,
   type Template4MenuPreviewGroup,
-  type Template4TeamMember,
   type Template4TestimonialItem,
 } from "./data";
 import { Template4CtaBanner } from "./Template4CtaBanner";
@@ -54,11 +53,6 @@ interface Template4HomeProps {
     title: string;
     backgroundImageUrl: string;
     items: Template4TestimonialItem[];
-  };
-  chefs: {
-    eyebrow: string;
-    title: string;
-    members: Template4TeamMember[];
   };
   ingredients: {
     eyebrow: string;
@@ -96,7 +90,6 @@ export function Template4Home({
   introBanner,
   menuGroups,
   testimonials,
-  chefs,
   ingredients,
   recentPosts,
   bottomCta,
@@ -445,65 +438,6 @@ export function Template4Home({
                 <CarouselPrevious className="-left-2 border-white/25 bg-black/40 text-white hover:bg-[#e52b34] hover:text-white sm:-left-10" />
                 <CarouselNext className="-right-2 border-white/25 bg-black/40 text-white hover:bg-[#e52b34] hover:text-white sm:-right-10" />
               </Carousel>
-            </div>
-          </section>
-        )}
-
-        {/* 6. Master Chefs / Team */}
-        {chefs.members.length > 0 && (
-          <section className="w-full bg-[#fafafa] px-6 py-20 sm:py-28">
-            <div className="mx-auto max-w-6xl">
-              <Template4SectionHeading
-                eyebrow={chefs.eyebrow}
-                title={chefs.title}
-                className="mb-14"
-              />
-
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {chefs.members.map((member) => (
-                  <div key={member.name} className="group relative pb-3">
-                    <div className="relative bg-white shadow-sm">
-                      <div className="aspect-[4/4] w-full overflow-hidden bg-[#eaeaea]">
-                        {member.imageUrl ? (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={member.imageUrl}
-                            alt={member.name}
-                            loading="lazy"
-                            className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                          />
-                        ) : (
-                          <div className="flex size-full items-center justify-center bg-[#1a1a1a] text-3xl font-black text-[#e52b34]">
-                            {member.initials}
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="relative z-10 bg-white px-6 py-5">
-                        <h3 className="text-lg font-semibold text-black/85">
-                          {member.name}
-                        </h3>
-                        <span className="mt-0.5 block text-xs font-medium tracking-wider text-black/40 uppercase">
-                          {member.role}
-                        </span>
-                        <p className="mt-3 text-sm leading-relaxed text-[#666666]">
-                          {member.bio}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Taste.it signature angled crimson accent */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute bottom-1 left-5 h-4 w-10 -skew-y-12 bg-[#e52b34]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute bottom-1 left-12 h-4 w-10 skew-y-12 bg-[#e52b34]"
-                    />
-                  </div>
-                ))}
-              </div>
             </div>
           </section>
         )}

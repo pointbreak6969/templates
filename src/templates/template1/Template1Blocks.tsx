@@ -675,57 +675,7 @@ function renderBlock(
     }
 
     case "Team": {
-      const title = asString(p.title);
-      const members = Array.isArray(p.members)
-        ? (p.members as { imageUrl?: string | null; name?: string; role?: string }[])
-        : [];
-      if (members.length === 0) return null;
-      return (
-        <div className="flex flex-col gap-6">
-          {title && (
-            <h3
-              style={{ fontFamily: "var(--font-template1-serif)" }}
-              className="text-3xl font-normal text-neutral-900 sm:text-4xl"
-            >
-              {title}
-            </h3>
-          )}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {members.map((member, idx) => (
-              <Card
-                key={idx}
-                className="rounded-2xl border border-neutral-900/8 bg-white shadow-none ring-0"
-              >
-                <CardContent className="flex items-center gap-4 p-6">
-                  <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-neutral-100 text-base font-medium text-neutral-600">
-                    {member.imageUrl ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={member.imageUrl}
-                        alt={member.name ?? ""}
-                        className="size-full object-cover"
-                      />
-                    ) : (
-                      <span>{member.name?.slice(0, 1) ?? "?"}</span>
-                    )}
-                  </div>
-                  <div>
-                    <p
-                      style={{ fontFamily: "var(--font-template1-serif)" }}
-                      className="text-xl font-medium text-neutral-900"
-                    >
-                      {member.name}
-                    </p>
-                    {member.role && (
-                      <p className="text-xs text-neutral-500">{member.role}</p>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      );
+      return null;
     }
 
     case "Video": {

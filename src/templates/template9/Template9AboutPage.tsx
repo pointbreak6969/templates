@@ -12,10 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { sanitizeRichHtml } from "@/shared/umarella-helpers";
-import {
-  TEMPLATE9_DEMO_IMAGES,
-  type Template9AboutData,
-} from "./data";
+import type { Template9AboutData } from "./data";
 import { Template9Footer } from "./Template9Footer";
 import { Template9Header } from "./Template9Header";
 import { Template9PageBanner } from "./Template9PageBanner";
@@ -140,63 +137,6 @@ export function Template9AboutPage({ data }: Template9AboutPageProps) {
               </DialogContent>
             </Dialog>
           </>
-        )}
-
-        {/* Chefs Grid */}
-        {data.chefs.members.length > 0 && (
-          <section className="w-full bg-[#f5f5f5] py-24">
-            <div className="mx-auto max-w-6xl px-6 sm:px-10">
-              <Template9SectionHeading
-                title={data.chefs.title}
-                subtitle={data.chefs.eyebrow}
-                iconUrl={TEMPLATE9_DEMO_IMAGES.icons.eventsChef}
-                tone="light"
-                className="mb-14"
-              />
-
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {data.chefs.members.map((member) => (
-                  <article
-                    key={member.name}
-                    className="t9-event-card overflow-hidden p-6 text-center"
-                  >
-                    <div className="relative z-10">
-                      <div className="mx-auto aspect-[4/4] w-full overflow-hidden bg-[#faebcd]">
-                        {member.imageUrl ? (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={member.imageUrl}
-                            alt={member.name}
-                            loading="lazy"
-                            className="size-full object-cover object-top"
-                          />
-                        ) : (
-                          <div className="flex size-full items-center justify-center">
-                            <span className="t9-serif text-4xl font-bold italic text-[#fb6e14]">
-                              {member.initials}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                      <h3 className="t9-serif mt-6 text-2xl font-normal text-black">
-                        {member.name}
-                      </h3>
-                      {member.role && (
-                        <p className="mt-1 text-xs font-bold tracking-[1.5px] text-[#fb6e14] uppercase">
-                          {member.role}
-                        </p>
-                      )}
-                      {member.bio && (
-                        <p className="t9-body mt-3 text-sm leading-relaxed font-light text-[#5e493a]">
-                          {member.bio}
-                        </p>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
         )}
 
         {/* Testimonials Grid */}

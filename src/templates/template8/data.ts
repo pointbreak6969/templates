@@ -220,11 +220,6 @@ export interface Template8AboutData {
     embedUrl: string | null;
     caption: string;
   } | null;
-  chefs: {
-    eyebrow: string;
-    title: string;
-    members: Template8ChefMember[];
-  };
   testimonials: {
     eyebrow: string;
     title: string;

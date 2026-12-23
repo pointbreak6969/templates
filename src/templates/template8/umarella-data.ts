@@ -48,7 +48,6 @@ import {
   type Template8BlogPostCard,
   type Template8BlogSidebarData,
   type Template8BranchSummary,
-  type Template8ChefMember,
   type Template8ChromeData,
   type Template8CtaLink,
   type Template8EventPricingPlan,
@@ -59,30 +58,6 @@ import {
   type Template8NavItem,
   type Template8TestimonialItem,
 } from "./data";
-
-const FALLBACK_CHEFS: Template8ChefMember[] = [
-  {
-    name: "Fred Bill",
-    role: "Executive Chef",
-    bio: "Leads the seasonal tasting menu and wood-fired grill with precision and restraint.",
-    imageUrl: TEMPLATE8_DEMO_IMAGES.chefs[0],
-    initials: "FB",
-  },
-  {
-    name: "Adam Billiard",
-    role: "Chef de Cuisine",
-    bio: "Crafts handmade pastas, sauces, and market-driven plates sourced from coastal farms.",
-    imageUrl: TEMPLATE8_DEMO_IMAGES.chefs[1],
-    initials: "AB",
-  },
-  {
-    name: "Justin Stuard",
-    role: "Pastry & Grill Chef",
-    bio: "Balances smoky open-flame courses with refined classic desserts.",
-    imageUrl: TEMPLATE8_DEMO_IMAGES.chefs[2],
-    initials: "JS",
-  },
-];
 
 const FALLBACK_TESTIMONIALS: Template8TestimonialItem[] = [
   {
@@ -440,50 +415,6 @@ function buildBlogSidebar(posts: Template8BlogPostCard[]): Template8BlogSidebarD
   };
 }
 
-function buildChefsFromBlock(
-  block: UmarellaBlock | undefined,
-  siteCtx?: SiteContext
-): { title: string; members: Template8ChefMember[] } {
-  const rawMembers = Array.isArray(block?.props.members)
-    ? (block.props.members as {
-        name?: string;
-        role?: string;
-        bio?: string;
-        text?: string;
-        imageUrl?: string | null;
-      }[])
-    : [];
-
-  const members = rawMembers
-    .filter((member) => Boolean(member.name?.trim()))
-    .map((member, idx) => {
-      const name = member.name?.trim() ?? "";
-      return {
-        name,
-        role: member.role?.trim() ?? "",
-        bio:
-          (typeof member.bio === "string" && member.bio.trim()) ||
-          (typeof member.text === "string" && member.text.trim()) ||
-          "",
-        imageUrl: imageFor(
-          siteCtx,
-          member.imageUrl,
-          TEMPLATE8_DEMO_IMAGES.chefs[idx % TEMPLATE8_DEMO_IMAGES.chefs.length]
-        ),
-        initials: getInitials(name),
-      };
-    });
-
-  return {
-    title:
-      typeof block?.props.title === "string" && block.props.title.trim()
-        ? block.props.title.trim()
-        : "Our Experience Chefs",
-    members:
-      members.length > 0 ? members : siteCtx?.live ? [] : FALLBACK_CHEFS,
-  };
-}
-
 function buildTestimonialsFromBlock(
   restaurant: UmarellaRestaurant,
   block: UmarellaBlock | undefined,
@@ -837,11 +768,6 @@ export async function getTemplate8AboutData(
       videoBlock.props.embedUrl.trim()) ||
     (!siteCtx?.live ? "https://www.youtube.com/embed/pBFQdxA-apI" : "");
 
-  const chefs = buildChefsFromBlock(
-    blocks.find((block) => block.type === "Team"),
-    siteCtx
-  );
-
   return {
     chrome,
     banner: {
@@ -885,11 +811,6 @@ export async function getTemplate8AboutData(
             `Inside ${restaurantData.name}`,
         }
       : null,
-    chefs: {
-      eyebrow: "Team Member",
-      title: chefs.title,
-      members: chefs.members,
-    },
     testimonials: {
       eyebrow: "Testimonials",
       title: "What They Said",

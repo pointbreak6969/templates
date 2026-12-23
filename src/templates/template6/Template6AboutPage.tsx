@@ -112,57 +112,6 @@ export function Template6AboutPage({ data }: Template6AboutPageProps) {
           </section>
         )}
 
-        {/* Team / Chef Section */}
-        {data.team.members.length > 0 && (
-          <section className="mx-auto w-full max-w-7xl px-6 py-24 sm:px-10 lg:px-12">
-            <Template6SectionHeading
-              scriptEyebrow={data.team.eyebrow}
-              title={data.team.title}
-              align="center"
-              className="mb-16"
-            />
-
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
-              {data.team.members.map((member) => (
-                <div
-                  key={member.name}
-                  className="relative mt-12 rounded-[10px] border-2 border-[#e6e6e6] bg-white px-8 pt-20 pb-10 text-center"
-                >
-                  <div className="absolute -top-12 left-1/2 flex size-24 -translate-x-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-[#ec1d25] bg-[#f6f4f0]">
-                    {member.imageUrl ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={member.imageUrl}
-                        alt={member.name}
-                        loading="lazy"
-                        className="size-full object-cover"
-                      />
-                    ) : (
-                      <span className="t6-display text-2xl font-bold text-[#ec1d25]">
-                        {member.initials}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="t6-display text-lg font-bold tracking-widest text-[#333333] uppercase">
-                    {member.name}
-                  </h3>
-                  {member.role && (
-                    <p className="mt-1 text-xs tracking-wider text-[#666666] uppercase">
-                      {member.role}
-                    </p>
-                  )}
-                  {member.bio && (
-                    <p className="mt-5 text-sm leading-relaxed text-[#666666]">
-                      {member.bio}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
         {/* Testimonials */}
         {data.testimonials.items.length > 0 && (
           <section className="t6-pattern-light w-full px-6 py-24 sm:px-10 lg:px-12">

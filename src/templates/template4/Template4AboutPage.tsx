@@ -1,7 +1,6 @@
 "use client";
 
 import { Quote } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
   CarouselContent,
@@ -89,104 +88,6 @@ export function Template4AboutPage({ data }: Template4AboutPageProps) {
                   </p>
                 </div>
               ))}
-            </div>
-          </section>
-        )}
-
-        {/* Kitchen Strengths */}
-        {data.strengths.items.length > 0 && (
-          <section className="w-full bg-[#fafafa] px-6 py-20">
-            <div className="mx-auto max-w-6xl">
-              <Template4SectionHeading
-                eyebrow={data.strengths.eyebrow}
-                title={data.strengths.title}
-                className="mb-14"
-              />
-
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                {data.strengths.items.map((item) => (
-                  <Card
-                    key={item.title}
-                    className="gap-0 overflow-hidden rounded-[2px] border border-[#e5e5e5] bg-white py-0 shadow-none ring-0"
-                  >
-                    {item.imageUrl && (
-                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#eeeeee]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={item.imageUrl}
-                          alt={item.title}
-                          loading="lazy"
-                          className="size-full object-cover"
-                        />
-                      </div>
-                    )}
-                    <CardContent className="p-6">
-                      <h3 className="text-lg font-bold text-black/85">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#666666]">
-                        {item.text}
-                      </p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Master Chefs / Team */}
-        {data.team.members.length > 0 && (
-          <section className="w-full bg-white px-6 py-20">
-            <div className="mx-auto max-w-6xl">
-              <Template4SectionHeading
-                eyebrow={data.team.eyebrow}
-                title={data.team.title}
-                className="mb-14"
-              />
-
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {data.team.members.map((member) => (
-                  <div key={member.name} className="group relative pb-3">
-                    <div className="border border-[#eeeeee] bg-white">
-                      <div className="aspect-square w-full overflow-hidden bg-[#f5f5f5]">
-                        {member.imageUrl ? (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={member.imageUrl}
-                            alt={member.name}
-                            loading="lazy"
-                            className="size-full object-cover object-top"
-                          />
-                        ) : (
-                          <div className="flex size-full items-center justify-center bg-[#1a1a1a] text-3xl font-black text-[#e52b34]">
-                            {member.initials}
-                          </div>
-                        )}
-                      </div>
-                      <div className="px-6 py-5">
-                        <h3 className="text-lg font-semibold text-black/85">
-                          {member.name}
-                        </h3>
-                        <span className="mt-0.5 block text-xs font-medium tracking-wider text-black/40 uppercase">
-                          {member.role}
-                        </span>
-                        <p className="mt-3 text-sm leading-relaxed text-[#666666]">
-                          {member.bio}
-                        </p>
-                      </div>
-                    </div>
-                    <div
-                      aria-hidden="true"
-                      className="absolute bottom-1 left-5 h-4 w-10 -skew-y-12 bg-[#e52b34]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute bottom-1 left-12 h-4 w-10 skew-y-12 bg-[#e52b34]"
-                    />
-                  </div>
-                ))}
-              </div>
             </div>
           </section>
         )}

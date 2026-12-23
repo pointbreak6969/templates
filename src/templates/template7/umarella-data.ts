@@ -62,7 +62,6 @@ import {
   type Template7ServiceIcon,
   type Template7ServiceItem,
   type Template7StatItem,
-  type Template7TeamMember,
   type Template7TestimonialItem,
 } from "./data";
 
@@ -139,37 +138,6 @@ const FALLBACK_FEATURES = [
   "24/7 Customer Support",
   "Easy Customization Options",
   "Delicious Deals for Delicious Meals",
-];
-
-const FALLBACK_TEAM: Template7TeamMember[] = [
-  {
-    name: "Henry",
-    role: "Decoration Chef",
-    bio: "Builds the tablescape and keeps every detail on brief.",
-    imageUrl: TEMPLATE7_DEMO_IMAGES.team[0],
-    initials: "H",
-  },
-  {
-    name: "James Born",
-    role: "Executive Chef",
-    bio: "Plans the menu around the season, the venue and your guests.",
-    imageUrl: TEMPLATE7_DEMO_IMAGES.team[1],
-    initials: "JB",
-  },
-  {
-    name: "Martin Hill",
-    role: "Kitchen Porter",
-    bio: "Keeps the kitchen moving from first prep to final plate.",
-    imageUrl: TEMPLATE7_DEMO_IMAGES.team[2],
-    initials: "MH",
-  },
-  {
-    name: "Adam Smith",
-    role: "Head Chef",
-    bio: "Leads service and makes sure the room is fed on time.",
-    imageUrl: TEMPLATE7_DEMO_IMAGES.team[3],
-    initials: "AS",
-  },
 ];
 
 const FALLBACK_TESTIMONIALS: Template7TestimonialItem[] = [
@@ -600,50 +568,6 @@ function buildServices(
   return result.slice(0, 8);
 }
 
-function buildTeamFromBlock(
-  block: UmarellaBlock | undefined,
-  siteCtx?: SiteContext
-): { title: string; members: Template7TeamMember[] } {
-  const rawMembers = Array.isArray(block?.props.members)
-    ? (block.props.members as {
-        name?: string;
-        role?: string;
-        bio?: string;
-        text?: string;
-        imageUrl?: string | null;
-      }[])
-    : [];
-
-  const members = rawMembers
-    .filter((member) => Boolean(member.name?.trim()))
-    .map((member, idx) => {
-      const name = member.name?.trim() ?? "";
-      return {
-        name,
-        role: member.role?.trim() ?? "",
-        bio:
-          (typeof member.bio === "string" && member.bio.trim()) ||
-          (typeof member.text === "string" && member.text.trim()) ||
-          "",
-        imageUrl: imageFor(
-          siteCtx,
-          member.imageUrl,
-          TEMPLATE7_DEMO_IMAGES.team[idx % TEMPLATE7_DEMO_IMAGES.team.length]
-        ),
-        initials: getInitials(name),
-      };
-    });
-
-  return {
-    title:
-      typeof block?.props.title === "string" && block.props.title.trim()
-        ? block.props.title.trim()
-        : "We have experienced chef Team",
-    members:
-      members.length > 0 ? members : siteCtx?.live ? [] : FALLBACK_TEAM,
-  };
-}
-
 function buildTestimonialsFromBlock(
   restaurant: UmarellaRestaurant,
   block: UmarellaBlock | undefined,
@@ -891,10 +815,6 @@ export async function getTemplate7HomeData(
     stripHtml(restaurant.description) ||
     summarizeText(aboutPage?.content, 260);
 
-  const team = buildTeamFromBlock(
-    allBlocks.find((block) => block.type === "Team"),
-    siteCtx
-  );
   const testimonials = buildTestimonialsFromBlock(
     restaurant,
     allBlocks.find((block) => block.type === "Testimonials"),
@@ -973,11 +893,6 @@ export async function getTemplate7HomeData(
             href: joinBase(basePath, "/menu"),
           }
         : null,
-    team: {
-      eyebrow: "Our Team",
-      title: team.title,
-      members: team.members,
-    },
     testimonials: {
       eyebrow: "Testimonial",
       title: "What Our Customers Says!",
@@ -1136,17 +1051,6 @@ export async function getTemplate7AboutData(
     },
     stats: buildStatsFromBlocks(blocks, !siteCtx?.live),
     services: buildServices(featuresSection, lang, !siteCtx?.live),
-    team: {
-      eyebrow: "Our Team",
-      title: buildTeamFromBlock(
-        blocks.find((block) => block.type === "Team"),
-        siteCtx
-      ).title,
-      members: buildTeamFromBlock(
-        blocks.find((block) => block.type === "Team"),
-        siteCtx
-      ).members,
-    },
     testimonials: {
       eyebrow: "Testimonial",
       title: "What Our Customers Says!",

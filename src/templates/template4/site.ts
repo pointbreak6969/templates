@@ -40,7 +40,6 @@ async function renderHome(ctx: SiteContext): Promise<ReactNode> {
     introBanner: data.introBanner,
     menuGroups: data.menuGroups,
     testimonials: data.testimonials,
-    chefs: data.chefs,
     ingredients: data.ingredients,
     recentPosts: data.recentPosts,
     bottomCta: data.bottomCta,

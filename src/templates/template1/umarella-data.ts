@@ -1018,13 +1018,8 @@ export async function getTemplate1CmsPageData(
     ...branchDishes.filter((item) => !item.featured),
   ];
 
-  const extraBlocks =
-    slug === "about"
-      ? (bundle.aboutPage?.blocks ?? []).filter((block) => block.type === "Team")
-      : [];
-
-  const featuresSection =
-    slug === "about" ? await getTemplate1FeaturesSection(siteCtx) : null;
+  const extraBlocks: UmarellaBlock[] = [];
+  const featuresSection = null;
 
   return {
     chrome: buildChromeFromBundle(bundle, basePath),

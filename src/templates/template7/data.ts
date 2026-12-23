@@ -233,11 +233,6 @@ export interface Template7HomeData {
     categories: Template7MenuCategory[];
     href: string;
   } | null;
-  team: {
-    eyebrow: string;
-    title: string;
-    members: Template7TeamMember[];
-  };
   testimonials: {
     eyebrow: string;
     title: string;
@@ -268,11 +263,6 @@ export interface Template7AboutData {
   };
   stats: Template7StatItem[];
   services: Template7ServiceItem[];
-  team: {
-    eyebrow: string;
-    title: string;
-    members: Template7TeamMember[];
-  };
   testimonials: {
     eyebrow: string;
     title: string;

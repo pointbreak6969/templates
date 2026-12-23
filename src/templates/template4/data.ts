@@ -152,12 +152,6 @@ export interface Template4StatItem {
   label: string;
 }
 
-export interface Template4StrengthItem {
-  title: string;
-  text: string;
-  imageUrl: string | null;
-}
-
 export interface Template4AboutData {
   chrome: Template4ChromeData;
   banner: {
@@ -172,16 +166,6 @@ export interface Template4AboutData {
     contentHtml: string;
     imageUrl: string;
     stats: Template4StatItem[];
-  };
-  strengths: {
-    eyebrow: string;
-    title: string;
-    items: Template4StrengthItem[];
-  };
-  team: {
-    eyebrow: string;
-    title: string;
-    members: Template4TeamMember[];
   };
   testimonials: Template4TestimonialItem[];
   cta: {

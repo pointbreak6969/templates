@@ -45,7 +45,6 @@ import {
   type Template10BlogPostCard,
   type Template10BlogSidebarData,
   type Template10BranchSummary,
-  type Template10ChefMember,
   type Template10ChromeData,
   type Template10EventPricingPlan,
   type Template10EventsData,
@@ -54,30 +53,6 @@ import {
   type Template10MenuItemRow,
   type Template10NavItem,
 } from "./data";
-
-const FALLBACK_CHEFS: Template10ChefMember[] = [
-  {
-    name: "Marco Bellini",
-    role: "Executive Chef",
-    bio: "Guides the daily market menu with coastal simplicity, open-hearth cooking, and bright seasonal ingredients.",
-    imageUrl: TEMPLATE10_DEMO_IMAGES.catchMorning,
-    initials: "MB",
-  },
-  {
-    name: "Elena Rossi",
-    role: "Head Sommelier",
-    bio: "Curates maritime whites, aged cellared vintages, and artisanal coastal producers.",
-    imageUrl: TEMPLATE10_DEMO_IMAGES.strip[1],
-    initials: "ER",
-  },
-  {
-    name: "Luca Ferri",
-    role: "Chef de Cuisine",
-    bio: "Crafts handmade pastas, delicate crudi, and long-simmered broths rooted in regional tradition.",
-    imageUrl: TEMPLATE10_DEMO_IMAGES.strip[3],
-    initials: "LF",
-  },
-];
 
 const DEMO_EVENT_PRICING: Template10EventPricingPlan[] = [
   {
@@ -121,13 +96,6 @@ function imageFor(
 ): string {
   if (!siteCtx?.live) return demoUrl;
   return liveUrl?.trim() || "";
-}
-
-function getInitials(name: string): string {
-  const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "C";
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return `${words[0][0] ?? ""}${words[1][0] ?? ""}`.toUpperCase();
 }
 
 function splitIntoTwoParagraphs(text: string, fallbackRight: string): [string, string] {
@@ -425,50 +393,6 @@ function buildBlogSidebar(
     })),
     recentPosts: posts.slice(0, 4),
     tags: Array.from(tagSet),
-  };
-}
-
-function buildChefsFromBlock(
-  block: UmarellaBlock | undefined,
-  siteCtx?: SiteContext
-): { title: string; members: Template10ChefMember[] } {
-  const rawMembers = Array.isArray(block?.props.members)
-    ? (block.props.members as {
-        name?: string;
-        role?: string;
-        bio?: string;
-        text?: string;
-        imageUrl?: string | null;
-      }[])
-    : [];
-
-  const members = rawMembers
-    .filter((member) => Boolean(member.name?.trim()))
-    .map((member, idx) => {
-      const name = member.name?.trim() ?? "";
-      return {
-        name,
-        role: member.role?.trim() ?? "",
-        bio:
-          (typeof member.bio === "string" && member.bio.trim()) ||
-          (typeof member.text === "string" && member.text.trim()) ||
-          "",
-        imageUrl: imageFor(
-          siteCtx,
-          member.imageUrl,
-          TEMPLATE10_DEMO_IMAGES.strip[idx % TEMPLATE10_DEMO_IMAGES.strip.length]
-        ),
-        initials: getInitials(name),
-      };
-    });
-
-  return {
-    title:
-      typeof block?.props.title === "string" && block.props.title.trim()
-        ? block.props.title.trim()
-        : "The People Behind the Kitchen",
-    members:
-      members.length > 0 ? members : siteCtx?.live ? [] : FALLBACK_CHEFS,
   };
 }
 
@@ -874,7 +798,6 @@ export async function getTemplate10AboutData(
     site: siteData,
     restaurant: restaurantData,
     aboutPage,
-    eventsPage,
     capabilities,
   } = bundle;
 
@@ -889,16 +812,6 @@ export async function getTemplate10AboutData(
   const aboutSection = sections.find(
     (section) => section.id === "about" || section.type === "about"
   );
-  const blocks = collectAllBlocks([
-    ...(aboutPage.blocks ?? []),
-    ...(eventsPage?.blocks ?? []),
-  ]);
-
-  const chefs = buildChefsFromBlock(
-    blocks.find((block) => block.type === "Team"),
-    siteCtx
-  );
-
   const address = [
     mainBranch.address.line1,
     mainBranch.address.line2,
@@ -937,11 +850,6 @@ export async function getTemplate10AboutData(
           restaurantData.coverUrl,
         TEMPLATE10_DEMO_IMAGES.diningInterior
       ),
-    },
-    chefs: {
-      eyebrow: "Kitchen & Cellar",
-      title: chefs.title,
-      members: chefs.members,
     },
     contactBanner: {
       title: "Visit Our Dining Room",

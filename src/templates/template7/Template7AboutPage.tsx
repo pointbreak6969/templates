@@ -188,63 +188,6 @@ export function Template7AboutPage({ data }: Template7AboutPageProps) {
           </section>
         )}
 
-        {/* Team */}
-        {data.team.members.length > 0 && (
-          <section className="w-full bg-[#FFFCF8] py-20">
-            <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-              <Template7Reveal variant="up">
-                <Template7SectionHeading
-                  eyebrow={data.team.eyebrow}
-                  title={data.team.title}
-                  className="mb-12"
-                />
-              </Template7Reveal>
-
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {data.team.members.slice(0, 4).map((member, idx) => (
-                  <Template7Reveal
-                    key={member.name}
-                    variant="up"
-                    delay={0.1 * idx}
-                    className="h-full"
-                  >
-                    <article className="h-full overflow-hidden rounded-lg bg-white shadow-[0_0_30px_rgba(0,0,0,0.06)]">
-                      <div className="t7-zoom-frame overflow-hidden">
-                        {member.imageUrl ? (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={member.imageUrl}
-                            alt={member.name}
-                            loading="lazy"
-                            className="aspect-[3/4] w-full object-cover"
-                          />
-                        ) : (
-                          <div className="flex aspect-[3/4] items-center justify-center bg-[#efe7da] text-4xl font-bold text-[#d4a762]">
-                            {member.initials}
-                          </div>
-                        )}
-                      </div>
-                      <div className="p-5 text-center">
-                        <h3 className="text-lg font-bold text-[#050709]">
-                          {member.name}
-                        </h3>
-                        <p className="mt-1 text-xs font-semibold tracking-wider text-[#d4a762] uppercase">
-                          {member.role}
-                        </p>
-                        {member.bio && (
-                          <p className="mt-3 text-sm leading-relaxed text-[#7d7468]">
-                            {member.bio}
-                          </p>
-                        )}
-                      </div>
-                    </article>
-                  </Template7Reveal>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
         {/* Testimonials */}
         {data.testimonials.items.length > 0 && (
           <section className="w-full bg-white py-20">

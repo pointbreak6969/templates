@@ -239,11 +239,6 @@ export interface Template9AboutData {
     embedUrl: string | null;
     caption: string;
   } | null;
-  chefs: {
-    eyebrow: string;
-    title: string;
-    members: Template9ChefMember[];
-  };
   testimonials: Template9TestimonialItem[];
   contactBanner: {
     title: string;

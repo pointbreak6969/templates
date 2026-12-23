@@ -1019,38 +1019,7 @@ export async function getTemplate2AboutPageData(
   const aboutSection = enabledSections.find(
     (section) => section.id === "about" || section.type === "about"
   );
-  const featuresSection = enabledSections.find(
-    (section) => section.id === "features" || section.type === "features"
-  );
-
   const years = findStatsItem(eventsPage, (label) => label.includes("year"));
-
-  const featureItems = isHomeSectionEnabled(capabilities, "features")
-    ? (featuresSection?.content.items ?? [])
-        .map((item) => ({
-          title: pick(item.title, lang, "en")?.trim() ?? "",
-          text: pick(item.text, lang, "en")?.trim() ?? "",
-          imageUrl: item.imageUrl?.trim() || null,
-        }))
-        .filter((item) => Boolean(item.title || item.text))
-    : [];
-
-  const teamBlock = collectAllBlocks(aboutPage.blocks ?? [])
-    .concat(collectAllBlocks(eventsPage?.blocks ?? []))
-    .find((block) => block.type === "Team");
-  const teamMembers = Array.isArray(teamBlock?.props.members)
-    ? (teamBlock.props.members as {
-        imageUrl?: string | null;
-        name?: string;
-        role?: string;
-      }[])
-        .map((member) => ({
-          name: member.name?.trim() || "Team Member",
-          role: member.role?.trim() ?? "",
-          imageUrl: member.imageUrl?.trim() || null,
-        }))
-        .filter((member) => Boolean(member.name))
-    : [];
 
   const imageSrc =
     aboutPage.coverUrl?.trim() ||
@@ -1080,28 +1049,6 @@ export async function getTemplate2AboutPageData(
     contentHtml: aboutPage.content ?? "",
     image: imageSrc ? { src: imageSrc, alt: imageAlt } : null,
     experience: years ? { value: years.value, label: years.label } : null,
-    features:
-      featureItems.length > 0
-        ? {
-            eyebrow:
-              pick(featuresSection?.content.subtitle, lang, "en")?.trim() ||
-              restaurant.name,
-            title:
-              pick(featuresSection?.content.title, lang, "en")?.trim() ||
-              restaurant.name,
-            items: featureItems,
-          }
-        : null,
-    team:
-      teamMembers.length > 0
-        ? {
-            title:
-              (typeof teamBlock?.props.title === "string" &&
-                teamBlock.props.title.trim()) ||
-              "Our team",
-            members: teamMembers,
-          }
-        : null,
     houseInfo: {
       cancellationPolicyHtml: restaurant.cancellationPolicy ?? "",
       cuisines: (restaurant.cuisines ?? []).map(formatTagLabel),
