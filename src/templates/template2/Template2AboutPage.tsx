@@ -81,7 +81,8 @@ export function Template2AboutPage({ data }: Template2AboutPageProps) {
               {data.chrome.reserveHref && (
                 <Button
                   asChild
-                  className="t2-btn-primary mt-8 min-h-12 rounded-[8px] border-0 px-7 py-3 text-[15px] font-medium shadow-none"
+                  variant="outline"
+                  className="t2-btn-primary mt-8 min-h-12 rounded-[6px] px-7 py-3 text-[15px] font-medium shadow-none"
                 >
                   <Link
                     href={data.chrome.reserveHref}

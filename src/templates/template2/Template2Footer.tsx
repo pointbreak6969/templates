@@ -27,7 +27,7 @@ const TEMPLATE2_FOOTER_THEME: RestaurantFooterTheme = {
     "template2-display font-medium tracking-[-0.02em] text-[var(--t2-ink)]",
   ctaDescriptionClassName: "text-[var(--t2-ink-secondary)]",
   ctaButtonClassName:
-    "t2-btn-primary rounded-[8px] border-0 bg-[var(--t2-primary)] text-[var(--t2-primary-fg)] shadow-none",
+    "t2-btn-primary rounded-[6px] bg-transparent text-[var(--t2-ink)] shadow-none",
   ctaButtonTypographyClassName: "text-[15px] font-medium tracking-[-0.005em]",
 };
 

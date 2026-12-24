@@ -625,7 +625,7 @@ function buildMenuCategories(
         id: item.id,
         name: item.name,
         description: item.description ?? "",
-        imageUrl: demoImages ? demoImage : item.imageUrl?.trim() || null,
+        imageUrl: item.imageUrl?.trim() || null,
         priceLabel: showPrices
           ? formatMoney(
               { amountMinor: priceMinor, currency: item.price.currency },
@@ -765,7 +765,9 @@ export async function getTemplate7HomeData(
   const heroSection = findSection("hero");
   const aboutSection = findSection("about");
   const featuresSection = findSection("features");
-  const eventsBlocks = collectAllBlocks(eventsPage?.blocks ?? []);
+  const eventsBlocks = capabilities.hasEventsPage
+    ? collectAllBlocks(eventsPage?.blocks ?? [])
+    : [];
   const aboutBlocks = collectAllBlocks(aboutPage?.blocks ?? []);
   const allBlocks = [...eventsBlocks, ...aboutBlocks];
 
@@ -881,11 +883,13 @@ export async function getTemplate7HomeData(
           caption:
             (typeof videoBlock?.props.caption === "string" &&
               videoBlock.props.caption.trim()) ||
-            `${restaurant.name} events`,
+            restaurant.name,
         }
       : null,
     services,
-    events: buildEventsGallery(eventsBlocks, restaurant, siteCtx),
+    events: capabilities.hasEventsPage
+      ? buildEventsGallery(eventsBlocks, restaurant, siteCtx)
+      : { categories: [], items: [] },
     menu:
       capabilities.hasMenuPage && menuCategories.length > 0
         ? {
@@ -1004,7 +1008,10 @@ export async function getTemplate7AboutData(
   const featuresSection = sections.find(
     (section) => section.id === "features" || section.type === "features"
   );
-  const blocks = collectAllBlocks([...(aboutPage.blocks ?? []), ...(eventsPage?.blocks ?? [])]);
+  const blocks = collectAllBlocks([
+    ...(aboutPage.blocks ?? []),
+    ...(capabilities.hasEventsPage ? (eventsPage?.blocks ?? []) : []),
+  ]);
 
   const gallery = siteCtx?.live
     ? pickDistinctImages(

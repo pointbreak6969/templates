@@ -1,34 +1,35 @@
-/* Deep oxblood, warm cream & ember copper design tokens for Template 2 */
+/* Dark luxury palette: #171311 canvas, #EDE6D9 ink, #A68A64 antique brass, #3F1418 private dining */
 
 .template2-root,
 .template2-portal {
   color-scheme: dark;
-  --t2-bg: #3B141C;
-  --t2-surface: #491A24;
-  --t2-surface-soft: rgba(246, 238, 231, 0.055);
-  --t2-raised: #57212C;
-  --t2-border-subtle: rgba(246, 238, 231, 0.14);
-  --t2-border: rgba(246, 238, 231, 0.22);
-  --t2-border-strong: rgba(246, 238, 231, 0.36);
-  --t2-ink: #F6EEE7;
-  --t2-ink-secondary: #D9C3B8;
-  --t2-ink-soft: #E4D2C8;
-  --t2-ink-muted: #D9C3B8;
-  --t2-primary: #F6EEE7;
-  --t2-primary-hover: #E7D5C7;
-  --t2-primary-fg: #2A0D13;
-  --t2-accent: #D48D6E;
-  --t2-accent-line: #C98263;
-  --t2-accent-hover: #E4A284;
-  --t2-accent-soft: rgba(212, 141, 110, 0.2);
-  --t2-positive: #74C69D;
-  --t2-negative: #F28B82;
-  --t2-chrome-bg: rgba(59, 20, 28, 0.8);
-  --t2-scrim: rgba(18, 5, 8, 0.68);
-  --t2-specular: inset 0 1px 0 rgba(246, 238, 231, 0.09);
-  --t2-shadow-resting: 0 1px 2px rgba(18, 5, 8, 0.24), 0 12px 28px -18px rgba(18, 5, 8, 0.45);
-  --t2-shadow-elevated: 0 2px 6px rgba(18, 5, 8, 0.28), 0 22px 48px -20px rgba(18, 5, 8, 0.6);
-  --t2-shadow-floating: 0 6px 16px rgba(18, 5, 8, 0.36), 0 28px 64px -18px rgba(18, 5, 8, 0.7);
+  --t2-bg: #171311;
+  --t2-surface: #1F1A17;
+  --t2-surface-soft: rgba(166, 138, 100, 0.08);
+  --t2-raised: #28211D;
+  --t2-private-bg: #3F1418;
+  --t2-border-subtle: rgba(166, 138, 100, 0.34);
+  --t2-border: #A68A64;
+  --t2-border-strong: #C2A57E;
+  --t2-ink: #EDE6D9;
+  --t2-ink-secondary: #C7BCAE;
+  --t2-ink-soft: #D2C2B0;
+  --t2-ink-muted: #C7BCAE;
+  --t2-primary: #A68A64;
+  --t2-primary-hover: #C2A57E;
+  --t2-primary-fg: #171311;
+  --t2-accent: #A68A64;
+  --t2-accent-line: #A68A64;
+  --t2-accent-hover: #C2A57E;
+  --t2-accent-soft: rgba(166, 138, 100, 0.14);
+  --t2-positive: #7EC4A0;
+  --t2-negative: #E89B93;
+  --t2-chrome-bg: rgba(23, 19, 17, 0.88);
+  --t2-scrim: rgba(10, 8, 7, 0.72);
+  --t2-specular: inset 0 1px 0 rgba(237, 230, 217, 0.07);
+  --t2-shadow-resting: 0 1px 2px rgba(8, 6, 5, 0.28), 0 12px 28px -18px rgba(8, 6, 5, 0.5);
+  --t2-shadow-elevated: 0 2px 6px rgba(8, 6, 5, 0.32), 0 22px 48px -20px rgba(8, 6, 5, 0.62);
+  --t2-shadow-floating: 0 6px 16px rgba(8, 6, 5, 0.4), 0 28px 64px -18px rgba(8, 6, 5, 0.74);
   --t2-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --t2-ease-press: cubic-bezier(0.2, 0, 0, 1);
 
@@ -48,10 +49,10 @@
   --accent: var(--t2-accent);
   --accent-foreground: var(--t2-primary-fg);
   --destructive: var(--t2-negative);
-  --border: var(--t2-border);
-  --input: rgba(246, 238, 231, 0.24);
-  --ring: rgba(212, 141, 110, 0.7);
-  --radius: 0.375rem;
+  --border: var(--t2-border-subtle);
+  --input: rgba(166, 138, 100, 0.45);
+  --ring: rgba(194, 165, 126, 0.75);
+  --radius: 0.25rem;
 }
 
 .template2-display {
@@ -102,12 +103,14 @@
 }
 
 .t2-btn-primary {
-  background-color: var(--t2-primary);
-  color: var(--t2-primary-fg);
-  box-shadow: 0 2px 10px -4px rgba(18, 5, 8, 0.45);
+  border: 1px solid var(--t2-accent);
+  background-color: transparent;
+  color: var(--t2-ink);
+  box-shadow: none;
   transition:
-    background-color 160ms var(--t2-ease),
-    box-shadow 180ms var(--t2-ease),
+    background-color 180ms var(--t2-ease),
+    border-color 180ms var(--t2-ease),
+    color 180ms var(--t2-ease),
     transform 110ms var(--t2-ease-press);
 }
 
@@ -117,19 +120,21 @@
 
 @media (hover: hover) and (pointer: fine) {
   .t2-btn-primary:hover:not(:disabled) {
-    background-color: var(--t2-primary-hover);
-    box-shadow: 0 6px 18px -6px rgba(18, 5, 8, 0.55);
+    background-color: var(--t2-accent-soft);
+    border-color: var(--t2-accent-hover);
+    color: var(--t2-ink);
   }
 }
 
 .t2-btn-outline {
-  border-color: var(--t2-border);
+  border: 1px solid var(--t2-border-subtle);
   background-color: transparent;
   color: var(--t2-ink);
+  box-shadow: none;
   transition:
-    background-color 160ms var(--t2-ease),
-    border-color 160ms var(--t2-ease),
-    color 160ms var(--t2-ease),
+    background-color 180ms var(--t2-ease),
+    border-color 180ms var(--t2-ease),
+    color 180ms var(--t2-ease),
     transform 110ms var(--t2-ease-press);
 }
 
@@ -139,8 +144,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .t2-btn-outline:hover:not(:disabled) {
-    background-color: var(--t2-raised);
-    border-color: var(--t2-border-strong);
+    background-color: var(--t2-surface-soft);
+    border-color: var(--t2-accent);
     color: var(--t2-ink);
   }
 }
@@ -166,7 +171,7 @@
   }
 }
 
-/* Scroll-reactive translucent oxblood header chrome */
+/* Scroll-reactive translucent espresso-obsidian header chrome */
 .t2-header {
   background-color: transparent;
   border-bottom: 1px solid transparent;
@@ -181,9 +186,9 @@
 .t2-header[data-scrolled="true"] {
   background-color: var(--t2-chrome-bg);
   border-bottom-color: var(--t2-border-subtle);
-  box-shadow: 0 12px 32px -20px rgba(18, 5, 8, 0.72);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 12px 32px -20px rgba(8, 6, 5, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
 }
 
 /* Materializing dialog, sheet & popover animations */
@@ -320,7 +325,7 @@
 }
 
 .t2-sheet {
-  box-shadow: -16px 0 48px -12px rgba(18, 5, 8, 0.55), var(--t2-specular);
+  box-shadow: -16px 0 48px -12px rgba(8, 6, 5, 0.62), var(--t2-specular);
 }
 
 .t2-sheet[data-state="open"],
@@ -374,24 +379,19 @@
   animation: t2-popover-out 140ms var(--t2-ease) both;
 }
 
-@keyframes t2-shimmer {
-  0% {
-    background-position: 200% 0;
+/* Solid-tone pulse skeleton (no gradients) */
+@keyframes t2-pulse {
+  0%, 100% {
+    opacity: 0.55;
   }
-  100% {
-    background-position: -200% 0;
+  50% {
+    opacity: 0.9;
   }
 }
 
 .t2-skeleton {
-  background: linear-gradient(
-    90deg,
-    rgba(87, 33, 44, 0.72) 25%,
-    rgba(115, 45, 59, 0.85) 50%,
-    rgba(87, 33, 44, 0.72) 75%
-  );
-  background-size: 200% 100%;
-  animation: t2-shimmer 1.6s var(--t2-ease) infinite;
+  background-color: var(--t2-raised);
+  animation: t2-pulse 1.5s var(--t2-ease) infinite;
 }
 
 @keyframes t2-field-error-in {
@@ -468,7 +468,7 @@
 
   .t2-dialog-overlay,
   .t2-sheet-overlay {
-    background-color: rgba(18, 5, 8, 0.86);
+    background-color: rgba(10, 8, 7, 0.88);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -484,13 +484,14 @@
 @media (prefers-contrast: more) {
   .template2-root,
   .template2-portal {
-    --t2-border-subtle: rgba(246, 238, 231, 0.36);
-    --t2-border: rgba(246, 238, 231, 0.56);
-    --t2-border-strong: rgba(246, 238, 231, 0.82);
-    --t2-ink-secondary: #F6EEE7;
-    --t2-ink-soft: #F6EEE7;
-    --t2-ink-muted: #F6EEE7;
-    --t2-chrome-bg: #3B141C;
+    --t2-border-subtle: rgba(194, 165, 126, 0.55);
+    --t2-border: #C2A57E;
+    --t2-border-strong: #EDE6D9;
+    --t2-ink-secondary: #EDE6D9;
+    --t2-ink-soft: #EDE6D9;
+    --t2-ink-muted: #EDE6D9;
+    --t2-accent: #C2A57E;
+    --t2-chrome-bg: #171311;
   }
 
   .t2-header[data-scrolled="true"] {

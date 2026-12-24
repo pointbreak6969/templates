@@ -96,11 +96,11 @@ export function Template2BlogPage({
               <Button
                 type="button"
                 onClick={() => setActiveCategory("all")}
-                variant={activeCategory === "all" ? "default" : "outline"}
+                variant="outline"
                 className={cn(
-                  "min-h-10 rounded-[8px] px-4 py-2 text-sm font-medium shadow-none",
+                  "min-h-10 rounded-[6px] px-4 py-2 text-sm font-medium shadow-none",
                   activeCategory === "all"
-                    ? "t2-btn-primary border-0"
+                    ? "t2-btn-primary"
                     : "t2-btn-outline"
                 )}
               >
@@ -111,11 +111,11 @@ export function Template2BlogPage({
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  variant={activeCategory === cat ? "default" : "outline"}
+                  variant="outline"
                   className={cn(
-                    "min-h-10 rounded-[8px] px-4 py-2 text-sm font-medium shadow-none",
+                    "min-h-10 rounded-[6px] px-4 py-2 text-sm font-medium shadow-none",
                     activeCategory === cat
-                      ? "t2-btn-primary border-0"
+                      ? "t2-btn-primary"
                       : "t2-btn-outline"
                   )}
                 >
@@ -269,7 +269,7 @@ export function Template2PostPage({
           )}
 
           <div
-            className="flex flex-col gap-4 text-base leading-[1.7] text-[var(--t2-ink-secondary)] sm:text-[17px] [&_a]:font-medium [&_a]:text-[var(--t2-accent)] [&_a]:underline [&_a]:decoration-[var(--t2-accent-line)] [&_a]:underline-offset-4 [&_blockquote]:border-l-2 [&_blockquote]:border-[var(--t2-accent)] [&_blockquote]:pl-5 [&_blockquote]:font-[family-name:var(--font-template2-display)] [&_blockquote]:text-xl [&_blockquote]:text-[var(--t2-ink)] [&_h2]:mt-5 [&_h2]:font-[family-name:var(--font-template2-display)] [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:tracking-[-0.015em] [&_h2]:text-[var(--t2-ink)] [&_h3]:mt-3 [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-[var(--t2-ink)] [&_img]:my-2 [&_img]:w-full [&_img]:rounded-[6px] [&_img]:object-cover [&_li]:ml-5 [&_li]:list-disc [&_ol_li]:list-decimal [&_strong]:font-medium [&_strong]:text-[var(--t2-ink)]"
+            className="flex flex-col gap-4 text-base leading-[1.7] text-[var(--t2-ink-secondary)] sm:text-[17px] [&_a]:font-medium [&_a]:text-[var(--t2-accent)] [&_a]:underline [&_a]:decoration-[var(--t2-accent)] [&_a]:underline-offset-4 [&_blockquote]:border-l-2 [&_blockquote]:border-[var(--t2-accent)] [&_blockquote]:pl-5 [&_blockquote]:font-[family-name:var(--font-template2-display)] [&_blockquote]:text-xl [&_blockquote]:text-[var(--t2-ink)] [&_h2]:mt-5 [&_h2]:font-[family-name:var(--font-template2-display)] [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:tracking-[-0.015em] [&_h2]:text-[var(--t2-ink)] [&_h3]:mt-3 [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-[var(--t2-ink)] [&_img]:my-2 [&_img]:w-full [&_img]:rounded-[6px] [&_img]:object-cover [&_li]:ml-5 [&_li]:list-disc [&_ol_li]:list-decimal [&_strong]:font-medium [&_strong]:text-[var(--t2-ink)]"
             dangerouslySetInnerHTML={{ __html: cleanContent }}
           />
 
@@ -288,7 +288,8 @@ export function Template2PostPage({
               </h2>
               <Button
                 asChild
-                className="t2-btn-primary min-h-11 shrink-0 rounded-[8px] border-0 px-6 py-2.5 text-[15px] font-medium shadow-none"
+                variant="outline"
+                className="t2-btn-primary min-h-11 shrink-0 rounded-[6px] px-6 py-2.5 text-[15px] font-medium shadow-none"
               >
                 <Link
                   href={chrome.reserveHref}

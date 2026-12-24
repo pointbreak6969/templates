@@ -43,7 +43,8 @@ export function Template2Hero({ data }: Template2HeroProps) {
           {data.primaryCta && (
             <Button
               asChild
-              className="t2-btn-primary min-h-12 shrink-0 rounded-[8px] border-0 px-7 py-3 text-[15px] font-medium shadow-none"
+              variant="outline"
+              className="t2-btn-primary min-h-12 shrink-0 rounded-[6px] px-7 py-3 text-[15px] font-medium shadow-none"
             >
               <Link
                 href={data.primaryCta.href}

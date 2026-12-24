@@ -428,7 +428,7 @@ function buildMenuCategories(
         id: item.id,
         name: item.name,
         description: item.description ?? "",
-        imageUrl: demoImages ? demoImage : item.imageUrl?.trim() || null,
+        imageUrl: item.imageUrl?.trim() || null,
         priceLabel: showPrices
           ? formatMoney(
               { amountMinor: priceMinor, currency: item.price.currency },
@@ -531,7 +531,7 @@ export async function getTemplate10HomeData(
   }
 
   const stripAltLabels = [
-    "Fresh seasonal crudo",
+    "Roasted coastal prawns",
     "The wine cellar collection",
     "Raw oysters on ice",
     "Handmade coastal pasta",
@@ -545,7 +545,9 @@ export async function getTemplate10HomeData(
       }));
 
   // Events home card data from eventsPage blocks
-  const eventsBlocks = collectAllBlocks(eventsPage?.blocks ?? []);
+  const eventsBlocks = capabilities.hasEventsPage
+    ? collectAllBlocks(eventsPage?.blocks ?? [])
+    : [];
   const carouselBlock = eventsBlocks.find((block) => block.type === "Carousel");
   const carouselItems = Array.isArray(carouselBlock?.props.items)
     ? (carouselBlock.props.items as {
@@ -605,10 +607,11 @@ export async function getTemplate10HomeData(
           restaurant.images?.[1]?.url || aboutSection?.content.imageUrl,
           TEMPLATE10_DEMO_IMAGES.harborBoats
         ),
-        caption:
-          restaurant.images?.[1]?.alt?.trim() ||
-          mainBranch.address.city ||
-          "The harbor neighborhood",
+        caption: siteCtx?.live
+          ? restaurant.images?.[1]?.alt?.trim() ||
+            mainBranch.address.city ||
+            "The harbor neighborhood"
+          : "Morning harbor boats",
       },
       rightPhoto: {
         imageUrl: imageFor(
@@ -616,7 +619,9 @@ export async function getTemplate10HomeData(
           restaurant.images?.[2]?.url || restaurant.coverUrl,
           TEMPLATE10_DEMO_IMAGES.diningInterior
         ),
-        caption: restaurant.images?.[2]?.alt?.trim() || "The dining room",
+        caption: siteCtx?.live
+          ? restaurant.images?.[2]?.alt?.trim() || "The dining room"
+          : "The dining room",
       },
     },
     menuBanner: capabilities.hasMenuPage
@@ -657,7 +662,9 @@ export async function getTemplate10HomeData(
         firstDish?.imageUrl || restaurant.images?.[3]?.url || restaurant.coverUrl,
         TEMPLATE10_DEMO_IMAGES.catchMorning
       ),
-      caption: firstDish?.name || mainBranch.name,
+      caption: siteCtx?.live
+        ? firstDish?.name || mainBranch.name
+        : "Fresh morning catch",
     },
     diningShowcase: {
       imageUrl: imageFor(

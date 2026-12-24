@@ -24,20 +24,10 @@ export const TEMPLATE8_DEMO_IMAGES = {
     "/template8/food-5.png",
     "/template8/food-6.png",
   ],
-  items: [
-    "/template8/item-1.png",
-    "/template8/item-2.png",
-    "/template8/item-3.png",
-  ],
   clients: [
     "/template8/client-1.png",
     "/template8/client-2.png",
     "/template8/client-3.png",
-  ],
-  chefs: [
-    "/template8/chef-1.png",
-    "/template8/chef-2.png",
-    "/template8/chef-3.png",
   ],
   blog: [
     "/template8/blog-1.png",

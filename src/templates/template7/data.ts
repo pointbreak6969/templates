@@ -36,12 +36,6 @@ export const TEMPLATE7_DEMO_IMAGES = {
     "/template7/menu-09.jpg",
     "/template7/menu-10.jpg",
   ],
-  team: [
-    "/template7/team-1.jpg",
-    "/template7/team-2.jpg",
-    "/template7/team-3.jpg",
-    "/template7/team-4.jpg",
-  ],
   testimonials: [
     "/template7/testimonial-1.jpg",
     "/template7/testimonial-2.jpg",

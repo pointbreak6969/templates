@@ -116,58 +116,60 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
       <Template2Header data={data.chrome} />
 
       <Template2Motion>
-        <main
-          id="main-content"
-          className="mx-auto w-full max-w-7xl flex-1 px-6 py-10 sm:px-8 sm:py-14 lg:px-12"
-        >
-          {/* Open split intro */}
+        <main id="main-content" className="flex w-full flex-1 flex-col">
+          {/* Private dining section (#3F1418 exclusive band) */}
           <section
-            aria-label="The room"
+            aria-label="Private dining room"
             data-t2-reveal
-            className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
+            className="w-full border-b border-[var(--t2-border-subtle)] bg-[var(--t2-private-bg)]"
           >
-            <div className="flex flex-col items-start lg:col-span-6">
-              <h1 className="template2-display text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[1.02] font-medium tracking-[-0.03em] text-[var(--t2-ink)]">
-                {data.room.heading}
-              </h1>
+            <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:px-12">
+              <div className="flex flex-col items-start lg:col-span-6">
+                <h1 className="template2-display text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[1.02] font-medium tracking-[-0.03em] text-[var(--t2-ink)]">
+                  {data.room.heading}
+                </h1>
 
-              {data.subtitle && (
-                <p className="mt-5 max-w-lg text-lg leading-[1.5] text-[var(--t2-ink-secondary)]">
-                  {data.subtitle}
-                </p>
-              )}
+                {data.subtitle && (
+                  <p className="mt-5 max-w-lg text-lg leading-[1.5] text-[var(--t2-ink-soft)]">
+                    {data.subtitle}
+                  </p>
+                )}
 
-              {safeRoomHtml && (
-                <div
-                  className="mt-4 flex max-w-lg flex-col gap-3 text-base leading-[1.6] text-[var(--t2-ink-secondary)] [&_li]:ml-5 [&_li]:list-disc"
-                  dangerouslySetInnerHTML={{ __html: safeRoomHtml }}
-                />
-              )}
-
-              <Button
-                type="button"
-                onClick={() => openInquiryDialog()}
-                className="t2-btn-primary mt-8 min-h-12 rounded-[8px] border-0 px-7 py-3 text-[15px] font-medium shadow-none"
-              >
-                Request a private event
-              </Button>
-            </div>
-
-            {data.room.imageUrl && (
-              <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-[6px] bg-[var(--t2-surface)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={data.room.imageUrl}
-                    alt={data.room.imageAlt}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="block aspect-[4/3] w-full object-cover"
+                {safeRoomHtml && (
+                  <div
+                    className="mt-4 flex max-w-lg flex-col gap-3 text-base leading-[1.6] text-[var(--t2-ink-soft)] [&_li]:ml-5 [&_li]:list-disc"
+                    dangerouslySetInnerHTML={{ __html: safeRoomHtml }}
                   />
-                </div>
+                )}
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => openInquiryDialog()}
+                  className="t2-btn-primary mt-8 min-h-12 rounded-[6px] px-7 py-3 text-[15px] font-medium shadow-none"
+                >
+                  Request a private event
+                </Button>
               </div>
-            )}
+
+              {data.room.imageUrl && (
+                <div className="lg:col-span-6">
+                  <div className="overflow-hidden rounded-[6px] border border-[var(--t2-border-subtle)] bg-[var(--t2-bg)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={data.room.imageUrl}
+                      alt={data.room.imageAlt}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="block aspect-[4/3] w-full object-cover"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
           </section>
+
+          <div className="mx-auto w-full max-w-7xl px-6 pb-14 sm:px-8 sm:pb-20 lg:px-12">
 
           {/* Hairline-divided event package rows with upfront pricing */}
           {data.packages.length > 0 && (
@@ -218,12 +220,10 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                       <Button
                         type="button"
                         onClick={() => openInquiryDialog(pkg.title)}
-                        variant={pkg.featured ? "default" : "outline"}
+                        variant="outline"
                         className={cn(
-                          "min-h-10 shrink-0 rounded-[8px] px-5 py-2 text-sm font-medium shadow-none",
-                          pkg.featured
-                            ? "t2-btn-primary border-0"
-                            : "t2-btn-outline"
+                          "min-h-10 shrink-0 rounded-[6px] px-5 py-2 text-sm font-medium shadow-none",
+                          pkg.featured ? "t2-btn-primary" : "t2-btn-outline"
                         )}
                       >
                         Inquire
@@ -339,6 +339,7 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
               )}
             </section>
           )}
+          </div>
         </main>
       </Template2Motion>
 
@@ -381,8 +382,9 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
               <DialogFooter className="mx-0 mb-0 border-0 bg-transparent p-0">
                 <Button
                   type="button"
+                  variant="outline"
                   onClick={() => setDialogOpen(false)}
-                  className="t2-btn-primary min-h-10 rounded-[8px] border-0 px-5 py-2 text-[15px] font-medium shadow-none"
+                  className="t2-btn-primary min-h-10 rounded-[6px] px-5 py-2 text-[15px] font-medium shadow-none"
                 >
                   Done
                 </Button>
@@ -611,7 +613,8 @@ export function Template2EventsPage({ data }: Template2EventsPageProps) {
                 </Button>
                 <Button
                   type="submit"
-                  className="t2-btn-primary min-h-10 rounded-[8px] border-0 px-5 py-2 text-[15px] font-medium shadow-none"
+                  variant="outline"
+                  className="t2-btn-primary min-h-10 rounded-[6px] px-5 py-2 text-[15px] font-medium shadow-none"
                 >
                   Send inquiry
                 </Button>

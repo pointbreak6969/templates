@@ -159,7 +159,8 @@ export function Template2DishQuickView({
                   {reserveHref && (
                     <Button
                       asChild
-                      className="t2-btn-primary min-h-10 rounded-[8px] border-0 px-5 py-2 text-[15px] font-medium shadow-none"
+                      variant="outline"
+                      className="t2-btn-primary min-h-10 rounded-[6px] px-5 py-2 text-[15px] font-medium shadow-none"
                     >
                       <Link
                         href={reserveHref}

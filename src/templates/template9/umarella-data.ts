@@ -519,7 +519,7 @@ function buildMenuCategories(
         id: item.id,
         name: item.name,
         description: item.description ?? "",
-        imageUrl: demoImages ? demoImage : item.imageUrl?.trim() || null,
+        imageUrl: item.imageUrl?.trim() || null,
         priceLabel: showPrices
           ? formatMoney(
               { amountMinor: priceMinor, currency: item.price.currency },
@@ -586,9 +586,8 @@ function buildHomeEvents(
   siteCtx?: SiteContext
 ): Template9HomeData["events"] {
   const { eventsPage, capabilities } = bundle;
-  const eventsHref = capabilities.hasEventsPage
-    ? joinBase(basePath, "/private-events")
-    : chrome.reserveHref || joinBase(basePath, "/contact");
+  if (!capabilities.hasEventsPage) return null;
+  const eventsHref = joinBase(basePath, "/private-events");
 
   const cards: Template9HomeEventCard[] = [];
 
@@ -699,7 +698,9 @@ export async function getTemplate9HomeData(
 
   const heroSection = findSection("hero");
   const aboutSection = findSection("about");
-  const eventsBlocks = collectAllBlocks(eventsPage?.blocks ?? []);
+  const eventsBlocks = capabilities.hasEventsPage
+    ? collectAllBlocks(eventsPage?.blocks ?? [])
+    : [];
   const aboutBlocks = collectAllBlocks(aboutPage?.blocks ?? []);
   const allBlocks = [...eventsBlocks, ...aboutBlocks];
 

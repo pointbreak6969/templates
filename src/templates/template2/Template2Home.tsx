@@ -71,7 +71,8 @@ export function Template2Home({ data }: Template2HomeProps) {
                     {section.cta && (
                       <Button
                         asChild
-                        className="t2-btn-primary min-h-11 rounded-[8px] border-0 px-6 py-2.5 text-[15px] font-medium shadow-none"
+                        variant="outline"
+                        className="t2-btn-primary min-h-11 rounded-[6px] px-6 py-2.5 text-[15px] font-medium shadow-none"
                       >
                         <Link
                           href={section.cta.href}

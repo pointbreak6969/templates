@@ -47,13 +47,21 @@ export const IMAGES =
   "https://raw.githubusercontent.com/codewithsadee/grilli/87881dc560cf50c908471b90db95adffe1c0a866/assets/images";
 
 const img = (file: string) => `${IMAGES}/${file}`;
-const hero = [1, 2, 3].map((n) => img(`hero-slider-${n}.jpg`));
-const food = [1, 2, 3, 4, 5, 6].map((n) => img(`menu-${n}.png`));
-const rooms = [1, 2, 3].map((n) => img(`service-${n}.jpg`));
-const events = [1, 2, 3].map((n) => img(`event-${n}.jpg`));
+const demo = (file: string) => `/demo/${file}`;
+const hero = [demo("hero-1.jpg"), demo("hero-2.jpg"), demo("hero-3.jpg")];
+const food = [
+  demo("dish-greek-salad.jpg"),
+  demo("dish-charred-octopus.jpg"),
+  demo("dish-ribeye.jpg"),
+  demo("dish-chorizo-flambe.jpg"),
+  demo("dish-tiger-prawns.jpg"),
+  demo("dish-chocolate-mousse.jpg"),
+];
+const rooms = [demo("room-1.jpg"), demo("room-2.jpg"), demo("room-3.jpg")];
+const events = [demo("event-1.jpg"), demo("event-2.jpg"), demo("event-3.jpg")];
 const icons = [1, 2, 3, 4].map((n) => img(`features-icon-${n}.png`));
-const about = img("about-banner.jpg");
-const special = img("special-dish-banner.jpg");
+const about = demo("about.jpg");
+const special = demo("special-sunday.jpg");
 const face = img("testi-avatar.jpg");
 
 const id = (n: number) =>
@@ -659,6 +667,7 @@ export const menus: UmarellaMenusResponse = {
     }),
     dish("Bread, butter and olives", 350, null, {
       ...starter,
+      imageUrl: demo("dish-bread-olives.jpg"),
       allergens: ["cereals_gluten", "milk"],
       dietary: ["vegetarian"],
     }),
@@ -680,7 +689,7 @@ export const menus: UmarellaMenusResponse = {
       ],
     }),
     dish("Piri-piri chicken", 1450, "Half a chicken, marinated overnight.", {
-      imageUrl: food[4],
+      imageUrl: demo("dish-piri-piri-chicken.jpg"),
       featured: true,
       spiceLevel: 3,
       options: [side],
@@ -693,16 +702,16 @@ export const menus: UmarellaMenusResponse = {
       },
     }),
     dish("Lamb chops", 2100, "With rosemary and roast garlic.", {
-      imageUrl: food[3],
+      imageUrl: demo("dish-lamb-chops.jpg"),
       featured: true,
       options: [cooked, side],
       dietary: ["gluten_free", "halal"],
     }),
     dish("Black pork secretos", 1850, "Iberian pork with orange and coriander.", {
-      imageUrl: food[5],
+      imageUrl: demo("dish-black-pork.jpg"),
     }),
     dish("Mushroom risotto", 1400, "Wild mushrooms, parmesan and thyme.", {
-      imageUrl: food[0],
+      imageUrl: demo("dish-mushroom-risotto.jpg"),
       featured: true,
       allergens: ["milk"],
       dietary: ["vegetarian", "gluten_free"],
@@ -721,14 +730,14 @@ export const menus: UmarellaMenusResponse = {
 
     dish("Grilled sea bass", 1950, "Whole fish, lemon and capers.", {
       ...sea,
-      imageUrl: food[1],
+      imageUrl: demo("dish-sea-bass.jpg"),
       featured: true,
       allergens: ["fish"],
       soldOut: true,
     }),
     dish("Tiger prawns", 2200, "Six prawns in garlic butter.", {
       ...sea,
-      imageUrl: food[4],
+      imageUrl: demo("dish-tiger-prawns.jpg"),
       featured: true,
       allergens: ["crustaceans", "milk"],
       spiceLevel: 1,
@@ -737,7 +746,7 @@ export const menus: UmarellaMenusResponse = {
       "Bacalhau à lagareiro",
       1900,
       "Salt cod baked with olive oil and punched potatoes.",
-      { ...sea, imageUrl: food[2], allergens: ["fish"], dietary: ["gluten_free"] }
+      { ...sea, imageUrl: demo("dish-bacalhau.jpg"), allergens: ["fish"], dietary: ["gluten_free"] }
     ),
 
     dish("Roast potatoes", 400, null, {
@@ -763,7 +772,7 @@ export const menus: UmarellaMenusResponse = {
     dish("Pastel de nata", 250, "Baked this morning.", {
       ...dessert,
       featured: true,
-      imageUrl: food[3],
+      imageUrl: demo("dish-pastel-de-nata.jpg"),
       allergens: ["cereals_gluten", "eggs", "milk"],
     }),
     dish("Almond tart", 500, null, {
@@ -811,7 +820,7 @@ export const menus: UmarellaMenusResponse = {
       "Porto's own sandwich, under cheese and beer sauce.",
       {
         branchId: PORTO,
-        imageUrl: food[4],
+        imageUrl: demo("dish-francesinha.jpg"),
         featured: true,
         spiceLevel: 1,
         allergens: ["cereals_gluten", "milk", "eggs"],
@@ -819,13 +828,13 @@ export const menus: UmarellaMenusResponse = {
     ),
     dish("Grilled sardines", 1100, "With peppers and cornbread.", {
       branchId: PORTO,
-      imageUrl: food[1],
+      imageUrl: demo("dish-sardines.jpg"),
       featured: true,
       allergens: ["fish", "cereals_gluten"],
     }),
     dish("Bifana", 550, "Pork in a roll, from the stall.", {
       branchId: MARKET,
-      imageUrl: food[2],
+      imageUrl: demo("dish-bifana.jpg"),
       allergens: ["cereals_gluten", "mustard"],
     }),
   ],
@@ -892,7 +901,7 @@ export const post: Record<string, UmarellaPostDetail> = {
     "how-to-grill-fish",
     "How we grill a whole fish",
     "Hot grill, dry skin and patience.",
-    rooms[1],
+    demo("dish-sea-bass.jpg"),
     "Recipes",
     "10-21",
     "<h2>Three rules</h2><p>Dry the skin. Oil the fish, not the grill. Turn it once.</p>",
@@ -1127,7 +1136,7 @@ export const pages: Record<string, UmarellaPageDetail> = {
           }),
         ],
         {
-          imageUrl: img("testimonial-bg.jpg"),
+          imageUrl: demo("testimonial-bg.jpg"),
           imagePosition: "center",
           height: "medium",
         }

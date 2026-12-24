@@ -307,14 +307,15 @@ export function Template2Header({ data }: Template2HeaderProps) {
             <span
               ref={indicatorRef}
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-1 left-0 h-[1.5px] rounded-full bg-[var(--t2-primary)] opacity-0"
+              className="pointer-events-none absolute bottom-1 left-0 h-px rounded-full bg-[var(--t2-accent)] opacity-0"
             />
           </div>
 
           {data.reserveHref && (
             <Button
               asChild
-              className="t2-btn-primary min-h-10 rounded-[8px] border-0 px-4 py-2 text-[15px] font-medium shadow-none"
+              variant="outline"
+              className="t2-btn-primary min-h-10 rounded-[6px] px-4 py-2 text-[15px] font-medium shadow-none"
             >
               <Link href={data.reserveHref}>{data.reserveLabel}</Link>
             </Button>
@@ -377,7 +378,7 @@ export function Template2Header({ data }: Template2HeaderProps) {
                           className="flex w-2 shrink-0 items-center justify-center"
                         >
                           {active && (
-                            <span className="size-1.5 rounded-full bg-[var(--t2-primary)]" />
+                            <span className="size-1.5 rounded-full bg-[var(--t2-accent)]" />
                           )}
                         </span>
                         <span>{item.label}</span>
@@ -391,7 +392,8 @@ export function Template2Header({ data }: Template2HeaderProps) {
                     <SheetClose asChild>
                       <Button
                         asChild
-                        className="t2-btn-primary min-h-11 w-full rounded-[8px] border-0 py-2 text-[15px] font-medium shadow-none"
+                        variant="outline"
+                        className="t2-btn-primary min-h-11 w-full rounded-[6px] py-2 text-[15px] font-medium shadow-none"
                       >
                         <Link href={data.reserveHref}>{data.reserveLabel}</Link>
                       </Button>

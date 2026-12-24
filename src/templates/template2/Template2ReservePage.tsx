@@ -398,6 +398,7 @@ export function Template2ReservePage({
                         <div className="flex flex-wrap gap-3 pt-2">
                           <Button
                             type="button"
+                            variant="outline"
                             onClick={() => {
                               setCardMode("manage");
                               void handleFetchReservation(
@@ -405,7 +406,7 @@ export function Template2ReservePage({
                                 confirmedBooking.manageToken
                               );
                             }}
-                            className="t2-btn-primary min-h-10 rounded-[8px] border-0 px-5 py-2 text-[15px] font-medium shadow-none"
+                            className="t2-btn-primary min-h-10 rounded-[6px] px-5 py-2 text-[15px] font-medium shadow-none"
                           >
                             View or cancel booking
                           </Button>
@@ -745,8 +746,9 @@ export function Template2ReservePage({
 
                             <Button
                               type="submit"
+                              variant="outline"
                               disabled={isSubmitting || !selectedSlot}
-                              className="t2-btn-primary min-h-11 w-full rounded-[8px] border-0 px-5 py-2.5 text-[15px] font-medium shadow-none sm:w-fit"
+                              className="t2-btn-primary min-h-11 w-full rounded-[6px] px-5 py-2.5 text-[15px] font-medium shadow-none sm:w-fit"
                             >
                               <CalendarCheck className="mr-2 size-4 stroke-[1.5]" />
                               {isSubmitting
@@ -800,9 +802,10 @@ export function Template2ReservePage({
 
                       <Button
                         type="button"
+                        variant="outline"
                         disabled={isManaging || !manageRef || !manageToken}
                         onClick={() => void handleFetchReservation()}
-                        className="t2-btn-primary min-h-10 w-fit rounded-[8px] border-0 px-5 py-2 text-[15px] font-medium shadow-none"
+                        className="t2-btn-primary min-h-10 w-fit rounded-[6px] px-5 py-2 text-[15px] font-medium shadow-none"
                       >
                         {isManaging ? "Searching" : "Find reservation"}
                       </Button>

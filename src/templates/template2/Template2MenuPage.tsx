@@ -127,11 +127,11 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
                       <Button
                         type="button"
                         onClick={() => setSelectedCategory("all")}
-                        variant={selectedCategory === "all" ? "default" : "outline"}
+                        variant="outline"
                         className={cn(
-                          "min-h-10 rounded-[8px] px-4 py-2 text-sm font-medium shadow-none",
+                          "min-h-10 rounded-[6px] px-4 py-2 text-sm font-medium shadow-none",
                           selectedCategory === "all"
-                            ? "t2-btn-primary border-0"
+                            ? "t2-btn-primary"
                             : "t2-btn-outline"
                         )}
                       >
@@ -142,13 +142,11 @@ export function Template2MenuPage({ data }: Template2MenuPageProps) {
                           key={cat.key}
                           type="button"
                           onClick={() => setSelectedCategory(cat.key)}
-                          variant={
-                            selectedCategory === cat.key ? "default" : "outline"
-                          }
+                          variant="outline"
                           className={cn(
-                            "min-h-10 rounded-[8px] px-4 py-2 text-sm font-medium shadow-none",
+                            "min-h-10 rounded-[6px] px-4 py-2 text-sm font-medium shadow-none",
                             selectedCategory === cat.key
-                              ? "t2-btn-primary border-0"
+                              ? "t2-btn-primary"
                               : "t2-btn-outline"
                           )}
                         >
