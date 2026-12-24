@@ -69,26 +69,6 @@ export const TEMPLATE2_PATH_ALIASES: Record<string, string> = {
   "/book": "/reserve",
 };
 
-const TEMPLATE2_DEMO_DISH_IMAGES: Record<string, string> = {
-  "greek salad": "/template2/dish-greek-salad.jpg",
-  "charred octopus": "/template2/dish-charred-octopus.jpg",
-  "chorizo flambé": "/template2/dish-chorizo-flambe.jpg",
-  "bread, butter and olives": "/template2/gallery-bread.jpg",
-  "ribeye 300g": "/template2/dish-ribeye.jpg",
-  "mushroom risotto": "/template2/dish-mushroom-risotto.jpg",
-};
-
-const TEMPLATE2_DEMO_GALLERY: { src: string; alt: string; aspect: Template2GalleryItem["aspect"] }[] = [
-  { src: "/template2/gallery-table.jpg", alt: "A table set for dinner", aspect: "landscape" },
-  { src: "/template2/gallery-plating.jpg", alt: "Finishing at the pass", aspect: "landscape" },
-  { src: "/template2/gallery-bar.jpg", alt: "Wine and cocktails at the bar", aspect: "landscape" },
-  { src: "/template2/gallery-corner.jpg", alt: "The corner banquette", aspect: "landscape" },
-  { src: "/template2/gallery-bread.jpg", alt: "Wood-fired sourdough and olives", aspect: "landscape" },
-  { src: "/template2/sunday-lunch.jpg", alt: "Sunday lunch at the table", aspect: "landscape" },
-  { src: "/template2/about-hearth.jpg", alt: "The chef at the charcoal grill", aspect: "portrait" },
-  { src: "/template2/hero-dining.jpg", alt: "The dining room before service", aspect: "landscape" },
-];
-
 function resolveBasePath(siteCtx: SiteContext = demoContext(TEMPLATE2_BASE_PATH)): string {
   return siteCtx?.basePath ?? TEMPLATE2_BASE_PATH;
 }
@@ -458,17 +438,14 @@ export async function getTemplate2HomeData(
     if (dishes.length === 3) break;
   }
 
-  const isDemo = !siteCtx?.live;
-  const heroSrc = isDemo
-    ? "/template2/hero-dining.jpg"
-    : heroSection?.content.imageUrl?.trim() ||
-      restaurant.coverUrl?.trim() ||
-      dishes[0]?.imageUrl ||
-      "";
-  const heroAlt = isDemo
-    ? `${restaurant.name} dining room and open charcoal hearth`
-    : restaurant.images?.find((img) => img.url === heroSrc)?.alt ||
-      `${restaurant.name} dining room`;
+  const heroSrc =
+    heroSection?.content.imageUrl?.trim() ||
+    restaurant.coverUrl?.trim() ||
+    dishes[0]?.imageUrl ||
+    "";
+  const heroAlt =
+    restaurant.images?.find((img) => img.url === heroSrc)?.alt ||
+    `${restaurant.name} dining room`;
 
   const heroCtaHref = heroSection?.content.buttonHref;
   const heroCta = heroCtaHref
@@ -504,18 +481,16 @@ export async function getTemplate2HomeData(
     const paragraphs = shortParagraph ? [shortParagraph] : [];
 
     if (paragraphs.length > 0) {
-      const imageSrc = isDemo
-        ? "/template2/about-hearth.jpg"
-        : aboutPage?.coverUrl?.trim() ||
-          aboutSection?.content.imageUrl?.trim() ||
-          restaurant.images?.find((img) => img.url.includes("about"))?.url ||
-          restaurant.images?.[1]?.url ||
-          restaurant.coverUrl?.trim() ||
-          "";
-      const imageAlt = isDemo
-        ? "Chef tending glowing oak charcoal embers"
-        : restaurant.images?.find((img) => img.url === imageSrc)?.alt ||
-          `${restaurant.name} dining counter`;
+      const imageSrc =
+        aboutPage?.coverUrl?.trim() ||
+        aboutSection?.content.imageUrl?.trim() ||
+        restaurant.images?.find((img) => img.url.includes("about"))?.url ||
+        restaurant.images?.[1]?.url ||
+        restaurant.coverUrl?.trim() ||
+        "";
+      const imageAlt =
+        restaurant.images?.find((img) => img.url === imageSrc)?.alt ||
+        `${restaurant.name} dining counter`;
       const years = findStatsItem(eventsPage, (label) =>
         label.includes("year")
       );
@@ -560,23 +535,15 @@ export async function getTemplate2HomeData(
     };
 
     const limit = menuSection?.content.limit ?? 8;
-    const candidates = isDemo
-      ? availablePool
-          .filter((item) => Boolean(TEMPLATE2_DEMO_DISH_IMAGES[item.name.toLowerCase()]))
-          .slice(0, limit)
-      : [
-          ...availablePool.filter((item) => Boolean(item.imageUrl?.trim())),
-          ...availablePool.filter((item) => !item.imageUrl?.trim()),
-        ].slice(0, limit);
+    const candidates = [
+      ...availablePool.filter((item) => Boolean(item.imageUrl?.trim())),
+      ...availablePool.filter((item) => !item.imageUrl?.trim()),
+    ].slice(0, limit);
 
     const items: Template2PopularDish[] = candidates
       .map((item): Template2PopularDish | null => {
         const key = classifyMenuCategory(item.kind, item.group?.name);
-        const demoOverride = isDemo
-          ? TEMPLATE2_DEMO_DISH_IMAGES[item.name.toLowerCase()]
-          : undefined;
         const imageUrl =
-          demoOverride ||
           item.imageUrl?.trim() ||
           item.group?.imageUrl?.trim() ||
           categoryFallback[key]?.trim() ||
@@ -647,19 +614,12 @@ export async function getTemplate2HomeData(
       limit,
       restaurant.name
     );
-    const items: Template2GalleryItem[] = isDemo
-      ? TEMPLATE2_DEMO_GALLERY.map((photo, index) => ({
-          id: `gallery-${index}`,
-          src: photo.src,
-          alt: photo.alt,
-          aspect: photo.aspect,
-        }))
-      : photos.map((photo, index) => ({
-          id: `gallery-${index}`,
-          src: photo.src,
-          alt: photo.alt,
-          aspect: aspectPattern[index % aspectPattern.length],
-        }));
+    const items: Template2GalleryItem[] = photos.map((photo, index) => ({
+      id: `gallery-${index}`,
+      src: photo.src,
+      alt: photo.alt,
+      aspect: aspectPattern[index % aspectPattern.length],
+    }));
 
     if (items.length > 0) {
       gallery = {
@@ -691,10 +651,7 @@ export async function getTemplate2HomeData(
         eyebrow: pick(section.content.subtitle, lang, "en")?.trim() || null,
         title,
         body,
-        imageUrl:
-          isDemo && section.id === "custom-sunday"
-            ? "/template2/sunday-lunch.jpg"
-            : section.content.imageUrl?.trim() || null,
+        imageUrl: section.content.imageUrl?.trim() || null,
         imageAlt: title || restaurant.name,
         cta: ctaHref
           ? resolveSafeCta(
@@ -750,20 +707,20 @@ export async function getTemplate2HomeData(
     heroImage: heroSrc ? { src: heroSrc, alt: heroAlt } : null,
     primaryCta: capabilities.hasReservations
       ? {
-          label: "Book a table online",
-          href: joinBase(basePath, "/reserve"),
-        }
+        label: "Book a table online",
+        href: joinBase(basePath, "/reserve"),
+      }
       : primaryCta,
     previewHeading:
       pick(menuSection?.content.title, lang, "en")?.trim() || "On the menu",
     dishes,
     serviceHours: mainBranch
       ? {
-          timezone: mainBranch.timezone || "UTC",
-          days: mainBranch.hours?.days ?? [],
-          fallbackSchedule: firstHours,
-          branchName: mainBranch.name || restaurant.name,
-        }
+        timezone: mainBranch.timezone || "UTC",
+        days: mainBranch.hours?.days ?? [],
+        fallbackSchedule: firstHours,
+        branchName: mainBranch.name || restaurant.name,
+      }
       : null,
     about,
     popularDishes,
